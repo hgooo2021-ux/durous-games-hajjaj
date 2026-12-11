@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e6b5e">
+<title>الجغرافيا السياسية — الصف الثالث الثانوي · مراجعة تفاعلية</title>
+<style>
+:root{
+  --ink:#1d2b2a; --muted:#6d7c79; --teal:#0e6b5e; --teal-d:#0a4f45;
+  --line:#e0e4dc; --paper:#fffdf8; --bg:#f2efe6;
+  --ok:#1a7f4b; --okbg:#e9f6ee; --no:#b3392f; --nobg:#fceceb;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Noto Naskh Arabic","Segoe UI","Geeza Pro",Tahoma,system-ui,-apple-system,sans-serif;
+  font-size:17px; line-height:1.85; -webkit-tap-highlight-color:transparent;
+}
+#app{max-width:640px;margin:0 auto;padding:0 14px calc(26px + env(safe-area-inset-bottom))}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-user-select:none;user-select:none}
+h1,h2,p{margin:0}
+[hidden]{display:none !important}
+
+/* ---------- home ---------- */
+.hero{
+  background:linear-gradient(160deg,#0e6b5e,#0a4f45 70%); color:#f4f7f2;
+  border-radius:0 0 22px 22px; margin:0 -14px 18px; padding:26px 20px 22px;
+  box-shadow:0 6px 18px rgba(10,79,69,.18);
+}
+.kicker{font-size:13px;letter-spacing:.5px;color:#bcd9cf;margin-bottom:6px}
+.hero h1{font-size:23px;line-height:1.5;font-weight:700;margin-bottom:8px}
+.hero .sub{font-size:14.5px;color:#cfe4db;line-height:1.7}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 12px;font-size:13px;color:#eaf4ef}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid>.card:nth-child(3){grid-column:1 / -1}
+.card{
+  background:var(--paper); border:1.5px solid var(--line); border-radius:16px;
+  padding:14px 14px 13px; text-align:right; display:flex; flex-direction:column; gap:2px;
+  box-shadow:0 1px 2px rgba(29,43,42,.04); transition:transform .08s ease, border-color .15s ease;
+  min-height:104px;
+}
+.card:active{transform:scale(.985);border-color:#c3ccc3}
+.card .num{font-size:26px;font-weight:700;color:var(--teal);line-height:1.2}
+.card .num small{font-size:13px;font-weight:400;color:var(--muted);margin-inline-start:3px}
+.card .t{font-size:16.5px;font-weight:700}
+.card .d{font-size:13px;color:var(--muted);line-height:1.6}
+.btn{
+  display:block;width:100%;background:var(--paper);border:1.5px solid var(--line);
+  border-radius:14px;padding:14px 16px;font-size:17px;font-weight:600;text-align:center;
+  min-height:52px;margin-top:10px;
+}
+.btn:active{transform:scale(.99)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 3px 10px rgba(14,107,94,.22)}
+.btn.primary:active{background:var(--teal-d)}
+.btn.big{padding:17px 16px;font-size:18px;margin-top:12px}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin-top:14px}
+.foot{text-align:center;color:#93a09c;font-size:12.5px;margin-top:22px;padding-top:12px;border-top:1px solid var(--line)}
+.foot a{color:var(--teal);text-decoration:none;border-bottom:1px solid #bcd9cf}
+
+/* ---------- play ---------- */
+.ptop{display:flex;align-items:center;gap:10px;padding:10px 0 8px;position:sticky;top:0;z-index:8;background:var(--bg)}
+.ptop .backarrow{font-size:16px;margin-inline-end:4px}
+.leavebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fdf4e6;border:1.5px solid #ecd6ae;border-radius:12px;padding:9px 12px;margin:0 0 10px;font-size:14px;color:#6b5323}
+.leavebar .leavetxt{flex:1 1 100%;line-height:1.6}
+.leavebar button{border-radius:10px;padding:7px 14px;font-size:14px;font-weight:700;min-height:38px;border:1.5px solid #e3cfa8;background:#fff;color:#6b5323}
+.leavebar .leaveyes{background:#b3392f;border-color:#b3392f;color:#fff}
+@media (max-width:360px){.leavebar{font-size:13px}.leavebar button{padding:6px 11px;min-height:36px}}
+.ptop .quit{font-size:14px;color:var(--muted);padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--paper)}
+.ptop .spacer{flex:1}
+.chip{font-size:12.5px;background:#e7efe9;color:#2c5a4f;border-radius:999px;padding:4px 11px;font-weight:600;white-space:nowrap}
+.counter{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pbar{height:7px;background:#e3e7df;border-radius:999px;overflow:hidden;margin:2px 0 14px}
+.pbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0e6b5e,#3fa48f);border-radius:999px;transition:width .25s ease}
+.qcard{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:16px 15px 15px;box-shadow:0 2px 6px rgba(29,43,42,.05)}
+.qtext{font-size:18px;line-height:1.95;font-weight:600;margin-bottom:14px;word-wrap:break-word;overflow-wrap:break-word}
+.qtext .qnum{color:var(--muted);font-weight:400;font-size:14px;display:block;margin-bottom:4px}
+
+/* answer widgets */
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tfbtn{
+  border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:16px 8px;
+  font-size:18px;font-weight:700;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+}
+.tfbtn small{font-size:12px;font-weight:400;color:var(--muted)}
+.opt{
+  display:flex;align-items:flex-start;gap:10px;width:100%;text-align:right;
+  background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:12px 12px;
+  margin-bottom:9px;font-size:16.5px;line-height:1.75;min-height:52px;
+}
+.opt .b{flex:0 0 26px;height:26px;border-radius:50%;background:#eef1ea;color:#4a5a55;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.opt .tx{flex:1;word-wrap:break-word;overflow-wrap:break-word}
+.opt.chosen{border-color:#8fa8a0}
+.opt.correct{background:var(--okbg);border-color:#8fcf9f}
+.opt.correct .b{background:#bfe3c8;color:#135c37}
+.opt.wrong{background:var(--nobg);border-color:#e2a9a3}
+.opt.wrong .b{background:#f2c7c3;color:#8d2b22}
+.opt[disabled]{cursor:default}
+.ka{display:flex;gap:8px;align-items:stretch}
+.ka input{
+  flex:1;min-width:0;font-family:inherit;font-size:16.5px;line-height:1.7;padding:12px;
+  border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);
+}
+.ka input:focus{outline:2px solid #bcd9cf;border-color:#8fb8ac}
+.ka button{flex:0 0 auto;background:var(--teal);color:#fff;border-radius:12px;padding:0 18px;font-weight:700;font-size:16px;min-height:52px}
+.linkbtn{display:inline-block;margin-top:10px;font-size:14px;color:var(--teal);text-decoration:underline;text-underline-offset:3px;background:none;padding:4px 0}
+.selfrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.selfrow button{border-radius:12px;padding:13px 8px;font-size:15.5px;font-weight:700;border:1.5px solid var(--line);background:#fff;min-height:52px}
+.selfrow .yes{border-color:#9fd0ae;background:var(--okbg);color:#14603a}
+.selfrow .no{border-color:#e2b1ab;background:var(--nobg);color:#8d2b22}
+
+/* feedback */
+.fb{margin-top:14px;border-radius:14px;padding:12px 13px;font-size:15.5px;line-height:1.9;border:1.5px solid}
+.fb.ok{background:var(--okbg);border-color:#a9d8b6}
+.fb.no{background:var(--nobg);border-color:#e5b3ad}
+.fb.info{background:#f1f4ee;border-color:#d8ded4}
+.fb .v{font-weight:700;font-size:16px;margin-bottom:6px}
+.fb.ok .v{color:var(--ok)} .fb.no .v{color:var(--no)}
+.fb .lbl{color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:.3px;margin-bottom:2px}
+.fb .body{color:#25332f}
+.nextwrap{margin-top:14px}
+
+/* ---------- result ---------- */
+.result{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:20px 16px;text-align:center;box-shadow:0 2px 8px rgba(29,43,42,.06)}
+.scorebig{font-size:46px;font-weight:700;color:var(--teal);line-height:1.15;font-variant-numeric:tabular-nums}
+.scorebig .of{font-size:20px;color:var(--muted);font-weight:400}
+.pct{font-size:15px;color:var(--muted);margin-top:2px}
+.verdict{font-size:19px;font-weight:700;margin-top:10px}
+.verdict-sub{font-size:14px;color:var(--muted);margin-top:2px;line-height:1.7}
+.bd{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.bd span{background:#f0f3ec;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13.5px;color:#41524d}
+details.review{margin-top:16px;text-align:right;border:1.5px solid var(--line);border-radius:14px;padding:0 13px;background:#fbfcf9}
+details.review summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+details.review summary::-webkit-details-marker{display:none}
+details.review summary::after{content:"\25BE";color:var(--muted)}
+details.review[open] summary::after{content:"\25B4"}
+.wr{padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.8}
+.wr .wq{font-weight:600}
+.wr .wa{color:var(--ok);font-size:14.5px;margin-top:3px}
+@media (max-width:360px){
+  .qtext{font-size:17px}
+  .hero h1{font-size:21px}
+  .grid{gap:8px}
+  .card{padding:12px 11px}
+  .scorebig{font-size:40px}
+}
+/* ---------- student name ---------- */
+.namerow{margin:0 0 14px}
+.namerow label{display:block;font-size:13.5px;color:var(--muted);margin-bottom:6px;font-weight:600}
+.namerow input{
+  width:100%;font-family:inherit;font-size:17px;line-height:1.6;padding:13px 14px;
+  border:1.5px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);
+}
+.namerow input:focus{outline:2px solid #bcd9cf;border-color:#8fb8ac}
+
+/* ---------- certificate ---------- */
+.cert{
+  background:var(--paper);
+  border:2px solid #d9c07a;
+  border-radius:18px;
+  padding:5px;
+  box-shadow:0 3px 14px rgba(29,43,42,.08);
+}
+.cert-inner{
+  border:1px solid #e6d9ae;
+  border-radius:14px;
+  padding:20px 16px 16px;
+  text-align:center;
+  background:
+    radial-gradient(circle at 50% 0%, #fffdf3 0%, #fffdf8 60%);
+}
+.cert-kicker{
+  display:inline-block;font-size:13px;font-weight:700;color:#8a6b1f;letter-spacing:1px;
+  background:#fbf3d8;border:1px solid #ecdca6;border-radius:999px;padding:3px 14px;margin-bottom:10px;
+}
+.cert-title{font-size:24px;font-weight:700;color:var(--teal);margin-bottom:10px}
+.cert-lead{font-size:14px;color:var(--muted);margin-bottom:4px}
+.cert-name{
+  font-size:26px;font-weight:700;line-height:1.6;margin:2px 0 10px;
+  padding:2px 10px 6px;border-bottom:2px dotted #d9c07a;display:inline-block;min-width:60%;
+}
+.cert-body{font-size:15.5px;line-height:1.9;color:#33433f;margin:0 auto 12px;max-width:34em}
+.cert-score{
+  display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:center;
+  background:#f2f7f3;border:1.5px solid #cfe4d6;border-radius:14px;padding:8px 16px;font-size:16px;
+}
+.cert-score b{font-size:22px;color:var(--teal)}
+.cert-scope{font-size:13px;color:#8a6b1f;background:#fbf3d8;border:1px solid #ecdca6;border-radius:999px;display:inline-block;padding:2px 12px;margin-top:10px}
+.cert-date{font-size:13.5px;color:var(--muted);margin-top:10px}
+.cert-sign{margin-top:16px;padding-top:12px;border-top:1px solid #ece3c6}
+.cert-sign-name{font-size:16.5px;font-weight:700;color:#2a3b37}
+.cert-sign-role{font-size:13px;color:var(--muted);margin-top:2px}
+.cert-foot{
+  margin-top:14px;padding-top:10px;border-top:1px solid #ece3c6;
+  font-size:12px;color:#8a9a95;line-height:1.8;
+}
+.cert-foot a{color:inherit;text-decoration:none}
+.cert-name-input{margin-top:6px;display:flex;gap:8px;justify-content:center;align-items:stretch;max-width:400px;margin-left:auto;margin-right:auto}
+.cert-name-input input{
+  flex:1;min-width:0;width:auto;font-family:inherit;font-size:16px;padding:10px 12px;text-align:center;
+  border:1.5px dashed #d9c07a;border-radius:12px;background:#fffdf3;color:var(--ink);
+}
+
+/* ---------- below 50 ---------- */
+.fail{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:20px 16px;text-align:center;box-shadow:0 2px 8px rgba(29,43,42,.05)}
+.fail h2{font-size:20px;margin-bottom:8px;color:#8d3b2f}
+.fail-score{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:10px}
+.fail p{font-size:15px;color:#41524d;line-height:1.9;margin-bottom:10px}
+.fail-list{list-style:none;padding:0;margin:0 0 12px;text-align:right}
+.fail-list li{
+  display:flex;justify-content:space-between;gap:10px;align-items:center;
+  background:#fbf6f4;border:1px solid #eddcd7;border-radius:12px;padding:9px 12px;margin-bottom:8px;font-size:15px;
+}
+.fail-list li b{color:#8d3b2f;font-size:14px;white-space:nowrap}
+.fail-list li.top{background:#fdeeea;border-color:#e8c4bb}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.btnrow .btn{margin-top:0}
+
+.cert-name-input input:focus{outline:2px solid #bcd9cf;border-color:#d9c07a}
+.cert-name-input button{flex:0 0 auto;background:var(--teal);color:#fff;border-radius:12px;padding:0 16px;font-weight:700;font-size:15px;min-height:44px}
+.cert-edit{font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;margin-top:4px;background:none;border:0}
+@media (max-width:360px){
+  .cert-score{font-size:14px;padding:7px 12px;gap:6px}
+  .cert-score b{font-size:19px}
+  .cert-title{font-size:21px}
+  .cert-name{font-size:23px}
+}
+@media print{
+  @page{margin:12mm}
+  body{background:#fff}
+  #app{max-width:none;padding:0}
+  #home,#play,.ptop,.pbar,.no-print,.hint{display:none !important}
+  #result{padding:0}
+  .cert{border:2px solid #d9c07a;box-shadow:none;page-break-inside:avoid}
+  .cert-inner{padding:26px 22px}
+  .cert-title{font-size:26px}
+  .cert-name{font-size:28px}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+.brand{display:flex;align-items:center;justify-content:center;gap:11px;margin:6px 0 14px}
+.brand-mark{
+  width:46px;height:46px;flex:0 0 46px;border-radius:13px;
+  background:linear-gradient(150deg,#0e6b5e,#0a4f45);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px rgba(10,79,69,.22);
+}
+.brand-mark svg{width:26px;height:26px;display:block;color:#fffdf8}
+.brand-text{text-align:right;line-height:1.3}
+.brand-name{font-size:19px;font-weight:700;color:var(--teal);letter-spacing:.2px}
+.brand-sub{font-size:11.5px;color:var(--muted);margin-top:1px}
+.brand-rule{height:2px;width:34px;background:#d9c07a;border-radius:2px;margin:6px 0 0}
+.brand-cert{flex-direction:column;gap:7px;margin:0 0 10px}
+.brand-cert .brand-text{text-align:center}
+.brand-cert .brand-rule{margin:5px auto 0}
+@media (max-width:360px){.brand-mark{width:42px;height:42px;flex-basis:42px;border-radius:12px}.brand-name{font-size:17.5px}}
+
+/* ---------- unit screen ---------- */
+.hero.small{padding:20px 18px 18px}
+.fail-scope{font-size:15px;color:var(--muted);margin-top:2px;margin-bottom:10px}
+.hero.small h1{font-size:20px;line-height:1.6}
+.hero.small .sub{margin-top:4px}
+@media (max-width:360px){
+  .ptop .quit{font-size:13px;padding:5px 9px}
+  .chip{font-size:11.5px;padding:3px 9px}
+  .hero.small h1{font-size:18px}
+}
+#unitgrid>.card:nth-child(3){grid-column:auto}
+.cert-edit{display:block;width:fit-content;margin:14px auto 0;padding:2px 6px}
+@media print{#unit{display:none !important}}
+
+/* ---------- persistent brand, back-home, copyright ---------- */
+.ptop{flex-wrap:wrap;gap:0;row-gap:2px;box-shadow:0 1px 0 rgba(29,43,42,.05)}
+.ptop-main{display:flex;align-items:center;gap:8px;width:100%}
+.ptop-sub{display:flex;align-items:center;gap:8px;width:100%;padding:2px 2px 0}
+.minibrand{display:flex;align-items:center;gap:6px;min-width:0}
+.minibrand .brand-mark{width:24px;height:24px;flex:0 0 24px;border-radius:7px;box-shadow:none}
+.minibrand .brand-mark svg{width:15px;height:15px}
+.minibrand .bt{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;line-height:1.2}
+.copybtn{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--muted);font-size:15px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
+.copybtn:active{background:#eef1ea;border-color:#c3ccc3}
+@media (max-width:360px){.minibrand .bt{font-size:11px}.copybtn{width:28px;height:28px;font-size:14px}}
+.credits{position:fixed;inset:0;z-index:60;background:rgba(20,32,30,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.credits-card{position:relative;background:var(--paper);border:1.5px solid #d9c07a;border-radius:18px;padding:22px 18px 18px;width:100%;max-width:400px;box-shadow:0 12px 34px rgba(20,32,30,.28);text-align:center}
+.credits-x{position:absolute;top:8px;left:8px;width:34px;height:34px;border-radius:50%;background:#f0f3ec;border:1px solid var(--line);color:var(--muted);font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
+.credits-title{font-size:14px;font-weight:700;color:#8a6b1f;letter-spacing:.4px;margin-bottom:10px}
+.credits-name{font-size:20px;font-weight:700;color:var(--ink);line-height:1.5}
+.credits-role{font-size:14px;color:var(--muted);margin-top:4px}
+.credits-wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;background:var(--teal);color:#fff;border-radius:12px;padding:11px 18px;font-size:16px;font-weight:700;text-decoration:none;font-variant-numeric:tabular-nums;box-shadow:0 3px 10px rgba(14,107,94,.22)}
+.credits-note{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:#93a09c;line-height:1.9}
+.footlink{background:none;border:0;padding:6px 2px 0;color:var(--teal);font-size:12.5px;text-decoration:underline;text-underline-offset:3px}
+@media print{.credits{display:none !important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- ============ HOME ============ -->
+  <section id="home">
+    <div class="brand" id="homeBrand"></div>
+    <div class="hero">
+      <div class="kicker">مراجعة تفاعلية</div>
+      <h1>الجغرافيا السياسية · الصف الثالث الثانوي</h1>
+      <p class="sub">المنهج كاملاً · أربع وحدات دراسية</p>
+      <div class="pills"><span class="pill">600 سؤال</span><span class="pill">4 وحدات</span><span class="pill">يعمل بدون إنترنت</span></div>
+    </div>
+    <div class="namerow">
+      <label for="stname">اسم الطالب</label>
+      <input id="stname" type="text" placeholder="اكتب اسمك هنا ليظهر في الشهادة" autocomplete="off" autocorrect="off" spellcheck="false">
+    </div>
+    <div class="grid" id="unitgrid"></div>
+    <button class="btn primary big" id="playAll">الكل — 600 سؤال بترتيب المنهج</button>
+    <p class="hint">اختر وحدة للتدريب عليها، أو العب المنهج كله.</p>
+    <div class="foot">
+      دروس حجاج · الجغرافيا السياسية — الصف الثالث الثانوي<br>
+      جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي<br>
+      واتساب <a href="https://wa.me/201004115026">01004115026</a><br><button class="footlink" type="button" data-credits="1">حقوق النشر والبيانات</button>
+    </div>
+  </section>
+
+  <!-- ============ UNIT ============ -->
+  <section id="unit" hidden>
+    <div class="ptop">
+      <div class="ptop-main">
+        <button class="quit" id="unitBack"><span class="backarrow">→</span> الرئيسية</button>
+        <span class="spacer"></span>
+        <span class="minibrand" id="miniBrandUnit"></span>
+        <button class="copybtn" type="button" data-credits="1" aria-label="حقوق النشر والبيانات" title="حقوق النشر">©</button>
+      </div>
+      <div class="ptop-sub">
+        <span class="chip" id="unitchip"></span>
+      </div>
+    </div>
+    <div class="hero small">
+      <div class="kicker">اختر القسم</div>
+      <h1 id="unitTitle"></h1>
+      <p class="sub" id="unitSub"></p>
+    </div>
+    <div class="grid" id="sections"></div>
+    <button class="btn primary big" id="playUnit">كل الوحدة — 150 سؤال</button>
+    <p class="hint">اختر قسماً واحداً للتدريب المركّز، أو العب الوحدة كاملة.</p>
+    <div class="foot">
+      دروس حجاج · الجغرافيا السياسية — الصف الثالث الثانوي<br>
+      واتساب <a href="https://wa.me/201004115026">01004115026</a><br><button class="footlink" type="button" data-credits="1">حقوق النشر والبيانات</button>
+    </div>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="play" hidden>
+    <div class="ptop">
+      <div class="ptop-main">
+        <button class="quit" id="quit"><span class="backarrow">→</span> الرئيسية</button>
+        <span class="spacer"></span>
+        <span class="minibrand" id="miniBrandPlay"></span>
+        <button class="copybtn" type="button" data-credits="1" aria-label="حقوق النشر والبيانات" title="حقوق النشر">©</button>
+      </div>
+      <div class="ptop-sub">
+        <span class="chip" id="secchip"></span>
+        <span class="spacer"></span>
+        <span class="counter" id="counter"></span>
+      </div>
+    </div>
+    <div class="leavebar" id="leavebar" hidden>
+      <span class="leavetxt">سيضيع تقدمك في هذه المحاولة.</span>
+      <button class="leaveyes" id="leaveYes">اخرج</button>
+      <button class="leaveno" id="leaveNo">أكمل</button>
+    </div>
+    <div class="pbar"><i id="fill"></i></div>
+    <div class="qcard">
+      <div class="qtext" id="qtext"></div>
+      <div id="answer"></div>
+      <div id="feedback"></div>
+      <div class="nextwrap" id="nextwrap" hidden><button class="btn primary" id="next">السؤال التالي</button></div>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="result" hidden>
+    <div class="ptop">
+      <div class="ptop-main">
+        <button class="quit" id="resHome"><span class="backarrow">→</span> الرئيسية</button>
+        <span class="spacer"></span>
+        <span class="minibrand" id="miniBrandResult"></span>
+        <button class="copybtn" type="button" data-credits="1" aria-label="حقوق النشر والبيانات" title="حقوق النشر">©</button>
+      </div>
+    </div>
+    <div id="resultBody"></div>
+  </section>
+
+  <!-- ============ CREDITS ============ -->
+  <div class="credits" id="credits" hidden>
+    <div class="credits-card" role="dialog" aria-modal="true" aria-labelledby="creditsTitle">
+      <button class="credits-x" type="button" id="creditsClose" aria-label="إغلاق">✕</button>
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6.4C16.2 3.6 11 2.6 5 2.6v21.2c6 0 11.2 1 15 3.8 3.8-2.8 9-3.8 15-3.8V2.6c-6 0-11.2 1-15 3.8Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M20 6.4v21.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span><div class="brand-text"><div class="brand-name">دروس حجاج</div><div class="brand-sub">الجغرافيا السياسية — الصف الثالث الثانوي</div></div></div>
+      <div class="credits-title" id="creditsTitle">حقوق النشر والبيانات</div>
+      <div class="credits-name">أ. حجاج أحمد عبد النبي</div>
+      <div class="credits-role">معلم بالأزهر الشريف وخبير ميكروسوفت</div>
+      <a class="credits-wa" href="https://wa.me/201004115026">واتساب 01004115026</a>
+      <div class="credits-note">جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي<br>هذه النسخة تعمل بدون إنترنت على التليفون والبروجيكتور</div>
+    </div>
+  </div>
+</div>
+<script id="qdata" type="application/json">{"units":[{"id":"u1","title":"الوحدة الأولى: الدولة في الجغرافيا السياسية","short":"الوحدة الأولى","topic":"الدولة في الجغرافيا السياسية","tf":[{"id":"u1-tf-1","q":"تتطلب الأمة وجود سلطة حاكمة ورقعة أرض محددة بحدود سياسية رسمية.","a":false,"model":"الأمة لا تتطلب سلطة حاكمة، بينما الدولة هي التي تشترط وجود سلطة وسيادة."},{"id":"u1-tf-2","q":"تعد فرنسا النموذج المثالي للدولة الوحدوية المركزية.","a":true,"model":"لتجانس سكانها ومركزية عاصمتها وصغر مساحتها نسبياً وقلة العوائق الطبيعية."},{"id":"u1-tf-3","q":"تتميز الدولة الفيدرالية بوجود دستور واحد وسلطة مركزية تحكم كل الأمور السيادية والمالية والدفاعية.","a":true,"model":"بينما تترك للشؤون المحلية إدارة الأمور الحياتية للسكان."},{"id":"u1-tf-4","q":"الدولة الكونفدرالية تمنح حق الانفصال لأي دولة عضو في أي وقت تشاء.","a":true,"model":"لذا تُعد أكثر أنواع الدول هشاشة وأقلها شيوعاً."},{"id":"u1-tf-5","q":"تعد سويسرا مثالاً للدولة التي تحولت من اتحاد فيدرالي إلى اتحاد كونفدرالي.","a":false,"model":"تحولت سويسرا من اتحاد كونفدرالي إلى اتحاد فيدرالي."},{"id":"u1-tf-6","q":"اختيرت مدينة القاهرة عاصمة لمصر بناءً على معيار سهولة الوصول والربط البحري.","a":false,"model":"اختيرت القاهرة بناءً على العامل التاريخي لكثرة أهميتها عبر التاريخ."},{"id":"u1-tf-7","q":"اختيرت مدينة أنقرة عاصمة لتركيا بدلاً من إستانبول لتحقيق عامل الحماية والدفاع.","a":true,"model":"لإبعاد العاصمة عن السواحل وإعطائها عمقاً جغرافياً."},{"id":"u1-tf-8","q":"تعد مكة المكرمة في المملكة العربية السعودية من مناطق قلب الدولة ذات الأهمية الاقتصادية.","a":false,"model":"مكة المكرمة هي قلب دولة ذو أهمية دينية وثقافية."},{"id":"u1-tf-9","q":"يعد موقع الدولة بالنسبة لدوائر العرض أكثر أهمية من موقعها بالنسبة لخطوط الطول لتحديد المناخ.","a":true,"model":"لأن دوائر العرض تحدد الملامح العامة للمناخ والنشاط البشري."},{"id":"u1-tf-10","q":"تشرف دولة شيلي وسوريا على المسطحات المائية بواجهة بحرية واحدة.","a":true,"model":"بينما مصر والسعودية تشرفان بواجهتين بحريتين."},{"id":"u1-tf-11","q":"تعد قارة إفريقيا أكثر قارات العالم احتواءً على الدول الحبيسة.","a":true,"model":"حيث تضم عدداً كبيراً من الدول الداخلية غير المطلة على بحار مفتوحة."},{"id":"u1-tf-12","q":"الدول المندمجة ذات البروز مثل أفغانستان والكونغو الديمقراطية يسهل عليها السيطرة الإدارية الكاملة على البروز.","a":false,"model":"وجود البروز يمثل مساحة ممتدة داخل دولة أخرى مما يحتاج حماية وتنسيقاً خاصاً."},{"id":"u1-tf-13","q":"تعد دولة ليسوتو مثالاً للدولة الجيبية المحتواة بالكامل داخل دولة جنوب إفريقيا.","a":true,"model":"مما يفرض عليها اتباع السياسة الداخلية والخارجية لجنوب إفريقيا."},{"id":"u1-tf-14","q":"تساعد المساحة الكبيرة للدولة على تبني نظرية الدفاع بالعمق وقت الحروب.","a":true,"model":"حيث يمكنها التخلي عن جزء من أراضيها ثم معاودة الدفاع كما فعل الاتحاد السوفيتي."},{"id":"u1-tf-15","q":"المساحة الصغيرة للدولة تجعلها أكثر قدرة على تحمل الكوارث الطبيعية كالزلازل.","a":false,"model":"المساحة الصغيرة تجعل الدولة أكثر تأثراً وتضرراً بالكوارث الطبيعية."},{"id":"u1-tf-16","q":"الشكل الشريط الطولي من الشمال للجنوب يساهم في تنوع المناخ والإنتاج في الدولة.","a":true,"model":"كما في دولة شيلي وإيطاليا لمرور عدد كبير من دوائر العرض بها."},{"id":"u1-tf-17","q":"المناخ المعتدل يزيد من فاعلية الأنشطة البشرية وقوة الدولة كما في دول حوض البحر المتوسط.","a":true,"model":"بينما المناخ المتطرف البارد أو الحار يحد من الأنشطة البشرية."},{"id":"u1-tf-18","q":"تسهم الغابات في دعم القوة العسكرية للدولة من خلال توفير مناطق لجوء واحتماء أثناء الحروب.","a":true,"model":"إضافة لتوفير الأخشاب والمطاط لصناعة الطائرات والسيارات."},{"id":"u1-tf-19","q":"تعتمد دولة أستراليا والأرجنتين على الحشائش كمرتكز اقتصادي لإنتاج اللحوم والأصواف.","a":true,"model":"لأن الحشائش تمثل مراعي طبيعية غنية بالثروة الحيوانية."},{"id":"u1-tf-20","q":"يعتبر الحجم السكاني الكبير للدولة عنصراً إيجابياً دائماً ولا يسبب أي مشكلات أمنية.","a":false,"model":"الحجم الكبير سلاح ذو حدين، فقد يسبب صعوبة توفير الغذاء والأمن وظهور حركات التمرد."},{"id":"u1-tf-21","q":"تؤدي هجرة العقول الماهرة من الدول النامية إلى زيادة تقدمها التكنولوجي.","a":false,"model":"تؤدي إلى حرمان الدول النامية من الكفاءات وإعاقة التنمية بها."},{"id":"u1-tf-22","q":"تتميز جميع الدول العربية بتعدد اللغات الرسمية وتنوع الأقليات اللغوية بها.","a":false,"model":"يتميز الوطن العربي ببساطة التركيب اللغوي وسيادة اللغة العربية."},{"id":"u1-tf-23","q":"يتحقق التقدم الصناعي في العالم الحديث حيث تتوفر المواد الخام فقط دون حاجة للتكنولوجيا.","a":false,"model":"يرتبط التقدم الصناعي بوجود العقول والتكنولوجيا كما في اليابان."},{"id":"u1-tf-24","q":"تعد الصناعات الهندسية والاستراتيجية كصناعة الطائرات والصواريخ ركيزة القوة العسكرية للدولة.","a":true,"model":"لأنه لا يمكن لأي سياسة دفاعية أو هجومية أن تنجح دون قدرة صناعية حربيه."},{"id":"u1-tf-25","q":"تعد شبكة النقل والمواصلات المتطورة بمثابة الشريان الرئيسي لترابط الدولة واستثمار مواردها.","a":true,"model":"وتسهل سيطرة الحكومة وحركة القوات المسلحة في السلم والحرب."},{"id":"u1-tf-26","q":"الجوانب غير المادية ككفاءة المقاتل وإخلاصه لا تؤثر في تقييم القوة العسكرية للدولة.","a":false,"model":"الجوانب المعنوية وغير المادية (كفاءة القتال والمخابرات) أساسية جداً."},{"id":"u1-tf-27","q":"النظام السياسي في صورته الاجتماعية يشمل الهيئات التشريعية والتنفيذية والقضائية.","a":false,"model":"هذا تعريف النظام السياسي في صورته المؤسسية/الرسمية."},{"id":"u1-tf-28","q":"يقوم النظام الرئاسي على الفصل التام بين السلطات الثلاث وتولى الرئيس السلطة التنفيذية.","a":true,"model":"كما في النظام الرئاسي بالولايات المتحدة الأمريكية."},{"id":"u1-tf-29","q":"في النظام البرلماني يكون رئيس الوزراء هو الذي يتولى مسؤولية الحكم ويُنتخب من الشعب.","a":true,"model":"بينما الملك أو الرئيس يسود ولا يحكم كما في المملكة المتحدة."},{"id":"u1-tf-30","q":"تعتبر دولة فرنسا نموذجاً مثاليًا للنظام شبه الرئاسي.","a":true,"model":"حيث يقسم الحكم بين رئيس منتخب وحكومة يشكلها البرلمان."},{"id":"u1-tf-31","q":"تعد جغرافية الانتخابات فرعاً حديثاً نشأ على يد العالم الفرنسي أندريه سيجفريد.","a":true,"model":"ويركز على التباين المكاني للتصويت والظروف البيئية المؤثرة فيه."},{"id":"u1-tf-32","q":"يمكن لأي دولة فيدرالية أن تتحول إلى اتحاد كونفدرالي بقرار إداري بسيط.","a":false,"model":"لا يجوز تحول الدولة الفيدرالية لكونفدرالية، بينما العكس ممكن."},{"id":"u1-tf-33","q":"العاصمة المستحدثة هي المدينة التي تقرر الحكومة نقلها من مكانها لسبب اقتصادي أو سياسي.","a":true,"model":"مثل نقل اليابان عاصمتها من كيوتو إلى طوكيو على الساحل."},{"id":"u1-tf-34","q":"إقليم البحيرات الخمس العظمى يمثل منطقة قلب دولة ذات أهمية سياسية فقط.","a":false,"model":"يمثل منطقة قلب دولة ذات أهمية اقتصادية بين أمريكا وكندا."},{"id":"u1-tf-35","q":"تعد دولة إيطاليا نموذجاً للدولة المجزأة برياً وبحرياً.","a":true,"model":"لأنها تتصل باليابس وتتبعها جزيرتا سردينيا وصقلية في البحر المتوسط."},{"id":"u1-tf-36","q":"تؤدي كثرة الدول المجاورة دائماً إلى زيادة التماسك والسلام بين الدول.","a":false,"model":"قد تكون كثرة الجيران سبباً في النزاعات والمشاكل كما في السودان."},{"id":"u1-tf-37","q":"تستطيع الدول ذات المساحة الصغيرة التوسع في التنمية وتطوير جميع أجزائها بسهولة.","a":true,"model":"لكونها سهلة الحصر والإدارة وذات مدى مكاني محدد."},{"id":"u1-tf-38","q":"تعد سويسرا دولة حبيسة تقع في قارة أوروبا وتتعدد بها اللغات الرسمية.","a":true,"model":"حيث تضم أربع لغات رسمية (الألمانية، الفرنسية، الإيطالية، الرومانيشية)."},{"id":"u1-tf-39","q":"النظام الانتخابي يضع قواعد التنافس الشريف دون تفرقة بين المواطنين بسبب المنشأ.","a":true,"model":"لأنه قائم على المساواة والحرية والديمقراطية."},{"id":"u1-tf-40","q":"تتميز الدولة المركزية بالتركيز السكاني وتلاحم الأراضي وقلة العوائق الطبيعية.","a":true,"model":"وهي من أهم سمات الشكل المثالي للدولة الوحدوية كفرنسا."},{"id":"u1-tf-41","q":"تعد روسيا الاتحادية أكبر دول العالم مساحة وتتجاوز مساحتها 17 مليون كم².","a":true,"model":"مما يمنحها تنوعاً جيولوجياً وثروات معدنية ضخمة."},{"id":"u1-tf-42","q":"الدولة الجيبية تكون مستقلة تماماً في قرارها السياسي ولا تتأثر بالدولة المطوقة لها.","a":false,"model":"تضطر الدولة الجيبية لاتباع سياسة الدولة التي تطوقها تماماً."},{"id":"u1-tf-43","q":"يساعد التنوع المناخي في الولايات المتحدة على تحقيق الاكتفاء الذاتي والتكامل بين أقاليمها.","a":true,"model":"لتنوع الإنتاج الزراعي والاقتصادي بين الولايات."},{"id":"u1-tf-44","q":"تعتمد الدول التي تعاني نقصاً في الأيدي العاملة الوطنية على استقبال العمالة الوافدة.","a":true,"model":"كما هو الحال في دول الخليج العربي وبعض دول أوروبا."},{"id":"u1-tf-45","q":"تؤدي مشاركة المرأة المرتفعة في العملية الإنتاجية إلى تقليل معدلات الإعالة في الدولة.","a":true,"model":"لزيادة قوة العمل والمساهمة في الاقتصاد الوطني."},{"id":"u1-tf-46","q":"الإنتاج الزراعي وخاصة الحبوب الاستراتيجية كالقمح يعتبر ركيزة أساسية للأمن القومي.","a":true,"model":"لأنه يحمي الدولة من الضغوط السياسية الخارجية وقت الأزمات."},{"id":"u1-tf-47","q":"المواقع الاستراتيجية هي التي تشرف على مضايق أو ممرات ملاحية هامة كقناة السويس.","a":true,"model":"وتمنح الدولة أهمية عسكرية واقتصادية في السلم والحرب."},{"id":"u1-tf-48","q":"تعد السهول من العوامل الطبيعية التي تسهل الامتزاج الثقافي والتواصل بين السكان.","a":true,"model":"بعكس المرتفعات والجبال التي قد تعزز روح الانفصال."},{"id":"u1-tf-49","q":"مبدأ الفصل بين السلطات يعني تركز جميع السلطات في يد رئيس الدولة فقط.","a":false,"model":"يعني عدم تمركز السلطة وتوزيع الصلاحيات بين التشريعية والتنفيذية والقضائية."},{"id":"u1-tf-50","q":"تعتبر سنغافورة وهولندا من الأمثلة على الدول ذات المساحة الصغيرة والطابع السهلي.","a":true,"model":"مما يسهل حصر مواردها وتطويرها عمرانيًا."}],"mcq":[{"id":"u1-mcq-1","q":"تعد فرنسا النموذج المثالي للدولة:","options":["الفيدرالية","الوحدوية المركزية","الكونفدرالية","الشريطية"],"correct":1,"why":"لتجانس سكانها ومركزية عاصمتها وقلة عوائقها الطبيعية."},{"id":"u1-mcq-2","q":"العالم الذي وضع مصطلح (الجيوبولتيك) لأول مرة عام 1899م هو:","options":["راتزل","أرسطو","رودلف كيلين","ابن خلدون"],"correct":2,"why":"العالم السويدي رودلف كيلين هو مؤسس مصطلح الجيوبولتيك."},{"id":"u1-mcq-3","q":"العاصمة التي تم نقلها لتوفر لها الحماية والدفاع والعمق الجغرافي هي:","options":["طوكيو","أنقرة","نواكشوط","مدريد"],"correct":1,"why":"نقلت تركيا عاصمتها من إستانبول الساحلية إلى أنقرة الداخلية."},{"id":"u1-mcq-4","q":"تعد مكة المكرمة منطقة قلب دولة ذات أهمية:","options":["اقتصادية","سياسية","دينية وثقافية","سكانية"],"correct":2,"why":"لاحتوائها على المسجد الحرام والمقدسات الإسلامية."},{"id":"u1-mcq-5","q":"من الدول التي تشرف على المسطحات المائية بواجهة بحرية واحدة:","options":["مصر","السعودية","شيلي","المغرب"],"correct":2,"why":"شيلي تشرف بواجهة واحدة طوال ساحل المحيط الهادي."},{"id":"u1-mcq-6","q":"القارة التي تضم أكبر عدد من الدول الحبيسة في العالم هي:","options":["آسيا","أوروبا","إفريقيا","أمريكا الجنوبية"],"correct":2,"why":"تضم إفريقيا 16 دولة حبيسة غير مطلة على بحار مفتوحة."},{"id":"u1-mcq-7","q":"تعد دولة أفغانستان نموذجاً للدولة ذات الشكل:","options":["المندمج","الشريطي","المندمج ذو البروز","المجزأ"],"correct":2,"why":"يمتد منها بروز إقليمي بين دول مجاورة."},{"id":"u1-mcq-8","q":"الدولة التي تقع بالكامل داخل دولة أخرى وتتبعها في سياستها هي الدولة:","options":["الحبيسة","الجيبية المحتواة","الفيدرالية","المركزي"],"correct":1,"why":"مثل دولة ليسوتو المحتواة داخل جنوب إفريقيا."},{"id":"u1-mcq-9","q":"تتميز الدول كبيرة المساحة بقدرتها على تبني نظرية:","options":["الهجوم الخاطف","الدفاع بالعمق","الانسحاب التكتيكي","الحياد الدائم"],"correct":1,"why":"إبعاد منشآتها وسكانها والتخلي عن جزء من أراضيها ثم معاودة الهجوم."},{"id":"u1-mcq-10","q":"أي من الدول التالية تعد مثالاً للدولة ذات الشكل المستطيل الطولي:","options":["تركيا","مغوليا","إيطاليا","فرنسا"],"correct":2,"why":"إيطاليا وشيلي تمتدان طولياً من الشمال إلى الجنوب."},{"id":"u1-mcq-11","q":"يؤثر الموقع بالنسبة لدوائر العرض بشكل رئيسي في تحديد:","options":["التوقيت الزمني","الملامح العامة للمناخ","عدد السكان","طول الحدود"],"correct":1,"why":"دوائر العرض تحدد الأقاليم المناخية وفاعلية النشاط البشري."},{"id":"u1-mcq-12","q":"تعتمد دولة أستراليا في اقتصادها على المراعي الطبيعية بفضل وفرة:","options":["الغابات","الحشائش","الصحاري","السهول الفيضية"],"correct":1,"why":"وفرة حشائش الأستبس والسافانا التي تغذي الماشية والأغنام."},{"id":"u1-mcq-13","q":"من الدول التي لديها فائض في الإنتاج الزراعي للحبوب الغذائية:","options":["مصر","اليابان","كندا","ألمانيا"],"correct":2,"why":"كندا من أهم الدول المصدرة للقمح في العالم."},{"id":"u1-mcq-14","q":"تعتبر الصناعة الركيزة الأساسية لقوة الدولة لأنها توفر:","options":["الأيدي العاملة","الآلات المعدات الحربية","المواد الخام","الموارد المائية"],"correct":1,"why":"تتيح للدولة بناء قدرة دفاعية وهجومية مستقلة."},{"id":"u1-mcq-15","q":"نظام الحكم الذي يكون فيه رئيس الوزراء هو المسؤول الفعلي عن الحكم هو النظام:","options":["الرئاسي","البرلماني","شبه الرئاسي","الملكي المطلق"],"correct":1,"why":"كما في بريطانيا حيث رئيس الوزراء يدير الدولة والملك يسود ولا يحكم."},{"id":"u1-mcq-16","q":"تعد فرنسا نموذجاً مثالياً لنظام الحكم:","options":["الرئاسي","البرلماني","شبه الرئاسي","السلطوي"],"correct":2,"why":"يقسم السلطة بين الرئيس المنتخب والحكومة المنبثقة من البرلمان."},{"id":"u1-mcq-17","q":"فرع الجغرافيا الذي يدرس التباين المكاني في سلوك الناخبين هو:","options":["جغرافيا السكان","جغرافيا الانتخابات","الجيوبولتيك","الجغرافيا الاقتصادية"],"correct":1,"why":"أسسه العالم الفرنسي أندريه سيجفريد."},{"id":"u1-mcq-18","q":"العالم الذي اعتبر الدولة كائناً حياً تنطبق عليه قوانين الميلاد والنمو والوفاة هو:","options":["أرسطو","ابن خلدون","راتزل","كيلين"],"correct":2,"why":"فردريك راتزل في كتابه الجغرافيا السياسية عام 1897م."},{"id":"u1-mcq-19","q":"أول من كتب في الجغرافيا السياسية وقسّم عناصر الدولة المثالية إلى 5 عناصر هو:","options":["أرسطو","ابن خلدون","راتزل","إفلاطون"],"correct":0,"why":"أرسطو في كتابه (السياسة)."},{"id":"u1-mcq-20","q":"الدولة التي تتكون من وحدات إدارية لها استقلال ذاتي عدا الشؤون الدفاعية والمالية هي:","options":["الوحدوية","الفيدرالية","الكونفدرالية","المركزية"],"correct":1,"why":"كالولايات المتحدة والبرازيل وأستراليا وسويسرا."},{"id":"u1-mcq-21","q":"اختيرت مدينة مدريد عاصمة لإسبانيا بناءً على معيار:","options":["الحماية والدفاع","السيادة القومية","سهولة الوصول","العامل التاريخي"],"correct":2,"why":"لتوسطها الجغرافي وسهولة الاتصال بباقي الأقاليم."},{"id":"u1-mcq-22","q":"العاصمة التي تم نقلها لتصبح عاصمة مستحدثة ساحلية في اليابان هي:","options":["كيوتو","طوكيو","أوساكا","ناجاساكي"],"correct":1,"why":"نقلت اليابان عاصمتها من كيوتو الداخلية إلى طوكيو البحرية."},{"id":"u1-mcq-23","q":"منطقة القاهرة الكبرى في مصر تمثل منطقة قلب دولة ذات أهمية:","options":["اقتصادية","دينية","سياسية","سكانية"],"correct":2,"why":"حيث ترتكز فيها المقرات السياسية وإدارة الدولة."},{"id":"u1-mcq-24","q":"تشرف دولة مصر والمملكة العربية السعودية على المسطحات المائية بـ:","options":["واجهة واحدة","واجهتين بحريتين","ثلاث واجهات","أربع واجهات"],"correct":1,"why":"مصر (البحر المتوسط والأحمر)، السعودية (الخليج العربي والبحر الأحمر)."},{"id":"u1-mcq-25","q":"تتميز الدول السهلية بعدة مميزات منها:","options":["صعوبة الحركة","الامتزاج الثقافي بين السكان","تعزيز روح الانفصال","وفرة الثروات المعدنية الجبلية"],"correct":1,"why":"السهول تعزز التواصل والتكامل والامتزاج الثقافي."},{"id":"u1-mcq-26","q":"يؤدي تنوع المناخ في الدولة إلى:","options":["ضعف تماسكها","الاقتراب من الاكتفاء الذاتي والتكامل","زيادة التبعية للخارج","قلة الأنشطة البشرية"],"correct":1,"why":"التنوع يتيح تنوع المحاصيل والأنشطة والتبادل الداخلي."},{"id":"u1-mcq-27","q":"تُعرف الصناعات كالحديد والصلب وتكرير البترول بالصناعات:","options":["الخفيفة","الاستراتيجية الحربية","الاستهلاكية","تقليدية"],"correct":1,"why":"أنها تمنح الدولة ثقلاً عسكرياً واقتصادياً حاسماً."},{"id":"u1-mcq-28","q":"تعتبر شبكة النقل الجيدة داخل الدولة من عوامل القوة:","options":["المورفولوجية","البشرية والتنظيمية","الطبيعية","الفلكية"],"correct":1,"why":"تزيد من كفاءة السيطرة والربط والاستثمار."},{"id":"u1-mcq-29","q":"تُعرف المؤسسات التي تدير النظام السياسي في صورته المؤسسية بالسلطات:","options":["الأحادية","التشريعية والتنفيذية والقضائية","العسكرية فقط","المدنية فقط"],"correct":1,"why":"السلطات الثلاث التي ينظمها الدستور."},{"id":"u1-mcq-30","q":"من خصائص النظام الانتخابي أنه يتميز بـ:","options":["المساواة وعدم التمييز بين الناخبين","التمييز حسب الثروة","فرض الفائز بالقوة","تعيين النواب دائماً"],"correct":0,"why":"قائم على الديمقراطية والشفافية وتكافؤ الفرص."},{"id":"u1-mcq-31","q":"العملية الأولى في مراحل النظام الانتخابي هي:","options":["ترشيح الانتخابات","تقسيم الدولة إلى دوائر انتخابية","فرز الأصوات","تحديد الفائزين"],"correct":1,"why":"تحديد الدوائر الانتخابية وتوزيعها الجغرافي."},{"id":"u1-mcq-32","q":"من الدول التي تعاني من مشكلة الأقليات اللغوية الممنوعة من استخدام لغتها:","options":["سويسرا","إيطاليا (الأقلية النمساوية)","مصر","فرنسا"],"correct":1,"why":"إيطاليا ألزمت الأقلية النمساوية باستخدام اللغة الإيطالية."},{"id":"u1-mcq-33","q":"تعد دولة الصين من الدول الوحدوية التي تخرج عن النمط المثالي بسبب:","options":["صغر مساحتها","ضخامة مساحتها","تعدد لغاتها","شكلها الجيبي"],"correct":1,"why":"الصين وحدوية رغم كبر مساحتها الفائقة."},{"id":"u1-mcq-34","q":"تعد دولة اليابان من الدول الوحدوية التي تخرج عن النمط المثالي بسبب:","options":["كبر مساحتها","شكلها المجزأ الجزيئي","قلة سكانها","عدم وجود عاصمة"],"correct":1,"why":"ليست ذات متصل أرضي بل أرخبيل مجزأ بحرياً."},{"id":"u1-mcq-35","q":"تسمى الدولة التي تحيط بها دولة واحدة من جميع الجهات بـ:","options":["الدولة الحبيسة","الدولة الجيبية","الدولة الفيدرالية","الدولة المندمجة"],"correct":1,"why":"مثل ليسوتو المحتواة داخل جنوب إفريقيا."},{"id":"u1-mcq-36","q":"الموقع الاستراتيجي الذي يتحكم في الملاحة بين البحر الأحمر والبحر المتوسط هو:","options":["مضيق هرمز","مضيق باب المندب","قناة السويس","مضيق جبل طارق"],"correct":2,"why":"قناة السويس الواقعة بالكامل في الأراضي المصرية."},{"id":"u1-mcq-37","q":"تتميز الدولة ذات المساحة الكبيرة بـ:","options":["سهولة السيطرة عليها","تنوع التركيب الجيولوجي والموارد","قلة التكاليف الإدارية","عدم حاجتها لجيش ضخم"],"correct":1,"why":"اتساع المساحة يزيد احتمالية اكتشاف المعادن."},{"id":"u1-mcq-38","q":"من الآثار السلبية للهجرة بالنسبة للدول المستقبلة (كأوروبا والخليج):","options":["زيادة البطالة","عدم التجانس السكاني والثقافي","نقص الأيدي العاملة","انخفاض الأجور"],"correct":1,"why":"اختلاف الجنسيات والثقافات يؤثر على الانسجام الاجتماعي."},{"id":"u1-mcq-39","q":"تؤثر التركيبة العمرية التي يرتفع فيها نسبة الأطفال لكبار السن في زيادة معدل:","options":["الإنتاجية","الإعالة","التصنيع","الهجرة للخارج"],"correct":1,"why":"زيادة نسبة الفئات غير المنتجة تزني الأعباء الاقتصادية."},{"id":"u1-mcq-40","q":"السلطة التي تقع على عاتقها مسؤولية التشريع وسن القوانين في الدولة هي:","options":["السلطة التنفيذية","السلطة التشريعية (البرلمان)","السلطة القضائية","الأجهزة الأمنية"],"correct":1,"why":"البرلمان هو الهيئة التشريعية الممثلة للشعب."},{"id":"u1-mcq-41","q":"تختلف الأمة عن الدولة في أن الأمة:","options":["تتطلب حكومة وسيادة","لا تتطلب سلطة حاكمة وتعتمد على الروابط الثقافية","تضم سكان عابرين","لها حدود سياسية رسمية"],"correct":1,"why":"الأمة تجمعها روابط التاريخ واللغة والدين ولا تشترط سلطة."},{"id":"u1-mcq-42","q":"من العواصم التاريخية القديمة التي احتفظت بأهميتها لقرون طويلة:","options":["أنقرة","طوكيو","القاهرة ورومـا","أبوجا"],"correct":2,"why":"القاهرة وروما ولندن وباريس عواصم تاريخية مرسخة."},{"id":"u1-mcq-43","q":"المجال الجديد في الجغرافيا السياسية الذي يهتم بدراسة الصراع بين القوى الكبرى هو:","options":["النظام العالمي","التحليل السياسي للقوة","دراسة الوحدات السياسية","العلاقات الدولية القديمة"],"correct":1,"why":"يركز على الأبعاد الجغرافية للصراع القائم بين الدول المتنافسة."},{"id":"u1-mcq-44","q":"النظام السياسي الذي تتجمع فيه السلطة التشريعية والتنفيذية في يد البرلمان ورئيس الوزراء هو:","options":["النظام الرئاسي","النظام البرلماني","النظام المطلق","النظام الفيدرالي"],"correct":1,"why":"البرلمان هو مصدر التشريع والسلطة."},{"id":"u1-mcq-45","q":"تعد الولايات المتحدة الأمريكية نموذجاً مثالياً للنظام السياسي:","options":["الرئاسي","البرلماني","شبه الرئاسي","الكونفدرالي"],"correct":0,"why":"فصل تام بين السلطات والرئيس هو رأس السلطة التنفيذية."},{"id":"u1-mcq-46","q":"تستفيد الدولة من نظم المعلومات الجغرافية (GIS) في الجغرافيا السياسية في:","options":["رسم الصور الفضائية فقط","توفير بيانات رقمية دقيقة لاتخاذ القرارات السياسية والعسكرية","إلغاء الحدود السياسية","تقليل عدد السكان"],"correct":1,"why":"تتيح قاعدة بيانات مكانية دقيقة للمتخذي القرار."},{"id":"u1-mcq-47","q":"تعد المرتفعات والجبال مرتكقاً قوياً للدولة من الناحية العسكرية لأنها تشكل:","options":["مناطق سهلة الاختراق","مواقع استراتيجية للمراقبة والدفاع","مراكز تكتل سكاني كثيف","مناطق سهلة الزراعة"],"correct":1,"why":"تتيح التحصين والنظرة الإشرافية الدفاعية."},{"id":"u1-mcq-48","q":"المناخ المتطرف شديد البرودة كما في شمال روسيا وكندا يؤدي إلى:","options":["زيادة الأنشطة الاقتصادية","الحد من فاعلية الأنشطة البشرية واستقرار السكان","تنوع الإنتاج الزراعي","زيادة الكثافة السكانية"],"correct":1,"why":"البرودة القارسة تعوق الاستثمار والعمران."},{"id":"u1-mcq-49","q":"تعتبر القوة التنظيمية للدولة مقياساً لـ:","options":["مساحة الجبال بها","قدرة الحكومة على بسط نفوذها وتقديم الخدمات بصفاء وكفاءة","عدد الجيوش الأجنبية","طول الشواطئ البحري"],"correct":1,"why":"قدرة مؤسسات الدولة الإدارية على التوجيه والسيطرة."},{"id":"u1-mcq-50","q":"من المقومات البشرية التي تمنح الدولة وزناً سياسياً وثقلاً عالمياً:","options":["الاعتماد المالي على القروض","القدرة التكنولوجية والبحث العلمي","استيراد الأغذية","ارتفاع نسبة الأمية"],"correct":1,"why":"التكنولوجيا هي المحرك الأساسي للقوة الاقتصادية والعسكرية حديثاً."}],"ka":[{"id":"u1-ka-1","q":"تُعرف ........ بأنها رقعة أرضية يقطنها شعب دائم وتخضع لسلطة ذات سيادة.","model":"الدولة"},{"id":"u1-ka-2","q":"تتميز الدولة ........ بوجود سلطة مركزية واحدة تسيطر على كافة المقاطعات والأقاليم.","model":"الوحدوية المركزية"},{"id":"u1-ka-3","q":"يُسمى المركز الرئيسي الذي تُدار منه شؤون الدولة وتتركز فيه السلطات الثلاث بـ ........","model":"العاصمة"},{"id":"u1-ka-4","q":"تُعد مدينة ........ عاصمة مستحدثة لليابان بعد نقلها من كيوتو الداخلية.","model":"طوكيو"},{"id":"u1-ka-5","q":"تُمثل منطقة البحيرات الخمس العظمى بين أمريكا وكندا منطقة قلب دولة ذات أهمية ........","model":"اقتصادية"},{"id":"u1-ka-6","q":"يحدد موقع الدولة بالنسبة لـ ........ الملامح العامة للمناخ والأنشطة البشرية.","model":"دوائر العرض"},{"id":"u1-ka-7","q":"تُسمى الدول التي لا تطل على أي مسطحات مائية مفتوحة بالدول ........","model":"الحبيسة (الداخلية)"},{"id":"u1-ka-8","q":"تُعد قارة ........ أكبر قارات العالم احتواءً على الدول الحبيسة.","model":"إفريقيا"},{"id":"u1-ka-9","q":"تتميز الدول ذات الشكل ........ بأن مسافتها من المركز إلى أطرافها متساوية تقريباً.","model":"المندمج (المنتظم)"},{"id":"u1-ka-10","q":"تُعد دولة ........ مثالاً للدولة الجيبية المحتواة بالكامل داخل جنوب إفريقيا.","model":"ليسوتو"},{"id":"u1-ka-11","q":"تستطيع الدول ذات المساحة الكبيرة تبني نظرية ........ وقت الحروب.","model":"الدفاع بالعمق"},{"id":"u1-ka-12","q":"يساعد التنوع المناخي في الدولة على تحقيق ........ والتكامل الاقتصادي بين أقاليمها.","model":"الاكتفاء الذاتي"},{"id":"u1-ka-13","q":"تُشكل ........ ركيزة حربية ومصدراً للأخشاب والمطاط لصناعة إطارات السيارات والطائرات.","model":"الغابات"},{"id":"u1-ka-14","q":"تعتمد أستراليا والأرجنتين على ميزتها في وفرة ........ لإنتاج اللحوم والأصواف.","model":"الحشائش (المراعي)"},{"id":"u1-ka-15","q":"تؤدي زيادة نسبة كبار السن والأطفال في الدولة إلى ارتفاع معدل ........","model":"الإعالة"},{"id":"u1-ka-16","q":"ترتبط القوة الصناعية في العصر الحديث بالتطور التكنولوجي بوجود ........ والمهارات.","model":"العقول"},{"id":"u1-ka-17","q":"تعتبر الحبوب الاستراتيجية مثل القمح والأرز من المقومات الأساسية لـ ........ القومي.","model":"الأمن"},{"id":"u1-ka-18","q":"في النظام البرلماني يتولى رئيس ........ مسؤولية الحكم وهو منتخب من الشعب.","model":"الوزراء"},{"id":"u1-ka-19","q":"تعتبر دولة ........ النموذج المثالي لنظام الحكم شبه الرئاسي.","model":"فرنسا"},{"id":"u1-ka-20","q":"مؤسس فرع جغرافية الانتخابات هو العالم الفرنسي ........","model":"أندريه سيجفريد"},{"id":"u1-ka-21","q":"تُصنف سويسرا بأنها دولة اتحادي من النوع ........ في الوقت الحاضر.","model":"الفيدرالي"},{"id":"u1-ka-22","q":"نقلت تركيا عاصمتها إلى مدينة أنقرة لتحقيق معيار ........ والدفاع.","model":"الحماية"},{"id":"u1-ka-23","q":"تعتبر مكة المكرمة منطقة قلب دولة ذات أهمية ........ وثقافية.","model":"دينية"},{"id":"u1-ka-24","q":"تُشرف مصر على المسطحات المائية بـ ........ بحريتين هما البحر المتوسط والأحمر.","model":"واجهتين"},{"id":"u1-ka-25","q":"يساعد الشكل الشريط الطولي الممتد من الشمال للجنوب على تنوع ........ في الدولة.","model":"المناخ"},{"id":"u1-ka-26","q":"تُعتبر دولة ........ من الأمثلة على الدولة الوحدوية المجزأة بحرياً.","model":"اليابان"},{"id":"u1-ka-27","q":"تعتبر المرتفعات والجبال حائط صد دفاعي ومواقع استراتيجية للمراقبة و........","model":"الدفاع"},{"id":"u1-ka-28","q":"من الآثار الإيجابية للسهول تسهيل أداء الأنشطة البشرية والامتزاج ........ بين السكان.","model":"الثقافي"},{"id":"u1-ka-29","q":"يُطلق على المراتب والإدارات الحكومية وقدرتها على توفير الخدمات اسم القوة ........","model":"التنظيمية"},{"id":"u1-ka-30","q":"يقوم النظام الرئاسي على مبدأ ........ التام بين السلطات الثلاث.","model":"الفصل"},{"id":"u1-ka-31","q":"أول خطوات العملية الانتخابية هي تقسيم الدولة إلى ........ انتخابية.","model":"دوائر"},{"id":"u1-ka-32","q":"ألف العالم أرسطو كتاب ........ والذي ناقش فيه عناصر الدولة المثالية.","model":"السياسة"},{"id":"u1-ka-33","q":"وضع العالم عبد الرحمن ابن خلدون الإطار العام لدورة حياة الدولة في كتاب مقدمة ........","model":"التاريخ"},{"id":"u1-ka-34","q":"تعتبر دولة ........ من الأمثلة على الدول الفيدرالية في قارة أمريكا الشمالية.","model":"الولايات المتحدة الأمريكية"},{"id":"u1-ka-35","q":"اختيرت الخرطوم عاصمة للسودان بناءً على معيار سهولة الوصول على نهر ........","model":"النيل"},{"id":"u1-ka-36","q":"تُعتبر سنغافورة وهولندا من الدول ذات المساحة ........","model":"الصغيرة"},{"id":"u1-ka-37","q":"تشرف مصر على موقع استراتيجية عالمي يربط الشرق بالغرب وهو ........","model":"قناة السويس"},{"id":"u1-ka-38","q":"تعد دولة شيلي نموذجاً للدولة ذات الشكل المستطيل ........","model":"الطولي"},{"id":"u1-ka-39","q":"تسبب الهجرة غير الشرعية مشكلات أمنية واجتماعية وتخل بالتوازن ........","model":"الديموغرافي (السكاني)"},{"id":"u1-ka-40","q":"تُعتبر التكنولوجيا والبحث العلمي أخطر الجوانب البشرية تأثراً في السلوك ........ للدولة.","model":"السياسي"},{"id":"u1-ka-41","q":"يتكون النظام السياسي في صورته المؤسسية من ثلاث سلطات هي التشريعية والتنفيذية و........","model":"القضائية"},{"id":"u1-ka-42","q":"تُعتبر المملكة المتحدة بريطانيا من النماذج المثالية لنظام الحكم ........","model":"البرلماني"},{"id":"u1-ka-43","q":"العالم السويدي الذي وضع مفهوم الجيوبولتيك هو رودلف ........","model":"كيلين"},{"id":"u1-ka-44","q":"تُعتبر دولة ........ أكبر دول العالم مساحة وتتعدى 17 مليون كم².","model":"روسيا الاتحادية"},{"id":"u1-ka-45","q":"تتميز التخوم قديماً بأنها مناطق ذات مساحة وجغرافية وليست مجرد ........ خطية.","model":"حدود"},{"id":"u1-ka-46","q":"تُسمى العاصمة التي احتفظت بأهميتها التاريخية لقرون طويلة بالعاصمة ........","model":"القديمة"},{"id":"u1-ka-47","q":"الموقع المداري الحار شديد الجفاف يؤدي إلى تقليل فاعلية الأنشطة ........","model":"البشرية"},{"id":"u1-ka-48","q":"تُشكل الصناعات الاستراتيجية الحربية حجر الزاوية لبناء القوة ........ للدولة.","model":"العسكرية"},{"id":"u1-ka-49","q":"تُعتبر الصين دولة وحدوية رغم ضخامة ........ ورقعتها الأقليمية.","model":"سكانها ومساحتها"},{"id":"u1-ka-50","q":"تُعتبر المخابرات الحربية وكفاءة المقاتل من الجوانب غير ........ للقوة العسكرية.","model":"المادية (المعنوية)"}]},{"id":"u2","title":"الوحدة الثانية: المشكلات السياسية","short":"الوحدة الثانية","topic":"المشكلات السياسية","tf":[{"id":"u2-tf-1","q":"الحدود السياسية ظاهرة طبيعية تلقائية لا دخل للإنسان في رسمها.","a":false,"model":"الحدود السياسية ظاهرة بشرية يحددها الإنسان وفقاً لمصالحه ومعاهداته."},{"id":"u2-tf-2","q":"تتميز التخوم بأنها ظاهرة قانونية شرعية تحددها المعاهدات السياسية.","a":false,"model":"التخوم ظاهرة جغرافية ليس لها سند قانوني، بعكس الحدود السياسية."},{"id":"u2-tf-3","q":"تسقط نظرية الحد الآمن بسبب تطور وسائل الحرب والأسلحة العابرة للحدود والعوائق.","a":true,"model":"التطور التكنولوجي في المدى والسرعة وتدمير الأسلحة أبطل فكرة الحصانة المطلقة للحدود الطبيعية."},{"id":"u2-tf-4","q":"تستعين الدول بالصور الجوية والمرئيات الفضائية في المرحلة الثانية (التحديد) من تخطيط الحدود.","a":true,"model":"حيث تُستخدم الصور والخرائط التفصيلية لتحديد مسار الحد بدقة."},{"id":"u2-tf-5","q":"يعد خط تقسيم المياه أفضل أنواع الحدود الجبلية لكونه واضحاً ويفصل بين مجاري المياه.","a":true,"model":"يمتد على طول قمم المرتفعات ويتميز بالثبات والوضوح."},{"id":"u2-tf-6","q":"نهر الريوجراند حد سياسي ثابت لم يتغير مجراه إطلاقاً بين أمريكا والمكسيك.","a":false,"model":"غير النهر مجراه مما أدى لتحول تبعية منطقة بانكو من أمريكا إلى المكسيك."},{"id":"u2-tf-7","q":"تسير الحدود في نهر الراين بين فرنسا وألمانيا مع خط العمق الملاحي.","a":true,"model":"مما يضمن حرية الملاحة النهرية لكلا الدولتين."},{"id":"u2-tf-8","q":"تعد المياه الإقليمية نطاقاً بحرياً تمارس عليه الدولة سيادتها المطلقة والكاملة.","a":true,"model":"وتحدد غالباً بـ 12 ميلاً بحرياً في معظم دول العالم."},{"id":"u2-tf-9","q":"مياه أعالي البحار (المياه الدولية) هي ملك للدول القوية فقط ولا يحق لأحد استخدامها.","a":false,"model":"مياه أعالي البحار مشاع للبشرية جمعاء ولا تملك أي دولة ادعاء ملكيتها."},{"id":"u2-tf-10","q":"تزيد أهمية الرصيف القاري للدولة الساحلية عند اكتشاف حقول البترول والغاز الطبيعي به.","a":true,"model":"كما حدث في اكتشافات النفط والغاز بالبحر الشمال والخليج العربي والبحر المتوسط."},{"id":"u2-tf-11","q":"تم رسم حدود وسط أوروبا بعد الحرب العالمية الأولى على أساس اللغوي (الأنثروبولوجي).","a":true,"model":"منعاً لمشكلات الأقليات اللغوية ولكي تتميز كل دولة بلغتها الخاصة."},{"id":"u2-tf-12","q":"تم تقسيم الحدود بين الهند وباكستان على أساس الدين (الإسلامي والهندوسي).","a":true,"model":"حيث تم فصل باكستان كدولة مسلمة عن الهند ذات الأغلبية الهندوسية."},{"id":"u2-tf-13","q":"انهار الاتحاد السوفيتي وتفكك إلى 15 دولة مستقلة في أواخر القرن العشرين (1991م).","a":true,"model":"وكانت روسيا الاتحادية هي الوريث الأكبر والأبرز للاتحاد السوفيتي."},{"id":"u2-tf-14","q":"تعد مدينتا سبتة ومليلة مدينتان مغربيتان تحتلهما إسبانيا منذ القرن الخامس عشر.","a":true,"model":"وما زال الخلاف القائم بشأن استرداد المغرب لسيادته عليهما."},{"id":"u2-tf-15","q":"أيدت منظمة الأمم المتحدة موقف المغرب بشكل كامل وأصدرت قراراً بإجبار إسبانيا على الانسحاب من سبتة ومليلة.","a":false,"model":"اكتفت الأمم المتحدة بدعوة الطرفين للتسوية عبر الحوار المباشر ولم تدرجهما كمناطق مستعمرة."},{"id":"u2-tf-16","q":"نزاع كشمير بدأ عام 1947م بعد تقسيم شبه القارة الهندية على أساس ديني.","a":true,"model":"حيث ظل حاكم كشمير الهندوسي محايداً ثم استعان بالهند ضد الثورة الإسلامية."},{"id":"u2-tf-17","q":"تعد معاهدة الإيكواس (ECOWAS) اتفاقية لتنظيم حركة الرعاة بين 16 دولة في غرب إفريقيا.","a":true,"model":"لتنظيم حركة الرعاة وحرية تنقل ماشيتهم عبر الحدود البرية."},{"id":"u2-tf-18","q":"أدى اكتشاف البترول والغاز في الرصيف القاري بين تونس وليبيا إلى نزاع قضائي انتهى لصالح تونس.","a":true,"model":"حيث حكمت محكمة العدل الدولية بزاوية منح تونس حقوقاً أساسية في حقول حاسي مسعود والغاز."},{"id":"u2-tf-19","q":"يساهم الفحم بنسبة 50% من التجارة الدولية للطاقة في العالم.","a":false,"model":"الفحم يساهم بنحو 10% فقط من التجارة الدولية لأن الدول المنتجة تستهلك معظمه."},{"id":"u2-tf-20","q":"أزمة الطاقة العالمية في المقام الأول هي أزمة بترول وغاز طبيعي.","a":true,"model":"لأنهما يساهمان بثلثي إنتاج الطاقة ونصف التجارة الدولية."},{"id":"u2-tf-21","q":"استخدمت الدول العربية سلاح النفط في حرب أكتوبر 1973م لتحقيق أهداف سياسية واقتصادية.","a":true,"model":"مما أدى للضغط على الدول الغربية والولايات المتحدة المساندة لإسرائيل."},{"id":"u2-tf-22","q":"الأقليات اللغوية هي أكثر أنواع الأقليات انتشاراً على خريطة العالم السياسية.","a":false,"model":"الأقليات اللغوية هي أقل أنواع الأقليات انتشاراً على الخريطة."},{"id":"u2-tf-23","q":"تسمح دولة إيطاليا للأقلية النمساوية باستخدام لغتها الوطنية في كل المعاملات والتعليم.","a":false,"model":"ترفض إيطاليا وتلزم الأقلية النمساوية باستخدام اللغة الإيطالية."},{"id":"u2-tf-24","q":"عانت الأغلبية السوداء في جنوب إفريقيا من تفرقة عنصرية مارستها الأقلية البيضاء.","a":true,"model":"حتى نال السود حقوقهم السياسية الكاملة وحُكم البلاد عام 1994م برئاسة نيلسون مانديلا."},{"id":"u2-tf-25","q":"تزداد خطورة الأقلية وتأثيرها على استقرار الدولة إذا كانت متمركزة على أطراف الدولة الحدودية.","a":true,"model":"كما هو الحال بالنسبة للأكراد ولإقليم الباسك وتيمور الشرقية."},{"id":"u2-tf-26","q":"تعتبر هجرة أهالي النوبة في مصر عند بناء السد العالي نموذجاً للهجرة القسرية لدوافع قومية.","a":true,"model":"حيث تم نقلهم إلى مناطق جديدة لبناء مشروع قومي حيوي للدولة."},{"id":"u2-tf-27","q":"تؤدي الهجرة غير الشرعية إلى تهديد التوازن الديموغرافي والأمني للدول المستقبلة.","a":true,"model":"لارتباطها بالجرائم المنظمة وتسريب عادات تخل بالنسيج الاجتماعي."},{"id":"u2-tf-28","q":"البنك الدولي للإنشاء والتعمير هو منظمة تهدف إلى تمويل الاستثمارات لأغراض إنتاجية.","a":true,"model":"وهو إحدى مؤسسات النظام الاقتصادي العالمي التابع للأمم المتحدة."},{"id":"u2-tf-29","q":"تظهر مشكلات المياه الملاحية والتعدينية في المضايق البحرية ضيقة المساحة كـ مضيق هرمز وباب المندب.","a":true,"model":"حيث تتطلب تحديد دقيق للحدود البحرية والملاحة الدولية."},{"id":"u2-tf-30","q":"أدى تغير المناخ والجفاف في إقليم السافانا بغرب إفريقيا في السبعينيات إلى نفوق الملايين من الماشية وهجرة الرعاة.","a":true,"model":"مما أدى لنشوب نزاعات واضطرابات سياسية بين الرعاة والمزارعين."},{"id":"u2-tf-31","q":"يمكن تغيير مسار الحد السياسي عدة مئات من الأمتار في مرحلة التحديد لتفادي تقسيم قرية أو مزرعة.","a":true,"model":"وهذا مراعاة للظروف الاجتماعية والملكية الاقتصادية للسكان."},{"id":"u2-tf-32","q":"نهر بوج يسير خط الحدود فيه مع أحد ضفتيه مما يجعل مجرى النهر بالكامل داخل دولة واحدة.","a":true,"model":"حيث يقع النهر بالكامل داخل أراضي بولندا بينها وبين أوكرانيا وبيلاروسيا."},{"id":"u2-tf-33","q":"تعتبر مياه البحيرات الساحلية المتصلة بالبحر جزءاً من المياه الداخلية للدولة.","a":true,"model":"لأنها تقع بالكامل فوق يابس الدولة ومحاطة بأراضيها."},{"id":"u2-tf-34","q":"يمتد الرصيف القاري حتى عمق 100 قامة بحرية تحت سطح البحر.","a":true,"model":"وللدولة حقوق استكشافية واستغلال للموارد الاقتصادية المتاحة فيه."},{"id":"u2-tf-35","q":"تم رسم حدود فلكية بحتة تتبع خطوط الطول ودوائر العرض في قارتي إفريقيا وأمريكا الشمالية.","a":true,"model":"لكونها مناطق كانت قفرية وقليلة السكان أثناء التقسيم الاستعماري."},{"id":"u2-tf-36","q":"تأسست المنظمة الدولية للأغذية والزراعة (الفاو FAO) لرفع مستوى التغذية وتطوير الريف.","a":true,"model":"وهي منظمة متخصصة تابعة للأمم المتحدة مقرها روما."},{"id":"u2-tf-37","q":"تهدف منظمة الأمم المتحدة للتنمية الصناعية (اليونيدو UNIDO) لرفع التنمية الصناعية بالدول النامية.","a":true,"model":"وتعمل على دعم المشاريع الصناعية وتطوير التكنولوجيا بها."},{"id":"u2-tf-38","q":"يحدث التهجير القسري أحياناً بسبب الصراعات المسلحة والحروب الأهلية كما في فلسطين والصومال.","a":true,"model":"ويطلق على المهجرين في هذه الحالة اسم اللاجئين."},{"id":"u2-tf-39","q":"تسعى الشركات متعددة الجنسيات إلى إضعاف السيادة الوطنية للدول النامية وتوجيه سياستها.","a":true,"model":"لأنها تسيطر على رؤوس أموال ضخمة وتفرض نفوذها عبر العولمة الاقتصادية."},{"id":"u2-tf-40","q":"من وظائف الحدود السياسية الحماية الاقتصادية بتحديد الجمارك وفحص المنتجات المستوردة.","a":true,"model":"لحماية الصناعة الوطنية والوقاية من السلع المغشوشة والمريضة."},{"id":"u2-tf-41","q":"تعتبر قناة السويس مياهاً إقليمية دولية لا تملك مصر السيادة الكاملة عليها.","a":false,"model":"قناة السويس ممر ملاحي مصري تقع بالكامل فوق يابس مصر وتحت سيادتها."},{"id":"u2-tf-42","q":"يمتد الحد السياسي الفلكي بين مصر والسودان على طول دائرة عرض 22° شمالاً.","a":true,"model":"وهو حد فلكي بحت يفصل بين مصر والسودان جنوباً."},{"id":"u2-tf-43","q":"يمتد الحد السياسي بين مصر وليبيا مع خط طول 25° شرقاً باستثناء الجزء الشمالي منه.","a":true,"model":"حيث يتعرج الجزء الشمالي من السلوم إلى سيوة لمراعاة القبائل."},{"id":"u2-tf-44","q":"تقع مشكلة كشمير بين ثلاث دول هي الهند وبوليفيا والمكسيك.","a":false,"model":"تقع مشكلة كشمير بين الهند وباكستان والصين."},{"id":"u2-tf-45","q":"المياه التكميلية (الملاصقة) هي جزء من المياه الإقليمية وتخضع لسيادة مطلقة دون شرط.","a":false,"model":"هي نطاق بحري يلي الإقليمية وشرط ممارسة الرقابة فيه هو أمن وسلامة الدولة."},{"id":"u2-tf-46","q":"الحدود الهندسية تكون في شكل خطوط مستقيمة أو أقواس أو أبعاد متساوية.","a":true,"model":"وتتميز بقلة السكان وعدم وجود ظواهر طبيعية بارزة."},{"id":"u2-tf-47","q":"تعاني الدول المستقبلة للهجرة غير الشرعية من انتشار أمراض وأوبئة وافدة لعدم الفحص الطبي.","a":true,"model":"مما يشكل عبئاً على المنظومة الصحية الوطنية."},{"id":"u2-tf-48","q":"يطلق اسم الأنهار المحلية على الأنهار التي تجري من منبعها لمصبها داخل أراضي دولة واحدة.","a":true,"model":"مثل نهر السين في فرنسا ونهر الميسيسيبي في أمريكا."},{"id":"u2-tf-49","q":"حكمت محكمة العدل الدولية بحق مصر الكامل في استعادة منطقة طابا عام 1988م عبر التحكيم.","a":true,"model":"مما يعد نموذجاً لنجاح التحكيم الدولي في حل النزاعات الحدودية."},{"id":"u2-tf-50","q":"الأقليات القومية ظهرت بوضوح عقب تفكك الاتحاد السوفيتي ويوغوسلافيا في أواخر القرن العشرين.","a":true,"model":"حيث أصبحت كل قومية تشكل دولة وأقلية في الدول المجاورة."}],"mcq":[{"id":"u2-mcq-1","q":"الظاهرة الجغرافية ذات المساحة والقوانين غير الشرعية والتي كانت تفصل بين الدول قديماً هي:","options":["الحدود السياسية","التخوم","الدولة الوحدوية","الرصيف القاري"],"correct":1,"why":"التخوم ظاهرة جغرافية لها مساحة طول وعرض بدون سند قانوني رسمي."},{"id":"u2-mcq-2","q":"تستعين الدول بالمرئيات الفضائية والصور الجوية في تخطيط الحدود بدءاً من المرحلة:","options":["الأولى (التعريف)","الثانية (التحديد)","الثالثة (التعيين)","الرابعة (إدارة الحد)"],"correct":1,"why":"مرحلة التحديد تستخدم الخرائط التفصيلية والمرئيات الفضائية."},{"id":"u2-mcq-3","q":"سقطت نظرية (الحد الآمن) في العصر الحديث بسبب:","options":["تزايد السكان","تطور وسائل الحرب وعابرات القارات","عقد المعاهدات","إنشاء المنظمات"],"correct":1,"why":"المدى والسرعة والقوة التدميرية للصواريخ أبطلت حصانة الجبال والأنهار."},{"id":"u2-mcq-4","q":"أفضل أنواع الحدود الجبلية قوة وثباتاً هي التي تسير مع خط:","options":["أقدام الجبال","تقسيم المياه","الأودية","المنحدرات الجانبية"],"correct":1,"why":"خط تقسيم المياه يمتد على قمم الجبال ويحدد مجاري المياه بوضوح."},{"id":"u2-mcq-5","q":"الحد النهري الذي يتفق مع خط العمق الملاحي يوجد بين فرنسا وألمانيا في نهر:","options":["الريوجراند","السين","الراين","الدانوب"],"correct":2,"why":"نهر الراين يتبع خط العمق الملاحي لضمان حرية حركة السفن."},{"id":"u2-mcq-6","q":"انتقلت تبعية منطقة (بانكو) من الولايات المتحدة إلى المكسيك نتيجة تغير مجرى نهر:","options":["الراين","الريوجراند","الميسيسيبي","الكونغو"],"correct":1,"why":"نهر الريوجراند غير مجراه مما أدى لنقل ملكية المنطقة للمكسيك."},{"id":"u2-mcq-7","q":"المياه التي تقع فوق يابس الدولة وتتصل بالبحر كالبحيرات الساحلية تُعرف بالمياه:","options":["الإقليمية","الداخلية","التكميلية","المحايدة"],"correct":1,"why":"تعتبر جزءاً لا يتجزأ من أرض الدولة وتخضع لسيادتها الكاملة."},{"id":"u2-mcq-8","q":"النطاق البحر الممتد لمسافة 12 ميلاً بحرياً وتسيطر عليه الدولة سيادة مطلقة هو المياه:","options":["الداخلية","الإقليمية","المحايدة","أعالي البحار"],"correct":1,"why":"المياه الإقليمية تفرض عليها الدولة قوانينها الجمركية والأمنية."},{"id":"u2-mcq-9","q":"النطاق البحري الذي تجري فيه الدول الكبرى تجاربها النووية والصاروخية هو المياه:","options":["الإقليمية","التكميلية","المحايدة","أعالي البحار"],"correct":2,"why":"تستغل الدول القوية المياه المحايدة لفرض سيادتها وإجراء التجارب."},{"id":"u2-mcq-10","q":"يمتد الرصيف القاري للدولة تحت سطح البحر حتى عمق:","options":["50 قامة","100 قامة","200 قامة","500 قامة"],"correct":1,"why":"100 قامة (حوالي 182 متراً) وللدولة حق استغلال ثرواته."},{"id":"u2-mcq-11","q":"تم رسم الحدود السياسية في وسط أوروبا بعد الحرب العالمية الأولى على أساس:","options":["ديني","لغوي (حضاري)","جغرافي","عسكري"],"correct":1,"why":"منعاً لمشكلات الأقليات ولضمان تميز كل دولة بلغتها."},{"id":"u2-mcq-12","q":"تم تقسيم الحدود بين الهند وباكستان عام 1947م على أساس:","options":["اللغة","الدين","الأنهار","الجبال"],"correct":1,"why":"تقسيم أنثروبولوجي ديني بين المسلمين والهندوس."},{"id":"u2-mcq-13","q":"يسير الحد السياسي الفلكي بين مصر والسودان على طول دائرة عرض:","options":["22° شمالاً","25° شرقاً","30° شمالاً","15° شمالاً"],"correct":0,"why":"حد فلكي بحت يمتد من ساحل البحر الأحمر حتى العوينات."},{"id":"u2-mcq-14","q":"يسير الحد السياسي الهندسي بين مصر وليبيا على طول خط طول:","options":["22° شرقاً","25° شرقاً","30° شرقاً","35° شرقاً"],"correct":1,"why":"خط طول 25° شرقاً باستثناء قطاعه الشمالي المتعرج."},{"id":"u2-mcq-15","q":"تعد مدينتا سبتة ومليلة موقعاً لنزاع حدودي بين المغرب ودولة:","options":["فرنسا","إسبانيا","بريطانيا","إيطاليا"],"correct":1,"why":"تحتلهما إسبانيا منذ القرن الخامس عشر وتطالب المغرب باستردادهما."},{"id":"u2-mcq-16","q":"يقع النزاع المستمر حول إقليم كشمير بين دولتي:","options":["الهند والصين","الهند وباكستان","باكستان وأفغانستان","إيران والعراق"],"correct":1,"why":"نزاع تاريخي ممتد منذ تقسيم شبه القارة الهندية 1947م."},{"id":"u2-mcq-17","q":"تأسست منظمة الإيكواس (ECOWAS) لتنظيم حركة الرعاة وتضم 16 دولة في قارة:","options":["آسيا","إفريقيا (غرب إفريقيا)","أمريكا الجنوبية","أوروبا"],"correct":1,"why":"تنظم انتقال القبائل وحركة الماشية عبر الحدود البرية."},{"id":"u2-mcq-18","q":"أدى اكتشاف البترول والغاز في الرصيف القاري إلى نزاع مائي انتهى بحكم محكمة العدل بين:","options":["مصر وليبيا","تونس وليبيا","السعودية واليمن","المغرب وإسبانيا"],"correct":1,"why":"تم تعديل خط الحدود البحرية لصالح تونس لاستغلال حقول النفط والغاز."},{"id":"u2-mcq-19","q":"يعد الفحم محدودة الأهمية في التجارة الدولية للطاقة لأنه:","options":["قليل الاستخراج","تستهلكه الدول المنتجة له بنسبة كبيرة","ملوث للبيئة فقط","صعب النقل"],"correct":1,"why":"لا يدخل منه في التجارة الدولية سوى 10% فقط لأن الدول الصناعية تستهلكه."},{"id":"u2-mcq-20","q":"استخدمت الدول العربية سلاح النفط في الضغط السياسي والعسكري خلال حرب:","options":["1948م","1956م","1967م","أكتوبر 1973م"],"correct":3,"why":"تم حظر وتخفيض التصدير للدول الداعمة لإسرائيل مما رجح كفة العرب."},{"id":"u2-mcq-21","q":"الأقليات اللغوية الممنوعة من استخدام لغتها الوطنية توجد في دولة إيطاليا وتسمى الأقلية:","options":["النمساوية","الكردية","الألبانية","الصربية"],"correct":0,"why":"ألزمت إيطاليا الأقلية النمساوية بتحدث الإيطالية."},{"id":"u2-mcq-22","q":"من الأقليات القومية التي ظهرت نتيجة تفكك الاتحاد السوفيتي الأقلية الروسية في دولة:","options":["كازاخستان وأوكرانيا","إسبانيا","إيطاليا","فرنسا"],"correct":0,"why":"توزعت القومية الروسية كأقليات في الجمهوريات المستقلة."},{"id":"u2-mcq-23","q":"عانت الأغلبية السوداء من الاضطهاد والتفرقة العنصرية على يد الأقلية البيضاء في دولة:","options":["الولايات المتحدة","جنوب إفريقيا","كندا","أستراليا"],"correct":1,"why":"مارس المهاجرون البيض تفرقة عنصرية حتى عام 1994م."},{"id":"u2-mcq-24","q":"تعد هجرة أهالي النوبة لبناء السد العالي نموذجاً للهجرة:","options":["غير الشرعية","الشرعية الاختيارية","القسرية الإجبارية لدوافع قومية","العقلية"],"correct":2,"why":"تم نقلهم لإقامة مشروع قومي حيوي يخدم اقتصاد مصر."},{"id":"u2-mcq-25","q":"تسبب الهجرة غير الشرعية مشكلات صحية للدول المستقبلة بسبب:","options":["نقص المستشفيات","تسلل أمراض وأوبئة وافدة دون فحص طبي","ارتفاع أسعار الدواء","زيادة الأطباء"],"correct":1,"why":"عدم خضوع المهاجرين غير الشرعيين للفحص الفني والطبي الرسمي."},{"id":"u2-mcq-26","q":"المنظمة التابعة للأمم المتحدة ومقرها روما وتختص بالزراعة والتغذية هي:","options":["اليونيدو UNIDO","الفاو FAO","اليونيسيف UNICEF","اليونسكو UNESCO"],"correct":1,"why":"منظمة الأغذية والزراعة العالمية (الفاو)."},{"id":"u2-mcq-27","q":"المنظمة المتخصصة في التنمية الصناعية بالدول النامية ومقرها فيينا هي:","options":["الفاو","اليونيدو UNIDO","صندوق النقد الدولي","البنك الدولي"],"correct":1,"why":"منظمة الأمم المتحدة للتنمية الصناعية (اليونيدو)."},{"id":"u2-mcq-28","q":"النهر المحلي الذي يجري بالكامل داخل أراضي دولة فرنسا دون أي جزء دولي هو نهر:","options":["الراين","الريوجراند","السين","الدانوب"],"correct":2,"why":"نهر السين نهر محلي ينبع ويصب داخل فرنسا."},{"id":"u2-mcq-29","q":"المرحلة التي يتم فيها وضع الأسلاك الشائكة وبناء الأسوار وأعمدة البناء على الحد هي:","options":["التعريف والتخطيط","التحديد","التعيين","إدارة الحد"],"correct":2,"why":"مرحلة التعيين تعتمد على إسقاط الحد على الطبيعة وتجسيده."},{"id":"u2-mcq-30","q":"المرحلة التي يتم فيها الاتفاق على منافذ العبور ونقاط التفتيش الحراسة والجمارك هي:","options":["الأولى","الثانية","الثالثة","الرابعة (إدارة الحد)"],"correct":3,"why":"إدارة الحد تضمن المحافظة على مسار الحد وتفعيل وظائفه الأمنية."},{"id":"u2-mcq-31","q":"تقسم البحيرات العظمى بين أمريكا وكندا وفقاً لـ خط المنتصف باستثناء بحيرة وتقع بالكامل داخل أمريكا وهي بحيرة:","options":["سوبيريور","ميشيجان","إيري","إنتاريو"],"correct":1,"why":"بحيرة ميشيجان تقع بالكامل داخل أراضي الولايات المتحدة."},{"id":"u2-mcq-32","q":"المنطقة البحرية التي تمارس عليها الدولة سلطات جمركية وتفتيش أمني لحماية سلامتها هي المياه:","options":["الداخلية","الإقليمية","التكميلية (الملاصقة)","أعالي البحار"],"correct":2,"why":"المياه التكميلية تمارس فيها سلطات الرقابة والجمرك لضمان الأمن."},{"id":"u2-mcq-33","q":"تتميز الحدود الجبلية بأنها ظواهر دائمة ومرئية ووعرة وقليلة السكان ومثالها جبال البرانس بين:","options":["مصر والسودان","فرنسا وإسبانيا","شيلي والأرجنتين","الهند والصين"],"correct":1,"why":"جبال البرانس تشكل حداً طبيعياً قاطعاً بين فرنسا وإسبانيا."},{"id":"u2-mcq-34","q":"تسمى النزاعات المائية التي تقع بين دول متجاورة تشرف على مضيق بحري بنزاعات المياه:","options":["المحلية","المشتركة في المضايق الضيقة","الداخلية","القارية"],"correct":1,"why":"مثل النزاع بين إيران وعمان على مضيق هرمز أو تونس وإيطاليا."},{"id":"u2-mcq-35","q":"تأثرت الخريطة السياسية في أواخر القرن العشرين بظهور العولمة والشركات الكبرى التي هددت:","options":["الحدود الطبيعية","السيادة الوطنية للدول","المناخ العالمي","عدد السكان"],"correct":1,"why":"العولمة الاقتصادي تضعف سيادة الدول على قرارها الداخلي."},{"id":"u2-mcq-36","q":"تعد الهجرة القسرية الناتجة عن الكوارث الطبيعية كالزلزال والفيضانات هجرة:","options":["اختيارية","إجبارية غير سياسية","غير شرعية","اقتصادية"],"correct":1,"why":"تفرضها الطبيعة والظروف القاسية دون إرادة السكان."},{"id":"u2-mcq-37","q":"المؤسسة النقدية الدولية التي تشرف على النظام النقدي العالمي وتوازن المدفوعات هي:","options":["البنك الدولي","صندوق النقد الدولي","الفاو","اليونيدو"],"correct":1,"why":"صندوق النقد الدولي يفرض توجيهات على السياسات المالية للدول."},{"id":"u2-mcq-38","q":"يطلق على الحد السياسي الذي يتبع خطوط الطول ودوائر العرض اسم الحد:","options":["الجغرافي","الفلكي البحت","الحضاري","النيبي"],"correct":1,"why":"مثل حد مصر الجنوبي مع السودان (دائرة 22° شمالاً)."},{"id":"u2-mcq-39","q":"المنطقة الحدودية التي شهدت نزاعاً مسدداً بين إيطاليا وتونس وحسمته محكمة العدل هي المنحرف البحري بالـ:","options":["الرصيف القاري","المياه الداخلية","الجبال","الأنهار"],"correct":0,"why":"تحديد حدود الرصيف القاري واكتشاف النفط في البحر المتوسط."},{"id":"u2-mcq-40","q":"من الآثار الناجمة عن التفرقة العنصرية والهجرة غير الشرعية تدمير النسيج الاجتماعي والـ:","options":["التركيب اللغوي","التوازن الديموغرافي والوفاق القومي","التضاريس","المناخ"],"correct":1,"why":"تخل بالأمن الداخلي والانسجام الثقافي بين أفراد المجتمع."},{"id":"u2-mcq-41","q":"الحدود السياسية التي ترسم لفصل بين ديانات مختلفة كما في القارة الهندية تسمى حدوداً:","options":["هندسية","أنثروبولوجية حضارية (دينية)","طبيعية","فلكية"],"correct":1,"why":"الحدود الحضارية تعتمد على الدين أو اللغة للفصل بين الشعوب."},{"id":"u2-mcq-42","q":"من عيوب الحدود النهرية أنها ظواهر غير ثابتة وتغير مجاريها بسبب عمليات:","options":["التعرية والنحت والترسيب","الزلزال والبراكين","الضغط الجوي","الكتل الجبلية"],"correct":0,"why":"عمليات النحت والترسيب تجعل مجرى النهر يتغير باستمرار."},{"id":"u2-mcq-43","q":"تشمل المياه الداخلية للدولة كل المسطحات المائية المتصلة بالبحر وتقع فوق يابس الدولة مثل:","options":["البحيرات الساحلية ومصبات الأنهار","أعالي البحار","المياه المحايدة","الرصيف القاري البعيد"],"correct":0,"why":"مثل بحيرة المنزلة والبرلس ومصبات النيل في مصر."},{"id":"u2-mcq-44","q":"النزاع الدولي الصامت على مادة اليورانيوم يتركز في الحصول عليه من دول قارة:","options":["أوروبا","إفريقيا النامية","أمريكا الشمالية","أستراليا"],"correct":1,"why":"تستغل الدول المتقدمة خامات اليورانيوم المتاحة في إفريقيا لتشغيل التكنولوجيا."},{"id":"u2-mcq-45","q":"تعد مشكلة سبتة ومليلة من المشكلات الحدودية الناتجة عن خلفية:","options":["الاستعمار الأوروبي","الزيادة السكانية","التغير المناخي","السباق النووي"],"correct":0,"why":"خلفها الاحتلال الإسباني للمدينتين المغربيتين منذ قرون."},{"id":"u2-mcq-46","q":"من المؤسسات الدولية المعنية بالتعاون الاقتصادي وتطوير التجارة الدولية مركز:","options":["التجارة الدولي (ITC)","الفاو","اليونسكو","حلف الناتو"],"correct":0,"why":"مركز التجارة الدولي التابع للأمم المتحدة لتطوير التبادل التجاري."},{"id":"u2-mcq-47","q":"يتم استخدام الأسلاك الشائكة والمكعبات الخرسانية لتثبيت مسار الحد في مرحلة:","options":["التعريف","التحديد","التعيين","إدارة الحد"],"correct":2,"why":"مرحلة التعيين تعتمد على أدوات التثبيت الميداني على الأرض."},{"id":"u2-mcq-48","q":"الأقليات الناتجة عن حركة السكان وهجرتهم عبر القارات وتحدث في أمريكا تسمى أقليات:","options":["قومية","دينية","عرقية (سود وبيض)","لغوية"],"correct":2,"why":"النزاع بين البيض والسود حول الحقوق المدنية في أمريكا."},{"id":"u2-mcq-49","q":"الأسلوب القانوني الملزم الذي يستند إلى حكم قضائي لا يجوز نقضه لحل النزاعات هو:","options":["المفاوضات","الوساطة","المساعي الحميدة","التحكيم الدولي"],"correct":3,"why":"التحكيم يصدر أحكاماً واجبة النفاذ قانوناً على الطرفين والمتنازعين."},{"id":"u2-mcq-50","q":"ترتب على حروب الفارين واللاجئين ظهور مشكلات اجتماعية خطيرة تؤثر على الاستقرار الـ:","options":["السياسي والأمني للدول","المناخي","التضاريسي","الفلكي"],"correct":0,"why":"تسبب أزمات إنسانية وضغوط اقتصادية وسياسية متزايدة."}],"ka":[{"id":"u2-ka-1","q":"تُعرف ........ بأنها خطوط رقمية تمتد على الأرض لتحديد السيادة الإقليمية للدولة.","model":"الحدود السياسية"},{"id":"u2-ka-2","q":"كانت ........ قديماً تُمثل مناطق جغرافية انتقالية ذات مساحة وغير معمرة كالغابات والجبال.","model":"التخوم"},{"id":"u2-ka-3","q":"تستعين الدول بالخرائط التفصيلية والمرئيات الفضائية في مرحلة ........ لتخطيط الحد.","model":"التحديد (الثانية)"},{"id":"u2-ka-4","q":"سقطت نظرية الحد الآمن نتيجة للتطور التكنولوجي في وسائل ........ عابرة القارات.","model":"الحرب والأسلحة"},{"id":"u2-ka-5","q":"يُعد خط ........ أفضل أنواع الحدود الجبلية لكونه يمتد على قمم الجبال ويقسم المجاري المائية.","model":"تقسيم المياه"},{"id":"u2-ka-6","q":"غير نهر ........ مجراه أدى لنقل تبعية منطقة بانكو من أمريكا إلى المكسيك.","model":"الريوجراند"},{"id":"u2-ka-7","q":"يتفق الحد السياسي النهري بين فرنسا وألمانيا في نهر الراين مع خط العمق ........","model":"الملاحي"},{"id":"u2-ka-8","q":"تُمثل المياه ........ النطاق البحري الممتد لمسافة 12 ميلاً وتفرض الدولة عليه سيادتها الكاملة.","model":"الإقليمية"},{"id":"u2-ka-9","q":"تُعتبر مياه أعالي البحار أو المياه ........ مشاعاً للبشرية ولا تملك أي دولة سيادة عليها.","model":"الدولية"},{"id":"u2-ka-10","q":"يمتد الرصيف القاري للدولة حتى عمق ........ قامة تحت سطح البحر.","model":"100 (مائة)"},{"id":"u2-ka-11","q":"تم رسم حدود دول وسط أوروبا بعد الحرب العالمية الأولى على أساس حماية الأقليات ........","model":"اللغوية"},{"id":"u2-ka-12","q":"قسمت الحدود بين الهند وباكستان على أساس أنثروبولوجي يعتمد على ........","model":"الدين"},{"id":"u2-ka-13","q":"تفكك الاتحاد السوفيتي في أواخر القرن العشرين إلى ........ دولة مستقلة.","model":"15 (خمس عشرة)"},{"id":"u2-ka-14","q":"تحتل إسبانيا مدينتي ........ ومليلة المغربيتين منذ القرن الخامس عشر الميلادي.","model":"سبتة"},{"id":"u2-ka-15","q":"بدأ النزاع على إقليم كشمير عام 1947م عقب تقسيم شبه القارة الهندية بين الهند و........","model":"باكستان"},{"id":"u2-ka-16","q":"تضم منظمة الإيكواس (ECOWAS) حوالي 16 دولة لتنظيم حركة الرعاة في غرب قارة ........","model":"إفريقيا"},{"id":"u2-ka-17","q":"حسمت محكمة العدل الدولية النزاع البحري على الرصيف القاري لصالح دولة ........ ضد ليبيا.","model":"تونس"},{"id":"u2-ka-18","q":"يساهم الفحم بنسبة ........% فقط في التجارة الدولية للطاقة لأنظمه يستهلك محلياً.","model":"10 (عشرة)"},{"id":"u2-ka-19","q":"استخدمت الدول العربية سلاح ........ كضغط سياسي واقتصادي حاسم في حرب أكتوبر 1973م.","model":"البترول (النفط)"},{"id":"u2-ka-20","q":"تُعد الأقليات ........ أقل أنواع الأقليات انتشاراً على خريطة العالم السياسية.","model":"اللغوية"},{"id":"u2-ka-21","q":"منعت دولة إيطاليا الأقلية ........ من استخدام لغتها الوطنية وألزمتها باللغة الإيطالية.","model":"النمساوية"},{"id":"u2-ka-22","q":"نال السود في دولة جنوب إفريقيا حقوقهم السياسية الكاملة بعد إلغاء التفرقة العنصرية عام ........م.","model":"1994"},{"id":"u2-ka-23","q":"تُعتبر هجرة أهالي النوبة لبناء السد العالي في مصر مثالاً للهجرة القسرية لدوافع ........","model":"قومية"},{"id":"u2-ka-24","q":"تُسبب الهجرة غير الشرعية تهديداً للتوازن السكاني والنسيج ........ في الدول المستقبلة.","model":"الاجتماعي والأمني"},{"id":"u2-ka-25","q":"يقع المقر الرئيسي لمنظمة الأغذية والزراعة (الفاو FAO) في مدينة ........ بإيطاليا.","model":"روما"},{"id":"u2-ka-26","q":"تُختص منظمة اليونيدو (UNIDO) بدعم وتطوير التنمية ........ في الدول النامية ومقرها فيينا.","model":"الصناعية"},{"id":"u2-ka-27","q":"يُعتبر نهر السين في فرنسا من الأنهار ........ لأنه يجري بالكامل داخل أراضي الدولة.","model":"المحلية"},{"id":"u2-ka-28","q":"تُسمى المرحلة الثالثة من مراحل رسم الحد السياسي بمرحلة ........ على الطبيعة.","model":"التعيين"},{"id":"u2-ka-29","q":"تُسمى المرحلة الرابعة والأخيرة من مراحل تخطيط الحدود بمرحلة ........ الحد.","model":"إدارة"},{"id":"u2-ka-30","q":"تقع بحيرة ميشيجان بالكامل داخل أراضي دولة ........ الأمريكية.","model":"الولايات المتحدة"},{"id":"u2-ka-31","q":"تُسمى المياه الملاصقة للمياه الإقليمية والتي تُمارس فيها سلطات الجمرك والرقابة بالمياه ........","model":"التكميلية"},{"id":"u2-ka-32","q":"تفصل جبال البرانس كحد سياسي طبيعي بين دولتي فرنسا و........","model":"إسبانيا"},{"id":"u2-ka-33","q":"تُهدد الشركات متعددة الجنسيات السيادة ........ للدول النامية عبر فرض العولمة.","model":"الوطنية (السياسية)"},{"id":"u2-ka-34","q":"تستند أحكام ........ الدولي إلى هيئة قضائية محايدة وتكون أحكامها إلزامية للطرفين المتنازعين.","model":"التحكيم"},{"id":"u2-ka-35","q":"استعادت مصر منطقة ........ عام 1988م بفضل حكم محكمة العدل الدولية بالتحكيم.","model":"طابا"},{"id":"u2-ka-36","q":"يمتد الحد السياسي الفلكي بين مصر والسودان على طول دائرة عرض ........ شمالاً.","model":"22° (ثنتين وعشرين)"},{"id":"u2-ka-37","q":"يمتد الحد السياسي الهندسي بين مصر وليبيا على طول خط طول ........ شرقاً.","model":"25° (خمس وعشرين)"},{"id":"u2-ka-38","q":"تُشكل الأقليات القومية خطراً على استقرار الدول إذا كانت متمركزة على ........ الحدودية.","model":"الأطراف"},{"id":"u2-ka-39","q":"يدور صراع خفي في العصر الحديث للحصول على مادة ........ المستخدمة في التكنولوجيا النووية.","model":"اليورانيوم"},{"id":"u2-ka-40","q":"تُعتبر المياه ........ كل الأجزاء المائية الواقعة فوق يابس الدولة والمتصلة بالبحر.","model":"الداخلية"},{"id":"u2-ka-41","q":"من الوظائف الأساسية للحدود السياسية توفير الحماية و........ للدولة.","model":"الأمن"},{"id":"u2-ka-42","q":"تُسمى الحدود التي ترسم وفقاً لأبعاد متساوية أو خطوط هندسية بالحدود ........","model":"الهندسية"},{"id":"u2-ka-43","q":"تتميز الحدود الجبلية بأنها ظواهر دائمة ومرئية وعرة وقليلة ........","model":"السكان"},{"id":"u2-ka-44","q":"أدى الجفاف في إقليم السافانا بغرب إفريقيا إلى نشوب نزاعات مسلحة بين الرعاة و........","model":"المزارعين"},{"id":"u2-ka-45","q":"تُشكل منظمة صندوق النقد الدولي مؤسسة نقدية تفرض توجيهات على السياسة ........ للدول.","model":"المالية والاقتصادية"},{"id":"u2-ka-46","q":"تظهر مشكلة سبتة ومليلة في شمال قارة ........ على الساحل المتوسطي.","model":"إفريقيا (المغرب)"},{"id":"u2-ka-47","q":"تُسمى الهجرة التي تتم دون اتباع الطرق القانونية والمعابر الرسمية بالهجرة غير ........","model":"الشرعية"},{"id":"u2-ka-48","q":"تساعد الحدود السياسية على الحماية الاقتصادية بمنع تسريب السلع و........ المفروضة عليها.","model":"الجمارك"},{"id":"u2-ka-49","q":"تُمثل الأقليات القومية القوميات المنفصلة عقب انحلال الاتحاد السوفيتي ودولة ........ سابقاً.","model":"يوغوسلافيا"},{"id":"u2-ka-50","q":"الهدف الأساسي من معاهدة الإيكواس هو تنظيم حركة ........ بين دول غرب إفريقيا.","model":"الرعاة والماشية"}]},{"id":"u3","title":"الوحدة الثالثة: التكتلات الاقتصادية والأحلاف العسكرية","short":"الوحدة الثالثة","topic":"التكتلات الاقتصادية والأحلاف العسكرية","tf":[{"id":"u3-tf-1","q":"التكتلات الاقتصادية ظاهرة حديثة ترجع في أصلها لمنتصف القرن العشرين بعد الحرب العالمية الثانية.","a":true,"model":"ظهرت التكتلات الاقتصادية بشكل ملحوظ في العقود الأخيرة كإحدى صور العولمة والتعاون بين الدول."},{"id":"u3-tf-2","q":"رفع الحواجز الجمركية وغير الجمركية هو المرحلة الأولى من مراحل تكوين التكتل الاقتصادي.","a":true,"model":"حيث يتم إلغاء الرسوم الجمركية على السلع الوطنية بين الدول الأعضاء."},{"id":"u3-tf-3","q":"الاتحاد الجمركي يعني تحرير تدفق العمالة ورأس المال بين دول التكتل الاقتصادي.","a":false,"model":"هذا هو تعريف (السوق المشتركة)، أما الاتحاد الجمركي فهو توحيد التعريفة الجمركية تجاه السلع المستوردة من الخارج."},{"id":"u3-tf-4","q":"تعد مرحلة الاندماج الاقتصادي الكامل المرحلة الأخيرة والحاسمة في مراحل التكامل الاقتصادي.","a":true,"model":"حيث تندمج اقتصاديات التكتل وتتوحد السياسات في كل القطاعات."},{"id":"u3-tf-5","q":"يعتبر الاتصال الأرضي مقوماً جغرافياً أساسياً لقيام وتكامل التكتلات الاقتصادية كالاتحاد الأوروبي ومجلس التعاون الخليجي.","a":true,"model":"لأنه يسهل حركة السلع والأفراد ويربط البنية الأساسية لدول التكتل."},{"id":"u3-tf-6","q":"يشترط لنجاح التكتل الاقتصادي وجود التماثل والتشابه الكامل في الموارد الطبيعية بين الدول الأعضاء.","a":false,"model":"يقوم التكتل الناجح على (التنوع) وليس التماثل، لكي تعوض الدول النقص فيما بينها."},{"id":"u3-tf-7","q":"تعتبر القوة العسكرية شرطاً أساسياً وجوبياً لبدء قيام أي تكتل اقتصادي بين الدول.","a":false,"model":"القوة العسكرية ليست شرطاً لقيام التكتل، ولكنها ضرورية لحمايته واستمراره ضد النزاعات."},{"id":"u3-tf-8","q":"يساعد الحجم السكاني المناسب في دول التكتل على ضمان وجود سوق واسعة وتوفر أيدي عاملة ماهرة.","a":true,"model":"مما يشجع على قيام الأنشطة الاقتصادية المختلفة واستغلال الموارد المتاحة."},{"id":"u3-tf-9","q":"تتحول السوق الأوروبية المشتركة إلى (الاتحاد الأوروبي) بموجب توقيع معاهدة ماسترخت عام 1991م.","a":true,"model":"حيث تم الاتفاق على وضع ركائز الاتحاد الأوروبي وتطوير هياكله السياسية والاقتصادية."},{"id":"u3-tf-10","q":"وضعت شروط كوبنهاجن للانضمام للاتحاد الأوروبي عام 1992م بسبب الفروق الشاسعة في المستوى بين دول أوروبا.","a":true,"model":"وتضمنت ثلاثة جوانب رئيسية: شروط اقتصادية، وشروط تشريعية، وشروط سياسية."},{"id":"u3-tf-11","q":"تعد دولة ألمانيا أكثر دول الاتحاد الأوروبي سكاناً حيث يتجاوز سكانها 80 مليون نسمة.","a":true,"model":"بينما تعد دولة مالطة أقل دول الاتحاد الأوروبي سكاناً (أقل من نصف مليون)."},{"id":"u3-tf-12","q":"يوجد في الاتحاد الأوروبي لغة رسمية واحدة فقط مسجلة هي اللغة الإنجليزية.","a":false,"model":"يوجد في الاتحاد الأوروبي 23 لغة رسمية معتمدة لضمان التعددية الثقافية."},{"id":"u3-tf-13","q":"المجلس الأوروبي هو الجهاز التشريعي الذي يختص بإصدار القوانين داخل الاتحاد الأوروبي.","a":false,"model":"المجلس الأوروبي يحدد الاتجاهات السياسية الكبرى، بينما إصدار التشريعات مسؤولية البرلمان الأوروبي ومجلس الاتحاد."},{"id":"u3-tf-14","q":"تعتبر المفوضية الأوروبية الجهاز التنفيذي للاتحاد الأوروبي وتتولى الإشراف على الميزانية والمفاوضات الدولية.","a":true,"model":"وهي المسؤولة عن تقديم اقتراحات القوانين للبرلمان ومجلس الاتحاد."},{"id":"u3-tf-15","q":"أُعلن عن تأسيس (مجلس التعاون لدول الخليج العربي) في مدينة أبو ظبي بالإمارات عام 1981م.","a":true,"model":"وضم ست دول عربية مطلة على الخليج العربي وهي: السعودية، الإمارات، الكويت، قطر، البحرين، عمان."},{"id":"u3-tf-16","q":"يقع مقر الأمانة العامة لمجلس التعاون الخليجي في مدينة مسقط بسلطنة عمان.","a":false,"model":"يقع مقر الأمانة العامة لمجلس التعاون الخليجي في مدينة الرياض بالمملكة العربية السعودية."},{"id":"u3-tf-17","q":"أنشأت دول مجلس التعاون الخليجي قوة عسكرية مشتركة عُرفت باسم (قوات درع الجزيرة).","a":true,"model":"لحماية أمن واستقرار الدول الأعضاء وردع أي أخطار خارجية تتهددها."},{"id":"u3-tf-18","q":"سوق الكوميسا (COMESA) هي سوق مشتركة تجمع دول شرق وجنوب قارة إفريقيا.","a":true,"model":"وتضم حالياً 21 دولة إفريقية وتستهدف تحقيق الاندماج الاقتصادي والتنموي."},{"id":"u3-tf-19","q":"انضمت مصر لاتفاقية الكوميسا عام 1998م وتستفيد منها في تصدير السلع والخبرات الهندسية والمقاولات.","a":true,"model":"مما يتيح لها النفاذ إلى أسواق إفريقية واسعة تضم أكثر من 550 مليون نسمة."},{"id":"u3-tf-20","q":"تستضيف مصر المقر الرئيسي لـ (وكالة الاستثمار الإقليمية) التابعة لتجمع الكوميسا.","a":true,"model":"والتي تهدف إلى الترويج لجذب الاستثمارات وتوفير الفرص الاستثمارية في إفريقيا."},{"id":"u3-tf-21","q":"الأحلاف العسكرية ظاهرة حديثة جداً ظهرت فقط عقب اندلاع الحرب الباردة في القرن العشرين.","a":false,"model":"الأحلاف العسكرية ظاهرة قديمة شهدها العالم عبر العصور التاريخية المختلفة."},{"id":"u3-tf-22","q":"الهدف الأساسي لإقامة الأحلاف العسكرية الدفاعية هو ردع الأعداء وحماية الأمن القومي للدول الأعضاء.","a":true,"model":"حيث تتجمع الدول بدافع الخوف المشترك من خطر عسكري خارجي يهددها."},{"id":"u3-tf-23","q":"تساعد الأحلاف العسكرية على زيادة قوة الدول الأعضاء وتوفير نفقات التسلح المنفرد.","a":true,"model":"لأن التسلح المنفرد يستنزف موارد ضخمة من الميزانيات الوطنية لدول."},{"id":"u3-tf-24","q":"تأسس حلف شمال الأطلسي (الناتو NATO) بموجب ميثاق واشنطن عام 1949م ومقره بروكسل.","a":true,"model":"وجاء تأسيسه رداً على حصار الاتحاد السوفيتي لمدينة برلين الغربية عام 1948م."},{"id":"u3-tf-25","q":"تأسس حلف وارسو عام 1955م بموجب ميثاق بولندا لمواجهة انضمام ألمانيا الغربية لحلف الناتو.","a":true,"model":"حيث تم توقيع معاهدة الصداقة والتعاون المتبادل في العاصمة البولندية وارسو."},{"id":"u3-tf-26","q":"انسحبت دولة ألبانيا من حلف وارسو عام 1968م احتجاجاً على الغزو السوفيتي لتشيكوسلوفاكيا.","a":true,"model":"رفضاً لتدخل القوات السوفيتية العسكري لقمع الثورة الشعبية في تشيكوسلوفاكيا."},{"id":"u3-tf-27","q":"تسببت سياسة جورباتشوف الاقتصادية (البروسترويكا) في انهيار البناء الاقتصادي وتفكك حلف وارسو والاتحاد السوفيتي.","a":true,"model":"حيث فشلت الإصلاحات وأدت لإحداث فوضى اقتصادية وسياسية متزايدة عام 1991م."},{"id":"u3-tf-28","q":"تغيرت استراتيجية حلف الناتو عقب عام 1991م نحو التوسع شرقاً وربط أمنه بالدول المنفصلة عن وارسو.","a":true,"model":"كما شارك الحلف في عمليات حفظ السلام بالبوسنة والهرسك وكوسوفو ومواجهة الكوارث."},{"id":"u3-tf-29","q":"تكتل منطقة التجارة الحرة لأمريكا الشمالية يُعرف اختصاراً باسم (النافتا NAFTA).","a":true,"model":"ويضم ثلاث دول رئيسية هي: الولايات المتحدة الأمريكية، كندا، والمكسيك."},{"id":"u3-tf-30","q":"تضم منظمة منتدى التعاون الاقتصادي (أبيك APEC) دولاً تطل على المحيط الهادي من آسيا والأمريكتين.","a":true,"model":"وهو تجمع اقتصادي هائل يضم دولاً كبرى كـ الصين واليابان والولايات المتحدة."},{"id":"u3-tf-31","q":"البنية الأساسية من وسائل نقل ومواصلات وطاقة تُشكل الشريان الرئيسي لنجاح أي تكتل اقتصادي.","a":true,"model":"بدونها يصعب نقل العمالة وتدفق البضائع وتحقيق التكامل بين الدول."},{"id":"u3-tf-32","q":"المجلس الأعلى لمجلس التعاون الخليجي يمثل الجهاز التنفيذي ويتكون من وزراء الخارجية.","a":false,"model":"المجلس الأعلى يمثل السلطة العليا وتتكون من الرؤساء، بينما المجلس الوزاري هو الجهاز التنفيذي."},{"id":"u3-tf-33","q":"تعتبر الرسوم الجمركية الموحدة تجاه العالم الخارجي سمة أساسية لمرحلة الاتحاد الجمركي.","a":true,"model":"حيث تتفق دول التكتل على فرض تعريفي جمركية موحدة على الواردات الخارجية."},{"id":"u3-tf-34","q":"يتكون حلف الناتو حالياً من جميع دول العالم بما فيها روسيا والصين.","a":false,"model":"حلف الناتو يضم دولاً غريبة من أوروبا وأمريكا الشمالية ولا تتبعه روسيا والصين."},{"id":"u3-tf-35","q":"يقوم حلف الناتو بأدوار إنسانية كإغاثة المتضررين من الزلازل في باكستان وإعصار كاترينا بأمريكا.","a":true,"model":"مما يعكس توسع أدوار الحلف العسكرية لتشمل الجوانب الإنسانية والأمنية."},{"id":"u3-tf-36","q":"انضمت ألمانيا الشرقية والغربية معاً إلى حلف الناتو عند تأسيسه عام 1949م.","a":false,"model":"انضمت ألمانيا الغربية عام 1955م، بينما ألمانيا الشرقية كانت تابعة لحلف وارسو حتى التوحيد."},{"id":"u3-tf-37","q":"تسمح مرحلة السوق المشتركة بحرية انتقال العمالة ورؤوس الأموال بين دول التكتل الاقتصادي.","a":true,"model":"دون عوائق أو قيود على حركة الأشخاص والاستثمارات."},{"id":"u3-tf-38","q":"من أهداف التكتلات الاقتصادية الحصول على مزايا الإنتاج الكبير وتخفيف أثر الصدمات الخارجية.","a":true,"model":"لتعزيز القدرة التنافسية للدول الأعضاء وحمايتها وقت الأزمات."},{"id":"u3-tf-39","q":"يقع مقر سكرتارية تجمع الكوميسا في مدينة لوساكا عاصمة دولة زامبيا.","a":true,"model":"حيث تدار الشؤون الإدارية والفنية اليومية للتجمع الإقليمي."},{"id":"u3-tf-40","q":"يتميز مجلس التعاون الخليجي بالتجانس الثقافي والديني واللغوي والجغرافي بين دوله الست.","a":true,"model":"حيث تجمع شعوبه لغة واحدة ودين واحد وتاريخ مشترك وجوار أرضي متصل."},{"id":"u3-tf-41","q":"سياسة الانفتاح السياسي والشفافية التي أعلنها جورباتشوف عُرفت باسم (الجلاسنوست).","a":true,"model":"والتي ترافقت مع البروسترويكا (إعادة البناء الاقتصادي)."},{"id":"u3-tf-42","q":"كان حصار الاتحاد السوفيتي لبرلين عام 1948م السبب المباشر لتأسيس حلف وارسو.","a":false,"model":"حصار برلين كان السبب المباشر لتأسيس حلف شمال الأطلسي (الناتو)."},{"id":"u3-tf-43","q":"البرلمان الأوروبي يُنتخب مباشرة من شعوب الدول الأعضاء كل 5 سنوات.","a":true,"model":"ويمارس سلطة التشريع ومناقشة القوانين بالاشتراك مع مجلس الاتحاد."},{"id":"u3-tf-44","q":"تعتبر مالطة أكبر دولة من حيث المساحة والسكان داخل الاتحاد الأوروبي.","a":false,"model":"مالطة هي أصغر دول الاتحاد الأوروبي مساحة وسكاناً."},{"id":"u3-tf-45","q":"ساعدت قوات درع الجزيرة في حفظ الأمن والاستقرار في دولة البحرين عام 2011م.","a":true,"model":"تفعيلاً لاتفاقية الدفاع المشترك بين دول مجلس التعاون الخليجي."},{"id":"u3-tf-46","q":"تستفيد مصر من عضوية الكوميسا في الحصول على خامات كالنحاس والجلود واللحوم بإعفاء جمركي.","a":true,"model":"مما يدعم الصناعة المصرية ويوفر الاحتياجات الأساسية بتكاليف أقل."},{"id":"u3-tf-47","q":"تغطي شروط كوبنهاجن الجانب العسكري وتلزم الدول المنضمة بإنشاء جيش مشترك.","a":false,"model":"شروط كوبنهاجن تتضمن جوانب اقتصادية، تشريعية، وسياسية فقط دون العسكرية."},{"id":"u3-tf-48","q":"أدى السباق نحو التسلح بين حلف الناتو ووارسو إلى استنزاف الموارد الاقتصادية لـ القوتين ووفشلهما.","a":true,"model":"حيث أرهقت الميزانيات الاقتصادية وخاصة في المعسكر الشرقي مما أسرع بسقوطه."},{"id":"u3-tf-49","q":"تعتبر الوحدة الاقتصادية هي المرحلة السابقة مباشرة للاندماج الاقتصادي الكامل.","a":true,"model":"وتشمل توحيد السياسات النقدية والمالية وإصدار عملة موحدة."},{"id":"u3-tf-50","q":"تجمع الأحلاف العسكرية بين دول ذات أهداف عسكرية مشتركة لحماية أمنها القومي.","a":true,"model":"وهي اتفاق رسمي موثق بقوانين ومعاهدات بين الحكومات."}],"mcq":[{"id":"u3-mcq-1","q":"المرحلة الأولى من مراحل تكوين التكتل الاقتصادي هي:","options":["الاتحاد الجمركي","رفع الحواجز الجمركية","السوق المشتركة","الوحدة الاقتصادية"],"correct":1,"why":"إلغاء الرسوم الجمركية وغير الجمركية على السلع الوطنية بين الأعضاء."},{"id":"u3-mcq-2","q":"توحيد التعريفة الجمركية على السلع المستوردة من دول خارج التكتل يسمى:","options":["رفع الحواجز","الاتحاد الجمركي","السوق المشتركة","الاندماج الكامل"],"correct":1,"why":"الاتحاد الجمركي يحدد تعريفي موحدة تجاه الواردات الأجنبية."},{"id":"u3-mcq-3","q":"تسمح حرية تدفق العمالة ورؤوس الأموال بين دول التكتل في مرحلة:","options":["رفع الحواجز","الاتحاد الجمركي","السوق المشتركة","الوحدة الاقتصادية"],"correct":2,"why":"السوق المشتركة يضمن حرية حركة عوامل الإنتاج كالأفراد والأموال."},{"id":"u3-mcq-4","q":"المرحلة التي يتم فيها توحيد السياسات المالية والنقدية وإصدار عملة موحدة هي:","options":["رفع الحواجز","السوق المشتركة","الوحدة الاقتصادية","الاندماج الكامل"],"correct":2,"why":"الوحدة الاقتصادية تتضمن تنسيق السياسات النقدية والمالية."},{"id":"u3-mcq-5","q":"يعد الاتصال الأرضي مقوماً جغرافياً رئيساً لنجاح تكتل:","options":["الأبيك APEC","الاتحاد الأوروبي ومجلس التعاون","النافتا والكوميسا فقط","المنظمات الحبيسة"],"correct":1,"why":"الاتصال الجغرافي الأرضي يضمن التلاحم وسهولة ربط البنية الأساسية."},{"id":"u3-mcq-6","q":"الشرط الذي تتطلبه التكتلات لضمان وجود سوق واسعة وأيدي عاملة هو الحجم السكاني:","options":["القزمي","المناسب","الضخم جداً بدون موارد","المنخفض"],"correct":1,"why":"الحجم السكاني المناسب يوفر العمالة والسوق دون إحداث أعباء إعالة."},{"id":"u3-mcq-7","q":"يقوم التكامل الاقتصادي الناجح على شرط أساسي في الموارد الطبيعية وهو:","options":["التشابه المطلق","التنوع لسد النقص","الندرة الكاملة","استيرادها من الخارج"],"correct":1,"why":"التنوع يتيح لكل دولة سد العجز والاحتياج المتبادل لدى بقية الأعضاء."},{"id":"u3-mcq-8","q":"تأسس الاتحاد الأوروبي بموجب توقيع معاهدة (ماسترخت) عام 1991م في دولة:","options":["فرنسا","هولندا","ألمانيا","إيطاليا"],"correct":1,"why":"توقيع المعاهدة في مدينة ماسترخت بهولندا وضع أسس الاتحاد الأوروبي."},{"id":"u3-mcq-9","q":"تضمنت شروط (كوبنهاجن) عام 1992م ثلاثة جوانب رئيسية ليس من بينها الجانب:","options":["الاقتصادي","السياسي","التشريعي","العسكري"],"correct":3,"why":"شروط كوبنهاجن ركزت على التشريعات والاقتصاد والديمقراطية فقط."},{"id":"u3-mcq-10","q":"تعد دولة ........ أكثر دول الاتحاد الأوروبي سكاناً (أكثر من 80 مليون نسمة):","options":["فرنسا","إيطاليا","ألمانيا","المملكة المتحدة"],"correct":2,"why":"ألمانيا تمثل الثقل السكاني الأكبر بالاتحاد الأوروبي."},{"id":"u3-mcq-11","q":"أقل دول الاتحاد الأوروبي سكاناً (أقل من نصف مليون نسمة) هي دولة:","options":["بلجيكا","سويسرا","مالطة","قبرص"],"correct":2,"why":"مالطة هي الأصغر سكاناً ومساحة بالاتحاد الأوروبي."},{"id":"u3-mcq-12","q":"يصل عدد اللغات الرسمية المعتمدة في الاتحاد الأوروبي إلى:","options":["لغة واحدة","5 لغات","10 لغات","23 لغة"],"correct":3,"why":"يضم الاتحاد الأوروبي 23 لغة رسمية لضمان التعدد الثقافي."},{"id":"u3-mcq-13","q":"الهيئة التي تعتبر قمة أجهزة الاتحاد الأوروبي وتحدد اتجاه السياسة العامة هي:","options":["المجلس الأوروبي","البرلمان الأوروبي","المفوضية الأوروبية","مجلس الاتحاد"],"correct":0,"why":"المجلس الأوروبي يتكون من رؤساء الدول والحكومات وتصدر عنه القرارات الكبرى."},{"id":"u3-mcq-14","q":"الجهاز التنفيذي للاتحاد الأوروبي والمشرف على الميزانية والتمثيل الدولي هو:","options":["المجلس الأوروبي","البرلمان الأوروبي","المفوضية الأوروبية","مجلس الاتحاد"],"correct":2,"why":"المفوضية الأوروبية هي الجهاز التنفيذي والإداري اليومي."},{"id":"u3-mcq-15","q":"أُعلن عن قيام مجلس التعاون لدول الخليج العربي عام 1981م في مدينة:","options":["الرياض","أبو ظبي","الكويت","الدوحة"],"correct":1,"why":"تأسس في القمة التاريخية بمدينة أبو ظبي بـ الإمارات العربية المتحدة."},{"id":"u3-mcq-16","q":"يقع مقر الأمانة العامة الدائمة لمجلس التعاون الخليجي في مدينة:","options":["مسقط","الرياض","الكويت","أبو ظبي"],"correct":1,"why":"الرياض بالمملكة العربية السعودية هي المقر الدائم للأمانة العامة."},{"id":"u3-mcq-17","q":"يبلغ عدد دول مجلس التعاون الخليجي العربي:","options":["4 دول","6 دول","10 دول","12 دولة"],"correct":1,"why":"السعودية، الإمارات، الكويت، قطر، البحرين، سلطنة عمان."},{"id":"u3-mcq-18","q":"السلطة العليا لمجلس التعاون الخليجي والتي تتكون من ملوك ورؤساء الدول هي:","options":["المجلس الأعلى","المجلس الوزاري","الأمانة العامة","درع الجزيرة"],"correct":0,"why":"المجلس الأعلى هو القمة القضائية والسياسية العليا وتتبعه الهيئة الاستشارية."},{"id":"u3-mcq-19","q":"الجهاز التنفيذي لمجلس التعاون الخليجي يتكون من وزراء الخارجية ويسمى:","options":["المجلس الأعلى","المجلس الوزاري","الأمانة العامة","لجنة الدفاع"],"correct":1,"why":"المجلس الوزاري يضم وزراء الخارجية ويجتمع كل 3 أشهر."},{"id":"u3-mcq-20","q":"قوة العسكرية المشتركة التي أنشأتها دول الخليج العربي لحماية أمنها تسمى:","options":["حلف الناتو","قوات درع الجزيرة","قوات حلف وارسو","الجيش العربي"],"correct":1,"why":"درع الجزيرة أنشئت لحفظ الأمن الدفاعي لدول الخليج."},{"id":"u3-mcq-21","q":"الكوميسا (COMESA) هي تكتل اقتصادي يضم دول منطقة شرق وجنوب قارة:","options":["آسيا","إفريقيا","أوروبا","أمريكا الجنوبية"],"correct":1,"why":"تجمع إقليمي يضم 21 دولة إفريقية."},{"id":"u3-mcq-22","q":"انضمت دولة مصر لاتفاقية الكوميسا للاستفادة من أسواقها عام:","options":["1981م","1998م","2005م","2011م"],"correct":1,"why":"وقعت مصر على الانضمام عام 1998م وبدأ التطبيق التدريجي للإعفاءات."},{"id":"u3-mcq-23","q":"يقع مقر سكرتارية تجمع الكوميسا الإقليمي في مدينة لوساكا عاصمة دولة:","options":["مصر","كينيا","زامبيا","أوغندا"],"correct":2,"why":"لوساكا عاصمة زامبيا هي مقر سكرتارية التجمع."},{"id":"u3-mcq-24","q":"تستضيف مصر المقر الرئيسي لأحد أجهزة الكوميسا وهو وكالة الاستثمار:","options":["الإقليمية (RIA)","الزراعية","العسكرية","النقدية"],"correct":0,"why":"وكالة الاستثمار الإقليمية للكوميسا مقرها القاهرة."},{"id":"u3-mcq-25","q":"تعتبر الأحلاف العسكرية من الظواهر السياسية:","options":["القديمة جداً عبر التاريخ","الحديثة في القرن 21","المؤقتة لشهر واحد","المستحدثة عام 2020"],"correct":0,"why":"الأحلاف العسكرية ظاهرة قديمة شهدتها كل العصور البارزة."},{"id":"u3-mcq-26","q":"تأسس حلف شمال الأطلسي (الناتو NATO) بموجب توقيع ميثاق واشنطن عام:","options":["1945م","1949م","1955م","1991م"],"correct":1,"why":"تأسس عام 1949م رداً على حصار برلين السوفيتي."},{"id":"u3-mcq-27","q":"يقع المقر الرئيسي الحالي لإدارة عمليات حلف شمال الأطلسي (الناتو) في مدينة:","options":["واشنطن","لندن","بروكسل (بلجيكا)","باريس"],"correct":2,"why":"بروكسل عاصمة بلجيكا هي المقر الرئيسي المعتمد للحلف."},{"id":"u3-mcq-28","q":"تأسس حلف وارسو لمواجهة تهديدات حلف الناتو عام 1955م في دولة:","options":["روسيا","بولندا","ألمانيا الشرقية","المجر"],"correct":1,"why":"تأسس في العاصمة البولندية وارسو."},{"id":"u3-mcq-29","q":"الدولة التي انسحبت من حلف وارسو عام 1968م رداً على غزو تشيكوسلوفاكيا هي:","options":["الصين","ألبانيا","بلغاريا","رومانيا"],"correct":1,"why":"ألبانيا أعلنت انسحابها الرسمي احتجاجاً على التدخل العسكري السوفيتي."},{"id":"u3-mcq-30","q":"الرئيس السوفيتي الذي أعلن سياسة (البروسترويكا والجلاسنوست) والتي أدت لسقوط الاتحاد هي:","options":["ستالين","خروتشوف","جورباتشوف","بوتين"],"correct":2,"why":"مخائيل جورباتشوف تولى الحكم عام 1985م وأدت إصلاحاته للانهيار."},{"id":"u3-mcq-31","q":"تكتل منطقة التجارة الحرة لأمريكا الشمالية يرمز له باختصار:","options":["APEC","NAFTA (النافتا)","COMESA","EU"],"correct":1,"why":"النافتا يضم الولايات المتحدة وكندا والمكسيك."},{"id":"u3-mcq-32","q":"تكتل اقتصادي منتدى التعاون تطل دوله على المحيط الهادي هو تكتل:","options":["الكوميسا","الأبيك (APEC)","النافتا","مجلس الخليج"],"correct":1,"why":"الأبيك يجمع دولاً آسيوية وأمريكية تطل على المحيط الهادي."},{"id":"u3-mcq-33","q":"الشرط التشريعي ضمن شروط كوبنهاجن يتطلب من الدولة الراغبة بالانضمام:","options":["تطوير أسلحتها","تعديل قوانينها وتدابيرها لتوافق قوانين الاتحاد","تغيير لغتها","زيادة سكانها"],"correct":1,"why":"تعديل التشريعات لتتلاءم مع قوانين ومبادئ الاتحاد الأوروبي."},{"id":"u3-mcq-34","q":"الجهاز في الاتحاد الأوروبي الذي يتكون من البرلمان ومجلس الاتحاد يختص بـ:","options":["إصدار التشريعات والقوانين","قيادة الجيش المشترك","إدارة البنوك","التمثيل الرياضي"],"correct":0,"why":"البرلمان ومجلس الاتحاد هما سلطتا التشريع بالسوق الأوروبية."},{"id":"u3-mcq-35","q":"العملة الموحدة الشائعة بين معظم دول الاتحاد الأوروبي هي:","options":["الدولار","الجنيه الإسترليني","اليورو (Euro)","الين"],"correct":2,"why":"اليورو هو العملة النقدية الموحدة التي اعتمدت بالاتحاد."},{"id":"u3-mcq-36","q":"من الأهداف العسكرية للأحلاف تسوية النزاعات بين الدول الأعضاء بطرق:","options":["مسلحة","سلمية ودبلوماسية","تدميرية","عشوائية"],"correct":1,"why":"حل النزاعات البينية بالطرق السلمية وتفادي الحروب بين الأعضاء."},{"id":"u3-mcq-37","q":"أدى التنافس والتسلح بين حلف الناتو وحلف وارسو إلى إضعاف هيئة:","options":["الأمم المتحدة","حركة عدم الانحياز","منظمة الفاو","السوق الأوروبية"],"correct":0,"why":"فقدت الأمم المتحدة قدرتها على تحقيق السلام بسبب شلل القوتين."},{"id":"u3-mcq-38","q":"تدخل حلف الناتو عسكرياً لحفظ السلام وحماية المدنيين عام 1995م في إقليم:","options":["البوسنة والهرسك","العراق","أفغانستان","فيتنام"],"correct":0,"why":"تدخل الناتو في البوسنة والهرسك ثم في كوسوفو عام 1999م."},{"id":"u3-mcq-39","q":"تعتبر الوحدة الاقتصادية هي المرحلة التي يتم فيها توحيد السياسات المالية و:","options":["الجغرافية","النقدية وإصدار العملة","التضاريسية","الفلكية"],"correct":1,"why":"تنسيق السياسات النقدية والمالية وتوحيد سعر الصرف والعملة."},{"id":"u3-mcq-40","q":"يتميز مجلس التعاون الخليجي بروابط مشتركة تعزز تكتله منها المورفولوجيا و:","options":["الاتصال الجغرافي واللغة والدين","تعدد الأديان","الجبال العالية","اختلاف التاريخ"],"correct":0,"why":"اللغة العربية والدين الإسلامي والتاريخ والاتصال الجغرافي المتكامل."},{"id":"u3-mcq-41","q":"يقع مقر وكالة الاستثمار الإقليمية لتجمع الكوميسا في دولة:","options":["زامبيا","مصر (القاهرة)","كينيا","السودان"],"correct":1,"why":"القاهرة هي المقر الرئيسي لوكالة الاستثمار التابعة للكوميسا."},{"id":"u3-mcq-42","q":"تستفيد مصر من الكوميسا في زيادة حجم التبادل التجاري وتصدير المنتجات كـ:","options":["مواد البناء والأدوية والكرتون","البترول الخام فقط","الأسلحة النووية","الفحم الحجري"],"correct":0,"why":"تصدير السراميك والأدوية والمنتجات الغذائية ومواد البناء."},{"id":"u3-mcq-43","q":"الحلف العسكري الذي تم حله رسمياً عام 1991م عقب تفكك الاتحاد السوفيتي هو:","options":["حلف الناتو","حلف وارسو","حلف بغداد","حلف الأطلسي"],"correct":1,"why":"حلف وارسو انحل رسمياً بإعلان روسيا والجمهوريات الانفصال."},{"id":"u3-mcq-44","q":"أولى مراحل التكامل في الكوميسا بدأت بالتجارة التفصيلية ثم منطقة التجارة الحرة ثم:","options":["الاتحاد الجمركي","السوق المشتركة","الاندماج الكامل","إلغاء الحدود"],"correct":0,"why":"تطبيق الاتحاد الجمركي بتوحيد التعريفي الجمركية الخارجية."},{"id":"u3-mcq-45","q":"الشفافية والانفتاح السياسي التي أعلنها جورباتشوف لتطوير النظام السوفيتي تسمى:","options":["البروسترويكا","الجلاسنوست","العولمة","الجيوبولتيك"],"correct":1,"why":"الجلاسنوست تعني الشفافية والمكاشفة السياسية."},{"id":"u3-mcq-46","q":"من الدول التي تعهدت بدعم حلف وارسو دون توقيع الميثاق رسمياً دولة:","options":["الصين","فرنسا","بريطانيا","أمريكا"],"correct":0,"why":"الصين أعلنت دعمها لميثاق وارسو دون أن تكون عضواً رئيساً فيه."},{"id":"u3-mcq-47","q":"تأثرت هيئة الأمم المتحدة بسباق التسلح بين الحلفين الغربي والشرقي مما أدى لـ:","options":["زيادة قوتها","شلل فاعليتها في حفظ السلام في بعض الأزمات","إلغاء الفيتو","انضمام كل الدول"],"correct":1,"why":"تعطل قرارات مجلس الأمن بسبب استخدام الفيتو المتبادل."},{"id":"u3-mcq-48","q":"التكتل الاقتصادي الذي يشمل كلاً من الولايات المتحدة وكندا والمكسيك هو:","options":["الكوميسا","النافتا (NAFTA)","الأبيك","الاتحاد الأوروبي"],"correct":1,"why":"منطقة التجارة الحرة لأمريكا الشمالية النافتا."},{"id":"u3-mcq-49","q":"تؤدي التكتلات الاقتصادية إلى زيادة قدرة الدول على مواجهة الصدمات:","options":["الخارجية وقت الأزمات","الداخلية فقط","التضاريسية","الزلزالية"],"correct":0,"why":"حماية اقتصاديات الدول الأعضاء وتأمين متطلباتها عند الأزمات."},{"id":"u3-mcq-50","q":"من القواعد الهامة لنجاح الأحلاف العسكرية توفر الانسجام والتنسيق بين القيادات والـ:","options":["الخطط العسكرية والتجهيزات التسليحية","اللغات فقط","المناخ","المساحة المساوية"],"correct":0,"why":"التنسيق العسكري والعملياتي والتسليحي الموحد بين الجيوش."}],"ka":[{"id":"u3-ka-1","q":"تُعرف ........ بأنها درجة من درجات الاندماج الاقتصادي المتكامل بين مجموعة من الدول المتجاورة.","model":"التكتلات الاقتصادية"},{"id":"u3-ka-2","q":"تُسمى المرحلة الأولى من مراحل التكتل الاقتصادي بـ رفع الحواجز ........ وغير الجمركية.","model":"الجمركية"},{"id":"u3-ka-3","q":"يتم تحديد تعريفي موحدة على السلع المستوردة من خارج التكتل في مرحلة الاتحاد ........","model":"الجمركي"},{"id":"u3-ka-4","q":"تتيح مرحلة ........ المشتركة حرية تدفق رؤوس الأموال والعمالة بين الدول الأعضاء.","model":"السوق"},{"id":"u3-ka-5","q":"يتم توحيد السياسات النقدية والمالية وإصدار عملة موحدة في مرحلة الوحدة ........","model":"الاقتصادية"},{"id":"u3-ka-6","q":"يُعتبر الاتصال ........ المقوم الجغرافي الأساسي لنجاح تكتل الاتحاد الأوروبي ومجلس الخليج.","model":"الأرضي (الجغرافي)"},{"id":"u3-ka-7","q":"يعتمد التكتل الاقتصادي الناجح على المقوم الاقتصادي القائم على شرط ........ في الموارد.","model":"التنوع"},{"id":"u3-ka-8","q":"تُمثل وسائل النقل والمواصلات ووسائل الطاقة البنية ........ وشريان التكتل الاقتصادي.","model":"الأساسية"},{"id":"u3-ka-9","q":"تحول سوق أوروبا المشتركة إلى الاتحاد الأوروبي بموجب توقيع معاهدة ........ عام 1991م.","model":"ماسترخت"},{"id":"u3-ka-10","q":"وضعت شروط ........ عام 1992م للانضمام للاتحاد الأوروبي وتضمنت جوانب تشريعية واقتصادية وسياسية.","model":"كوبنهاجن"},{"id":"u3-ka-11","q":"تُعتبر دولة ........ أكثر دول الاتحاد الأوروبي سكاناً حيث يتعدى سكانها 80 مليون نسمة.","model":"ألمانيا"},{"id":"u3-ka-12","q":"تعتبر دولة ........ أصغر دول الاتحاد الأوروبي مساحة وسكاناً.","model":"مالطة"},{"id":"u3-ka-13","q":"يوجد بالاتحاد الأوروبي حوالي ........ لغة رسمية مسجلة ومحافظ عليها.","model":"23 (ثلاث وعشرين)"},{"id":"u3-ka-14","q":"يُمثل المجلس ........ قمة أجهزة الاتحاد الأوروبي ويحدد اتجاه السياسة العامة.","model":"الأوروبي"},{"id":"u3-ka-15","q":"تتولى المفوضية الأوروبية دور الجهاز ........ للاتحاد الأوروبي والإشراف على الميزانية.","model":"التنفيذي"},{"id":"u3-ka-16","q":"أُعلن عن تأسيس مجلس التعاون لدول الخليج العربي عام 1981م في مدينة ........ الإماراتية.","model":"أبو ظبي"},{"id":"u3-ka-17","q":"يقع المقر الرئيسي للأمانة العامة الدائمة لمجلس التعاون الخليجي في مدينة ........ بالسعودية.","model":"الرياض"},{"id":"u3-ka-18","q":"يبلغ عدد دول مجلس التعاون الخليجي العربي ........ دول عربية مطلة على الخليج.","model":"6 (ست)"},{"id":"u3-ka-19","q":"تُسمى السلطة العليا لمجلس التعاون الخليجي والتي تتكون من ملوك ورؤساء الدول بـ المجلس ........","model":"الأعلى"},{"id":"u3-ka-20","q":"أنشأت دول الخليج العربي قوة عسكرية مشتركة لحماية أمنها تُعرف باسم قوات درع ........","model":"الجزيرة"},{"id":"u3-ka-21","q":"سوق الكوميسا (COMESA) هي تكتل اقتصادي يضم 21 دولة في شرق وجنوب قارة ........","model":"إفريقيا"},{"id":"u3-ka-22","q":"انضمت مصر لاتفاقية الكوميسا للاستفادة من أسواقها في عام ........م.","model":"1998"},{"id":"u3-ka-23","q":"يقع مقر سكرتارية تجمع الكوميسا الإقليمي في مدينة ........ عاصمة زامبيا.","model":"لوساكا"},{"id":"u3-ka-24","q":"تستضيف مصر المقر الرئيسي لـ وكالة ........ الإقليمية التابعة لتجمع الكوميسا.","model":"الاستثمار"},{"id":"u3-ka-25","q":"تُعرف الأحلاف ........ بأنها اتفاق رسمي تتعهد بموجبه مجموعة دول بالتعاون العسكري الدفاعي.","model":"العسكرية"},{"id":"u3-ka-26","q":"الهدف الرئيسي للأحلاف العسكرية الدفاعية هو ردع ........ وحماية الأمن القومي.","model":"الأعداء"},{"id":"u3-ka-27","q":"تأسس حلف شمال الأطلسي (الناتو) بموجب ميثاق واشنطن عام ........م.","model":"1949"},{"id":"u3-ka-28","q":"يقع مقر إدارة عمليات حلف الناتو حالياً في مدينة ........ عاصمة بلجيكا.","model":"بروكسل"},{"id":"u3-ka-29","q":"تأسس حلف وارسو عام 1955م رداً على انضمام دولة ألمانيا ........ لحلف الناتو.","model":"الغربية (الاتحادية)"},{"id":"u3-ka-30","q":"انسحبت دولة ........ من حلف وارسو عام 1968م احتجاجاً على اجتياح تشيكوسلوفاكيا.","model":"ألبانيا"},{"id":"u3-ka-31","q":"تسببت سياسة الرئيس السوفيتي ........ الاقتصادية والسياسية في سقوط الاتحاد وتفكك حلف وارسو.","model":"جورباتشوف"},{"id":"u3-ka-32","q":"يُرمز لتكتل منطقة التجارة الحرة لأمريكا الشمالية باختصار كلمة ........","model":"النافتا (NAFTA)"},{"id":"u3-ka-33","q":"يضم منتدى الأبيك (APEC) مجموعة دول اقتصادية تطل على المحيط ........","model":"الهادي"},{"id":"u3-ka-34","q":"تتألف النافتا من ثلاث دول رئيسية هي الولايات المتحدة وشركاؤها كندا و........","model":"المكسيك"},{"id":"u3-ka-35","q":"من أهداف الأحلاف العسكرية تسوية النزاعات البينية بين الدول الأعضاء بطرق ........","model":"سلمية"},{"id":"u3-ka-36","q":"ساعد التنافس الشديد وسباق التسلح بين الناتو ووارسو في إضعاف دور هيئة ........ الدولية.","model":"الأمم المتحدة"},{"id":"u3-ka-37","q":"شارك حلف الناتو في عمليات إنسانية كتقديم الإغاثة لمتضرري زلزال دولة ........ عام 2006م.","model":"باكستان"},{"id":"u3-ka-38","q":"يُمثل البرلمان الأوروبي السلطة ........ بالاشتراك مع مجلس الاتحاد لإصدار القوانين.","model":"التشريعية"},{"id":"u3-ka-39","q":"تُسمى المرحلة الأخيرة من مراحل التكتل الاقتصادي بمرحلة الاندماج الاقتصادي ........","model":"الكامل"},{"id":"u3-ka-40","q":"يتميز مجلس التعاون الخليجي بروابط ثنائية وثقافية تجمع بين اللغة العربية والدين ........","model":"الإسلامي"},{"id":"u3-ka-41","q":"يقع مقر وكالة الاستثمار الإقليمية لتجمع الكوميسا في مدينة ........ بمصر.","model":"القاهرة"},{"id":"u3-ka-42","q":"أطلق الرئيس السوفيتي جورباتشوف خطة إعادة البناء الاقتصادي وتدعى ........","model":"البروسترويكا"},{"id":"u3-ka-43","q":"أعلن جورباتشوف عن خطة الانفتاح والشفافية السياسية وتدعى ........","model":"الجلاسنوست"},{"id":"u3-ka-44","q":"انحل حلف وارسو وتفكك رسمياً في عام ........م نتيجة تحلل الجمهوريات من التزاماتها.","model":"1991"},{"id":"u3-ka-45","q":"تستهدف الكوميسا زيادة التعاون التنموي وتطبيق التجارة الحرة وإلغاء ........ الجمركية.","model":"الرسوم"},{"id":"u3-ka-46","q":"تُشكل القوة العسكرية درعاً حامياً يستند عليه التكتل الاقتصادي لردع ........","model":"المنافسين والنزاعات"},{"id":"u3-ka-47","q":"تتألف السلطة العليا لمجلس التعاون الخليجي من المجلس ........ واللجان التابعة له.","model":"الأعلى"},{"id":"u3-ka-48","q":"العملية النقدية الموحدة الشائعة بين غالبية دول الاتحاد الأوروبي هي عملة ........","model":"اليورو"},{"id":"u3-ka-49","q":"من الشروط السياسية لشروط كوبنهاجن تطبيق مبادئ الديمقراطية وحقوق ........","model":"الإنسان"},{"id":"u3-ka-50","q":"ساعدت قوات درع الجزيرة في حفظ الاستقرار بالبحرين بناءً على اتفاقية الدفاع ........","model":"المشترك"}]},{"id":"u4","title":"الوحدة الرابعة: العلاقات الدولية والنظام العالمي الجديد","short":"الوحدة الرابعة","topic":"العلاقات الدولية والنظام العالمي الجديد","tf":[{"id":"u4-tf-1","q":"تُعرف العلاقات الدولية بأنها مجموعة التفاعلات بين وحدات سياسية مختلفة كالدول والمنظمات والتكتلات.","a":true,"model":"وتشمل كافة الجوانب الاقتصادية والسياسية والعسكرية والثقافية."},{"id":"u4-tf-2","q":"عقد الملك المصري رمسيس الثاني أقدم معاهدة سلام مسجلة في التاريخ مع ملك الحيثيين عام 1278 ق.م.","a":true,"model":"لتنظيم مبادئ الحرب والسلام والتحالف بين الممتلكات المصرية والحيثية."},{"id":"u4-tf-3","q":"اقتصرت العلاقات الدولية قديماً في عهدي الفرس والروم على العلاقات الاقتصادية والتجارية السلمية فقط.","a":false,"model":"كانت العلاقات قائمة على الحروب والصراعات المسلحة والسيطرة على الشام ومصر."},{"id":"u4-tf-4","q":"نقلت الثورة الصناعية العلاقات الدولية من مجرد علاقات جوار إقليمي ضيق إلى آفاق عالمية أوسع.","a":true,"model":"حيث زادت التبادلات واستثمار الموارد وتشابكت المصالح بين دول القارات المختلفة."},{"id":"u4-tf-5","q":"تتأثر العلاقات الدولية بالموقع الجغرافي للدولة، فالدول المركزية كمصر تختلف في علاقاتها عن الدول الهامشية كـ نيوزيلندا.","a":true,"model":"الموقع المركزي يمنح الدولة اتصالات وتأثيراً أوسع بحكم التوسط الجغرافي."},{"id":"u4-tf-6","q":"دخلت دولة الصين بصفتها عضواً دائم العضوية بمجلس الأمن الدولي بعد الحرب العالمية الثانية بفضل قوتها الاقتصادية الفائقة آنذاك.","a":false,"model":"دخلت الصين مجلس الأمن بسبب حجم سكانها الضخم (ربع سكان العالم آنذاك)."},{"id":"u4-tf-7","q":"تعتبر روسيا الاتحادية الوريث الشرعي والأكبر للاتحاد السوفيتي وتلعب دوراً مؤثراً في الأحداث الدولية كـ أزمة أوكرانيا وسوريا.","a":true,"model":"نظراً لامتلاكها ترسانة عسكرية ضخمة ومساحة فائقة ومقعد دائم بمجلس الأمن."},{"id":"u4-tf-8","q":"الحرب هي حالة صراع مسلح بين دولتين أو أكثر ينشب نتيجة تعارض المصالح الوطنية وتعد حالة قانونية معترفاً بها.","a":true,"model":"حيث تُقر التشريعات الدولية بحق الدفاع الشرعي وتفرض قواعد لحماية المدنيين."},{"id":"u4-tf-9","q":"نجحت منظمة عصبة الأمم التي تأسست بعد الحرب العالمية الأولى في منع اندلاع الحرب العالمية الثانية وحفظ السلام.","a":false,"model":"فشلت عصبة الأمم وانحل وجودها باندلاع الحرب العالمية الثانية عام 1939م."},{"id":"u4-tf-10","q":"من أسباب فشل عصبة الأمم عدم انضمام الولايات المتحدة والاتحاد السوفيتي وانسحاب اليابان وألمانيا وافتقارها لقوة عسكرية.","a":true,"model":"عدم وجود قوة عسكرية تلزم الدول بقراراتها أدى لشللها وتفككها."},{"id":"u4-tf-11","q":"تأسست هيئة الأمم المتحدة بموجب ميثاق سان فرانسيسكو عام 1945م ويقع مقرها الدائم في مدينة نيويورك.","a":true,"model":"وجاء تأسيسها بهدف حفظ السلم والأمن الدوليين وتعزيز التعاون التنموي والإنساني."},{"id":"u4-tf-12","q":"تتمتع خمس دول كبرى بحق الفيتو (الاعتراض) في مجلس الأمن وهي: أمريكا، روسيا، بريطانيا، فرنسا، والصين.","a":true,"model":"وهو حق منحت إياه الدول المنتصرة في الحرب العالمية الثانية لإبطال أي قرار لا يتوافق مع مصالحها."},{"id":"u4-tf-13","q":"تتسم جميع قرارات هيئة الأمم المتحدة بالحيادية التامة دون تأثر بهيمنة الدول الكبرى في القضايا الدولية.","a":false,"model":"يُؤخذ على الأمم المتحدة عدم الحيادية والهيمنة الغربية في قضايا كالقضية الفلسطينية."},{"id":"u4-tf-14","q":"التحكيم الدولي هو أسلوب قانوني ملزم الصدور بحكم قضائي لا يجوز نقضه لحل النزاعات الحدودية.","a":true,"model":"كما حدث في استعادة مصر لمنطقة طابا عام 1988م بقرار محكمة العدل الدولية."},{"id":"u4-tf-15","q":"المساعي الحميدة تعني قيام دولة صديقة محايدة بالتوسط بين دولتين متنازعتين لتقريب وجهات النظر.","a":true,"model":"وهي إحدى وسائل التسوية السلمية للنزاعات الدولية قبل الوصول للتحكيم."},{"id":"u4-tf-16","q":"أول من طرح فكرة إقامة (نظام عالمي جديد) هو الرئيس الأمريكي ويلسون خلال الحرب العالمية الأولى.","a":true,"model":"وضع ويلسون مبادئه الـ 14 والتي ركزت على حق الشعوب في تقرير مصيرها وإنشاء العصبة."},{"id":"u4-tf-17","q":"شاع مصطلح النظام العالمي الجديد وتداول بكثرة إبان أزمة الخليج عام 1990م في خطاب جورج بوش الأب.","a":true,"model":"حيث أعلن بوش الأب أن ما يتعرض له الخليج يهدد قيام نظام عالمي جديد يرتكز على الاستقرار."},{"id":"u4-tf-18","q":"أعلن الرئيس السوفيتي جورباتشوف عن خطته لنهاية الحرب الباردة والقائمة على توازن القوى بدلاً من توازن المصالح.","a":false,"model":"أعلن جورباتشوف إحلال مبدأ (توازن المصالح) بدلاً من (توازن القوة)."},{"id":"u4-tf-19","q":"أدى سقوط الاتحاد السوفيتي عام 1991م إلى سقوط عنصر التوازن الدولي وانفراد الولايات المتحدة بزعامة العالم.","a":true,"model":"مما جعل العالم يخضع لهيمنة المعسكر الرأسمالي والنظام العالمي الجديد."},{"id":"u4-tf-20","q":"من خصائص النظام العالمي الجديد تقلص دور السيادة الوطنية للدول وتدويل المشاكل والقضايا الإقليمية.","a":true,"model":"بسبب تداخل الشركات الكبرى والعولمة وتدخل المنظمات الدولية في القرار الداخلي."},{"id":"u4-tf-21","q":"يدور صراع خفي في ظل النظام العالمي الجديد للسيطرة على خامات اليورانيوم المتوفرة في الدول النامية بإفريقيا.","a":true,"model":"لتوظيفها في الصناعات التكنولوجية والنووية المتقدمة بالدول الصناعية."},{"id":"u4-tf-22","q":"تضاءل دور حركة عدم الانحياز في العلاقات الدولية عقب سقوط المعسكر الشرقي وانتهاء الحرب الباردة.","a":true,"model":"لفقدانها مبرر التوازن والتوسط بين الكتلتين المتصارعتين قديماً."},{"id":"u4-tf-23","q":"أدى النظام العالمي الجديد إلى اختراق الأمن الثقافي العربي من خلال فرض قيم العولمة السلبية والثقافة الغربية.","a":true,"model":"مما يهدد الهوية الوطنية والقيم الثقافية للشعوب النامية."},{"id":"u4-tf-24","q":"انتشار الحروب الأهلية والعنف المسلح في دول كـ الصومال والكونغو يعد من سمات النظام العالمي الجديد في بعض الأقاليم.","a":true,"model":"نتيجة التدخلات الخارجية واختلال التوازن السياسي والاجتماعي المحترق."},{"id":"u4-tf-25","q":"البنك الدولي للإنشاء والتعمير وصندوق النقد الدولي هما مؤسستان ماليتان تهدفان لفرض العولمة وتحرير التجارة.","a":true,"model":"وتعملان على التدخل في السياسات الاقتصادية والمالية للدول المقترضة."},{"id":"u4-tf-26","q":"تُعرف العولمة الاجتماعية بأنها تذويب الفوارق القومية والثقافية وفرض نمط ثقافي سلبي تمليه الدول القوية.","a":true,"model":"مما يؤدي لطمس خصائص الشعوب الوطنية وهيمنة النمط الغربي."},{"id":"u4-tf-27","q":"من أساليب الحل السلمي للنزاعات الدولية التوفيق وهو إحالة النزاع إلى لجنة محايدة تقدم تقريراً غير ملزم للطرفين.","a":true,"model":"بينما التحكيم أصدر أحكاماً واجبة النفاذ وقانونية إجبارية."},{"id":"u4-tf-28","q":"تعد المساحة العملاقة لدولة روسيا الاتحادية وسكان الصين من العوامل الديموغرافية والمورفولوجية المؤثرة في العلاقات الدولية.","a":true,"model":"حيث تمنح المساحة والسكان وزناً وثقلاً سياسياً حاسماً على الساحة العالمية."},{"id":"u4-tf-29","q":"منظمة الأمم المتحدة للتنمية الصناعية (اليونيدو) تهتم بدعم المشاريع التكنولوجية والصناعية في الدول النامية.","a":true,"model":"ومقرها مدينة فيينا بالنمسا كإحدى المنظمات المتخصصة."},{"id":"u4-tf-30","q":"يعتمد النظام العالمي الجديد على فلسفة الرأسمالية وآليات سوق تحرير التجارة وحرية انسياب الأموال.","a":true,"model":"وتقوده الولايات المتحدة الأمريكية والدول الصناعية الكبرى."},{"id":"u4-tf-31","q":"الوساطة تعني وجود طرف ثالث بين دولتين متصارعتين يقدم حلاً توافقياً للنزاع بينهما.","a":true,"model":"كالوساطات الدولية لحل النزاعات العربية الإسرائيلية أو الأفريقية."},{"id":"u4-tf-32","q":"حق الفيتو يمنح الدول الخمس دائمة العضوية إمكانية إبطال أي قرار في مجلس الأمن حتى لو وافقت عليه بقية الدول.","a":true,"model":"مما يمنحها سلطة مطلقة وتأثيراً حاسماً في القرارات الدولية."},{"id":"u4-tf-33","q":"من الآثار الإيجابية لهيئة الأمم المتحدة مساندة حركات التحرر الوطني في الجزائر وتونس ومساعدة اللاجئين.","a":true,"model":"حيث ساهمت في دعم استقلال الشعوب وتقديم المساعدات الإغاثية."},{"id":"u4-tf-34","q":"سقوط الاتحاد السوفيتي يعتبر درس قاسي للدول النامية يعكس خطورة العجز عن تطوير نظم الإنتاج الاقتصادي.","a":true,"model":"لأن الانهيار جاء نتيجة عجز النظام الشيوعي عن مضاهاة الاقتصاد الغربي والتكنولوجيا."},{"id":"u4-tf-35","q":"أصبحت الصين حالياً القوة الاقتصادية الثانية في العالم وتتسابق القوى الكبرى لإقامة علاقات متينة معها.","a":true,"model":"بفضل تطورها الاقتصادي والصناعي والتكنولوجي الفائق في العقود الأخيرة."},{"id":"u4-tf-36","q":"تتأثر العلاقات الدولية وقت الحرب بالتشريعات القانونية كإعلان جنيف لحماية الأسرى والمدنيين.","a":true,"model":"حيث تفرض القوانين الدولية احترام حقوق الإنسان أثناء الصراعات المسلحة."},{"id":"u4-tf-37","q":"عقدت عصبة الأمم مؤتمر سان فرانسيسكو عام 1945م لتعديل ميثاقها الداخلي.","a":false,"model":"مؤتمر سان فرانسيسكو عام 1945م شهد تأسيس (الأمم المتحدة) وليس عصبة الأمم."},{"id":"u4-tf-38","q":"من متغيرات النظام العالمي الجديد اتجاه دول أوروبا لاستكمال وحدتها السياسية والاقتصادية بالاتحاد الأوروبي.","a":true,"model":"لتعزيز مكانتها كقطب اقتصادي وسياسي عالمي منافس."},{"id":"u4-tf-39","q":"أدى النظام العالمي الجديد إلى تحول المساعدات والقروض الغربية نحو دول شرق أوروبا على حساب الدول النامية.","a":true,"model":"مما حرم دول العالم الثالث النامية من الاستثمارات والمساعدات الميعية."},{"id":"u4-tf-40","q":"تأثرت العلاقات الدولية بين الفرس والروم بوقوع معارك حاسمة في أرض مصر والشام.","a":true,"model":"حيث كانت المنطقة العربية مسرحاً للصراع والاستعمار الإقليمي قديماً."},{"id":"u4-tf-41","q":"من خصائص النظام العالمي الجديد الثورة المعلوماتية والتكنولوجية والتي جعلت العالم قرية كونية واحدة.","a":true,"model":"بفضل سرعة تدفق البيانات وسهولة وسائط الاتصالات السلكية واللاسلكية."},{"id":"u4-tf-42","q":"تعد كوريا وسنغافورة والبرازيل من القوى الاقتصادية الناشئة التي تفرض حضورها في النظام الدولي.","a":true,"model":"نظراً لنموها الاقتصادي والتكنولوجي المتصاعد وتأثيرها في التجارة العالمية."},{"id":"u4-tf-43","q":"يعني الأمن المائي إشباع الاحتياجات المائية حسناً وكماً مع ضمان استمرارها للأجيال القادمة.","a":true,"model":"وهو إحدى القضايا الرئيسية في أجندة النظام العالمي الجديد لـ حماية الموارد."},{"id":"u4-tf-44","q":"تعتبر العلاقات الدولية في العصر الحديث علاقات متشعبة تضم بعثات دبلوماسية وسياسية وعسكرية وثقافية.","a":true,"model":"حيث تمثل كل دولة سفارات وقنصليات دائمة في بقية الدول."},{"id":"u4-tf-45","q":"قامت منظمة الفاو (FAO) التابعة للأمم المتحدة بتقديم مشروعات لتطوير الريف ومواجهة المجاعات.","a":true,"model":"ضمن جهود المنظمة الدولية للأغذية والزراعة ومقرها روما."},{"id":"u4-tf-46","q":"تأسست هيئة الأمم المتحدة في مدينة واشنطن بموجب معاهدة السلام الداخلي.","a":false,"model":"تأسست في مدينة سان فرانسيسكو بموجب ميثاق الأمم المتحدة."},{"id":"u4-tf-47","q":"يساعد التداول السلمي للسلطة والتعددية السياسية على دعم مكانة الدولة في العلاقات الدولية.","a":true,"model":"لأن الاستقرار السياسي يعزز قوة القرار الخارجي واحترام العالم له."},{"id":"u4-tf-48","q":"تسببت الشركات متعددة الجنسيات في زيادة حدة الصراعات على الموارد الخام في دول العالم الثالث.","a":true,"model":"لاستغلال خامات البترول والغاز واليورانيوم والمعادن الثمينة."},{"id":"u4-tf-49","q":"من الأهداف المعلنة للنظام العالمي الجديد نشر الديمقراطية واحترام حقوق الإنسان وحفظ السلام.","a":true,"model":"بينما الآثار الواقعية أظهرت هيمنة واحتكار القوى العظمى للمكتسبات."},{"id":"u4-tf-50","q":"يختص التحكيم الدولي بإصدار توصيات شفهية غير ملزمة للدول المتنازعة.","a":false,"model":"أحكام التحكيم ملزمة قانوناً وواجبة النفاذ ولا يجوز النقض فيها."}],"mcq":[{"id":"u4-mcq-1","q":"مجموعة التفاعلات بين الوحدات السياسية كالدول والمنظمات والتكتلات تُعرف بـ:","options":["الجيوبولتيك","العلاقات الدولية","النظام الانتخابي","التخوم"],"correct":1,"why":"شاملة لكل الجوانب الاقتصادية والسياسية والعسكرية والعلمية."},{"id":"u4-mcq-2","q":"أقدم معاهدة سلام مسجلة في التاريخ عقدها الملك رمسيس الثاني عام 1278 ق.م مع ملك:","options":["الفرس","الروم","الحيثيين","الهكسوس"],"correct":2,"why":"عقدت بين مصر والحيثيين لتنظيم الحرب والسلم."},{"id":"u4-mcq-3","q":"نقلت العلاقات الدولية من مجرد علاقات جوار إقليمي إلى آفاق عالمية أوسع هي:","options":["الكشوف الجغرافية","الثورة الصناعية","الحرب الباردة","ظهور حركة عدم الانحياز"],"correct":1,"why":"الثورة الصناعية زادت تشابك المصالح والتبادل التجاري بين القارات."},{"id":"u4-mcq-4","q":"دخلت دولة الصين بصفتها عضواً دائم العضوية بمجلس الأمن بعد الحرب العالمية الثانية بفضل:","options":["قوتها العسكرية النووية","وزنها الاقتصادي","حجم سكانها الضخم","موقعها الهامشي"],"correct":2,"why":"كان سكان الصين يعادلون ربع سكان العالم آنذاك مما منحها المقعد الدائم."},{"id":"u4-mcq-5","q":"تعد روسيا الاتحادية الوريث الأكبر للاتحاد السوفيتي وتلعب دوراً مؤثراً في الأحداث الدولية بفضل:","options":["مساحتها وترسانتها العسكرية ومقعد الفيتو","موقعها الحبيس","قلة مواردها","نظامها الكونفدرالي"],"correct":0,"why":"روسيا تمتلك ثقلاً مورفولوجياً وعسكرياً وسياسياً بالفيتو."},{"id":"u4-mcq-6","q":"فشلت منظمة (عصبة الأمم) وانحلت رسمياً نتيجة اندلاع:","options":["الحرب العالمية الأولى","الحرب العالمية الثانية (1939م)","الحرب الباردة","أزمة الخليج"],"correct":1,"why":"عجزت العصبة عن منع الحروب واندلعت الحرب العالمية الثانية."},{"id":"u4-mcq-7","q":"تأسست هيئة الأمم المتحدة عام 1945م بموجب ميثاق تم توقيعه في مدينة:","options":["واشنطن","نيويورك","سان فرانسيسكو","جنيف"],"correct":2,"why":"تم توقيع ميثاق الأمم المتحدة في مؤتمر سان فرانسيسكو."},{"id":"u4-mcq-8","q":"يقع المقر الدائم لمنظمة هيئة الأمم المتحدة في مدينة:","options":["واشنطن","نيويورك","باريس","لندن"],"correct":1,"why":"نيويورك بالولايات المتحدة هي المقر الدائم لمنظمة الأمم المتحدة."},{"id":"u4-mcq-9","q":"الدول التي تملك حق الفيتو (الاعتراض الدائم) بمجلس الأمن يصل عددها إلى:","options":["3 دول","5 دول","10 دول","15 دولة"],"correct":1,"why":"أمريكا، روسيا، بريطانيا، فرنسا، والصين."},{"id":"u4-mcq-10","q":"الأسلوب القانوني الملزم الصدور بحكم قضائي لا يجوز نقضه لحل النزاعات هو:","options":["المفاوضات","الوساطة","التوفيق","التحكيم الدولي"],"correct":3,"why":"التحكيم يصدر حكماً قضائياً ملزماً قانوناً كحالة طابا."},{"id":"u4-mcq-11","q":"أول من طرح فكرة إقامة (نظام عالمي جديد) خلال الحرب العالمية الأولى هو الرئيس الأمريكي:","options":["جورج بوش الأب","ويلسون","روزفلت","كلينتون"],"correct":1,"why":"الرئيس ويلسون وضع 14 مبدأً منها حق تقرير المصير."},{"id":"u4-mcq-12","q":"شاع مصطلح النظام العالمي الجديد وتداول بكثرة في الخطاب السياسي إبان أزمة:","options":["الحرب العالمية الثانية","أزمة الخليج (1990م)","حرب فيتنام","أزمة كشمير"],"correct":1,"why":"خطاب جورج بوش الأب أعلن أن خطورة أزمة الخليج تهدد النظام الجديد."},{"id":"u4-mcq-13","q":"أعلن الرئيس السوفيتي جورباتشوف نهاية الحرب الباردة بإحلال مبدأ توازن المصالح بدلاً من توازن:","options":["القوة","السكان","المساحة","التكنولوجيا"],"correct":0,"why":"دعا جورباتشوف لتجاوز الصراع والاعتماد على توازن المصالح."},{"id":"u4-mcq-14","q":"ترتب على تفكك الاتحاد السوفيتي عام 1991م سقوط عنصر:","options":["التجارة الدولية","التوازن الدولي وانفراد أمريكا بالقمة","الأمم المتحدة","الأحلاف العسكرية كلياً"],"correct":1,"why":"انفردت الولايات المتحدة بزعامة العالم في ظل النظام العالمي الجديد."},{"id":"u4-mcq-15","q":"من خصائص النظام العالمي الجديد التي تسببت في إضعاف حرية القرار الداخلي للدول النامية:","options":["تقلص دور السيادة الوطنية","زيادة التضاريس","اتساع المساحة","ارتفاع الحرارة"],"correct":0,"why":"تداخل الشركات والعولمة أدى لتقلص السيادة الوطنية للدول."},{"id":"u4-mcq-16","q":"يدور صراع خفي في ظل النظام العالمي الجديد للسيطرة على خامات معدن:","options":["الحديد","الفحم","اليورانيوم","النحاس"],"correct":2,"why":"اليورانيوم مادة استراتيجية تدخل في التكنولوجيا والقدرات النووية."},{"id":"u4-mcq-17","q":"تضاءل دور حركة عدم الانحياز على مسرح العلاقات الدولية عقب سقوط:","options":["الاتحاد الأوروبي","المعسكر الشرقي والاتحاد السوفيتي","الأمم المتحدة","تجمع الكوميسا"],"correct":1,"why":"انتهاء الحرب الباردة والصراع الأيديولوجي بين الشرق والغرب."},{"id":"u4-mcq-18","q":"العملية التي تهدف لإحلال قيم وثقافات الدول القوية وطمس الهوية الوطنية للدول النامية هي العولمة:","options":["الاقتصادية","الاجتماعية والثقافية","المناخية","الفلكية"],"correct":1,"why":"العولمة الاجتماعية تفرض القيم الثقافية الغربية وتطمس الهويات."},{"id":"u4-mcq-19","q":"أسلوب حل النزاعات الذي يعتمد على وجود طرف ثالث يطرح حلاً توافقياً للطرفين يسمى:","options":["المفاوضات","الوساطة","التوفيق","التحكيم"],"correct":1,"why":"الوساطة يقدم فيها الوسيط مقترحات حل مقبولة كطرف ثالث."},{"id":"u4-mcq-20","q":"من أدوار الأمم المتحدة الإيجابية مساندة حركات التحرر الوطني واستقلال دول مثل:","options":["الجزائر وتونس","أمريكا","بريطانيا","فرنسا"],"correct":0,"why":"دعم استقلال الدول العربية والإفريقية وتصفية الاستعمار."},{"id":"u4-mcq-21","q":"المنظمة العالمية المختصة بالتعاون في مجالات التغذية والزراعة ومقرها روما هي:","options":["اليونيدو UNIDO","الفاو FAO","اليونسكو","اليونيسيف"],"correct":1,"why":"منظمة الأغذية والزراعة (الفاو)."},{"id":"u4-mcq-22","q":"المنظمة المختصة بالتنمية الصناعية في الدول النامية ومقرها فيينا هي:","options":["اليونيدو UNIDO","الفاو","صندوق النقد","البنك الدولي"],"correct":0,"why":"منظمة الأمم المتحدة للتنمية الصناعية (اليونيدو)."},{"id":"u4-mcq-23","q":"المؤسسة النقدية الدولية التي تشرف على تنظيم المعاملات النقدية وتوازن المدفوعات هي:","options":["البنك الدولي","صندوق النقد الدولي","مركز التجارة","الفاو"],"correct":1,"why":"صندوق النقد الدولي يوجه السياسات المالية والنقدية."},{"id":"u4-mcq-24","q":"أصبحت دولة الصين القوة الاقتصادية الثانية في العالم بفضل تزايد وزنها:","options":["العسكري النووي فقط","الاقتصادي والصناعي والتكنولوجي","الديني","التضاريسي"],"correct":1,"why":"النمو الاقتصادي الهائل جعل الصين منافساً رئيساً لأمريكا."},{"id":"u4-mcq-25","q":"من القوى الاقتصادية الناشئة في قارة آسيا التي تفرض حضورها في النظام الدولي:","options":["كوريا وسنغافورة","إسبانيا","مالطة","تونس"],"correct":0,"why":"كوريا الجنوبية وسنغافورة حققتا قفزات تكنولوجية واقتصادية."},{"id":"u4-mcq-26","q":"من المؤسسات الدولية التي تهدف لتقديم قروض للاستثمارات الإنتاجية بالدول النامية البنك:","options":["الدولي للإنشاء والتعمير","الأهلي","الإسلامي","المركزي الأوروبي"],"correct":0,"why":"البنك الدولي يمول مشاريع التنمية والبنية الأساسية."},{"id":"u4-mcq-27","q":"المنظمة الدولية التي سبقت الأمم المتحدة وفشلت باندلاع الحرب العالمية الثانية هي:","options":["حلف الناتو","عصبة الأمم","عصبة الدول العربية","منظمة الوحدة الإفريقية"],"correct":1,"why":"عصبة الأمم تأسست عام 1919م وانحلت عام 1939م."},{"id":"u4-mcq-28","q":"تأثرت العلاقات الدولية بالثورة المعلوماتية حيث أصبح تدفق المعلومات يتم بـ:","options":["بطء شديد","سرعة فائقة وجعل العالم قرية كونية","انعدام التكنولوجيا","انعزالية شاملة"],"correct":1,"why":"ثورة الاتصالات وتكنولوجيا المعلومات ربطت أرجاء العالم لحظياً."},{"id":"u4-mcq-29","q":"أدى النظام العالمي الجديد إلى زيادة التدخلات العسكرية والحروب الأهلية في دول مثل:","options":["الصومال والكونغو","سويسرا","ألمانيا","اليابان"],"correct":0,"why":"نزاعات مسلحة وحروب أهلية نتيجة اختلال التوازن والتدخلات."},{"id":"u4-mcq-30","q":"يُطلق على المساعدات المالية التي وجهتها دول الغرب لدول شرق أوروبا اسم تحول:","options":["التجارة","المساعدات والاستثمارات على حساب الدول النامية","الديون","الأقليات"],"correct":1,"why":"توجيه القروض والاستثمارات لشرق أوروبا على حساب العالم الثالث."},{"id":"u4-mcq-31","q":"أسلوب حل النزاعات الذي يعتمد على إحالة النزاع للجنة تقصي حقائق تقدم تقريراً غير ملزم هو:","options":["المفاوضات","الوساطة","التوفيق","التحكيم"],"correct":2,"why":"التوفيق يقدم تقريراً واقتراحات غير واجبة النفاذ الإجباري."},{"id":"u4-mcq-32","q":"أقدم معاهدة سلام في التاريخ بين رمسيس الثاني وملك الحيثيين هدفت لتنظيم:","options":["الحدود الفلكية","مبادئ الحرب والسلام والتحالف","استيراد النفط","رسوم الجمارك"],"correct":1,"why":"تنظيم علاقات الحرب والسلم وتأمين الأراضي والتحالف."},{"id":"u4-mcq-33","q":"من العوامل المورفولوجية المؤثرة في العلاقات الدولية لدولة روسيا الاتحادية:","options":["موقعها الهامشي","مساحتها الشاسعة وتنوع مواردها","قلة سكانها","صغر رقعتها"],"correct":1,"why":"المساحة الفائقة تمثل مقوماً مورفولوجياً حاسماً لقوتها."},{"id":"u4-mcq-34","q":"تتأثر العلاقات الدولية بين الدول في العصر الحديث بوفرة الموارد الاستراتيجية كـ:","options":["الفحم الخفيف","البترول والغاز واليورانيوم","الأحجار العادية","الرمال"],"correct":1,"why":"الموارد الاستراتيجية تمنح الدول أوراق ضغط سياسية وعسكرية."},{"id":"u4-mcq-35","q":"مبدأ حق تقرير المصير للشعوب أعلنه الرئيس الأمريكي ويلسون ضمن مبادئه الـ:","options":["10 مبادئ","14 مبدأً","20 مبدأً","50 مبدأً"],"correct":1,"why":"وضع 14 مبدأً ركزت على حرية الشعوب وإنشاء عصبة الأمم."},{"id":"u4-mcq-36","q":"سياسة إعادة البناء الاقتصادي التي أطلقها الرئيس السوفيتي جورباتشوف تدعى:","options":["البروسترويكا","الجلاسنوست","العولمة","الديمقراطية"],"correct":0,"why":"البروسترويكا تعني إعادة الهيكلة والبناء الاقتصادي."},{"id":"u4-mcq-37","q":"سياسة الشفافية والانفتاح السياسي التي رافقت البروسترويكا تدعى:","options":["البروسترويكا","الجلاسنوست","الجيوبولتيك","الكونفدرالية"],"correct":1,"why":"الجلاسنوست تعني التفتق والمكاشفة والشفافية الإعلامية."},{"id":"u4-mcq-38","q":"تعتبر العلاقات بين الدول قديماً مجرد علاقات جوار إقليمي بينما في العصر الحديث أصبحت علاقات:","options":["معدومة","عالمية تشمل قارات العالم وتتسم بالتشعب","مقتصرة على الأنهار","مقتصرة على الحروب"],"correct":1,"why":"تشعبت العلاقات لتشمل مجالات دبلوماسية واقتصادية وثقافية حول العالم."},{"id":"u4-mcq-39","q":"من الآثار السلبية للنظام العالمي الجديد على الدول النامية:","options":["زيادة التنمية","اختراق الأمن الثقافي وفرض قيم العولمة السلبية","تحقيق الاكتفاء الذاتي","إلغاء الحروب"],"correct":1,"why":"فرض قيم ثقافية غربية تضعف الهوية القومية والدينية."},{"id":"u4-mcq-40","q":"تعد دولة مصر من الدول ذات الموقع الجغرافي الذي يمنحها قوة في العلاقات الدولية بفضل موقعها:","options":["الهامشي","المركزي وتوسطها لقارات العالم القديم","الحبيس","القطبي"],"correct":1,"why":"الموقع المركزي التبادلي يمنح مصر وزناً دولياً مميزاً."},{"id":"u4-mcq-41","q":"الدول التي لا تملك حق الفيتو بمجلس الأمن هي الدول ذات العضوية:","options":["الدائمة","غير الدائمة وتنتخب كل سنتين","النووية","الأوروبية فقط"],"correct":1,"why":"الدول 10 غير الدائمة تنتخب دورياً ولا تملك الفيتو."},{"id":"u4-mcq-42","q":"استعادت مصر منطقة طابا عبر أسلوب التسوية السلمية المتمثل في:","options":["المفاوضات فقط","التحكيم الدولي بحكم محكمة العدل","الوساطة الإقليمية","الحرب العسكرية فقط"],"correct":1,"why":"التحكيم الدولي أصدر حكماً قضائياً تاريخياً باستعادة طابا عام 1988م."},{"id":"u4-mcq-43","q":"تسعى الدول المتقدمة في النظام العالمي الجديد لاحتكار ثلاثية القوة المتمثلة في:","options":["المال والسلاح والتكنولوجيا الحديثة","الزراعة فقط","السكان والمساحة","الجبال والسهول"],"correct":0,"why":"السيطرة على المال والتكنولوجيا والسلاح لضمان الهيمنة العالمية."},{"id":"u4-mcq-44","q":"منظمات التعاون الدولي الاقتصادي كـ الفاو واليونيدو تهدف لتطوير مجالات:","options":["التسلح النووي","التغذية والزراعة والصناعة بالدول النامية","إلغاء الحدود","تغير المناخ فقط"],"correct":1,"why":"تطوير القطاعات الإنتاجية الزراعية والصناعية لتحقيق التنمية."},{"id":"u4-mcq-45","q":"من الآثار الناجمة عن ثورة الاتصالات والتكنولوجيا تدفق البيانات عبر الحدود و:","options":["إلغاء الإنترنت","تقليل المسافات وسرعة متابعة الأحداث لحظياً","زيادة التكاليف","انعزال الشعوب"],"correct":1,"why":"سرعة نقل الخبر والمعرفة وجعل العالم أشبه بالقرية الكونية."},{"id":"u4-mcq-46","q":"تعتبر قضية الأمن الغذائي والمائي من القضايا الرئيسية في مجال النظام الدولي الجديد لأنها تمس:","options":["استقرار الشعوب والأمن القومي للدول","التوقيت الزمني","الشكل المستطيل","خطوط الطول"],"correct":0,"why":"توفير المياه والغذاء يضمن القرار السياسي المستقل وتفادي الأزمات."},{"id":"u4-mcq-47","q":"السلطة المطلقة التي تتمتع بها الدول الخمس الكبرى في مجلس الأمن لرفض القرارات تسمى حق:","options":["الفيتو (Veto)","السيادة","الاندماج","التحكيم"],"correct":0,"why":"حق الفيتو يمنح الدول الكبرى قوة اعتراض مطلقة."},{"id":"u4-mcq-48","q":"من أسباب ضعف موقف الدول النامية في النظام الجديد تراكم الديون وتدهور البناء:","options":["التضاريسي","الاقتصادي والتكنولوجي والاعتماد على التصدير الخام","الفلكي","الجغرافي"],"correct":1,"why":"ضعف الهيكل الاقتصادي والتكنولوجي وتزايد أعباء القروض والديون."},{"id":"u4-mcq-49","q":"مفهوم القرية الكونية يعبر عن تقارب العالم واندماجه بفضل تطور وسائل:","options":["الاتصالات وتكنولوجيا المعلومات","الزراعة التقليدية","السفن القديمة","المناخ"],"correct":0,"why":"وسائل الاتصالات السلكية واللاسلكية والانترنت ربطت شعوب الأرض."},{"id":"u4-mcq-50","q":"تُمثل العلاقات بين الدول في حالة السلم تبادل البعثات الدبلوماسية وعقد المعاهدات وتطوير الـ:","options":["التسلح النووي","التعاون والتجارة والمصالح المشتركة","الحروب الأهلية","النزاعات الحدودية"],"correct":1,"why":"تنمية التبادلات الاقتصادية والثقافية والسياسية لما فيه رفاهية الشعوب."}],"ka":[{"id":"u4-ka-1","q":"تُعرف ........ بأنها مجموعة التفاعلات بين وحدات سياسية تشمل الدول والمنظمات والتكتلات.","model":"العلاقات الدولية"},{"id":"u4-ka-2","q":"عقد الملك المصري رمسيس الثاني أقدم معاهدة سلام مسجلة في التاريخ مع ملك ........ عام 1278 ق.م.","model":"الحيثيين"},{"id":"u4-ka-3","q":"نقلت ........ العلاقات الدولية من مجرد جوار إقليمي ضيق إلى آفاق عالمية أوسع وشاملة.","model":"الثورة الصناعية"},{"id":"u4-ka-4","q":"تتأثر العلاقات الدولية بالموقع الجغرافي للدولة، فالدول ذات الموقع ........ كمصر تختلف عن الهامشية.","model":"المركزي"},{"id":"u4-ka-5","q":"دخلت دولة الصين مجلس الأمن كعضو دائم عقب الحرب العالمية الثانية بسبب وزنها الديموغرافي وحجم ........","model":"سكانها الضخم"},{"id":"u4-ka-6","q":"تعتبر دولة ........ الوريث الأكبر والأبرز للاتحاد السوفيتي السابق وتتمتع بحق الفيتو.","model":"روسيا الاتحادية"},{"id":"u4-ka-7","q":"تُعرف ........ بأنها حالة صراع مسلح بين دولتين أو أكثر تنشب نتيجة تعارض المصالح الوطنية.","model":"الحرب"},{"id":"u4-ka-8","q":"فشلت منظمة ........ وانحلت رسمياً نتيجة اندلاع الحرب العالمية الثانية عام 1939م.","model":"عصبة الأمم"},{"id":"u4-ka-9","q":"تأسست هيئة الأمم المتحدة بموجب ميثاق تم توقيعه في مدينة ........ عام 1945م.","model":"سان فرانسيسكو"},{"id":"u4-ka-10","q":"يقع المقر الرئيسي الدائم لمنظمة هيئة الأمم المتحدة في مدينة ........ الأمريكية.","model":"نيويورك"},{"id":"u4-ka-11","q":"يُمنح حق الاعتراض الدائم (الفيتو) في مجلس الأمن لـ ........ دول كبرى دائمة العضوية.","model":"5 (خمس)"},{"id":"u4-ka-12","q":"يُعتبر أسلوب ........ الدولي أسلوباً قانونياً يصدر أحكاماً قضائية إلزامية لا يجوز نقضها.","model":"التحكيم"},{"id":"u4-ka-13","q":"استعادت مصر منطقة طابا عام 1988م بفضل حكم محكمة العدل الدولية بالـ ........ الدولي.","model":"تحكيم"},{"id":"u4-ka-14","q":"طرح الرئيس الأمريكي ........ مبادئه الـ 14 والتي تضمنت إقامة نظام عالمي جديد وحق تقرير المصير.","model":"ويلسون"},{"id":"u4-ka-15","q":"شاع مصطلح النظام العالمي الجديد وتداول بكثرة إبان أزمة ........ عام 1990م في خطاب بوش الأب.","model":"الخليج"},{"id":"u4-ka-16","q":"أعلن الرئيس السوفيتي جورباتشوف نهاية الحرب الباردة بإحلال مبدأ توازن ........ بدلاً من توازن القوة.","model":"المصالح"},{"id":"u4-ka-17","q":"ترتب على تفكك الاتحاد السوفيتي سقوط عنصر التوازن الدولي وانفراد ........ بزعامة العالم.","model":"الولايات المتحدة الأمريكية"},{"id":"u4-ka-18","q":"من خصائص النظام العالمي الجديد تقلص دور السيادة ........ للدول النامية وتداخل القضايا.","model":"الوطنية"},{"id":"u4-ka-19","q":"يدور صراع خفي في النظام العالمي الجديد للسيطرة على خامات معدن ........ المتوفر بإفريقيا.","model":"اليورانيوم"},{"id":"u4-ka-20","q":"تضاءل دور حركة عدم ........ عقب سقوط المعسكر الشرقي وانتهاء الحرب الباردة.","model":"الانحياز"},{"id":"u4-ka-21","q":"تُسبب العولمة الاجتماعية اختراق الأمن ........ العربي وطمس الهوية الثقافية الوطنية.","model":"الثقافي"},{"id":"u4-ka-22","q":"أدى النظام العالمي الجديد لانتشار الحروب الأهلية والنزاعات المسلحة في دول كـ الصومال و........","model":"الكونغو"},{"id":"u4-ka-23","q":"تُختص منظمة الأغذية والزراعة (الفاو FAO) بتطوير الزراعة والتغذية ومقرها مدينة ........","model":"روما"},{"id":"u4-ka-24","q":"تُعنى منظمة اليونيدو (UNIDO) بتطوير التنمية الصناعية بالدول النامية ومقرها مدينة ........","model":"فيينا"},{"id":"u4-ka-25","q":"تُمثل الوساطة وجود طرف ........ يقدم حلاً توافقياً مقبولاً بين الدول المتنازعة.","model":"ثالث"},{"id":"u4-ka-26","q":"يُشرف صندوق النقد الدولي والبنك الدولي على تطبيق السياسات المالية والـ ........ العالمية.","model":"الاقتصادية"},{"id":"u4-ka-27","q":"تُعد دولة ........ القوة الاقتصادية الثانية في العالم في الوقت الحاضر بفضل نموها الصناعي.","model":"الصين"},{"id":"u4-ka-28","q":"تُسمى خطة إعادة البناء الاقتصادي التي أطلقها جورباتشوف بـ ........","model":"البروسترويكا"},{"id":"u4-ka-29","q":"تُسمى خطة الانفتاح والشفافية السياسية التي أطلقها جورباتشوف بـ ........","model":"الجلاسنوست"},{"id":"u4-ka-30","q":"جعلت الثورة المعلوماتية وتكنولوجيا الاتصالات العالم يبدو كـ ........ كونية واحدة.","model":"قرية"},{"id":"u4-ka-31","q":"تُعرف عملية تغيير الأنماط والنظم الاقتصادية والاجتماعية التي تفرضها الدول القوية بـ ........","model":"العولمة"},{"id":"u4-ka-32","q":"تُعتبر قضية الأمن ........ والغذائي من القضايا الجوهرية للحفاظ على استقرار العالم.","model":"المائي"},{"id":"u4-ka-33","q":"تُسمى اللجنة المحايدة التي تقصى الحقائق وتقدم تقريراً غير ملزم للطرفين بأسلوب ........","model":"التوفيق"},{"id":"u4-ka-34","q":"تُشكل البعثات ........ التمثيل الرسمي للدول لدى بعضها البعض في حالة السلم.","model":"الدبلوماسية"},{"id":"u4-ka-35","q":"تأثرت العلاقات الدولية تاريخياً بالصراعات المسلحة بين امبراطوريتي الفرس و........ في الشام.","model":"الروم"},{"id":"u4-ka-36","q":"تحتكر الدول المتقدمة ثلاثية القوة المتمثلة في المال والسلاح و........ الحديثة.","model":"التكنولوجيا"},{"id":"u4-ka-37","q":"ساندت هيئة الأمم المتحدة حركات التحرر الوطني واستقلال الدول في قارتي إفريقيا و........","model":"آسيا"},{"id":"u4-ka-38","q":"تُمارس الدول الكبرى ضغوطاً اقتصادية وسياسية لتسهيل عمل الشركات متعددة ........","model":"الجنسيات"},{"id":"u4-ka-39","q":"تُسمى المساعي التي تبذلها دولة صديقة محايدة لتقريب وجهات النظر بالمساعي ........","model":"الحميدة"},{"id":"u4-ka-40","q":"انفردت ........ بزعامة العالم وقيادة النظام العالمي الجديد بعد انهيار السوفيت.","model":"الولايات المتحدة الأمريكية"},{"id":"u4-ka-41","q":"يضم مجلس الأمن 15 عضواً منهم 5 دائمون و........ أعضاء غير دائمين ينتخبون دورياً.","model":"10 (عشرة)"},{"id":"u4-ka-42","q":"من المؤسسات التابعة للأمم المتحدة والمعنية بتطوير التجارة مركز التجارة ........ (ITC).","model":"الدولي"},{"id":"u4-ka-43","q":"تُساعد ثورة المعلومات على المتابعة اللحظية للتغيرات التي تطرأ على خريطة العالم ........","model":"السياسية"},{"id":"u4-ka-44","q":"يستهدف النظام العالمي الجديد تجميع دول أوروبا في إطار الاندماج والاقتصاد عبر الاتحاد ........","model":"الأوروبي"},{"id":"u4-ka-45","q":"تُمثل قضية الصراع على الطاقة والبترول محركاً رئيساً للعلاقات والـ ........ الدولية.","model":"الصراعات"},{"id":"u4-ka-46","q":"تُعتبر اتفاقيات حقوق الإنسان وحماية حقوق الأقليات من ركائز القانون ........ المعاصر.","model":"الدولي"},{"id":"u4-ka-47","q":"تُسهم المنظمات الدولية غير الحكومية كـ الصليب الأحمر في تقديم الخدمات ........ وقت الحروب.","model":"الإنسانية والإغاثية"},{"id":"u4-ka-48","q":"ترتب على تفكك دولة يوغوسلافيا السابقة ظهور 5 دول جديدة منها البوسنة و........","model":"الهرسك"},{"id":"u4-ka-49","q":"تُشكل الديمقراطية وحرية الاختيار والتداول السلمي للسلطة مقومات القوة ........ للدولة.","model":"التنظيمية والسياسية"},{"id":"u4-ka-50","q":"أدى الاعتماد المتبادل بين الدول وتداخل المصالح لزيادة تشعب ونمو العلاقات ........","model":"الدولية"}]}]}</script>
+<script>
+(function(){
+var DATA = JSON.parse(document.getElementById('qdata').textContent);
+"use strict";
+
+var UNITS = DATA.units;
+
+var SECTIONS = [
+  {key:'tf',  name:'صواب وخطأ',        desc:'مع التصويب والتعليل'},
+  {key:'mcq', name:'اختيار من متعدد',  desc:'أربعة بدائل لكل سؤال'},
+  {key:'ka',  name:'أكمل العبارات',    desc:'اكتب الإجابة أو اكشفها'}
+];
+var SNAME = {tf:'صواب وخطأ', mcq:'اختيار من متعدد', ka:'أكمل العبارات', all:'كل الأقسام'};
+var LETTERS = ['أ','ب','جـ','د'];
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function unitById(id){
+  for(var i=0;i<UNITS.length;i++){ if(UNITS[i].id===id) return UNITS[i]; }
+  return null;
+}
+function unitNo(id){
+  for(var i=0;i<UNITS.length;i++){ if(UNITS[i].id===id) return i+1; }
+  return 0;
+}
+function unitTotal(u){ return u.tf.length + u.mcq.length + u.ka.length; }
+function grandTotal(){ var n=0; for(var i=0;i<UNITS.length;i++){ n+=unitTotal(UNITS[i]); } return n; }
+
+var S = null;
+
+/* ---------- items ---------- */
+function buildItems(unitId, sec){
+  var us = (unitId==='all') ? UNITS : [unitById(unitId)];
+  var secs = (sec==='all') ? ['tf','mcq','ka'] : [sec];
+  var items = [];
+  for(var a=0;a<us.length;a++){
+    if(!us[a]) continue;
+    for(var b=0;b<secs.length;b++){
+      var arr = us[a][secs[b]] || [];
+      for(var i=0;i<arr.length;i++){
+        var s = arr[i];
+        items.push({id:s.id, type:secs[b], q:s.q, a:s.a, model:s.model,
+                    options:s.options, correct:s.correct, unitId:us[a].id});
+      }
+    }
+  }
+  return items;
+}
+
+function startSession(unitId, sec, items, keepSeed){
+  var list = items || buildItems(unitId, sec);
+  for(var i=0;i<list.length;i++){
+    var it = list[i];
+    if(it.type==='mcq'){
+      var pairs = [];
+      for(var j=0;j<it.options.length;j++){ pairs.push({t:it.options[j], ok:(j===it.correct)}); }
+      it.opts = shuffle(pairs);
+    }
+  }
+  S = {unitId:unitId, sec:sec, items:list, i:0, correct:0, graded:0, wrong:[], byType:{}, seed:keepSeed||null};
+  showScreen('play');
+  render();
+}
+
+function showScreen(name){
+  $('home').hidden = name!=='home';
+  $('unit').hidden = name!=='unit';
+  $('play').hidden = name!=='play';
+  $('result').hidden = name!=='result';
+  window.scrollTo(0,0);
+}
+
+/* ---------- answer normalisation (for أكمل) ---------- */
+function norm(s){
+  return String(s)
+    .replace(/[\u0610-\u061A\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g,'')
+    .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+    .replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ء/g,'')
+    .replace(/[^\u0621-\u064A0-9\s]/g,' ')
+    .replace(/\s+/g,' ').trim();
+}
+function variants(model){
+  var base = String(model).replace(/\([^)]*\)/g,' ');
+  var parts = base.split(/\/|\sأو\s|\sو\s/);
+  var out = [norm(base)];
+  for(var i=0;i<parts.length;i++){
+    var v = norm(parts[i]);
+    if(v) out.push(v);
+  }
+  return out;
+}
+function kaMatch(input, model){
+  var u = norm(input);
+  if(u.length < 2) return false;
+  var vs = variants(model);
+  for(var i=0;i<vs.length;i++){
+    var v = vs[i];
+    if(!v) continue;
+    if(u===v) return true;
+    if(v.indexOf(u)!==-1 && u.length>=4) return true;
+    var u2 = u.replace(/(^|\s)ال/g,'$1'), v2 = v.replace(/(^|\s)ال/g,'$1');
+    if(u2===v2) return true;
+    if(v2.indexOf(u2)!==-1 && u2.length>=4) return true;
+  }
+  return false;
+}
+
+/* ---------- labels ---------- */
+function chipLabel(unitId, sec){
+  if(unitId==='all') return (sec==='all') ? 'المنهج كامل' : SNAME[sec];
+  var u = unitById(unitId);
+  var head = 'الوحدة ' + unitNo(unitId);
+  if(sec==='all') return head;
+  return head + ' · ' + SNAME[sec];
+}
+function scopeLabel(unitId, sec){
+  if(unitId==='all') return 'منهج الجغرافيا السياسية للصف الثالث الثانوي كاملاً — الوحدات الأربع';
+  var u = unitById(unitId);
+  if(sec==='all') return u.title + ' — كل الأقسام';
+  return u.title + ' — ' + SNAME[sec];
+}
+function scopeShort(unitId, sec){
+  if(unitId==='all') return 'المنهج كامل';
+  if(sec==='all') return 'الوحدة ' + unitNo(unitId) + ' كاملة';
+  return 'الوحدة ' + unitNo(unitId) + ' · ' + SNAME[sec];
+}
+
+/* ---------- rendering ---------- */
+function render(){
+  var it = S.items[S.i];
+  var n = S.items.length;
+  $('counter').textContent = (S.i+1) + ' من ' + n;
+  $('secchip').textContent = chipLabel(S.unitId, S.sec);
+  $('fill').style.width = (((S.i+1)/n)*100).toFixed(1) + '%';
+
+  $('qtext').innerHTML = '<span class="qnum">سؤال ' + (S.i+1) + ' · ' + esc(SNAME[it.type]||'') + '</span>' + esc(it.q);
+
+  var box = $('answer');
+  $('feedback').innerHTML = '';
+  $('nextwrap').hidden = true;
+  if($('leavebar')) $('leavebar').hidden = true;
+
+  if(it.type==='tf'){ renderTF(it, box); }
+  else if(it.type==='mcq'){ renderMCQ(it, box); }
+  else{ renderKA(it, box); }
+}
+
+function renderTF(it, box){
+  box.innerHTML =
+    '<div class="tfrow">' +
+      '<button class="tfbtn" data-v="1">صواب<small>العبارة صحيحة</small></button>' +
+      '<button class="tfbtn" data-v="0">خطأ<small>العبارة غير صحيحة</small></button>' +
+    '</div>';
+  var btns = box.querySelectorAll('.tfbtn');
+  for(var i=0;i<btns.length;i++){
+    btns[i].onclick = function(){
+      var v = this.getAttribute('data-v')==='1';
+      var ok = (v===it.a);
+      for(var k=0;k<btns.length;k++){ btns[k].disabled = true; }
+      this.classList.add(ok?'correct':'wrong');
+      if(!ok){
+        var other = btns[v?1:0];
+        other.classList.add('correct');
+      }
+      var head = ok ? 'إجابة صحيحة' : 'إجابة غير صحيحة — الصواب: ' + (it.a?'صواب':'خطأ');
+      feedback(ok, head, it.a ? 'التعليل' : 'التصويب', it.model);
+      mark(ok, it, ok ? '' : (it.a?'صواب':'خطأ') + ' — ' + it.model);
+      allowNext();
+    };
+  }
+}
+
+function renderMCQ(it, box){
+  var html = '';
+  for(var i=0;i<it.opts.length;i++){
+    html += '<button class="opt" data-i="' + i + '"><span class="b">' + LETTERS[i] + '</span><span class="tx">' + esc(it.opts[i].t) + '</span></button>';
+  }
+  box.innerHTML = html;
+  var btns = box.querySelectorAll('.opt');
+  for(var j=0;j<btns.length;j++){
+    btns[j].onclick = function(){
+      var idx = parseInt(this.getAttribute('data-i'),10);
+      var ok = !!it.opts[idx].ok;
+      for(var k=0;k<btns.length;k++){ btns[k].disabled = true; if(it.opts[k].ok) btns[k].classList.add('correct'); }
+      if(!ok) this.classList.add('wrong');
+      var rightText = '';
+      for(var m=0;m<it.opts.length;m++){ if(it.opts[m].ok) rightText = it.opts[m].t; }
+      var head = ok ? 'إجابة صحيحة' : 'إجابة غير صحيحة';
+      feedback(ok, head, 'الإجابة الصحيحة', rightText);
+      mark(ok, it, rightText);
+      allowNext();
+    };
+  }
+}
+
+function renderKA(it, box){
+  box.innerHTML =
+    '<div class="ka"><input type="text" id="kainput" placeholder="اكتب الإجابة هنا…" autocomplete="off" autocorrect="off" spellcheck="false"><button id="kacheck">تحقق</button></div>' +
+    '<button class="linkbtn" id="kashow">أظهر الإجابة النموذجية</button>' +
+    '<div id="kaself"></div>';
+  var input = $('kainput');
+  $('kacheck').onclick = function(){
+    var val = input.value;
+    if(!norm(val)){ input.focus(); return; }
+    var ok = kaMatch(val, it.model);
+    input.disabled = true;
+    this.disabled = true;
+    $('kashow').hidden = true;
+    if(ok){
+      feedback(true, 'إجابة صحيحة', 'الإجابة النموذجية', it.model);
+      mark(true, it, it.model);
+      allowNext();
+    } else {
+      feedback(false, 'تحتاج مراجعة', 'الإجابة النموذجية', it.model);
+      selfMark(it, 'إجابتي كانت صحيحة، احسبها لي', 'أخطأت فيها');
+    }
+  };
+  $('kashow').onclick = function(){
+    input.disabled = true;
+    $('kacheck').disabled = true;
+    this.hidden = true;
+    feedback(null, '', 'الإجابة النموذجية', it.model);
+    selfMark(it, 'إجابتي كانت صحيحة', 'لم أعرفها');
+  };
+  input.onkeydown = function(e){ if(e.key==='Enter'){ e.preventDefault(); $('kacheck').click(); } };
+}
+
+function selfMark(it, yesText, noText){
+  var self = $('kaself');
+  self.innerHTML = '<div class="selfrow"><button class="yes">' + esc(yesText) + '</button><button class="no">' + esc(noText) + '</button></div>';
+  var yb = self.querySelector('.yes'), nb = self.querySelector('.no');
+  yb.onclick = function(){
+    self.innerHTML = '';
+    feedback(true, 'تم حسابها صحيحة', 'الإجابة النموذجية', it.model);
+    mark(true, it, it.model);
+    allowNext();
+  };
+  nb.onclick = function(){
+    self.innerHTML = '';
+    feedback(false, 'سجّلناها ضمن الأخطاء', 'الإجابة النموذجية', it.model);
+    mark(false, it, it.model);
+    allowNext();
+  };
+}
+
+/* ---------- feedback + scoring ---------- */
+function feedback(ok, head, label, body){
+  var cls = ok===true ? 'ok' : (ok===false ? 'no' : 'info');
+  var icon = ok===true ? '✓ ' : (ok===false ? '✕ ' : '');
+  var html = '<div class="fb ' + cls + '">';
+  if(head){ html += '<div class="v">' + icon + esc(head) + '</div>'; }
+  if(label){ html += '<div class="lbl">' + esc(label) + '</div>'; }
+  html += '<div class="body">' + esc(body) + '</div></div>';
+  $('feedback').innerHTML = html;
+}
+
+function mark(ok, it, rightText){
+  if(it._done) return;
+  it._done = true;
+  var bt = S.byType[it.type] || (S.byType[it.type] = {c:0,g:0});
+  S.graded++;
+  bt.g++;
+  if(ok){ S.correct++; bt.c++; }
+  else { S.wrong.push({it:it, right:rightText}); }
+}
+
+function allowNext(){
+  var wrap = $('nextwrap');
+  $('next').textContent = (S.i === S.items.length-1) ? 'عرض النتيجة' : 'السؤال التالي';
+  wrap.hidden = false;
+}
+
+function next(){
+  if(S.i < S.items.length-1){ S.i++; render(); }
+  else { finish(); }
+}
+
+/* ---------- result ---------- */
+var BRAND_MARK = '<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6.4C16.2 3.6 11 2.6 5 2.6v21.2c6 0 11.2 1 15 3.8 3.8-2.8 9-3.8 15-3.8V2.6c-6 0-11.2 1-15 3.8Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M20 6.4v21.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>';
+
+function miniBrand(){ return BRAND_MARK + '<span class="bt">دروس حجاج</span>'; }
+
+function brandInner(cert){
+  return BRAND_MARK +
+    '<div class="brand-text"><div class="brand-name">دروس حجاج</div>' +
+    '<div class="brand-sub">الجغرافيا السياسية — الصف الثالث الثانوي</div></div>' +
+    (cert ? '<div class="brand-rule"></div>' : '');
+}
+
+function studentName(){
+  var el = document.getElementById('stname');
+  return el ? el.value.trim() : '';
+}
+function todayArabic(){
+  try{
+    return new Date().toLocaleDateString('ar-EG', { day:'numeric', month:'long', year:'numeric' });
+  }catch(e){ return ''; }
+}
+function sectionStats(){
+  var order = ['tf','mcq','ka'], out = [];
+  for(var i=0;i<order.length;i++){
+    var k = order[i], d = S.byType[k];
+    if(d && d.g) out.push({ name:SNAME[k], c:d.c, g:d.g, pct:Math.round(d.c/d.g*100) });
+  }
+  out.sort(function(a,b){ return a.pct - b.pct; });
+  return out;
+}
+function copyItem(it){
+  return {id:it.id, type:it.type, q:it.q, a:it.a, model:it.model, options:it.options, correct:it.correct, unitId:it.unitId};
+}
+function restart(){
+  if(S.seed && S.seed.length) startSession(S.unitId, S.sec, S.seed.map(copyItem), S.seed.map(copyItem));
+  else startSession(S.unitId, S.sec);
+}
+
+function finish(){
+  var graded = S.graded, correct = S.correct;
+  var pct = graded ? Math.round(correct / graded * 100) : 0;
+  var name = studentName();
+  var passed = graded > 0 && pct >= 60;
+  var scopeLine = '<div class="cert-scope">' + esc(scopeShort(S.unitId, S.sec)) + '</div>';
+  var html = '';
+
+  if(passed){
+    html += '<div class="cert"><div class="cert-inner">' +
+      '<div class="brand brand-cert">' + brandInner(true) + '</div>' +
+      '<div class="cert-title">شهادة تقدير</div>' +
+      '<div class="cert-lead">تُمنح هذه الشهادة إلى</div>' +
+      '<div class="cert-name" id="certName">' + (name ? esc(name) : 'اسم الطالب') + '</div>' +
+      '<div class="cert-name-input no-print" hidden><input id="certNameInput" type="text" placeholder="اكتب اسمك ليظهر في الشهادة" autocomplete="off"><button type="button" id="certNameOk">تم</button></div>' +
+      '<button type="button" class="cert-edit no-print" id="certEdit">' + (name ? 'تعديل الاسم' : 'أضف اسمك') + '</button>' +
+      '<div class="cert-body">لاجتيازه مراجعة <b>' + esc(scopeLabel(S.unitId, S.sec)) + '</b> بنتيجة طيبة.</div>' +
+      '<div class="cert-score"><span>النتيجة</span><b>' + correct + '</b><span>من ' + graded + '</span><span>—</span><b>' + pct + '%</b></div>' +
+      scopeLine +
+      '<div class="cert-date">' + esc(todayArabic()) + '</div>' +
+      '<div class="cert-sign">' +
+        '<div class="cert-sign-name">مع تحياتي أ. حجاج أحمد عبد النبي</div>' +
+        '<div class="cert-sign-role">معلم بالأزهر الشريف وخبير ميكروسوفت</div>' +
+      '</div>' +
+      '<div class="cert-foot">جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي · واتساب <a href="https://wa.me/201004115026">01004115026</a></div>' +
+    '</div></div>';
+    html += '<div class="no-print">' +
+      '<button class="btn primary" id="printCert">اطبع الشهادة</button>' +
+      '<div class="btnrow"><button class="btn" id="again">أعد المحاولة</button><button class="btn" id="toHome">اختر قسماً آخر</button></div>' +
+    '</div>';
+  } else {
+    var stats = sectionStats();
+    var weak = [];
+    for(var i=0;i<stats.length && weak.length<3;i++){ if(stats[i].pct < 75) weak.push(stats[i]); }
+    if(!weak.length && stats.length) weak = [stats[0]];
+    var list = '';
+    for(var j=0;j<weak.length;j++){
+      list += '<li' + (j===0 ? ' class="top"' : '') + '><span>' + esc(weak[j].name) + '</span><b>' + weak[j].c + ' من ' + weak[j].g + ' — ' + weak[j].pct + '%</b></li>';
+    }
+    html += '<div class="fail">' +
+      '<h2>تحتاج مراجعة قبل الشهادة</h2>' +
+      '<div class="fail-score">نتيجتك ' + correct + ' من ' + graded + ' — ' + pct + '%</div>' +
+      '<div class="fail-scope">' + esc(scopeShort(S.unitId, S.sec)) + '</div>' +
+      '<p>الشهادة تحتاج ٦٠٪ أو أكثر. أضعف ما عندك الآن:</p>' +
+      '<ul class="fail-list">' + list + '</ul>' +
+      '<p>ارجع إلى مذكرة الدرس في هذه الأجزاء، ثم أعد المحاولة.</p>' +
+      '<div class="btnrow"><button class="btn primary" id="again">أعد المحاولة</button><button class="btn" id="toHome">اختر قسماً آخر</button></div>' +
+    '</div>';
+  }
+
+  if(S.wrong.length){
+    var rows = '';
+    for(var w=0;w<S.wrong.length;w++){
+      rows += '<div class="wr"><div class="wq">' + esc(S.wrong[w].it.q) + '</div><div class="wa">' + esc(S.wrong[w].right) + '</div></div>';
+    }
+    html += '<details class="review no-print" id="reviewBox"><summary><span>راجع الأسئلة التي أخطأت فيها</span><span>' + S.wrong.length + ' سؤال</span></summary>' + rows + '</details>';
+    html += '<button class="btn no-print" id="retryWrong">أعد الأسئلة التي أخطأت فيها</button>';
+  }
+
+  $('resultBody').innerHTML = html;
+
+  if($('printCert')) $('printCert').onclick = function(){ window.print(); };
+  if($('again')) $('again').onclick = restart;
+  if($('toHome')) $('toHome').onclick = function(){ openUnit(S.unitId==='all' ? null : S.unitId); };
+  if($('retryWrong')) $('retryWrong').onclick = retryWrong;
+  var ni = $('certNameInput'), ed = $('certEdit'), wrap = ni ? ni.parentNode : null, okBtn = $('certNameOk');
+  if(ni){
+    ni.oninput = function(){
+      $('certName').textContent = this.value.trim() || 'اسم الطالب';
+    };
+    ni.onkeydown = function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); if(okBtn) okBtn.click(); }
+    };
+  }
+  if(okBtn && ni && wrap && ed){
+    okBtn.onclick = function(){
+      wrap.hidden = true; ed.hidden = false;
+      ed.textContent = ni.value.trim() ? 'تعديل الاسم' : 'أضف اسمك';
+    };
+  }
+  if(ed && ni && wrap){
+    ed.onclick = function(){
+      var cur = ($('certName').textContent || '').trim();
+      ni.value = (cur && cur !== 'اسم الطالب') ? cur : '';
+      wrap.hidden = false; ed.hidden = true;
+      ni.focus();
+      try{ ni.setSelectionRange(ni.value.length, ni.value.length); }catch(err){}
+    };
+  }
+
+  showScreen('result');
+  window.scrollTo(0,0);
+}
+
+function retryWrong(){
+  var items = [];
+  for(var i=0;i<S.wrong.length;i++){ items.push(copyItem(S.wrong[i].it)); }
+  var copies = items.map(copyItem);
+  startSession(S.unitId, S.sec, copies, copies.map(copyItem));
+}
+
+/* ---------- home + unit screens ---------- */
+function buildHome(){
+  var grid = $('unitgrid');
+  var html = '';
+  for(var i=0;i<UNITS.length;i++){
+    var u = UNITS[i];
+    html += '<button class="card" data-unit="' + u.id + '">' +
+              '<span class="num">' + unitTotal(u) + ' <small>سؤال</small></span>' +
+              '<span class="t">' + esc(u.short) + '</span>' +
+              '<span class="d">' + esc(u.topic) + '</span>' +
+            '</button>';
+  }
+  grid.innerHTML = html;
+  var cards = grid.querySelectorAll('.card');
+  for(var j=0;j<cards.length;j++){
+    cards[j].onclick = function(){ openUnit(this.getAttribute('data-unit')); };
+  }
+}
+
+function openUnit(unitId){
+  S = null;
+  if(!unitId){ showScreen('home'); return; }
+  var u = unitById(unitId);
+  if(!u){ showScreen('home'); return; }
+  $('unitTitle').textContent = u.title;
+  $('unitSub').textContent = unitTotal(u) + ' سؤالاً في ثلاثة أقسام · الصف الثالث الثانوي';
+  $('unitchip').textContent = 'الوحدة ' + unitNo(unitId);
+  var grid = $('sections');
+  var html = '';
+  for(var i=0;i<SECTIONS.length;i++){
+    var s = SECTIONS[i];
+    html += '<button class="card" data-sec="' + s.key + '">' +
+              '<span class="num">' + u[s.key].length + ' <small>سؤال</small></span>' +
+              '<span class="t">' + esc(s.name) + '</span>' +
+              '<span class="d">' + esc(s.desc) + '</span>' +
+            '</button>';
+  }
+  grid.innerHTML = html;
+  var cards = grid.querySelectorAll('.card');
+  for(var j=0;j<cards.length;j++){
+    cards[j].onclick = function(){ startSession(unitId, this.getAttribute('data-sec')); };
+  }
+  $('playUnit').onclick = function(){ startSession(unitId, 'all'); };
+  $('playUnit').textContent = 'كل الوحدة — ' + unitTotal(u) + ' سؤال';
+  showScreen('unit');
+}
+
+/* ---------- wiring ---------- */
+$('playAll').onclick = function(){ startSession('all','all'); };
+$('next').onclick = next;
+$('unitBack').onclick = function(){ S = null; showScreen('home'); };
+function goHome(){ S = null; if($('leavebar')) $('leavebar').hidden = true; showScreen('home'); }
+/* credits sheet */
+var creditsEl = $('credits');
+function openCredits(){ if(!creditsEl) return; creditsEl.hidden = false; document.body.style.overflow = 'hidden'; }
+function closeCredits(){ if(!creditsEl) return; creditsEl.hidden = true; document.body.style.overflow = ''; }
+var creditTriggers = document.querySelectorAll('[data-credits]');
+for(var ci=0; ci<creditTriggers.length; ci++){ creditTriggers[ci].onclick = openCredits; }
+if($('creditsClose')) $('creditsClose').onclick = closeCredits;
+if(creditsEl) creditsEl.onclick = function(e){ if(e.target === creditsEl) closeCredits(); };
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' || e.key === 'Esc') closeCredits(); });
+if($('resHome')) $('resHome').onclick = goHome;
+
+$('quit').onclick = function(){
+  var hasProgress = !!(S && (S.graded > 0 || S.i > 0));
+  if(!hasProgress){ goHome(); return; }
+  $('leavebar').hidden = false;
+};
+$('leaveYes').onclick = goHome;
+$('leaveNo').onclick = function(){ $('leavebar').hidden = true; };
+
+buildHome();
+var mb;
+mb = $('miniBrandPlay'); if(mb) mb.innerHTML = miniBrand();
+mb = $('miniBrandUnit'); if(mb) mb.innerHTML = miniBrand();
+mb = $('miniBrandResult'); if(mb) mb.innerHTML = miniBrand();
+if($('homeBrand')) $('homeBrand').innerHTML = brandInner(false);
+$('playAll').textContent = 'الكل — ' + grandTotal() + ' سؤال بترتيب المنهج';
+showScreen('home');
+})();
+</script>
+</body>
+</html>
