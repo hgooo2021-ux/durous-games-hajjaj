@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e6b5e">
+<title>التاريخ — الصف الأول الثانوي · مراجعة تفاعلية</title>
+<style>
+:root{
+  --ink:#1d2b2a; --muted:#6d7c79; --teal:#0e6b5e; --teal-d:#0a4f45;
+  --line:#e0e4dc; --paper:#fffdf8; --bg:#f2efe6;
+  --ok:#1a7f4b; --okbg:#e9f6ee; --no:#b3392f; --nobg:#fceceb;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Noto Naskh Arabic","Segoe UI","Geeza Pro",Tahoma,system-ui,-apple-system,sans-serif;
+  font-size:17px; line-height:1.85; -webkit-tap-highlight-color:transparent;
+}
+#app{max-width:640px;margin:0 auto;padding:0 14px calc(26px + env(safe-area-inset-bottom))}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-user-select:none;user-select:none}
+h1,h2,p{margin:0}
+[hidden]{display:none !important}
+
+/* ---------- home ---------- */
+.hero{
+  background:linear-gradient(160deg,#0e6b5e,#0a4f45 70%); color:#f4f7f2;
+  border-radius:0 0 22px 22px; margin:0 -14px 18px; padding:26px 20px 22px;
+  box-shadow:0 6px 18px rgba(10,79,69,.18);
+}
+.kicker{font-size:13px;letter-spacing:.5px;color:#bcd9cf;margin-bottom:6px}
+.hero h1{font-size:23px;line-height:1.5;font-weight:700;margin-bottom:8px}
+.hero .sub{font-size:14.5px;color:#cfe4db;line-height:1.7}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 12px;font-size:13px;color:#eaf4ef}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid>.card:nth-child(3){grid-column:1 / -1}
+.card{
+  background:var(--paper); border:1.5px solid var(--line); border-radius:16px;
+  padding:14px 14px 13px; text-align:right; display:flex; flex-direction:column; gap:2px;
+  box-shadow:0 1px 2px rgba(29,43,42,.04); transition:transform .08s ease, border-color .15s ease;
+  min-height:104px;
+}
+.card:active{transform:scale(.985);border-color:#c3ccc3}
+.card .num{font-size:26px;font-weight:700;color:var(--teal);line-height:1.2}
+.card .num small{font-size:13px;font-weight:400;color:var(--muted);margin-inline-start:3px}
+.card .t{font-size:16.5px;font-weight:700}
+.card .d{font-size:13px;color:var(--muted);line-height:1.6}
+.btn{
+  display:block;width:100%;background:var(--paper);border:1.5px solid var(--line);
+  border-radius:14px;padding:14px 16px;font-size:17px;font-weight:600;text-align:center;
+  min-height:52px;margin-top:10px;
+}
+.btn:active{transform:scale(.99)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 3px 10px rgba(14,107,94,.22)}
+.btn.primary:active{background:var(--teal-d)}
+.btn.big{padding:17px 16px;font-size:18px;margin-top:12px}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin-top:14px}
+.foot{text-align:center;color:#93a09c;font-size:12.5px;margin-top:22px;padding-top:12px;border-top:1px solid var(--line)}
+.foot a{color:var(--teal);text-decoration:none;border-bottom:1px solid #bcd9cf}
+
+/* ---------- play ---------- */
+.ptop{display:flex;align-items:center;gap:10px;padding:10px 0 8px;position:sticky;top:0;z-index:8;background:var(--bg)}
+.ptop .backarrow{font-size:16px;margin-inline-end:4px}
+.leavebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fdf4e6;border:1.5px solid #ecd6ae;border-radius:12px;padding:9px 12px;margin:0 0 10px;font-size:14px;color:#6b5323}
+.leavebar .leavetxt{flex:1 1 100%;line-height:1.6}
+.leavebar button{border-radius:10px;padding:7px 14px;font-size:14px;font-weight:700;min-height:38px;border:1.5px solid #e3cfa8;background:#fff;color:#6b5323}
+.leavebar .leaveyes{background:#b3392f;border-color:#b3392f;color:#fff}
+@media (max-width:360px){.leavebar{font-size:13px}.leavebar button{padding:6px 11px;min-height:36px}}
+.ptop .quit{font-size:14px;color:var(--muted);padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--paper)}
+.ptop .spacer{flex:1}
+.chip{font-size:12.5px;background:#e7efe9;color:#2c5a4f;border-radius:999px;padding:4px 11px;font-weight:600;white-space:nowrap}
+.counter{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pbar{height:7px;background:#e3e7df;border-radius:999px;overflow:hidden;margin:2px 0 14px}
+.pbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0e6b5e,#3fa48f);border-radius:999px;transition:width .25s ease}
+.qcard{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:16px 15px 15px;box-shadow:0 2px 6px rgba(29,43,42,.05)}
+.qtext{font-size:18px;line-height:1.95;font-weight:600;margin-bottom:14px;word-wrap:break-word;overflow-wrap:break-word}
+.qtext .qnum{color:var(--muted);font-weight:400;font-size:14px;display:block;margin-bottom:4px}
+
+/* answer widgets */
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tfbtn{
+  border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:16px 8px;
+  font-size:18px;font-weight:700;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+}
+.tfbtn small{font-size:12px;font-weight:400;color:var(--muted)}
+.opt{
+  display:flex;align-items:flex-start;gap:10px;width:100%;text-align:right;
+  background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:12px 12px;
+  margin-bottom:9px;font-size:16.5px;line-height:1.75;min-height:52px;
+}
+.opt .b{flex:0 0 26px;height:26px;border-radius:50%;background:#eef1ea;color:#4a5a55;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.opt .tx{flex:1;word-wrap:break-word;overflow-wrap:break-word}
+.opt.chosen{border-color:#8fa8a0}
+.opt.correct{background:var(--okbg);border-color:#8fcf9f}
+.opt.correct .b{background:#bfe3c8;color:#135c37}
+.opt.wrong{background:var(--nobg);border-color:#e2a9a3}
+.opt.wrong .b{background:#f2c7c3;color:#8d2b22}
+.opt[disabled]{cursor:default}
+.ka{display:flex;gap:8px;align-items:stretch}
+.ka input{
+  flex:1;min-width:0;font-family:inherit;font-size:16.5px;line-height:1.7;padding:12px;
+  border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);
+}
+.ka input:focus{outline:2px solid #bcd9cf;border-color:#8fb8ac}
+.ka button{flex:0 0 auto;background:var(--teal);color:#fff;border-radius:12px;padding:0 18px;font-weight:700;font-size:16px;min-height:52px}
+.linkbtn{display:inline-block;margin-top:10px;font-size:14px;color:var(--teal);text-decoration:underline;text-underline-offset:3px;background:none;padding:4px 0}
+.selfrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.selfrow button{border-radius:12px;padding:13px 8px;font-size:15.5px;font-weight:700;border:1.5px solid var(--line);background:#fff;min-height:52px}
+.selfrow .yes{border-color:#9fd0ae;background:var(--okbg);color:#14603a}
+.selfrow .no{border-color:#e2b1ab;background:var(--nobg);color:#8d2b22}
+
+/* feedback */
+.fb{margin-top:14px;border-radius:14px;padding:12px 13px;font-size:15.5px;line-height:1.9;border:1.5px solid}
+.fb.ok{background:var(--okbg);border-color:#a9d8b6}
+.fb.no{background:var(--nobg);border-color:#e5b3ad}
+.fb.info{background:#f1f4ee;border-color:#d8ded4}
+.fb .v{font-weight:700;font-size:16px;margin-bottom:6px}
+.fb.ok .v{color:var(--ok)} .fb.no .v{color:var(--no)}
+.fb .lbl{color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:.3px;margin-bottom:2px}
+.fb .body{color:#25332f}
+.nextwrap{margin-top:14px}
+
+/* ---------- result ---------- */
+.result{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:20px 16px;text-align:center;box-shadow:0 2px 8px rgba(29,43,42,.06)}
+.scorebig{font-size:46px;font-weight:700;color:var(--teal);line-height:1.15;font-variant-numeric:tabular-nums}
+.scorebig .of{font-size:20px;color:var(--muted);font-weight:400}
+.pct{font-size:15px;color:var(--muted);margin-top:2px}
+.verdict{font-size:19px;font-weight:700;margin-top:10px}
+.verdict-sub{font-size:14px;color:var(--muted);margin-top:2px;line-height:1.7}
+.bd{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.bd span{background:#f0f3ec;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13.5px;color:#41524d}
+details.review{margin-top:16px;text-align:right;border:1.5px solid var(--line);border-radius:14px;padding:0 13px;background:#fbfcf9}
+details.review summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+details.review summary::-webkit-details-marker{display:none}
+details.review summary::after{content:"\25BE";color:var(--muted)}
+details.review[open] summary::after{content:"\25B4"}
+.wr{padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.8}
+.wr .wq{font-weight:600}
+.wr .wa{color:var(--ok);font-size:14.5px;margin-top:3px}
+@media (max-width:360px){
+  .qtext{font-size:17px}
+  .hero h1{font-size:21px}
+  .grid{gap:8px}
+  .card{padding:12px 11px}
+  .scorebig{font-size:40px}
+}
+/* ---------- student name ---------- */
+.namerow{margin:0 0 14px}
+.namerow label{display:block;font-size:13.5px;color:var(--muted);margin-bottom:6px;font-weight:600}
+.namerow input{
+  width:100%;font-family:inherit;font-size:17px;line-height:1.6;padding:13px 14px;
+  border:1.5px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);
+}
+.namerow input:focus{outline:2px solid #bcd9cf;border-color:#8fb8ac}
+
+/* ---------- certificate ---------- */
+.cert{
+  background:var(--paper);
+  border:2px solid #d9c07a;
+  border-radius:18px;
+  padding:5px;
+  box-shadow:0 3px 14px rgba(29,43,42,.08);
+}
+.cert-inner{
+  border:1px solid #e6d9ae;
+  border-radius:14px;
+  padding:20px 16px 16px;
+  text-align:center;
+  background:
+    radial-gradient(circle at 50% 0%, #fffdf3 0%, #fffdf8 60%);
+}
+.cert-kicker{
+  display:inline-block;font-size:13px;font-weight:700;color:#8a6b1f;letter-spacing:1px;
+  background:#fbf3d8;border:1px solid #ecdca6;border-radius:999px;padding:3px 14px;margin-bottom:10px;
+}
+.cert-title{font-size:24px;font-weight:700;color:var(--teal);margin-bottom:10px}
+.cert-lead{font-size:14px;color:var(--muted);margin-bottom:4px}
+.cert-name{
+  font-size:26px;font-weight:700;line-height:1.6;margin:2px 0 10px;
+  padding:2px 10px 6px;border-bottom:2px dotted #d9c07a;display:inline-block;min-width:60%;
+}
+.cert-body{font-size:15.5px;line-height:1.9;color:#33433f;margin:0 auto 12px;max-width:34em}
+.cert-score{
+  display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:center;
+  background:#f2f7f3;border:1.5px solid #cfe4d6;border-radius:14px;padding:8px 16px;font-size:16px;
+}
+.cert-score b{font-size:22px;color:var(--teal)}
+.cert-scope{font-size:13px;color:#8a6b1f;background:#fbf3d8;border:1px solid #ecdca6;border-radius:999px;display:inline-block;padding:2px 12px;margin-top:10px}
+.cert-date{font-size:13.5px;color:var(--muted);margin-top:10px}
+.cert-sign{margin-top:16px;padding-top:12px;border-top:1px solid #ece3c6}
+.cert-sign-name{font-size:16.5px;font-weight:700;color:#2a3b37}
+.cert-sign-role{font-size:13px;color:var(--muted);margin-top:2px}
+.cert-foot{
+  margin-top:14px;padding-top:10px;border-top:1px solid #ece3c6;
+  font-size:12px;color:#8a9a95;line-height:1.8;
+}
+.cert-foot a{color:inherit;text-decoration:none}
+.cert-name-input{margin-top:6px;display:flex;gap:8px;justify-content:center;align-items:stretch;max-width:400px;margin-left:auto;margin-right:auto}
+.cert-name-input input{
+  flex:1;min-width:0;width:auto;font-family:inherit;font-size:16px;padding:10px 12px;text-align:center;
+  border:1.5px dashed #d9c07a;border-radius:12px;background:#fffdf3;color:var(--ink);
+}
+
+/* ---------- below 50 ---------- */
+.fail{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:20px 16px;text-align:center;box-shadow:0 2px 8px rgba(29,43,42,.05)}
+.fail h2{font-size:20px;margin-bottom:8px;color:#8d3b2f}
+.fail-score{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:10px}
+.fail p{font-size:15px;color:#41524d;line-height:1.9;margin-bottom:10px}
+.fail-list{list-style:none;padding:0;margin:0 0 12px;text-align:right}
+.fail-list li{
+  display:flex;justify-content:space-between;gap:10px;align-items:center;
+  background:#fbf6f4;border:1px solid #eddcd7;border-radius:12px;padding:9px 12px;margin-bottom:8px;font-size:15px;
+}
+.fail-list li b{color:#8d3b2f;font-size:14px;white-space:nowrap}
+.fail-list li.top{background:#fdeeea;border-color:#e8c4bb}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.btnrow .btn{margin-top:0}
+
+.cert-name-input input:focus{outline:2px solid #bcd9cf;border-color:#d9c07a}
+.cert-name-input button{flex:0 0 auto;background:var(--teal);color:#fff;border-radius:12px;padding:0 16px;font-weight:700;font-size:15px;min-height:44px}
+.cert-edit{font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;margin-top:4px;background:none;border:0}
+@media (max-width:360px){
+  .cert-score{font-size:14px;padding:7px 12px;gap:6px}
+  .cert-score b{font-size:19px}
+  .cert-title{font-size:21px}
+  .cert-name{font-size:23px}
+}
+@media print{
+  @page{margin:12mm}
+  body{background:#fff}
+  #app{max-width:none;padding:0}
+  #home,#play,.ptop,.pbar,.no-print,.hint{display:none !important}
+  #result{padding:0}
+  .cert{border:2px solid #d9c07a;box-shadow:none;page-break-inside:avoid}
+  .cert-inner{padding:26px 22px}
+  .cert-title{font-size:26px}
+  .cert-name{font-size:28px}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+.brand{display:flex;align-items:center;justify-content:center;gap:11px;margin:6px 0 14px}
+.brand-mark{
+  width:46px;height:46px;flex:0 0 46px;border-radius:13px;
+  background:linear-gradient(150deg,#0e6b5e,#0a4f45);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px rgba(10,79,69,.22);
+}
+.brand-mark svg{width:26px;height:26px;display:block;color:#fffdf8}
+.brand-text{text-align:right;line-height:1.3}
+.brand-name{font-size:19px;font-weight:700;color:var(--teal);letter-spacing:.2px}
+.brand-sub{font-size:11.5px;color:var(--muted);margin-top:1px}
+.brand-rule{height:2px;width:34px;background:#d9c07a;border-radius:2px;margin:6px 0 0}
+.brand-cert{flex-direction:column;gap:7px;margin:0 0 10px}
+.brand-cert .brand-text{text-align:center}
+.brand-cert .brand-rule{margin:5px auto 0}
+@media (max-width:360px){.brand-mark{width:42px;height:42px;flex-basis:42px;border-radius:12px}.brand-name{font-size:17.5px}}
+
+/* ---------- unit screen ---------- */
+.hero.small{padding:20px 18px 18px}
+.fail-scope{font-size:15px;color:var(--muted);margin-top:2px;margin-bottom:10px}
+.hero.small h1{font-size:20px;line-height:1.6}
+.hero.small .sub{margin-top:4px}
+@media (max-width:360px){
+  .ptop .quit{font-size:13px;padding:5px 9px}
+  .chip{font-size:11.5px;padding:3px 9px}
+  .hero.small h1{font-size:18px}
+}
+#unitgrid>.card:nth-child(3){grid-column:auto}
+.cert-edit{display:block;width:fit-content;margin:14px auto 0;padding:2px 6px}
+@media print{#unit{display:none !important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- ============ HOME ============ -->
+  <section id="home">
+    <div class="brand" id="homeBrand"></div>
+    <div class="hero">
+      <div class="kicker">مراجعة تفاعلية</div>
+      <h1>التاريخ · الصف الأول الثانوي</h1>
+      <p class="sub">المنهج كاملاً · أربع وحدات دراسية · الفصل الدراسي الأول</p>
+      <div class="pills"><span class="pill">600 سؤال</span><span class="pill">4 وحدات</span><span class="pill">يعمل بدون إنترنت</span></div>
+    </div>
+    <div class="namerow">
+      <label for="stname">اسم الطالب</label>
+      <input id="stname" type="text" placeholder="اكتب اسمك هنا ليظهر في الشهادة" autocomplete="off" autocorrect="off" spellcheck="false">
+    </div>
+    <div class="grid" id="unitgrid"></div>
+    <button class="btn primary big" id="playAll">الكل — 600 سؤال بترتيب المنهج</button>
+    <p class="hint">اختر وحدة للتدريب عليها، أو العب المنهج كله.</p>
+    <div class="foot">
+      دروس حجاج · التاريخ — الصف الأول الثانوي<br>
+      جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي<br>
+      واتساب <a href="https://wa.me/201004115026">01004115026</a>
+    </div>
+  </section>
+
+  <!-- ============ UNIT ============ -->
+  <section id="unit" hidden>
+    <div class="ptop">
+      <button class="quit" id="unitBack"><span class="backarrow">→</span> الرئيسية</button>
+      <span class="spacer"></span>
+      <span class="chip" id="unitchip"></span>
+    </div>
+    <div class="hero small">
+      <div class="kicker">اختر القسم</div>
+      <h1 id="unitTitle"></h1>
+      <p class="sub" id="unitSub"></p>
+    </div>
+    <div class="grid" id="sections"></div>
+    <button class="btn primary big" id="playUnit">كل الوحدة — 150 سؤال</button>
+    <p class="hint">اختر قسماً واحداً للتدريب المركّز، أو العب الوحدة كاملة.</p>
+    <div class="foot">
+      دروس حجاج · التاريخ — الصف الأول الثانوي<br>
+      واتساب <a href="https://wa.me/201004115026">01004115026</a>
+    </div>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="play" hidden>
+    <div class="ptop">
+      <button class="quit" id="quit"><span class="backarrow">→</span> الرئيسية</button>
+      <span class="spacer"></span>
+      <span class="chip" id="secchip"></span>
+      <span class="counter" id="counter"></span>
+    </div>
+    <div class="leavebar" id="leavebar" hidden>
+      <span class="leavetxt">سيضيع تقدمك في هذه المحاولة.</span>
+      <button class="leaveyes" id="leaveYes">اخرج</button>
+      <button class="leaveno" id="leaveNo">أكمل</button>
+    </div>
+    <div class="pbar"><i id="fill"></i></div>
+    <div class="qcard">
+      <div class="qtext" id="qtext"></div>
+      <div id="answer"></div>
+      <div id="feedback"></div>
+      <div class="nextwrap" id="nextwrap" hidden><button class="btn primary" id="next">السؤال التالي</button></div>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="result" hidden>
+    <div id="resultBody"></div>
+  </section>
+</div>
+<script id="qdata" type="application/json">{"units":[{"id":"u1","title":"الوحدة الأولى: مدخل لدراسة حضارة مصر والعالم القديم","short":"الوحدة الأولى","topic":"مدخل لدراسة حضارة مصر والعالم القديم","tf":[{"id":"u1-tf-1","q":"بدأت الحضارات العظمى في بلاد الغرب ثم انتقلت إلى الشرق.","a":false,"model":"بدأت في الشرق القديم (مصر والعراق وفارس) ثم انتقلت للغرب."},{"id":"u1-tf-2","q":"تعتبر الحضارة عند ويل ديورانت ثمرة لأي مجهود يقوم به الإنسان نتيجة تفاعله مع البيئة.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-3","q":"يبدأ مفهوم الحضارة عند ويل ديورانت عندما ينتهي الاضطراب والقلق ويستقر الأمن.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-4","q":"علم التاريخ يساعد المجتمعات في استخلاص العبر من تاريخ الأمم السابقة.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-5","q":"تساعد دراسة التاريخ على تنمية التعصب للثقافات والحضارات المحلية.","a":false,"model":"تساعد على الابتكارات والابتعاد عن التعصب وتأكيد أن الحضارة ملك للجميع."},{"id":"u1-tf-6","q":"تبدأ العصور التاريخية منذ اكتشاف الإنسان للزراعة واستقراره.","a":false,"model":"تبدأ منذ اختراع الإنسان للكتابة وتدوين الأحداث."},{"id":"u1-tf-7","q":"تميزت العصور القديمة بظهور الإسلام وانتشار الفتوحات الإسلامية.","a":false,"model":"تميزت العصور الوسطى بظهور الإسلام والفتوحات."},{"id":"u1-tf-8","q":"حركة الكشوف الجغرافية والثورة الصناعية من أهم ملامح التاريخ المعاصر.","a":false,"model":"من أهم ملامح العصور الحديثة."},{"id":"u1-tf-9","q":"من سلبيات التاريخ المعاصر الحروب العالمية والتلوث البيئي وتفشي الأمراض.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-10","q":"تتميز المصادر الأولية بأنها أكثر دقة لمعاصرتها الأحداث وقت وقوعها.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-11","q":"تعتبر كتابات الفلاسفة مثل سقراط وأفلاطون من المصادر الأولية لدراسة الحضارات.","a":false,"model":"تعتبر من المصادر الثانوية (المراجع)."},{"id":"u1-tf-12","q":"استُخدمت الأوستراكا في مصر القديمة من قبل الطبقة الغنية والملكية فقط.","a":false,"model":"استخدمتها الطبقتان الفقيرة والمتوسطة لسهولة الحصول عليها وقلة تكلفتها."},{"id":"u1-tf-13","q":"تُعد بردية إيبرس أقدم مخطوطة علمية محفوظة في مجال الطب والعقاقير.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-14","q":"يُعد حجر بالرمو من النقوش البارزة مدون عليه أسماء الملوك حتى الأسرة الخامسة.","a":false,"model":"حجر بالرمو من النقوش الغائرة وليست البارزة."},{"id":"u1-tf-15","q":"تعتبر صلاية الملك نعرمر من النقوش البارزة التي تعود للأسرة الأولى.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-16","q":"هيرودوت مؤرخ مصري قديم قسّم تاريخ مصر إلى 30 أسرة حاكمة.","a":false,"model":"هيرودوت مؤرخ يوناني زار مصر، أما أول مؤرخ مصري فهو مانيتون السمنودي."},{"id":"u1-tf-17","q":"لم تعرف مصر الفرعونية سك النقود أو العملات المسبوكة.","a":true,"model":"عبارة صحيحة؛ كانت المعاملات قائمة على المقايضة."},{"id":"u1-tf-18","q":"تعتبر الإلياذة والأوديسة للشاعر هوميروس مصدراً تاريخياً للحضارة الإغريقية.","a":true,"model":"عبارة صحيحة (تعد من المراجع الأدبية والتاريخية)."},{"id":"u1-tf-19","q":"تعد الأساطير مثل قصة الطوفان وإيزيس وأوزوريس مصادر أولية معاصرة للأحداث.","a":false,"model":"تعد من المراجع (المصادر الثانوية) لأنها تعتمد على الخيال والمعالجة الأدبية."},{"id":"u1-tf-20","q":"نهر النيل هو العامل الوحيد الذي أدى لقيام الحضارة المصرية القديمة.","a":false,"model":"قيام الحضارة اعتمد على النيل وكفاح الإنسان المصري وقدرته على استغلال الموارد."},{"id":"u1-tf-21","q":"ساعد المناخ الجاف في مصر على حماية الآثار القديمة وبقائها حتى اليوم.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-22","q":"الحدود الطبيعية لمصر مثل الصحاري والبحار كانت عائقاً أمام التواصل مع الجيران.","a":false,"model":"كانت دروعاً واقية حمت البلاد ووفرت الأمن دون أن تمنع التواصل."},{"id":"u1-tf-23","q":"أدى تنوع الصخور والمعادن في مصر إلى بناء الأهرامات والمعابد ونحت التماثيل.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-24","q":"انحدر نهر النيل من الشمال إلى الجنوب فربط بين القرى والمدن.","a":false,"model":"انحدر من الجنوب إلى الشمال متدفقاً نحو البحر المتوسط."},{"id":"u1-tf-25","q":"علم التاريخ يعزز الشعور بالمسؤولية للمحافظة على مكاسب المجتمع.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-26","q":"المصادر الثانوية تتميز بتوفرها وسهولة الحصول عليها عند مفقودات الأولية.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-27","q":"كتب هيرودوت عن مصر في الجزء الثاني من كتابه تمحيص الأخبار.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-28","q":"سادت السيادة الكنسية والسيطرة الإقطاعية في أوروبا خلال العصور الحديثة.","a":false,"model":"سادت خلال العصور الوسطى."},{"id":"u1-tf-29","q":"من ملامح التاريخ المعاصر هبوط الإنسان على سطح القمر واكتشاف الفضاء.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-30","q":"تعتبر نقود مسكوكية معاصرة للأحداث وتساعد في تحديد العصور الملوك والوضع الاقتصادي.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-31","q":"بردية إيبرس تتضمن عمليات جراحية في التخصصات المختلفة كالتجميل والعيون والعظام.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-32","q":"صلاية نعرمر لوحة من حجر الشست الأخضر تصور ضرب الأعداء والتوحيد.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-33","q":"كان حجر بالرمو يتضمن أسماء من حكموا مصر من عصر ما قبل الأسرات حتى ثالث ملوك الأسرة الخامسة.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-34","q":"تتميز الأوستراكا بأنها متوفرة وغير مكلفة في محرر الخطابات والتدريب على الكتابة.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-35","q":"من عوامل نشأة الحضارات وجود نهر جاري وموقع جغرافي واعتدال المناخ.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-36","q":"مقولة مصر هبة النيل مقولة كاملة ودقيقة لا تحتاج أي تصويب.","a":false,"model":"صوبها المؤرخون لتصبح مصر هبة النيل والمصريين لأن كفاح الإنسان هو الأساس."},{"id":"u1-tf-37","q":"الموقع الجغرافي المتوسط لمصر جعلها حلقة وصل بين قارات العالم القديم.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-38","q":"ساعد المناخ المعتدل وتنوع فصول السنة على تنوع الغلات الزراعية في مصر.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-39","q":"الجنادل في جنوب مصر كانت تمثل خطراً دائماً دمر التجارة والزراعة بالكامل.","a":false,"model":"كانت تمثل صخوراً طبيعية وفرت الحماية لجنوب مصر وتطلبت تذليلاً مائياً."},{"id":"u1-tf-40","q":"انحدر النيل ووجود التيار الشراعي ساعدا على التواصل الجغرافي والتجاري الداخلي.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-41","q":"تبدأ العصور المعاصرة من أواخر القرن الثامن عشر وتستمر حتى وقتنا الحالي.","a":false,"model":"تبدأ العصور المعاصرة من مطلع القرن العشرين (1914م) حتى الوقت الحالي."},{"id":"u1-tf-42","q":"تتميز المراجع بكونها نتاج للبحث العلمي وتعتمد على المصادر الأولية.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-43","q":"تعد الآثار هي المصدر الرئيسي الأول للدراسات التاريخية وتشمل المباني والمومياوات.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-44","q":"النقوش الغائرة مثل صلاية الملك نعرمر والنقوش البارزة مثل حجر بالرمو.","a":false,"model":"العكس؛ حجر بالرمو نقش غائر وصلاية نعرمر نقش بارز."},{"id":"u1-tf-45","q":"تأثرت مصر القديمة بالحدود الشمالية والشرقية حيث البحر المتوسط والبحر الأحمر.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-46","q":"علم التاريخ يهتم بدراسة النشاط البشري في كافة الأزمنة لمعرفة الماضي وفهم الحاضر.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-47","q":"كانت الكتابة الهيروغليفية تكتب على رقوق جلدية وأوراق البردي فقط.","a":false,"model":"كتبت على الجدران والأحجار والبردي وأدوات عديدة."},{"id":"u1-tf-48","q":"يعد الفلاسفة والشعراء والأساطير من المصادر الأولية الموثوقة بنسبة 100%.","a":false,"model":"يعدون من المراجع والمصادر الثانوية التي قد يدخلها الخيال والمبالغة."},{"id":"u1-tf-49","q":"ساعد كفاح الإنسان المصري على تحويل الموارد الطبيعية إلى حضارة عريقة.","a":true,"model":"عبارة صحيحة."},{"id":"u1-tf-50","q":"مفهوم الحضارة يقتصر فقط على المباني والمنشآت العمرانية دون الجانب المعنوي.","a":false,"model":"يشمل الجانبين المادي (العمران والآثار) والمعنوي (الفكر والثقافة والأخلاق)."}],"mcq":[{"id":"u1-mcq-1","q":"مفهوم الحضارة عند المؤرخ ويل ديورانت يرتبط بـ:","options":["قيام الحروب والتوسع","استقرار الأمن وزوال الخوف","تأسيس الجيوش القوية","سك العملات الفضية"],"correct":1},{"id":"u1-mcq-2","q":"تبدأ العصور التاريخية منذ نجاح الإنسان القديم في:","options":["بناء الأهرامات","صناعة أدوات الحجر","اختراع الكتابة وتدوين الأحداث","اكتشاف النار"],"correct":2},{"id":"u1-mcq-3","q":"من ملامح العصور الوسطى التاريخية:","options":["الثورة الصناعية","انتشار المسيحية وسيادة الإقطاع بأوروبا","هبوط الإنسان على القمر","حركة الكشوف الجغرافية"],"correct":1},{"id":"u1-mcq-4","q":"تتميز العصور الحديثة بـ:","options":["قيام الثورة الصناعية وحركة الاستعمار","ظهور الفتوحات الإسلامية","اختراع الزراعة","ظهور العولمة والإنترنت"],"correct":0},{"id":"u1-mcq-5","q":"تعد من سلبيات التاريخ المعاصر:","options":["الكشوف الجغرافية","تفشي الحروب والتلوث الحراري والبيئي","سقوط الإمبراطورية الرومانية","ظهور الإقطاع"],"correct":1},{"id":"u1-mcq-6","q":"تعد من المصادر الأولية المقروءة والوثائقية لجميع جوانب الحضارة المصرية القديمة:","options":["البرديات","كتابات الفلاسفة","الأساطير","الإلياذة والأوديسة"],"correct":0},{"id":"u1-mcq-7","q":"تعتبر بردية إيبرس مرجعاً متكاملاً في مجال:","options":["الهندسة والبناء","الطب والعقاقير والجراحة","الفلك والتقويم","الفلسفة والمنطق"],"correct":1},{"id":"u1-mcq-8","q":"استخدمت الطبقتان الفقيرة والمتوسطة كسرات الفخار والأحجار المسماة بـ:","options":["النقوش الغائرة","الأوستراكا","صلاية نعرمر","المسكوكات"],"correct":1},{"id":"u1-mcq-9","q":"حجر بالرمو مدون عليه أسماء الملوك حتى ثالث ملوك الأسرة:","options":["الأولى","الثالثة","الخامسة","السادسة"],"correct":2},{"id":"u1-mcq-10","q":"تعتبر صلاية الملك نعرمر من النقوش:","options":["الغائرة","البارزة","المكتوبة بخط هيراطيقي","المسكوكة على النقود"],"correct":1},{"id":"u1-mcq-11","q":"أول مؤرخ مصري قديم حاول تدوين تاريخ مصر وقسمه إلى 30 أسرة هو:","options":["هيرودوت","مانيتون السمنودي","ويل ديورانت","بتا حتب"],"correct":1},{"id":"u1-mcq-12","q":"تتميز المصادر الأولية عن المراجع بأنها:","options":["أقل دقة","أكثر دقة لمعاصرتها الأحداث","تعتمد على التخيل الأدبي","صعبة الحصول عليها دائماً"],"correct":1},{"id":"u1-mcq-13","q":"تعتبر كتابات سقراط وأفلاطون وأرسطو من:","options":["المصادر الأولية","المراجع (المصادر الثانوية)","النقوش الغائرة","الوثائق الرسمية"],"correct":1},{"id":"u1-mcq-14","q":"تعد الإلياذة والأوديسة من مؤلفات الشاعر الإغريقي:","options":["هوميروس","هيرودوت","سولون","أرسطو"],"correct":0},{"id":"u1-mcq-15","q":"من الأساطير المصرية القديمة التي تعد مصدراً ثانوياً لدراسة الحضارة:","options":["قصة الطوفان","قصة إيزيس وأوزوريس","ملحمة جلجامش","إلياذة هوميروس"],"correct":1},{"id":"u1-mcq-16","q":"المظهر الذي لم تعرفه مصر القديمة في معاملاتها الاقتصادية والتجارية هو:","options":["المقايضة","استخدام الأوستراكا","سك النقود والعملات","التجارة النهرية"],"correct":2},{"id":"u1-mcq-17","q":"صوب المؤرخون مقولة هيرودوت 'مصر هبة النيل' لتصبح:","options":["مصر هبة الفرعون","مصر هبة النيل والمصريين","مصر هبة الجغرافيا","مصر هبة الأهرامات"],"correct":1},{"id":"u1-mcq-18","q":"ساعد المناخ الجاف في مصر على:","options":["تنويع الغلات الزراعية","حماية الآثار القديمة وبقائها","زيادة الأمطار","سهولة التبادل التجاري"],"correct":1},{"id":"u1-mcq-19","q":"علم التاريخ يعزز لدى الشعوب والمجتمعات قيمة:","options":["التعصب الحضاري","استخلاص العبر وتنمية المسؤولية","تجاهل الماضي","إهمال المراجع"],"correct":1},{"id":"u1-mcq-20","q":"العامل الأساسي في التواصل الجغرافي والتجاري الداخلي بين شمال مصر وجنوبها هو:","options":["الصحراء الشرقية","نهر النيل وانحداره وتيار الرياح","البحر المتوسط","الجنادل المائية"],"correct":1},{"id":"u1-mcq-21","q":"أقمت الحدود الطبيعية لمصر حماية وأمناً للبلاد دون أن تمنع:","options":["التواصل مع الحضارات المجهزة","غزو الهكسوس","حدوث الفيضان","التبادل الزراعي"],"correct":0},{"id":"u1-mcq-22","q":"ساعد وجود الأحجار والصخور والمعادن في مصر الفرعونية على:","options":["اختراع الكتابة","بناء الأهرامات والمعابد ونحت التماثيل","سك النقود الذهبية","ظهور البرديات"],"correct":1},{"id":"u1-mcq-23","q":"أي العصور التاريخية التالية شهدت ظهور العولمة وتطور التكنولوجيا والدراسات الفضائية؟","options":["العصور القديمة","العصور الوسطى","العصور الحديثة","التاريخ المعاصر"],"correct":3},{"id":"u1-mcq-24","q":"أي من التالي يمثل نقشاً غائراً مدوناً على حجر الديوريت الأسود؟","options":["صلاية نعرمر","حجر بالرمو","بردية إيبرس","أوستراكا دير المدينة"],"correct":1},{"id":"u1-mcq-25","q":"تتميز المراجع (المصادر الثانوية) بأنها:","options":["معاصرة للحدث مباشرة","متوفرة وسهولة الحصول عليها بديل للمفقود","تخلو تماماً من الأخطاء","نقوش غائرة حجرية"],"correct":1},{"id":"u1-mcq-26","q":"من فوائد دراسة علم التاريخ إبراز القدوة الصالحة من أجل:","options":["إلغاء المراجع","إعداد أجيال قادرة على القيادة والبناء","زيادة التعصب الإقليمي","نسيان الماضي"],"correct":1},{"id":"u1-mcq-27","q":"تتميز العصور القديمة بـ:","options":["قيام الحضارات الكبرى بالشرق والغرب","سيطرة الكنيسة في أوروبا","حركة الكشوف الجغرافية","تفشي الحروب العالمية"],"correct":0},{"id":"u1-mcq-28","q":"انحدر نهر النيل من الجنوب إلى الشمال متدفقاً باتجاه:","options":["البحر الأحمر","البحر المتوسط","الخليج العربي","المحيط الهندي"],"correct":1},{"id":"u1-mcq-29","q":"المادة التي صنعت منها الأوستراكا هي:","options":["ورق البردي","كسرات الفخار والأحجار","الرخام والجرانيت","الذهب والفضة"],"correct":1},{"id":"u1-mcq-30","q":"تعد بردية إيبرس من البرديات التي عثر عليها وتعود لعصر الدولة:","options":["القديمة","الوسطى","الحديثة","العصر المتأخر"],"correct":2},{"id":"u1-mcq-31","q":"أول من حاول تقسيم تاريخ مصر إلى 30 أسرة هو المؤرخ:","options":["هيرودوت","استرابون","مانيتون السمنودي","بوليبيوس"],"correct":2},{"id":"u1-mcq-32","q":"كتب هيرودوت عن مصر ومظاهر حضارتها في الجزء الثاني من كتابه:","options":["تمحيص الأخبار","قصة الحضارة","الإلياذة","الجغرافيا"],"correct":0},{"id":"u1-mcq-33","q":"أدى اعتدال المناخ وتنوع فصول السنة في مصر إلى:","options":["حفظ المومياوات","تنويع المحاصيل الزراعية والغلات","صعوبة المواصلات","توقف التجارة"],"correct":1},{"id":"u1-mcq-34","q":"من المقومات البشرية لقيام الحضارة المصرية القديمة:","options":["موقع مصر الجغرافي","كفاح الإنسان المصري واستغلال الموارد","وجود نهر النيل","وفرة الصخور"],"correct":1},{"id":"u1-mcq-35","q":"يعد حجر الشست الأخضر المادة التي صنعت منها:","options":["بردية إيبرس","صلاية الملك نعرمر","أوستراكا الطبقة الفقيرة","مسكوكات الإسكندر"],"correct":1},{"id":"u1-mcq-36","q":"تتميز الأوستراكا بأنها حلّت مشكلة اقتصادية للطبقات الفقيرة والمتوسطة هي:","options":["ندرة الطعام","ارتفاع سعر ورق البردي وصعوبة الحصول عليه","قلة المياه","غياب الأثاث"],"correct":1},{"id":"u1-mcq-37","q":"ظهرت الفتوحات الإسلامية وانتشار الإسلام خلال:","options":["العصور القديمة","العصور الوسطى","العصور الحديثة","التاريخ المعاصر"],"correct":1},{"id":"u1-mcq-38","q":"ترجع صلاية الملك نعرمر إلى عام 3200 ق.م وتخلد حدثاً وهو:","options":["بناء سد اللاهون","توحيد القطرين (مصر العليا والسفلى)","طرد الهكسوس","إقامة الإمبراطورية"],"correct":1},{"id":"u1-mcq-39","q":"تشمل المصادر الأولية كل مما يلي ما عدا:","options":["الآثار والنقوش","البرديات والأوستراكا","المسكوكات والنقود","كتابات الفلاسفة والشعراء"],"correct":3},{"id":"u1-mcq-40","q":"أقامت الحدود الطبيعية لمصر حماية طبيعية مثل الصحاري و:","options":["الجنادل والبحرين المتوسط والأحمر","الغابات الكثيفة","الجبال الثلجية","المحيطات الأطلسية"],"correct":0},{"id":"u1-mcq-41","q":"السؤال الرئيسي الذي تجيب عنه المصادر الأولية هو:","options":["ما هي توقعات المستقبل؟","ماذا حدث في زمن وقوع الحدث بدقة؟","كيف نبتكر الخيال؟","كيف نسك النقود في العصر الحديث؟"],"correct":1},{"id":"u1-mcq-42","q":"من فوائد نهر النيل إكساب المصريين قيمة الوحدة والتضامن بسبب:","options":["وجود الأسماك","مواجهة فيضان النيل لبناء الجسور وتوزيع المياه","صناعة الورق","شدة الحرارة"],"correct":1},{"id":"u1-mcq-43","q":"أكسب نهر النيل المصريين قيمة التواصل مع الآخرين بفضل:","options":["بناء السفن والرياح الشمالية السائدة","قلة الأشجار","وجود الجبال","جفاف الجو"],"correct":0},{"id":"u1-mcq-44","q":"تتميز العصور الحديثة بتغيرات كبرى بدأت بـ:","options":["الفتح الإسلامي لمصر","سقوط القسطنطينية عام 1453م","ثورة 1919م","اختراع النسيج"],"correct":1},{"id":"u1-mcq-45","q":"ينتهي التاريخ المعاصر بـ:","options":["الحرب العالمية الأولى","تاريخ اليوم والوقت الحالي","ثورة يوليو","اختراع الطباعة"],"correct":1},{"id":"u1-mcq-46","q":"تعتبر قصة الطوفان في بلاد العراق القديم من المصادر:","options":["الأولية الوثائقية","المراجع والأسطورية الثانوية","النقوش الغائرة","البرديات الطباقية"],"correct":1},{"id":"u1-mcq-47","q":"أي مما يلي يمثل مصدراً أولياً لا يمكن العثور عليه في مصر الفرعونية؟","options":["البرديات","الأوستراكا","النقود والمسكوكات","النقوش الحجرية"],"correct":2},{"id":"u1-mcq-48","q":"من مظاهر التاريخ المعاصر الإيجابية:","options":["تلوث البيئة","اختراع التكنولوجيا وهبوط الإنسان على القمر","الحروب العالمية","ظهور الإقطاع"],"correct":1},{"id":"u1-mcq-49","q":"ساعد الموقع الجغرافي لمصر بين قارات العالم القديم على:","options":["العزلة الحضارية","سهولة الاتصال والتأثير والتأثر بالحضارات","قلة الزراعة","انعدام التجارة"],"correct":1},{"id":"u1-mcq-50","q":"مفهوم الحضارة يتكون من جانبين أساسيين هما:","options":["الجانب المادي (عمران وآثار) والجانب المعنوي (فكر وأخلاق)","الجانب العسكري والجانب الرياضي","الجانب الشفهي والجانب المكتوب","الجانب البحري والجانب الجوي"],"correct":0}],"ka":[{"id":"u1-ka-1","q":"الحضارة عند المؤرخ ويل ديورانت هي نظام ........ يعين الإنسان على الزيادة من إنتاجه الثقافي.","model":"اجتماعي"},{"id":"u1-ka-2","q":"تبدأ العصور التاريخية بتمكن الإنسان من اختراع ........ وتدوين الأحداث.","model":"الكتابة"},{"id":"u1-ka-3","q":"استمرت العصور الوسطى حتى سقوط مدينة ........ عام 1453م على يد العثمانيين.","model":"القسطنطينية"},{"id":"u1-ka-4","q":"تميزت العصور الحديثة بظهور حركة الكشوف الجغرافية والثورة ........","model":"الصناعية"},{"id":"u1-ka-5","q":"تعتبر ........ كل ما كُتب أو نُقش وينتمي لزمن وقوع الحدث.","model":"المصادر الأولية"},{"id":"u1-ka-6","q":"تعد كتابات الفلاسفة والشعراء والأساطير من المصادر ........ (المراجع).","model":"الثانوية"},{"id":"u1-ka-7","q":"استخدمت الطبقتان الفقيرة والمتوسطة كسرات الفخار المسماة ........ كبديل لورق البردي.","model":"الأوستراكا"},{"id":"u1-ka-8","q":"تعد بردية ........ أقدم مخطوطة علمية محفوظة في مجال الطب والعقاقير.","model":"إيبرس"},{"id":"u1-ka-9","q":"حجر بالرمو من النقوش ........ بينما صلاية نعرمر من النقوش البارزة.","model":"الغائرة"},{"id":"u1-ka-10","q":"أول مؤرخ مصري قديم حاول كتابة تاريخ مصر وقسمه لـ 30 أسرة هو ........","model":"مانيتون السمنودي"},{"id":"u1-ka-11","q":"زار المؤرخ الإغريقي ........ مصر وألف كتاب تمحيص الأخبار.","model":"هيرودوت"},{"id":"u1-ka-12","q":"تعد الإلياذة والأوديسة من مؤلفات الشاعر الإغريقي ........","model":"هوميروس"},{"id":"u1-ka-13","q":"من الأساطير المصرية القديمة التي تعتبر من المراجع قصة إيزيس و........","model":"أوزوريس"},{"id":"u1-ka-14","q":"لم تعثر الحفائر في مصر الفرعونية على ........ مسكوكية لأن المعاملات اعتمدت على المقايضة.","model":"نقود (أو عملات)"},{"id":"u1-ka-15","q":"صوب المؤرخون مقولة هيرودوت لتصبح مصر هبة النيل و........","model":"المصريين"},{"id":"u1-ka-16","q":"ساعد المناخ ........ في مصر على بقاء الآثار القديمة وحمايتها من التلف.","model":"الجاف"},{"id":"u1-ka-17","q":"انحدر نهر النيل من الجنوب إلى الشمال متدفقاً نحو البحر ........","model":"المتوسط"},{"id":"u1-ka-18","q":"أكسب نهر النيل المصريين قيمة ........ والتضامن لمواجهة أخطار الفيضان.","model":"الوحدة"},{"id":"u1-ka-19","q":"أكسب نهر النيل المصريين قيمة التواصل والتكامل من خلال تنوع المحاصيل والنقل بواسطة ........","model":"السفن (أو التبادل التجاري)"},{"id":"u1-ka-20","q":"من عوامل نشأة الحضارات الموارد الطبيعية وكفاح ........ المصري.","model":"الإنسان"},{"id":"u1-ka-21","q":"من أثر تنوع الصخور والمعادن إقامة الأهرامات ونحت ........","model":"التماثيل"},{"id":"u1-ka-22","q":"تتميز المصادر الأولية بأنها أكثر ........ لمعاصرتها الأحداث.","model":"دقة"},{"id":"u1-ka-23","q":"من المقومات الجغرافية لمصر موقعها المتوسط بين قارات العالم القديم: آسيا وأفريقيا و........","model":"أوروبا"},{"id":"u1-ka-24","q":"تميزت العصور الوسطى في أوروبا بسيطرة الكنيسة والنظام ........","model":"الإقطاعي"},{"id":"u1-ka-25","q":"تبدأ العصور المعاصرة من مطلع القرن العشرون وتتميز بهبوط الإنسان على سطح ........","model":"القمر"},{"id":"u1-ka-26","q":"تعد صلاية الملك نعرمر مخلدة لحدث توحيد القطرين ومصنوعة من حجر الشست ........","model":"الأخضر"},{"id":"u1-ka-27","q":"تضمنت بردية إيبرس مصطلحات خاصة بالتشريح الفسيولوجي والعلاج ووسائل ........","model":"الجراحة"},{"id":"u1-ka-28","q":"المصادر الثانوية تتميز بكونها متوفرة وسهلة الحصول عليها وتعد بديلاً للمصادر ........ المفقودة.","model":"الأولية"},{"id":"u1-ka-29","q":"علم التاريخ يعزز لدى الإنسان تنمية الشعور بـ ........ للمحافظة على مكاسب المجتمع.","model":"المسؤولية"},{"id":"u1-ka-30","q":"يسهم علم التاريخ في نشر التسامح والابتعاد عن ........ الحضاري.","model":"التعصب"},{"id":"u1-ka-31","q":"تبدأ مرحلة العصور القديمة منذ اختراع الكتابة حتى سقوط الإمبراطورية الرومانية ........ عام 476م.","model":"الغربية"},{"id":"u1-ka-32","q":"كان حجر بالرمو مدوناً عليه أسماء الملوك حتى ثالث ملوك الأسرة ........","model":"الخامسة"},{"id":"u1-ka-33","q":"الجنادل هي كتل صخرية تعترض مجرى نهر النيل في جنوب مصر شكّلت خط حماية و........ طبيعي.","model":"دفاع"},{"id":"u1-ka-34","q":"ساعد اعتدال المناخ وتنوع الفصول في مصر القديمة على تنوع الغلات ........","model":"الزراعية"},{"id":"u1-ka-35","q":"تتكون الحضارة من جانب مادي مثل العمران وجانب معنوي مثل الأفكار و........","model":"الأخلاق (أو الثقافة)"},{"id":"u1-ka-36","q":"من كتابات الفلاسفة الإغريق التي تعد من المراجع كتابات سقراط وأفلاطون و........","model":"أرسطو"},{"id":"u1-ka-37","q":"تعتبر قصة الطوفان من الأساطير المشهورة في بلاد ........ القديم.","model":"العراق"},{"id":"u1-ka-38","q":"النقوش البارزة على صلاية نعرمر تمثل الملك وهو يضرب ........","model":"الأعداء"},{"id":"u1-ka-39","q":"تستخدم المسكوكات والنقود القديمة في تحديد العصور التاريخية والحالة ........ للدولة.","model":"الاقتصادية (أو السياسية)"},{"id":"u1-ka-40","q":"تتميز البرديات بأنها كانت مادة وثائقية خصبة لمختلف جوانب ........ المصرية.","model":"الحضارة"},{"id":"u1-ka-41","q":"تعتبر العصور الوسطى فترة ازدهار وتألق للحضارة العربية ........","model":"الإسلامية"},{"id":"u1-ka-42","q":"من أهم ملامح العصور الحديثة قيام حركة الكشوف الجغرافية وظهور الثورة ........","model":"الصناعية"},{"id":"u1-ka-43","q":"من سلبيات التاريخ المعاصر تلوث البيئة وتفشي الأخطر من الأمراض والحروب ........","model":"العالمية"},{"id":"u1-ka-44","q":"تسهم دراسة التاريخ في استخلاص ........ من تاريخ الأمم السابقة.","model":"العبر والدروس"},{"id":"u1-ka-45","q":"تساعد دراسة التاريخ على إبراز القدوة ........ للشخصيات التاريخية.","model":"الصالحة"},{"id":"u1-ka-46","q":"كان النيل يتدفق من الجنوب للـ ........ محمولاً بالمرسبات والطمي الخصب.","model":"شمال"},{"id":"u1-ka-47","q":"شكلت الصحاري والبحار حول مصر حماية طبيعية تُعرف بـ ........ الطبيعية.","model":"الحدود"},{"id":"u1-ka-48","q":"تميزت الأوستراكا بأنها غير مكلفة وسهلة الحصول عليها واستخدمت في الخطابات و........ اليومية.","model":"المعاملات (أو الإيصالات)"},{"id":"u1-ka-49","q":"الشاعر الإغريقي هوميروس كتب ملحمته الشهيرة الإلياذة و........","model":"الأوديسة"},{"id":"u1-ka-50","q":"تعد الحضارة ثمرة أي مجهود يقوم به الإنسان نتيجة تفاعله مع ........","model":"البيئة"}]},{"id":"u2","title":"الوحدة الثانية: حضارة مصر القديمة (الحضارة الفرعونية)","short":"الوحدة الثانية","topic":"حضارة مصر القديمة (الحضارة الفرعونية)","tf":[{"id":"u2-tf-1","q":"يبدأ عصر الدولة القديمة في مصر بالأسرة الأولى وتأسيس العاصمة منف.","a":false,"model":"يبدأ عصر الدولة القديمة بالأسرة الثالثة وتأسيس العاصمة منف كان في العصر العتيق الأسرة 1."},{"id":"u2-tf-2","q":"تعتبر فترة حكم الملك بيبي الثاني أطول فترة حكم ملكية معروفة في التاريخ.","a":true,"model":"عبارة صحيحة (حكم نحو 94 عاماً من الأسرة السادسة)."},{"id":"u2-tf-3","q":"نقل الملك أمنمحات الأول عاصمة مصر من طيبة إلى مدينة أثيت تاوي بالفيوم.","a":true,"model":"عبارة صحيحة (لتكون قريبة من الدلتا والمشاريع الزراعية)."},{"id":"u2-tf-4","q":"احتل الهكسوس مصر واتخذوا من مدينة طيبة عاصمة لمملكتهم.","a":false,"model":"اتخذوا من مدينة أواريس (صان الحجر بالشرقية) عاصمة لهم."},{"id":"u2-tf-5","q":"انتصر الملك تحتمس الثالث على أمراء الشام في معركة مجدو الشهيرة.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-6","q":"قامت أول ثورة دينية في التاريخ تدعو للتوحيد على يد الملك حور محب.","a":false,"model":"قامت على يد الملك إخناتون (أمنحوتب الرابع)."},{"id":"u2-tf-7","q":"أصدر الملك حور محب قوانين وتشريعات بهدف القضاء على الفوضى وإعادة الاستقرار.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-8","q":"كانت جميع الأراضي الزراعية في مصر القديمة ملكاً خالطاً للفلاح يورثها لأبنائه.","a":false,"model":"كانت الملكية العامة ملكاً للملك (الدولة)، ويحصل الفلاح على حق الانتفاع."},{"id":"u2-tf-9","q":"شيد الملك أمنمحات الثالث سد اللاهون عند مدخل إقليم الفيوم لحماية الأراضي وتوسيع الزراعة.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-10","q":"استورد المصري القديم خشب الأرز من بلاد بونت بينما استورد البخور والعاج من فينيقيا.","a":false,"model":"العكس؛ خشب الأرز من فينيقيا، والبخور والعاج والأبنوس من بلاد بونت."},{"id":"u2-tf-11","q":"ظهر منصب الوزير لأول مرة في مصر القديمة خلال عصر الدولة الحديثة.","a":false,"model":"ظهر منصب الوزير لأول مرة في عصر الدولة القديمة وكان يقتصر على أبناء الملك."},{"id":"u2-tf-12","q":"كان إيمحوتب ورخميرع من أشهر الوزراء الذين عرفتهم الحضارة المصرية القديمة.","a":true,"model":"عبارة صحيحة (إيمحوتب بالقديمة ورخميرع بالحديثة)."},{"id":"u2-tf-13","q":"تعتبر الإلهة ماعت إلهة الحق والعدل في عقيدة المصريين القدماء وشعارها الريشة.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-14","q":"ساد التعليم في الأسر الفقيرة بمصر القديمة عبر إرسال الأبناء إلى المدارس ومراكز العلم.","a":false,"model":"كان يقتصر على تعليم الأبناء حرف الآباء والتوارث العملي في المنزل والورش."},{"id":"u2-tf-15","q":"آمن المصري القديم بالبعث والخلود وهو ما دفعه لابتكار فن التحنيط وبناء المقابر الحصينة.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-16","q":"تعد الكتابة الهيراطيقية هي الخط المقدس الذي نُقش على جدران المعابد والمقابر.","a":false,"model":"الكتابة الهيروغليفية هي الخط المقدس، أما الهيراطيقية فهي خط رجال الدين."},{"id":"u2-tf-17","q":"تعتبر جامعة أون (عين شمس) أول مركز علمي وثقافي في التاريخ.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-18","q":"كان الإله أوزوريس يترأس محكمة الموتى المكونة من 42 قاضياً ينوبون عن أقاليم مصر.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-19","q":"تعتبر قصة سنوهي والملاح التائه من الأدب الديني المكتوب على جدران الأهرامات.","a":false,"model":"قصة سنوهي والملاح التائه من الأدب القصصي، أما نصوص الأهرامات فهي من الأدب الديني."},{"id":"u2-tf-20","q":"قاد الملك رمسيس الثاني معركة قادش ضد الحيثيين وانتهت بأول معاهدة سلام في التاريخ.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-21","q":"نجح الملك أحمس الأول في طرد الهكسوس واستخدام العجلات الحربية بتشجيع من والدته إياح حتب.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-22","q":"كانت المحاكم في مصر القديمة تفصل بين الناس بالعدل واستندت لإلهة العدالة ماعت.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-23","q":"احتل البقر المكانة الأولى بين الحيوانات في الرعي والزراعة عند المصري القديم.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-24","q":"تعتبر صناعة الورق من نبات البردي صناعة احتكرتها مصر القديمة وانفردت بها عالمياً.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-25","q":"تأسست الإدارة المركزية في مصر الفرعونية برئاسة حاكم الإقليم.","a":false,"model":"تأسست برئاسة الوزير بصفته رئيس الإدارة المركزية."},{"id":"u2-tf-26","q":"قسم الملك سنوسرت الثالث أرض النوبة إدارياً إلى أقاليم تشبه أقاليم مصر.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-27","q":"تعتبر الكتابة الديموطيقية هي الخط الشعبي الذي استُخدم في كافة معاملات الحياة اليومية.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-28","q":"قامت الثورة الاجتماعية الأولى في مصر القديمة في أواخر عصر الدولة الحديثة.","a":false,"model":"قامت في أواخر عصر الدولة القديمة (عهد بيبي الثاني)."},{"id":"u2-tf-29","q":"تعد مقابر وادي الملوك بطيبة من المقابر الجنائزية المنحوتة في الصخر بعصر الدولة الحديثة.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-30","q":"أطلق المصريون القدماء اسم تاستيو على سكان بلاد النوبة ويعني أصحاب الأقواس.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-31","q":"كانت الرياضة وصيد الصحراء من أدوات كسب العيش الرئيسية للطبقات الفقيرة.","a":false,"model":"صيد الصحراء (الصيد البري) كان رياضة لعلية القوم والقصر، بينما صيد الأسماك للفقراء للعيش."},{"id":"u2-tf-32","q":"نصوص التوابيت ظهرت ونُشطت في عصر الدولة الوسطى مكتوبة على التوابيت الخشبية.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-33","q":"استخدم المصري القديم علم الحساب في قيام الفيضان وتقدير الضرائب والمعاملات التجارية.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-34","q":"تعد معابد الآلهة مثل الكرنك والأقصر معابداً تُقام فيها الطقوس الجنائزية للملك فقط.","a":false,"model":"معابد الآلهة للطقوس العامة وعبادة الإله، أما الطقوس الجنائزية ففي المعابد الجنائزية كالرمسيوم."},{"id":"u2-tf-35","q":"نجح الملك رمسيس الثالث في إنقاذ مصر من خطر بري وبحري لشعوب البحر المتوسط.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-36","q":"كان الكتان الخامة الأساسية لصناعة ملابس عامة الشعب والطبقات المتوسطة.","a":true,"model":"عبارة صحيحة (أما الحرير والحرير المطرز فبالملوك والغناء)."},{"id":"u2-tf-37","q":"تعتبر الرسوم الجدارية في مقابر بني حسن من أروع نماذج الرسم والتصوير في الدولة الوسطى.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-38","q":"تولى الحكيم بتاح حتب والحكيم آني مكانة رفيعة في الأدب التهذيبي والنصائح الأخلاقية.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-39","q":"ظهرت الكتابة القبطية بعد مزج الحروف الإغريقية بالحروف الديموطيقية عقب انتشار المسيحية.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-40","q":"ألغى الملك سنوسرت الثالث وراثة منصب حاكم الإقليم لتقليص نفوذهم وتثبيت السلطة.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-41","q":"تعتبر قصة إيزيس وأوزوريس ملحمة أدبية دينية تعبر عن الانتصار الأبدي للخير على الشر.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-42","q":"انتهى العصر الفرعوني بسقوط مصر تحت الاحتلال الفارسي عام 525 ق.م على يد كامبيز.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-43","q":"تُعد مقبرة توت عنخ آمون النموذج الوحيد للمقابر الملكية التي وُجدت كاملة المحتويات دون نهب.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-44","q":"شهد عصر العصر المتأخر (الأسرة 26) نهضة تُعرف بعصر النهضة على يد إبسماتيك الأول ونخاو الثاني.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-45","q":"كانت المرأة في مصر القديمة محرومة تماماً من الملكية الخاصة أو ممارسة البيع والشراء.","a":false,"model":"تمتعت المرأة بملكية العقارات والبيع والشراء والتوريث وممارسة بعض المهن ككاتبة وطبيبة."},{"id":"u2-tf-46","q":"استوردت مصر الزيوت والزيوت النباتية وخشب الأرز من بلاد الشام وفينيقيا.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-47","q":"تمثل كتابات الموتى (كتاب الموتى) تعاويذ ودعوات دينية كُتبت على البردي وضُعت مع المتوفى بالدولة الحديثة.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-48","q":"قُسم الجيش المصري في العهد القديم والحديث إلى فرقتين رئيسيتين هما المشاة والفرسان (العجلات).","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-49","q":"اعتمد التقويم الشمسي الذي وضعه علماء أون على تقسيم السنة إلى 12 شهراً و365 يوماً.","a":true,"model":"عبارة صحيحة."},{"id":"u2-tf-50","q":"تعتبر صناعة الزجاج من الرمال البيضاء من الصناعات التي ابتكرها وسجل سبقتها المصري القديم.","a":true,"model":"عبارة صحيحة."}],"mcq":[{"id":"u2-mcq-1","q":"يبدأ عصر الدولة القديمة بالأسرة الثالثة ويُعرف بعصر:","options":["بناة الأهرام","الرخاء الاقتصادي","المجد الحربي","الانحطاط الثاني"],"correct":0},{"id":"u2-mcq-2","q":"الملك الذي صاحب أطول فترة حكم في التاريخ المصري القديم من الأسرة السادسة هو:","options":["بيبي الأول","بيبي الثاني","مري نكارع","تتي"],"correct":1},{"id":"u2-mcq-3","q":"نقل الملك أمنمحات الأول العاصمة من طيبة إلى مدينة أثيت تاوي بهدف:","options":["التوسع العسكري بالجنوب","القرب من الدلتا وتوفير مشروعات زراعية","هروباً من الهكسوس","إقامة عبادة جديدة"],"correct":1},{"id":"u2-mcq-4","q":"تأسست عاصمة الهكسوس في مصر بمدينة:","options":["منف","طيبة","أواريس (بشرقية)","أثيت تاوي"],"correct":2},{"id":"u2-mcq-5","q":"الملك قائد معركة مجدو ومؤسس الإمبراطورية المصرية بالدولة الحديثة هو:","options":["رمسيس الثاني","تحتمس الثالث","أحمس الأول","أمنحوتب الثالث"],"correct":1},{"id":"u2-mcq-6","q":"قامت أول ثورة دينية تدعو لتوحيد الآلهة وعبادة الإله آتون على يد الملك:","options":["إخناتون (أمنحوتب الرابع)","حور محب","توت عنخ آمون","رمسيس الأول"],"correct":0},{"id":"u2-mcq-7","q":"قضى على الفوضى الدينية وأصدر قوانين لإعادة الاستقرار في الدولة الحديثة الملك:","options":["إخناتون","حور محب","سيتي الأول","أحمس"],"correct":1},{"id":"u2-mcq-8","q":"ملكية الأرض الزراعية في مصر القديمة كانت ملكاً عاماً لـ:","options":["الفلاح","حاكم الإقليم","الملك (الدولة)","الكهنة"],"correct":2},{"id":"u2-mcq-9","q":"شيد الملك أمنمحات الثالث سد اللاهون لاستصلاح أراضي إقليم:","options":["أسوان","الفيوم","طيبة","الشرقية"],"correct":1},{"id":"u2-mcq-10","q":"أرسلت الملكة حشبسوت بعثة تجارية كبرى مكونة من 5 سفن إلى بلاد:","options":["فينيقيا","بونت (الصومال)","النوبة","اليونان"],"correct":1},{"id":"u2-mcq-11","q":"ظهر منصب الوزير لأول مرة في مصر القديمة خلال عصر الدولة:","options":["القديمة","الوسطى","الحديثة","العتيق"],"correct":0},{"id":"u2-mcq-12","q":"من أشهر الوزراء بالدولة القديمة واشتهر بالطب والهندسة وصمم الهرم المدرج:","options":["رخميرع","إيمحوتب","بتا حتب","حرخوف"],"correct":1},{"id":"u2-mcq-13","q":"شعار إلهة الحق والعدل (ماعت) في محكمة الموتى هو:","options":["رمز الشمس","الريشة","مفتاح الحياة","زهرة اللوتس"],"correct":1},{"id":"u2-mcq-14","q":"أقدم مخطوطة وتخصص علمي طبي محفوظ في العالم هي بردية:","options":["بالرمو","إيبرس","الرمسيوم","سنوهي"],"correct":1},{"id":"u2-mcq-15","q":"الكتابة الرسمية والخط المقدس المنقوش على جدران المعابد والمقابر هي:","options":["الهيروغليفية","الهيراطيقية","الديموطيقية","القبطية"],"correct":0},{"id":"u2-mcq-16","q":"أول مركز علمي ومؤسسة وثقافية عالمية في التاريخ هي جامعة:","options":["منف","أون (عين شمس)","طيبة","الإسكندرية"],"correct":1},{"id":"u2-mcq-17","q":"يترأس محكمة الموتى في العقيدة الدينية المصرية القديمة الإله:","options":["رع","آمون","أوزوريس","آتون"],"correct":2},{"id":"u2-mcq-18","q":"من قمم الأدب القصصي في مصر القديمة قصة تعبر عن الوفاء للوطن هي قصة:","options":["إيزيس وأوزوريس","سنوهي","نصوص الأهرام","نصائح بتاح حتب"],"correct":1},{"id":"u2-mcq-19","q":"عقد أول معاهدة سلام مكتوبة في التاريخ عقب معركة قادش الملك:","options":["تحتمس الثالث","رمسيس الثاني","رمسيس الثالث","أحمس"],"correct":1},{"id":"u2-mcq-20","q":"البطل الذي طرد الهكسوس واستخدم العجلات الحربية هو الملك:","options":["كامس","سقنن رع","أحمس الأول","سنوسرت الأول"],"correct":2},{"id":"u2-mcq-21","q":"احتلت المكانة الأولى بين الحيوانات في الرعي والزراعة عند المصري القديم:","options":["الأغنام","الأبقار (البقر)","الماعز","الخيول"],"correct":1},{"id":"u2-mcq-22","q":"انفردت مصر القديمة عالمياً بصناعة الورق من نبات:","options":["الكتان","البردي","القمح","القصب"],"correct":1},{"id":"u2-mcq-23","q":"كان رئيس الإدارة المركزية في الهيكل الإداري بمصر القديمة هو:","options":["الملك","الوزير","حاكم الإقليم","كبير الكهنة"],"correct":1},{"id":"u2-mcq-24","q":"قسّم أرض النوبة إدارياً إلى أقاليم تشبه أقاليم مصر وقضى على وراثة منصب حاكم الإقليم الملك:","options":["سنوسرت الثالث","أمنمحات الأول","سنوسرت الأول","تحتمس الأول"],"correct":0},{"id":"u2-mcq-25","q":"عُرفت الكتابة الديموطيقية بالخط الشعبية لأنها استخدمت في:","options":["النقش على جدران المقابر الملكية","جميع معاملات الحياة اليومية","كتابة التعاويذ الدينية فقط","النقوش الجنائزية"],"correct":1},{"id":"u2-mcq-26","q":"قامت أول ثورة اجتماعية في التاريخ في نهاية عهد الملك بيبي الثاني بالأسرة:","options":["الرابعة","السادسة","الثانية عشرة","الثامنة عشرة"],"correct":1},{"id":"u2-mcq-27","q":"أقام المصريون القدماء مقابرهم في الجانب الغربي للنيل في الصحراء من الأحجار لأنها:","options":["دار مؤقتة","دار الخلود والبقاء","سهلة البناء","قريبة من المزارع"],"correct":1},{"id":"u2-mcq-28","q":"أطلق المصريون اسم 'تاستيو' (أصحاب الأقواس) على سكان بلاد:","options":["ليبيا","فينيقيا","النوبة","بونت"],"correct":2},{"id":"u2-mcq-29","q":"كانت ممارسة صيد الصحراء (البر) في مصر القديمة تمثل رياضة لـ:","options":["فقراء الفلاحين","الملوك وعلية القوم","الجنود في الجيش","الكهنة والعلماء"],"correct":1},{"id":"u2-mcq-30","q":"ظهرت نصوص التوابيت الدينية وشاعت على التوابيت الخشبية في عصر الدولة:","options":["القديمة","الوسطى","الحديثة","العتيق"],"correct":1},{"id":"u2-mcq-31","q":"استخدم المصري القديم علم الحساب في كل مما يلي ما عدا:","options":["تقدير الضرائب","قياس منسوب الفيضان","رسم التماثيل والنحت","معاملات التجار والبيع"],"correct":2},{"id":"u2-mcq-32","q":"تعد معابد الرمسيوم والدير البحري من المعابد:","options":["الإلهية العامة","الجنائزية الخاصة بالملك","الشمسية المكشوفة","العسكرية"],"correct":1},{"id":"u2-mcq-33","q":"نجح الملك رمسيس الثالث في حماية مصر من خطر شعوب البحر المتوسط عند شواطئ:","options":["الإسكندرية","الدلتا ورفح","أسوان","السويس"],"correct":1},{"id":"u2-mcq-34","q":"الخامة التي صُنعت منها ملابس عامة الشعب والطبقات الوسطى هي:","options":["الحرير المطرز","الكتان النقي أو الخشن","القطن","الصوف العريض"],"correct":1},{"id":"u2-mcq-35","q":"من أشهر الحكماء في عصر الدولة القديمة وله نصائح أخلاقية تهذيبية الحكيم:","options":["آني","بتاح حتب","إيمحوتب","حرخوف"],"correct":1},{"id":"u2-mcq-36","q":"ظهرت الكتابة القبطية بعد مزج الحروف الإغريقية ببعض حروف الكتابة:","options":["الهيروغليفية","الهيراطيقية","الديموطيقية","المسمارية"],"correct":2},{"id":"u2-mcq-37","q":"انتهى العصر الفرعوني لسقوط مصر تحت الاحتلال الفارسي بالأسرة 30 على يد الملك الفارسي:","options":["قورش","كامبيز","دارا الأول","أحشويرش"],"correct":1},{"id":"u2-mcq-38","q":"تميزت مقبرة توت عنخ آمون التي اكتشفت عام 1922 بأنها المقبرة الملكية الوحيدة التي:","options":["بُنيت كـ هرم مدرج","وُجدت كاملة المحتويات دون نهب","خالية من الكنوز","بُنيت من الطوب اللبن"],"correct":1},{"id":"u2-mcq-39","q":"عُرف العصر المتأخر بالضعف لكن تخللته فترة استقرار ونهضة بالأسرة 26 على يد الملك:","options":["إبسماتيك الأول ونخاو الثاني","بيبي الثاني","أحمس الأول","منتوحتب الثاني"],"correct":0},{"id":"u2-mcq-40","q":"استورد المصري القديم خشب الأرز لإقامة السفن والمقابر من بلاد:","options":["بونت","فينيقيا (الشام)","النوبة","يونان"],"correct":1},{"id":"u2-mcq-41","q":"تعتبر كتابات 'كتاب الموتى' تعاويذ دينية دونت على ورق البردي بالدولة:","options":["القديمة","الوسطى","الحديثة","العتيق"],"correct":2},{"id":"u2-mcq-42","q":"القائد العسكري المصري الذي دُون على جدران مقبرته التعامل الإنساني الراقي للجيش عهد بيبي الأول هو:","options":["وني","حرخوف","رخميرع","أحمس بن نخبت"],"correct":0},{"id":"u2-mcq-43","q":"وضعت جامعة أون التقويم الشمسي وقسمت السنة إلى:","options":["10 أشهر","12 شهراً و365 يوماً","7 أشهر","300 يوم"],"correct":1},{"id":"u2-mcq-44","q":"الصناعة التي انفرد بتصنيعها المصريون من الرمال البيضاء هي الصناعة:","options":["الحجرية","الزجاجية","الخشبية","النسيجية"],"correct":1},{"id":"u2-mcq-45","q":"يُعرف الخط المقدس المنقوش على الأحجار بالمعابد والمقابر بالكتابة:","options":["الهيراطيقية","الهيروغليفية","الديموطيقية","القبطية"],"correct":1},{"id":"u2-mcq-46","q":"عرفت الكتابة الهيراطيقية بخط رجال الدين لأن مستخدميها هم:","options":["الملوك والفرسان","الكهنة والكتّاب في التدوين والبرديات","عامة الشعب في الأسواق","التجار الفينيقيون"],"correct":1},{"id":"u2-mcq-47","q":"المقبرة في مصر القديمة صُنعت من الحجر الصلب لأنها تعبر عن:","options":["دار الفناء والزوال","دار الخلود والبقاء الأبدي","مكان للتجارة","مقر الحكم الملكي"],"correct":1},{"id":"u2-mcq-48","q":"مؤسس الأسرة الـ 12 ونقل العاصمة من طيبة لـ أثيت تاوي هو الملك:","options":["سنوسرت الأول","أمنمحات الأول","أمنمحات الثالث","منتوحتب الثاني"],"correct":1},{"id":"u2-mcq-49","q":"رحلة نخاو الثاني الفينقية حول أفريقيا استغرقت نحو:","options":["سنة واحدة","ثلاث سنوات","خمس سنوات","عشر سنوات"],"correct":1},{"id":"u2-mcq-50","q":"رمز الحق والعدل في محكمة الموتى الإلهة ماعت تمثلت على شكل:","options":["طائر الصقر","ريشة","أسد بـ رأس إنسان","عصا الملكية"],"correct":1}],"ka":[{"id":"u2-ka-1","q":"يبدأ عصر الدولة القديمة بالأسرة الثالثة ويُعرف بعصر بناة ........","model":"الأهرام"},{"id":"u2-ka-2","q":"الملك بيبي الثاني صاحب أطول فترة حكم من الأسرة ........","model":"السادسة"},{"id":"u2-ka-3","q":"نقل الملك أمنمحات الأول العاصمة من طيبة إلى مدينة ........","model":"أثيت تاوي"},{"id":"u2-ka-4","q":"اتخذ الهكسوس من مدينة ........ عاصمة لهم في شرق الدلتا.","model":"أواريس"},{"id":"u2-ka-5","q":"انتصر الملك تحتمس الثالث على أمراء الشام في معركة ........","model":"مجدو"},{"id":"u2-ka-6","q":"قامت أول ثورة دينية تدعو للتوحيد في مصر القديمة على يد الملك ........","model":"إخناتون (أمنحوتب الرابع)"},{"id":"u2-ka-7","q":"الملك الذي أصدر القوانين والتشريعات لإعادة الاستقرار بعد الفوضى الدينية هو ........","model":"حور محب"},{"id":"u2-ka-8","q":"كانت الملكية العامة للأراضي الزراعية في مصر القديمة ملكاً لـ ........","model":"الملك (الدولة)"},{"id":"u2-ka-9","q":"بنى الملك أمنمحات الثالث سد ........ لحماية أرض الفيوم وتوسيع الزراعة.","model":"اللاهون"},{"id":"u2-ka-10","q":"أرسلت الملكة حتشبسوت بعثة تجارية كبرى إلى بلاد ........ (الصومال حالياً).","model":"بونت"},{"id":"u2-ka-11","q":"ظهر منصب الوزير لأول مرة في مصر القديمة خلال عصر الدولة ........","model":"القديمة"},{"id":"u2-ka-12","q":"من أشهر وزراء الدولة القديمة المهندس والطبيب المشهور ........","model":"إيمحوتب"},{"id":"u2-ka-13","q":"شعار إلهة الحق والعدل ماعت في محكمة الموتى هو ........","model":"الريشة"},{"id":"u2-ka-14","q":"بردية ........ أقدم مخطوطة علمية طبية محفوظة في العالم.","model":"إيبرس"},{"id":"u2-ka-15","q":"تُعرف الكتابة الهيروغليفية بالخط ........ المنقوش على جدران المعابد.","model":"المقدس"},{"id":"u2-ka-16","q":"تعتبر جامعة ........ (عين شمس) أول مركز علمي وثقافي في التاريخ.","model":"أون"},{"id":"u2-ka-17","q":"يترأس الإله ........ محكمة الموتى المكونة من 42 قاضياً.","model":"أوزوريس"},{"id":"u2-ka-18","q":"قصة ........ من أشهر قصص الأدب القصصي وتعبر عن حب الوطن والعودة إليه.","model":"سنوهي"},{"id":"u2-ka-19","q":"عقد أول معاهدة سلام في التاريخ الملك رمسيس الثاني بعد معركة ........","model":"قادش"},{"id":"u2-ka-20","q":"نجح الملك ........ الأول في طرد الهكسوس واستخدام العجلات الحربية.","model":"أحمس"},{"id":"u2-ka-21","q":"احتل ........ المكانة الأولى بين الحيوانات في الرعي والزراعة عند المصري القديم.","model":"البقر (أو الأبقار)"},{"id":"u2-ka-22","q":"انفردت مصر القديمة بصناعة الورق من نبات ........","model":"البردي"},{"id":"u2-ka-23","q":"تأسست الإدارة المركزية في مصر القديمة برئاسة ........","model":"الوزير"},{"id":"u2-ka-24","q":"قسّم الملك سنوسرت الثالث أرض النوبة إدارياً إلى أقاليم وقضى على وراثة منصب حاكم ........","model":"الإقليم"},{"id":"u2-ka-25","q":"تُعرف الكتابة الديموطيقية بالخط ........ واستخدمت في المعاملات اليومية.","model":"الشعبي"},{"id":"u2-ka-26","q":"قامت أول ثورة اجتماعية في مصر القديمة في أواخر عهد الملك بيبي الثاني بالأسرة ........","model":"السادسة"},{"id":"u2-ka-27","q":"بنى المصري القديم مسكنه من الطوب اللبن ومقبرته من ........","model":"الحجر"},{"id":"u2-ka-28","q":"أطلق المصريون اسم تاستيو على سكان بلاد ........ ويعني أصحاب الأقواس.","model":"النوبة"},{"id":"u2-ka-29","q":"صيد البر والصحراء كان رياضات مقتصرة على الملوك وعلية ........","model":"القوم"},{"id":"u2-ka-30","q":"نصوص التوابيت الدينية شاعت وظهرت في عصر الدولة ........","model":"الوسطى"},{"id":"u2-ka-31","q":"استخدم المصري القديم علم الحساب في مسح الأراضي وتقدير ........","model":"الضرائب"},{"id":"u2-ka-32","q":"تعد معابد الرمسيوم والدير البحري من المعابد ........ الخاصة بالملك.","model":"الجنائزية"},{"id":"u2-ka-33","q":"أنقذ الملك رمسيس الثالث مصر من خطر شعوب البحر ........","model":"المتوسط"},{"id":"u2-ka-34","q":"صُنعت ملابس عامة الشعب في مصر القديمة من خامة ........","model":"الكتان"},{"id":"u2-ka-35","q":"من أشهر حكماء الدولة القديمة وله تعاليم أخلاقية الحكيم ........","model":"بتاح حتب"},{"id":"u2-ka-36","q":"تكونت الكتابة القبطية من حروف إغريقية مضافاً إليها حروف ........","model":"ديموطيقية"},{"id":"u2-ka-37","q":"انتهى العصر الفرعوني بسقوط مصر تحت الاحتلال الفارسي على يد الملك ........","model":"كامبيز"},{"id":"u2-ka-38","q":"اكتشفت مقبرة توت عنخ آمون كاملة المحتويات عام ........م.","model":"1922"},{"id":"u2-ka-39","q":"شهدت الأسرة 26 عصر نهضة على يد الملك إبسماتيك الأول والملك ........","model":"نخاو الثاني"},{"id":"u2-ka-40","q":"استورد المصري القديم خشب الأرز لبناء السفن من بلاد ........","model":"فينيقيا (أو الشام)"},{"id":"u2-ka-41","q":"كتاب الموتى هو تعاويذ دينية كتبت على ورق البردي في عصر الدولة ........","model":"الحديثة"},{"id":"u2-ka-42","q":"القائد العسكري الذي سجل التعامل الإنساني للجيش في عهد بيبي الأول هو ........","model":"وني"},{"id":"u2-ka-43","q":"وضع علماء أون التقويم الشمسي وقسموا السنة إلى 12 شهراً و........ يوماً.","model":"365"},{"id":"u2-ka-44","q":"انفرد المصري القديم بصناعة الزجاج من الرمال ........","model":"البيضاء"},{"id":"u2-ka-45","q":"تُعرف الكتابة الهيراطيقية بخط رجال ........","model":"الدين"},{"id":"u2-ka-46","q":"تعتبر المقبرة دار الخلود بينما يعتبر المسكن داراً ........","model":"مؤقتة"},{"id":"u2-ka-47","q":"مؤسس الأسرة 12 ونقل العاصمة لـ أثيت تاوي هو الملك أمنمحات ........","model":"الأول"},{"id":"u2-ka-48","q":"استعانت البعثة الاستكشافية للملك نخاو بحارة من الجاليات ........ للالتفاف حول أفريقيا.","model":"الفينيقية"},{"id":"u2-ka-49","q":"رمز العدل في محكمة الموتى الإلهة ماعت وشعارها ........","model":"الريشة"},{"id":"u2-ka-50","q":"ترأس محكمة الموتى الإله أوزوريس بينما مثل إله الشمس الإله ........ في الدولة القديمة.","model":"رع"}]},{"id":"u3","title":"الوحدة الثالثة: حضارات بلاد العراق القديم وفينيقيا","short":"الوحدة الثالثة","topic":"حضارات بلاد العراق القديم وفينيقيا","tf":[{"id":"u3-tf-1","q":"تعتبر ملكية الأرض الزراعية في بلاد العراق القديم ملكاً عاماً للدولة كـ مصر.","a":false,"model":"كانت ملكية الأفراد (ملكية خاصة)، بعكس مصر التي كانت الأرض فيها ملكاً للملك/الدولة."},{"id":"u3-tf-2","q":"توحدت بلاد العراق القديم لأول مرة في تاريخها عام 2350 ق.م على يد الملك سرجون الأول الأكادي.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-3","q":"تعتبر قوانين حمورابي المكونة من 282 مادة قانونية منسوبة لإله الحكمة والعدل شمش.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-4","q":"اقتصرت وظيفة الزاقورات (المعابد) في العراق على الجانب الديني والعبادة فقط.","a":false,"model":"تعدّدت وظائفها: إقامة الشعائر، تتويج الملك، حفظ السجلات والعقود، وتعليم التلاميذ."},{"id":"u3-tf-5","q":"اخترع الفينيقيون الكتابة المسمارية لتسهيل معاملاتهم وتجارتهم البحرية.","a":false,"model":"السومريون هم من اختاروا المسمارية، أما الفينيقيون فاخترعوا الأبجدية الفينيقية (22 حرفاً)."},{"id":"u3-tf-6","q":"سقطت الدولة الآشورية في العراق بسبب استخدام ملوكها الشدة والظلم وإهمال ثروات البلاد.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-7","q":"تعتبر حدائق بابل المعلقة من عجائب الدنيا السبع القديمة وبناها الملك نبوخذ نصر الثاني.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-8","q":"نجح الملك نبوخذ نصر الثاني في السيطرة على فينيقيا واحتلال مدنها المنيعة بسهولة.","a":false,"model":"حاول القرن 6 ق.م وفشل في اقتحام أسوارها المنيعة الصلبة."},{"id":"u3-tf-9","q":"تعتبر مدينة جبيل من أقدم المدن الفينيقية وأوثقها صلة بالحضارة المصرية القديمة.","a":true,"model":"عبارة صحيحة (عُثر بها على تماثيل وأسماء فراعنة وأقدم أبجدية)."},{"id":"u3-tf-10","q":"استورد الفراعنة خشب الأرز من فينيقيا لصناعة السفن والمقابر الملكية منذ عهد سنفرو.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-11","q":"تعتبر مدينة قرطاجة في تونس مستوطنة فينيقية تنافست مع المدن الأم في التجارة البحرية.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-12","q":"كان نظام الحكم في المدن الفينيقية نظاماً ملكياً مطلقاً يترأسه الحاكم بمفرده دون مجلس.","a":false,"model":"كان نظاماً مقيداً شبه ديمقراطي؛ يساعد الملك مجلس الشيوخ ومجلس النواب والكهنة."},{"id":"u3-tf-13","q":"تعد الأبجدية الفينيقية مكونة من 22 حرفاً اقتُبست وتطورت من الإشارات المصرية القديمة.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-14","q":"الصبغة الأرجوانية الحمراء استخرجها الفينيقيون من النباتات الجبلية في لبنان.","a":false,"model":"استخرجوها من القواقع والكائنات البحرية على شواطئهم."},{"id":"u3-tf-15","q":"تعتبر الإلهة عشتار إلهة الحب والحرب في العراق القديم وانتقلت عبادتها إلى مصر بالدولة الحديثة.","a":true,"model":"عبارة صحيحة (في عهد رمسيس الثاني)."},{"id":"u3-tf-16","q":"استعان الملك المصري نخاو الثاني بـ بحارة فينيقيين للدوران حول أفريقيا في 3 سنوات.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-17","q":"تعتبر مدينة نينوى عاصمة الدولة الآشورية وتأنق في تعميرها الملك سنحاريب بعد تدمير بابل.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-18","q":"دمر الملك سنحاريب مدينة بابل وأعاد إعمار نينوى لتكون أجمل منها.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-19","q":"تواصلت العراق القديم مع مصر وتجلى ذلك في الأختام الأسطوانية الأربعة التي عُثر عليها بـ جرزة بالجيزة.","a":true,"model":"عبارة صحيحة (تعود لحضارتي الوركاء وجمدة نصر)."},{"id":"u3-tf-20","q":"كانت الكتابة المسمارية تُكتب بأقلام خشبية على ألواح من الطين الطري ثم تُجفف.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-21","q":"تأثر العراقيون القدماء بالمصريين في فكرة البعث والخلود ولكن الحياة بعد الموت عندهم كانت غامضة.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-22","q":"كان الإله بعل يمثل رب الخصب والنماء والإصلاح الزراعي لدى الفينيقيين.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-23","q":"عرف الفينيقيون صناعة الزجاج والنساجات المطرزة بالصبغة الأرجوانية ورصعوا الحلي.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-24","q":"مدينة صور الفينيقية تميزت بسورها العظيم الذي حماها من الغزوات وأعطاها زعامة المدن.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-25","q":"مدينة صيدا أقيمت على لسان ممتد في البحر وتحيط بها جزر صغيرة وتزعمت المدن الفينيقية.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-26","q":"مدينة أوغاريت نالت شهرة واسعة في الفن والعمارة وكانت ميناءً تجارياً مكتظاً بالبضائع.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-27","q":"سقطت فينيقيا في يد الإسكندر الأكبر عام 332 ق.م ثم خضعت للرومان ثم الفتح الإسلامي.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-28","q":"اعتقد العراقيون القدماء بالحساب الدقيق بعد الموت مثل المصريين القدماء تماماً.","a":false,"model":"كانت الحياة الآخرة عند العراقيين غامضة ولم يضعوا ميزاناً ولا حساباً تفصيلياً كـ المصريين."},{"id":"u3-tf-29","q":"شهدت الدولة البابلية القديمة صدور قوانين حمورابي وتوسيع العاصمة بابل وبناء معبد مردوخ.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-30","q":"الخدمة العسكرية في العراق القديم كانت إجبارية وقت الحرب فقط ثم أصبحت دائمة بالدولة الآشورية.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-31","q":"أطلق اليونانيون اسم 'فينكس' على الفينيقيين ويعني الشعب الأرجواني.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-32","q":"من أشهر أساطير العراق القديم قصة الطوفان التي تتشابه مع قصة سيدنا نوح عليه السلام.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-33","q":"تميزت العمارة الآشورية بإنشاء القصور الضخمة مثل قصر سرجون الثاني ونحت الثيران المجنحة (اللاماسو).","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-34","q":"كانت التجارة هي المورد الاقتصادي الأول والأساسي للمدن الفينيقية بسبب طبيعتها الجبلية.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-35","q":"أرسل الملك الفرعوني سنفرو أسطولاً تجارياً من 40 سفينة لجلب خشب الأرز من فينيقيا.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-36","q":"تعتبر ثيران اللاماسو المجنحة في العراق تمثيلاً لـ رأس إنسان وجسم ثور وأجنحة نسر.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-37","q":"تأسست الدولة السومرية في جنوب العراق وضمت مدناً مستقلة مثل أور ولجش وسومر.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-38","q":"تعرضت قرطاجة للسقوط والتدمير على يد الرومان عقب الحروب البونية الشهيرة.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-39","q":"الكهنة في فينيقيا كانوا يلونون الملابس بالأرجوان ويحتكرون منصب الملك بشكل دائم.","a":false,"model":"الملك لم يكن كاهناً، بل كانت السلطة مقسمة بين الملك ومجلس الشيوخ والنواب والكهنة."},{"id":"u3-tf-40","q":"اخترع العراقيون القدماء نظام الختم الأسطواني ونقشوا عليه أحداثهم ورموز الآلهة.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-41","q":"استخدم الفينيقيون خشب الأرز وبنوا سفناً تجارية وحربية جابت البحر المتوسط.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-42","q":"تأثر الفينيقيون في نحت مقابرهم بالأسلوب المصري ونحتوا التوابيت على هيئة بشرية.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-43","q":"الموقع الجغرافي للفينيقيين وتوافر الغابات الجبلية دفعتهم للاتجاه نحو البحر والنشاط البحري.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-44","q":"استورد الفينيقيون البردي من مصر وصدروا لها الأخشاب والزيوت والصبغ الأرجواني.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-45","q":"تعتبر قوانين حمورابي من أقدم التشريعات المكتوبة التي عُثر عليها نقشت على حجر صلب.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-46","q":"كان الإله أدونيس (مهكر) يمثل قوة التجدد في الطبيعة بعد الشتاء لدى الفينيقيين.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-47","q":"أول من نقل الأبجدية الفينيقية إلى أوروبا هم الإغريق ثم طورها الرومان لتسود العالم.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-48","q":"كانت الكتابة المسمارية تُستخدم بواسطة السومريين لتدوين الوثائق والسجلات في الزاقورة.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-49","q":"تعرضت الدولة البابلية الحديثة (الكلدانية) للسقوط على يد الفرس بقيادة قورش عام 539 ق.م.","a":true,"model":"عبارة صحيحة."},{"id":"u3-tf-50","q":"تواصلت مصر مع فينيقيا ثقافياً بدليل العثور على أقدم أبجدية وأسماء ملوك الفراعنة في مدينة جبيل.","a":true,"model":"عبارة صحيحة."}],"mcq":[{"id":"u3-mcq-1","q":"تختلف الملكية الزراعية في العراق القديم عن مصر القديمة في أنها كانت ملكية:","options":["عامة للدولة","خاصة للأفراد","للكهنة فقط","للملوك حصرياً"],"correct":1},{"id":"u3-mcq-2","q":"نجح الملك سرجون الأول الأكادي عام 2350 ق.م في:","options":["بناء السدود بالفيوم","توحيد بلاد العراق في مملكة واحدة","حفر قناة سيزوستريس","اختراع الأبجدية"],"correct":1},{"id":"u3-mcq-3","q":"تعتبر قوانين حمورابي نُقشت على حجر صلب ويمثل حمورابي يتسلم القوانين من الإله:","options":["مردوخ","شمش (إله الشمس والعدل)","عشتار","أنو"],"correct":1},{"id":"u3-mcq-4","q":"من وظائف الزاقورة (المعبد) غير الدينية في العراق القديم:","options":["سك النقود","تتويج الملوك وحفظ السجلات والتعليم","صناعة السفن","جمع الضرائب الزراعية"],"correct":1},{"id":"u3-mcq-5","q":"الذين اخترعوا الكتابة المسمارية في العراق القديم هم:","options":["الأكاديون","السومريون","الآشوريون","الكلدانيون"],"correct":1},{"id":"u3-mcq-6","q":"سقطت الدولة الآشورية في العراق نتيجة لـ:","options":["ضعف الحدود الطبيعية","سياسة الشدة والظلم وإهمال ثروات البلاد","قلة السكان","هجمات الإسكندر الأكبر"],"correct":1},{"id":"u3-mcq-7","q":"تعد حدائق بابل المعلقة من عجائب الدنيا السبع وبناها الملك البابلي:","options":["حمورابي","سرجون الثاني","نبوخذ نصر الثاني","سنحاريب"],"correct":2},{"id":"u3-mcq-8","q":"حاول السيطرة على فينيقيا في القرن السادس ق.م وفشل بسبب قوة أسوارها الملك:","options":["نبوخذ نصر الثاني","حمورابي","سنحاريب","قورش الفارسي"],"correct":0},{"id":"u3-mcq-9","q":"أقدم المدن الفينيقية وأكثرها ارتباطاً وتواصلاً بالحضارة المصرية القديمة هي مدينة:","options":["صيدا","صور","جبيل","أوغاريت"],"correct":2},{"id":"u3-mcq-10","q":"استورد الملك الفرعوني سنفرو خشب الأرز لبناء الأسطول والمقابر من بلاد:","options":["بونت","فينيقيا","العراق","اليونان"],"correct":1},{"id":"u3-mcq-11","q":"تعد قرطاجة مستوطنة تجارية فينيقية تأسست على شواطئ دولة:","options":["مصر","تونس","ليبيا","المغرب"],"correct":1},{"id":"u3-mcq-12","q":"نظام الحكم في المدن الفينيقية كان نظاماً:","options":["ملكياً مطلقاً","جمهورياً خالصاً","ملكياً مقيداً (شبه ديمقراطي)","عسكرياً صارماً"],"correct":2},{"id":"u3-mcq-13","q":"تتكون الأبجدية الفينيقية التي اخترعوها لتسهيل المعاملات التجارية من:","options":["10 حروف","22 حرفاً","30 حرفاً","42 حرفاً"],"correct":1},{"id":"u3-mcq-14","q":"استخرج الفينيقيون الصبغة الأرجوانية الحمراء من:","options":["نباتات الجبال","القواقع والكائنات البحرية","معادن النحاس","ثمار البردي"],"correct":1},{"id":"u3-mcq-15","q":"انتقلت عبادة الإلهة عشتار إلهة الحب والحرب في العراق القديم إلى مصر في عهد الملك:","options":["تحتمس الثالث","رمسيس الثاني","أحمس الأول","إخناتون"],"correct":1},{"id":"u3-mcq-16","q":"استعان الملك المصري نخاو الثاني لرحلة الدوران حول أفريقيا ببحارة من:","options":["اليونان","فينيقيا","العراق","النوبة"],"correct":1},{"id":"u3-mcq-17","q":"الملك الآشوري الذي خرب بابل وأعاد إعمار مدينة نينوى لتكون أجمل منها هو:","options":["سرجون الأول","سنحاريب","حمورابي","نبوخذ نصر"],"correct":1},{"id":"u3-mcq-18","q":"الدليل على التواصل الاقتصادي القديم بين مصر والعراق العثور على 4 أختام أسطوانية في مدينة:","options":["منف","جرزة بالجيزة","طيبة","الإسكندرية"],"correct":1},{"id":"u3-mcq-19","q":"سميت الكتابة المسمارية بهذا الاسم لأن علاماتها تشبه شكل:","options":["المسمار","الريشة","الهرم","الموجة البحرية"],"correct":0},{"id":"u3-mcq-20","q":"الحياة بعد الموت في العقيدة الدينية لبلاد العراق القديم كانت اتسمت بـ:","options":["الوضوح والعدالة الصارمة","الغموض ولم يضعوا حساباً دقيقاً","عدم وجود بعث مطلقاً","التشابه الكامل مع مصر"],"correct":1},{"id":"u3-mcq-21","q":"من أشهر تشريعات وقوانين بلاد العراق القديم قوانين الملك:","options":["سنحاريب","حمورابي (282 مادة)","سرجون الأول","نبوخذ نصر"],"correct":1},{"id":"u3-mcq-22","q":"تعتبر الثيران المجنحة (اللاماسو) في العمارة الآشورية تمثيلاً لـ:","options":["رأس إنسان وجسم ثور وأجنحة نسر","رأس صقر وجسم أسد","رأس كبش وجسم إنسان","تمثال هرمي"],"correct":0},{"id":"u3-mcq-23","q":"أي المدن الفينيقية التالية اشتهرت بسورها العظيم الذي حماها من الغزوات؟","options":["صيدا","صور","أوغاريت","جبيل"],"correct":1},{"id":"u3-mcq-24","q":"المدينة الفينيقية التي تميزت بكونها ميناءً تجارياً مكتظاً ونالت شهرة في الفن والعمارة هي:","options":["جبيل","أوغاريت","صيدا","قرطاجة"],"correct":1},{"id":"u3-mcq-25","q":"أطلقت تسمية 'فينكس' (الشعوب الأرجوانية) على الفينيقيين بواسطة الإغريق نسبة لـ:","options":["خشب الأرز","الصبغة الحمراء الأرجوانية","الأبجدية","سفنهم السريعة"],"correct":1},{"id":"u3-mcq-26","q":"من الأساطير المشهورة في بلاد العراق وتتشابه مع أحداث الطوفان قصة:","options":["إيزيس وأوزوريس","الطوفان","الإلياذة","سنوهي"],"correct":1},{"id":"u3-mcq-27","q":"الملك المؤسس للدولة الآشورية وعاصمتها نينوى وأقام إمبراطورية هو:","options":["سرجون الثاني","حمورابي","نبوخذ نصر الثاني","أورنمو"],"correct":0},{"id":"u3-mcq-28","q":"المورد الاقتصادي الأساسي الذي قامت عليه نهضة المدن الفينيقية هو:","options":["الزراعة الفيضية","التجارة البحرية","صناعة الأهرامات","تعدين الذهب"],"correct":1},{"id":"u3-mcq-29","q":"أرسل الملك الفرعوني سنفرو أسطولاً مكوناً من 40 سفينة لجلب خشب الأرز بالدولة:","options":["القديمة","الوسطى","الحديثة","المتأخرة"],"correct":0},{"id":"u3-mcq-30","q":"سقطت الدولة البابلية الحديثة (الكلدانية) عام 539 ق.م على يد قورش ملك:","options":["اليونان","الفرس","الرومان","الهكسوس"],"correct":1},{"id":"u3-mcq-31","q":"كان الإله 'بعل' لدى الفينيقيين يمثل رب:","options":["الشمس والقوة","الخصب والنماء وإصلاح الأرض","الموتى والحساب","البحار والأمواج"],"correct":1},{"id":"u3-mcq-32","q":"أول الشعب الذي ابتكر الأبجدية المكونة من 22 حرفاً في التاريخ هم:","options":["المصريون القدماء","السومريون","الفينيقيون","الإغريق"],"correct":2},{"id":"u3-mcq-33","q":"انتقلت الأبجدية الفينيقية إلى أوروبا أولاً عن طريق:","options":["الرومان","الإغريق (اليونان)","الفراعنة","الفرس"],"correct":1},{"id":"u3-mcq-34","q":"المعابد في العراق القديم كانت تُعرف باسم:","options":["الأهرامات","الزاقورات","البارثنون","البانثيون"],"correct":1},{"id":"u3-mcq-35","q":"المدينة التي كانت لسان ممتد في البحر وتحيط بها جزر وقادت المدن الفينيقية أولاً هي:","options":["صيدا","صور","جبيل","أوغاريت"],"correct":0},{"id":"u3-mcq-36","q":"كانت الخدمة العسكرية في العراق القديم نظامية ودائمة في عهد الدولة:","options":["السومرية","البابلية القديمة","الآشورية","الأكادية"],"correct":2},{"id":"u3-mcq-37","q":"الدليل على التواصل الثقافي الفينيقي المصري العثور في مدينة جبيل على:","options":["أختام أسطوانية","تماثيل وأسماء فراعنة وأقدم أبجدية","زاقورة مسمارية","حدائق معلقة"],"correct":1},{"id":"u3-mcq-38","q":"تأثر الفينيقيون بالأسلوب المصري القديم في نحت:","options":["الأهرامات","التوابيت الحجرية على هيئة بشرية","الزاقورات المدرجة","المسلات المسمارية"],"correct":1},{"id":"u3-mcq-39","q":"أي العوامل التالية دفعت الفينيقيين نحو النشاط البحري وركوب البحر؟","options":["سعة السهول الزراعية","طبيعة موقعهم الجبلي الضيق وتوفر الغابات","عدم وجود أشجار","فيضان نهر النيل"],"correct":1},{"id":"u3-mcq-40","q":"تعتبر قصة الطوفان العرقية من مؤلفات الأدب:","options":["الديني الجنائزي","القصصي والأسطوري","التهذيبي النصحي","المديح الملكي"],"correct":1},{"id":"u3-mcq-41","q":"المالك الأول والأصل للسيطرة على الأراضي الزراعية في بلاد العراق القديم هم:","options":["الأفراد والمواطنون","الملك وحده","الكهنة والزاقورة","الجيش"],"correct":0},{"id":"u3-mcq-42","q":"شيد الملك سرجون الثاني مدينة عسكرية جديدة وأقام بها قصر ضخم وهي مدينة:","options":["نينوى","دور شروكين (نينوى جديدة)","بابل","أكاد"],"correct":1},{"id":"u3-mcq-43","q":"تضمن نظام الحكم شبه الديمقراطي في فينيقيا المكونات التالية ما عدا:","options":["الملك","مجلس الشيوخ والمجالس النيابية","الكهنة","الإمبراطور المباشر من روما"],"correct":3},{"id":"u3-mcq-44","q":"الصناعة التي برع فيها الفينيقيون وتفردوا بها بصباغة النسيج هي صناعة:","options":["الورق البردي","المنسوجات الأرجوانية","الأواني الفخارية المسكوكية","التماثيل الذهبية"],"correct":1},{"id":"u3-mcq-45","q":"تعتبر مدينة قرطاجة الفينيقية سقطت في النهاية ودمِّرت على يد الإمبراطورية:","options":["الفارسية","الرومانية (الحروب البونية)","اليونانية","المصرية"],"correct":1},{"id":"u3-mcq-46","q":"كان الإله أدونيس (مهكر) عند الفينيقيين يرمز لـ:","options":["قوة الشمس الصيفية","قوة التجدد في الطبيعة بعد الشتاء","رب الحساب والموت","إله الحروب والأمواج"],"correct":1},{"id":"u3-mcq-47","q":"سقطت الإمبراطورية البابلية الحديثة وسقطت بابل على يد قورش الفارسي عام:","options":["332 ق.م","539 ق.م","3200 ق.م","1453م"],"correct":1},{"id":"u3-mcq-48","q":"أثبت العثور على الأختام الأسطوانية الأربعة بجرزة التواصل بين مصر والعراق في عصر ما قبل الأسرات وعصر الأسرة:","options":["الأولى والثانية","الرابعة والخامسة","الثانية عشرة","الثامنة عشرة"],"correct":0},{"id":"u3-mcq-49","q":"السبب في قلة بقاء المباني والقصور البابلية القديمة مقارنة بآثار مصر هو استخدامهم لـ:","options":["الطين واللبن والآجر غير المحروق في البناء","الأحجار الجرانيتية","الرخام الناصع","الحديد والصلب"],"correct":0},{"id":"u3-mcq-50","q":"انتهى الحكم الوطني الفينيقي بسقوط المدن الفينيقية في يد الإسكندر الأكبر سنة:","options":["332 ق.م","525 ق.م","31 ق.م","476م"],"correct":0}],"ka":[{"id":"u3-ka-1","q":"الملكية الزراعية في بلاد العراق القديم كانت ملكية خاصة لـ ........ بعكس مصر.","model":"الأفراد"},{"id":"u3-ka-2","q":"نجح الملك سرجون الأول في توحيد بلاد العراق عام 2350 ق.م وعاصمتها ........","model":"أكاد"},{"id":"u3-ka-3","q":"نقشت قوانين حمورابي الـ 282 مادة على حجر صلب ويتسلمها من الإله ........","model":"شمش"},{"id":"u3-ka-4","q":"تُعرف المعابد في العراق القديم باسم ........ وشهدت تتويج الملوك والتعليم.","model":"الزاقورات"},{"id":"u3-ka-5","q":"اخترع السومريون الكتابة ........ ذات العلامات الشبيهة بالمسمار.","model":"المسمارية"},{"id":"u3-ka-6","q":"سقطت الدولة الآشورية في العراق بسبب سياسة الشدة والظلم وإهمال ........ البلاد.","model":"ثروات"},{"id":"u3-ka-7","q":"تعتبر حدائق بابل المعلقة من عجائب الدنيا السبع وبناها الملك نبوخذ نصر ........","model":"الثاني"},{"id":"u3-ka-8","q":"حاول نبوخذ نصر الثاني احتلال فينيقيا في القرن السادس ق.م وفشل لصلابة ........ مدنها.","model":"أسوار"},{"id":"u3-ka-9","q":"أقدم المدن الفينيقية وأوثقها صلة بمصر هي مدينة ........","model":"جبيل"},{"id":"u3-ka-10","q":"أرسل الفرعون سنفرو أسطولاً من 40 سفينة لجلب خشب ........ من فينيقيا.","model":"الأرز"},{"id":"u3-ka-11","q":"تعتبر ........ مستوطنة فينيقية شهيرة في تونس تنافست مع المدن الأم في البحر المتوسط.","model":"قرطاجة"},{"id":"u3-ka-12","q":"نظام الحكم في المدن الفينيقية كان نظاماً ملكياً مقيداً (شبه ........).","model":"ديمقراطي"},{"id":"u3-ka-13","q":"اخترع الفينيقيون أول أبجدية في التاريخ المكونة من ........ حرفاً.","model":"22"},{"id":"u3-ka-14","q":"استخرج الفينيقيون الصبغة الأرجوانية الحمراء من ........ البحرية.","model":"القواقع (أو الكائنات)"},{"id":"u3-ka-15","q":"انتقلت عبادة الإلهة عشتار إلهة الحب والحرب من العراق إلى مصر في عهد رمسيس ........","model":"الثاني"},{"id":"u3-ka-16","q":"استعان الملك المصري نخاو الثاني ببحارة ........ للدوران حول أفريقيا.","model":"فينيقيين"},{"id":"u3-ka-17","q":"خرب الملك الآشوري سنحاريب مدينة بابل وعمر مدينة ........ لتكون أجمل منها.","model":"نينوى"},{"id":"u3-ka-18","q":"العثور على أربعة أختام أسطوانية في مدينة ........ بالجيزة يثبت التواصل مع العراق.","model":"جرزة"},{"id":"u3-ka-19","q":"تسمى الكتابة المسمارية بهذا الاسم لأن علاماتها تشبه شكل ........","model":"المسمار"},{"id":"u3-ka-20","q":"الحياة بعد الموت في عقيدة العراق القديم كانت تتسم بـ ........","model":"الغموض"},{"id":"u3-ka-21","q":"من أقدم التشريعات المكتوبة قوانين الملك حمورابي المكونة من ........ مادة قانونية.","model":"282"},{"id":"u3-ka-22","q":"تعتبر ثيران اللاماسو المجنحة في العمارة الآشورية تمثيلاً لـ رأس إنسان وجسم ........ وأجنحة نسر.","model":"ثور"},{"id":"u3-ka-23","q":"تميزت مدينة صور الفينيقية بـ ........ العظيم الذي حماها من الغزوات.","model":"سورها"},{"id":"u3-ka-24","q":"المدينة الفينيقية التي اشتهرت بالفن والعمارة ومينائها التجاري المكتظ هي ........","model":"أوغاريت"},{"id":"u3-ka-25","q":"أطلق اليونانيون اسم فينكس على الفينيقيين ومعناه الشعوب ........","model":"الأرجوانية"},{"id":"u3-ka-26","q":"قصة ........ من أشهر الأساطير العراقية التي تتشابه مع أحداث نجاة نوح عليه السلام.","model":"الطوفان"},{"id":"u3-ka-27","q":"أسس الملك سرجون الثاني الدولة الآشورية وعاصمتها ........","model":"نينوى (أو دور شروكين)"},{"id":"u3-ka-28","q":"كان المورد الاقتصادي الأول والأساسي للمدن الفينيقية هو النشاط ........","model":"البحري (أو التجاري)"},{"id":"u3-ka-29","q":"أرسل الفرعون سنفرو أسطول جلب خشب الأرز في عصر الدولة ........","model":"القديمة"},{"id":"u3-ka-30","q":"سقطت الدولة البابلية الحديثة عام 539 ق.م على يد قورش ملك ........","model":"الفرس"},{"id":"u3-ka-31","q":"الإله بعل عند الفينيقيين كان يمثل رب الخصب و........ للأرض.","model":"النماء (أو الإصلاح)"},{"id":"u3-ka-32","q":"أول من اخترع الأبجدية المكونة من 22 حرفاً هم الفينيقيون لتسهيل معاملاتهم ........","model":"التجارية"},{"id":"u3-ka-33","q":"نُقلت الأبجدية الفينيقية إلى أوروبا عن طريق الإغريق ثم طورها ........","model":"الرومان"},{"id":"u3-ka-34","q":"المعبد في بلاد العراق كان يُعرف باسم الزاقورة وكان يُحفظ فيه العقود و........","model":"السجلات"},{"id":"u3-ka-35","q":"المدينة الفينيقية الممتدة على لسان في البحر وقادت المدن أولاً هي مدينة ........","model":"صيدا"},{"id":"u3-ka-36","q":"أصبحت الخدمة العسكرية دائمة ونظامية في العراق خلال عهد الدولة ........","model":"الآشورية"},{"id":"u3-ka-37","q":"العثور على تماثيل وأسماء الفراعنة بمدينة ........ يثبت التواصل الثقافي مع مصر.","model":"جبيل"},{"id":"u3-ka-38","q":"تأثر الفينيقيون بمصر فنحتوا توابيت حجرية على هيئة ........","model":"بشرية"},{"id":"u3-ka-39","q":"طبيعة فينيقيا الجبلية وضيق السهول وتوفر الغابات دفعتهم نحو النشاط ........","model":"البحري"},{"id":"u3-ka-40","q":"تعتبر قصة الطوفان من نماذج الأدب القصصي و........ في العراق.","model":"الأسطوري"},{"id":"u3-ka-41","q":"كانت ملكية الأرض الزراعية في العراق ملكاً لـ ........ بعكس الملكية بمصر.","model":"الأفراد"},{"id":"u3-ka-42","q":"بنى الملك الآشوري سرجون الثاني مدينة دور شروكين وقصره الضخم فيها بالقرب من ........","model":"نينوى"},{"id":"u3-ka-43","q":"تكون نظام الحكم الفينيقي من الملك ومجلس الشيوخ والمجالس النيابية والـ ........","model":"كهنة"},{"id":"u3-ka-44","q":"الصبغة الأرجوانية الفينيقية استخدمت في صباغة وتطريز ........","model":"المنسوجات (أو الملابس)"},{"id":"u3-ka-45","q":"سقطت مدينة قرطاجة الفينيقية ودمّرت على يد الإمبراطورية ........ عقب الحروب البونية.","model":"الرومانية"},{"id":"u3-ka-46","q":"الإله أدونيس عند الفينيقيين كان يرمز لقوة التجدد في الطبيعة بعد ........","model":"الشتاء"},{"id":"u3-ka-47","q":"سقطت بابل في يد قورش الفارسي عام ........ ق.م.","model":"539"},{"id":"u3-ka-48","q":"تواصلت مصر مع العراق في عصر حضارتي الوركاء وجمدة نصر من خلال عثور أختام بـ ........","model":"جرزة"},{"id":"u3-ka-49","q":"استخدم العراقيون القدماء الطين والآجر في البناء لقلة الأحجار مما أدى لتلف معظم ........ القديمة.","model":"المباني (أو القصور)"},{"id":"u3-ka-50","q":"سقطت فينيقيا ودخلت تحت الحكم اليوناني بعد فتوحات الإسكندر الأكبر عام ........ ق.م.","model":"332"}]},{"id":"u4","title":"الوحدة الرابعة: حضارة اليونان والرومان ومصر تحت حكمهما","short":"الوحدة الرابعة","topic":"حضارة اليونان والرومان ومصر تحت حكمهما","tf":[{"id":"u4-tf-1","q":"تميزت حضارة إسبرطة اليونانية بنظامها العسكري الصارم الذي صبغ كل مناحي الحياة.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-2","q":"تعتبر أثينا مهد النظام الديمقراطي في بلاد اليونان بفضل إصلحات سولون وبركليس.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-3","q":"كانت الديمقراطية في أثينا ديمقراطية كاملة ومثالية شملت النساء والعبيد والأجانب.","a":false,"model":"كانت ناقصة وغير كاملة؛ حرمت النساء والعبيد والأجانب (الموالي) من الحقوق السياسية."},{"id":"u4-tf-4","q":"نجح الملك فيليب المقدوني في توحيد المدن اليونانية تحت رايته عام 338 ق.م.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-5","q":"الحضارة الهلينستية هي مزيج بين الحضارة المصرية القديمة والحضارة اليونانية الإغريقية.","a":true,"model":"عبارة صحيحة (بدأت بفتوحات الإسكندر الأكبر)."},{"id":"u4-tf-6","q":"تأسست الدولة البطلمية في مصر على يد بطلميوس الأول الملقب بـ 'سوتر' (المنقذ).","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-7","q":"كانت منارة الإسكندرية من عجائب الدنيا السبع وتُستخدم لإرشاد السفن في البحر.","a":true,"model":"عبارة صحيحة (أقامها بطلميوس الأول واكتملت بالثاني)."},{"id":"u4-tf-8","q":"احتكرت الدولة البطلمية في مصر أهم الصناعات كـ الزيوت والمنسوجات والبردي.","a":true,"model":"عبارة صحيحة (تطبيقاً لنظام الاحتكار الاقتصادي)."},{"id":"u4-tf-9","q":"استُخدمت اللغة اليونانية كلغة رسمية للإدارة والتعليم في مصر خلال العصرين البطلمي والروماني.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-10","q":"تعتبر مصر 'مخزن القمح السعيد' للإمبراطورية الرومانية التي تزود روما بالقمح سنوياً.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-11","q":"نجح الإمبراطور الروماني نيرون في إقرار التسامح الديني ومنح الحرية للمسيحيين.","a":false,"model":"عهده شهد اضطهاداً كبيراً، أما التسامح فبدأ بـ مرسوم ميلان لقسطنطين 313م."},{"id":"u4-tf-12","q":"ظهرت الرهبنة المسيحية بنوعيها (الفردية والجماعية) لأول مرة في العالم في مصر.","a":true,"model":"عبارة صحيحة (على يد الأنبا أنطونيوس والأنبا باخوم)."},{"id":"u4-tf-13","q":"أصدر الإمبراطور ثيودوسيوس الأول عام 380م مرسوماً أصبحت به المسيحية الديانة الرسمية الوحيدة للدولة وإلغاء الوثنية.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-14","q":"انقسمت الإمبراطورية الرومانية عام 395م إلى قسمين: إمبراطورية شرقية وإمبراطورية غربية.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-15","q":"أقام الزعيم الأثيني بركليس معبد البارثنون فوق الأكروبول لعبادة الإلهة أثينا.","a":true,"model":"عبارة صحيحة (تصميم فيد ياس)."},{"id":"u4-tf-16","q":"يعتبر الفيلسوف أرسطو المعلم الأول لدى العرب لأنه بحث في كافة العلوم بجانب الفلسفة.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-17","q":"دخلت المسيحية مصر في منتصف القرن الأول الميلادي على يد القديس مرقس وتأسست الكنيسة الإسكندرية.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-18","q":"عُرف عهد الإمبراطور دقلديانوس بعصر الشهداء بسبب شدة اضطهاده وقتله للمسيحيين.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-19","q":"معركة أكتيوم البحرية عام 31 ق.م انتهت بنصر أنطونيوس وكليوباترا السابعة وسقوط روما.","a":false,"model":"انتهت بهزيمتهما وانتحارهما ونصر أكتافيوس، وأصبحت مصر ولاية رومانية عام 30 ق.م."},{"id":"u4-tf-20","q":"نقل الإمبراطور يوليوس قيصر التقويم الشمسي المصري إلى روما بتعديل من علماء الإسكندرية.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-21","q":"أقدم حضارات بلاد اليونان هي الحضارة المينوية في جزيرة كريت واستخدمت الختم الملكي مبلطاً.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-22","q":"أدّت حروب البيلوبونيز بين أثينا وإسبرطة إلى ضعف وإنهاك المدن اليونانية وسهولة سيطرة مقدونيا عليها.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-23","q":"تعتبر جامعة الإسكندرية (دار العلم) بالعهد البطلمي المهد لاكتشافات قانون الطفو لأرشميدس وتأسيس الهندسة لإقليدس.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-24","q":"معبد البانثيون في روما يمثل دمجاً رائعاً بين العمارة اليونانية والرومانية.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-25","q":"كانت الطبقة العليا في مصر الرومانية تضم الرومان وحكام الولاية واحتكرت الوظائف العليا والثروة.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-26","q":"اعترف مرسوم ميلان عام 313م الصادر عن الإمبراطور قسطنطين بالحرية الدينية للمسيحيين في الدولة الرومانية.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-27","q":"انتهى الحكم الروماني في مصر بالفتح العربي الإسلامي على يد عمرو بن العاص عام 641م.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-28","q":"عاش المصريون تحت الحكم الروماني في رغد ورفاهية وتمتير بحري دون فرض أي ضرائب.","a":false,"model":"فرض الرومان أكثر من 200 نوع من الضرائب الباهظة واستغلوا المصريين بالسخرة."},{"id":"u4-tf-29","q":"يعد الإله سرابيس مزيجاً بين الديانة المصرية (أوزوريس وبتاح) والديانة الإغريقية بالعهد البطلمي.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-30","q":"كان نظام الحكم البطلمي في مصر نظاماً استبدادياً مطلقاً اعتبر فيه الملك نفسه إلهاً وفرعوناً.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-31","q":"اشتهر الإغريق بالعلوم وأب الطب عندهم هو العالم السكندري هيروفيلوس وحكيم اليونان أبو قراط.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-32","q":"أول من استخدم الخشب والأحجار بالمرسومات اليدوية بالفسيفساء هم الرومان لزخرفة أرضيات المباني والقصور.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-33","q":"سقطت الإمبراطورية الرومانية الغربية وعاصمتها روما عام 476م على يد القبائل البربرية.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-34","q":"استمرت الإمبراطورية الرومانية الشرقية (البيزنطية) وعاصمتها القسطنطينية حتى فتحها المسلمون عام 1453م.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-35","q":"ألغى الحكيم اليوناني سولون نظام الديون وأعاد تنظيم أثينا قبل أن يسافر إلى مصر للاطلاع على علمها.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-36","q":"كان القديس أنطونيوس هو مؤسس الرهبنة الفردية في الصحراء الشرقية بمصر.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-37","q":"تأسست مدينة نقراطيس بمحافظة البحيرة بمصر كـ جالية ومدنية إغريقية تجارية قبل فتح الإسكندر.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-38","q":"تولى الإمبراطور أكتافيوس الحكم وألقب بـ 'أغسطس' وأسس الإمبراطورية الرومانية بعد مقتل يوليوس قيصر.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-39","q":"قسم البطالمة مصر إدارياً إلى 42 إقليماً واستبقوا الإدارة المصرية في التقسيم المحلي.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-40","q":"كان نظام التربية في إسبرطة يهدف لخروج مواطن محارب مقاتل منذ سن السابعة حتى الستين.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-41","q":"تعد الإلياذة والأوديسة من مؤلفات الشاعر الإغريقي هوميروس وتخلد حرب طروادة.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-42","q":"منح البطالمة الإغريق واليونانيين في مصر امتيازات وتسهيلات واعتبروهم الطبقة الحاكمة الثانية بعد الملوك.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-43","q":"تعد مكتبة الإسكندرية بالعهد البطلمي أول مكتبة حكومية عامة في العالم القديم واحتوت آلاف اللفافات والكتب.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-44","q":"كان الشاعر فرجيل أشهر شعراء الرومان وتغنى بمجد روما وقصة تأسيسها على يد إيناس.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-45","q":"تمتع المصريون في العصر الروماني بكافة الحقوق السياسية وحق الوظائف العليا والجيش.","a":false,"model":"حُرم المصريون كلياً من الوظائف القيادية والجيش وعانوا من التمييز الطبقي."},{"id":"u4-tf-46","q":"تعتبر الشحنة السنوية للقمح من مصر لـ روما تُعرف بـ 'شحنة القمح السعيد'.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-47","q":"سقطت الإمبراطورية البطلمية في مصر بعد هزيمة كليوباترا السابعة في معركة أكتيوم البحرية.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-48","q":"تعتبر فنون النحت الروماني متسمة بالواقعية الشديدة ونحت تماثيل الأباطرة كـ رأس قيصر.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-49","q":"أقيمت الألعاب الأوليمبية لأول مرة في مدينة أوليمبيا بـ اليونان وكانت تقام كل 4 سنوات.","a":true,"model":"عبارة صحيحة."},{"id":"u4-tf-50","q":"تأثرت العمارة البطلمية والرومانية بمصر بدليل بناء معابد على الطراز المصري كـ معبد إدفو وفيلة.","a":true,"model":"عبارة صحيحة."}],"mcq":[{"id":"u4-mcq-1","q":"تميزت حضارة إسبرطة اليونانية بإعداد مواطن قادر على القتال من خلال نظام:","options":["ديمقراطي حر","عسكري صارم","تجاري بحري","ديني كهنوتي"],"correct":1},{"id":"u4-mcq-2","q":"مهد النظام الديمقراطي في بلاد اليونان هي مدينة:","options":["إسبرطة","أثينا","مقدونيا","طيبة اليونانية"],"correct":1},{"id":"u4-mcq-3","q":"أصدر تشريعات في أثينا ألغت الديون وشجعت العمل ثم زار مصر للاطلاع هو الحكيم:","options":["سولون","بركليس","سقراط","أفلاطون"],"correct":0},{"id":"u4-mcq-4","q":"بلغت الديمقراطية في أثينا ذروتها وأزهى عصورها في عهد الزعيم:","options":["سولون","بركليس","فيليب المقدوني","الإسكندر الأكبر"],"correct":1},{"id":"u4-mcq-5","q":"نجح في توحيد المدن اليونانية تحت رايته عام 338 ق.م عقب معركة خيرونيا الملك:","options":["الإسكندر الأكبر","فيليب المقدوني","بطلميوس الأول","سليوكوس"],"correct":1},{"id":"u4-mcq-6","q":"الحضارة الهلينستية التي أسسها الإسكندر الأكبر هي مزيج بين الحضارتين:","options":["المصرية واليونانية (الإغريقية)","الرومانية والفارسية","العراقية والفينيقية","المصرية والآشورية"],"correct":0},{"id":"u4-mcq-7","q":"مؤسس الدولة البطلمية في مصر والملقب بـ 'سوتر' (المنقذ) هو الملك:","options":["بطلميوس الأول","بطلميوس الثاني","بطلميوس الثالث","بطلميوس الخامس"],"correct":0},{"id":"u4-mcq-8","q":"كانت منارة الإسكندرية إحدى عجائب الدنيا السبع وهدف إنشائها الأساسي:","options":["مقبرة ملكية","إرشاد السفن في البحر المتوسط","معبد للإله سرابيس","برج عسكري دفاعي"],"correct":1},{"id":"u4-mcq-9","q":"طبق البطالمة في مصر نظاماً اقتصادياً يسيطر فيه الملك على الزراعة والصناعة هو نظام:","options":["الإقطاع","الاحتکار","الرأسمالية الحرّة","المقايضة المفتوحة"],"correct":1},{"id":"u4-mcq-10","q":"كانت مصر في العهد الروماني تُزود روما بشحنة القمح السنوية المسماة بـ:","options":["شحنة الخير","شحنة القمح السعيد","شحنة النيل","شحنة الإمبراطور"],"correct":1},{"id":"u4-mcq-11","q":"الشهداء والاضطهاد الشديد للمسيحيين بلغ ذروته في عهد الإمبراطور الروماني:","options":["نيرون","دقلديانوس","قسطنطين","ثيودوسيوس"],"correct":1},{"id":"u4-mcq-12","q":"مؤسس الرهبنة الفردية في الصحراء بمصر هو القديس:","options":["باخوم","مرقس","أنطونيوس","أثناسيوس"],"correct":2},{"id":"u4-mcq-13","q":"أصدر مرسوم ميلان عام 313م الذي أعطى الحرية الدينية للمسيحيين الإمبراطور:","options":["قسطنطين","دقلديانوس","ثيودوسيوس الأول","أغسطس"],"correct":0},{"id":"u4-mcq-14","q":"انقسمت الإمبراطورية الرومانية عام 395م إلى قسمين شرقي وغربي بعيد وفاة الإمبراطور:","options":["ثيودوسيوس الأول","يوليوس قيصر","أكتافيوس","نيرون"],"correct":0},{"id":"u4-mcq-15","q":"أقام البارثنون فوق الأكروبول بأثينا لعبادة الإلهة أثينا المصمم والنحات فيد ياس بعهد:","options":["سولون","بركليس","الإسكندر","فيليب"],"correct":1},{"id":"u4-mcq-16","q":"يُلقب بـ 'المعلم الأول' لدى العرب وبحث في كافة العلوم بجانب الفلسفة الفيلسوف الإغريقي:","options":["سقراط","أفلاطون","أرسطو","أبو قراط"],"correct":2},{"id":"u4-mcq-17","q":"دخلت المسيحية مصر في منتصف القرن الأول الميلادي على يد القديس:","options":["أنطونيوس","مرقس","باخوم","بولس"],"correct":1},{"id":"u4-mcq-18","q":"انتهى عصر البطالمة وأصبحت مصر ولاية رومانية عام 30 ق.م عقب هزيمة كليوباترا بمعركة:","options":["خيرونيا","أكتيوم البحرية (31 ق.م)","قادش","مجدو"],"correct":1},{"id":"u4-mcq-19","q":"نقل التقويم الشمسي المصري إلى روما بتعديل علماء الإسكندرية القائد الروماني:","options":["أكتافيوس","أنطونيوس","يوليوس قيصر","سولا"],"correct":2},{"id":"u4-mcq-20","q":"أقدم حضارات اليونان وقامت في جزيرة كريت وتأثرت بمصر هي الحضارة:","options":["الإسبرطية","المينوية","الأثينية","المقدونية"],"correct":1},{"id":"u4-mcq-21","q":"أدت الحروب الإقليمية الطويلة بين أثينا وإسبرطة والمعروفة بحروب البيلوبونيز إلى:","options":["انتصار أثينا المباشر","ضعف وإنهاك المدن اليونانية وسهولة سيطرة مقدونيا","ازدهار الاقتصاد","طرد الفرس"],"correct":1},{"id":"u4-mcq-22","q":"صاحب قانون الطفو وعالم الفيزياء والهندسة الشهير بمكتبة الإسكندرية البطلمية هو:","options":["إقليدس","أرشميدس","هيروفيلوس","مانيتون"],"correct":1},{"id":"u4-mcq-23","q":"أبرز مبنى معماري في روما يمزج بين الفن اليوناني والروماني هو معبد:","options":["البارثنون","البانثيون","الكولوسيوم","معبد فيلة"],"correct":1},{"id":"u4-mcq-24","q":"أول إمبراطور لروما وأطلق عليه لقب 'أغسطس' هو القائد:","options":["أنطونيوس","أكتافيوس","يوليوس قيصر","نيرون"],"correct":1},{"id":"u4-mcq-25","q":"منح الحرية الدينية للمسيحيين وألغى العقوبات المترتبة عليها مرسوم:","options":["قادش","ميلان (313م)","روما","الإسكندرية"],"correct":1},{"id":"u4-mcq-26","q":"انتهى الحكم الروماني المباشر لمصر بالفتح العربي الإسلامي عام 641م بقيادة:","options":["عقبة بن نافع","عمرو بن العاص","خالد بن الوليد","سعد بن أبي وقاص"],"correct":1},{"id":"u4-mcq-27","q":"فرض الرومان على المصريين أكثر من نوع من الضرائب تميزت بـ:","options":["القلة والمساواة","البشاعة والكثرة (أكثر من 200 نوع)","الإلغاء التام","الاعتماد على التبرع"],"correct":1},{"id":"u4-mcq-28","q":"الإله البطلمي الذي جمع بين الصفات الدينية المصرية والإغريقية هو الإله:","options":["آمون","سرابيس","أوزوريس","زيوس"],"correct":1},{"id":"u4-mcq-29","q":"نظام الحكم الذي طبقه البطالمة ثم الرومان في إدارة مصر كان نظاماً:","options":["ديمقراطياً نيابياً","استبدادياً مطلقاً","جمهورياً شورياً","عسكرياً ملغى"],"correct":1},{"id":"u4-mcq-30","q":"أبو الطب لدى الإغريق والذي أكد أن المخ هو مركز السيطرة في الجسم هو:","options":["أبو قراط","هيروفيلوس","أرسطو","إقليدس"],"correct":0},{"id":"u4-mcq-31","q":"استخدم الفسيفساء المصنوعة من الأحجار الملونة لزخرفة أرضيات القصور والمباني:","options":["المصريون القدماء","الرومان","الفينيقيون","الآشوريون"],"correct":1},{"id":"u4-mcq-32","q":"سقطت الإمبراطورية الرومانية الغربية وعاصمتها روما عام 476م على يد:","options":["المسلمين","البربر (القبائل الجرمانية)","الفرس","الفينيقيين"],"correct":1},{"id":"u4-mcq-33","q":"سقطت الإمبراطورية الرومانية الشرقية وعاصمتها القسطنطينية عام 1453م على يد:","options":["السلطان محمد الفاتح (العثمانيين)","الإسكندر الأكبر","أكتافيوس","الصليبيين"],"correct":0},{"id":"u4-mcq-34","q":"مؤسس الرهبنة الجماعية (المشتركة) في الديارات بمصر هو القديس:","options":["أنطونيوس","باخوم","مرقس","بولا"],"correct":1},{"id":"u4-mcq-35","q":"المدينة الإغريقية التجارية التي بنيت في دلتا مصر بالبحيرة قبل فتح الإسكندر هي:","options":["الإسكندرية","نقراطيس","بطلمية","أنتينوبوليس"],"correct":1},{"id":"u4-mcq-36","q":"تقاتل أنطونيوس وأكتافيوس على حكم الإمبراطورية الرومانية وحُسم الصراع بـ معركة:","options":["مجدو","أكتيوم البحرية","خيرونيا","كاناي"],"correct":1},{"id":"u4-mcq-37","q":"مؤسس علم الهندسة الرياضية وصاحب كتاب 'الأصول' في جامعة الإسكندرية هو:","options":["أرشميدس","إقليدس","مانيتون","أريستارخوس"],"correct":1},{"id":"u4-mcq-38","q":"الشاعر الروماني الذي خلد ملحمة تأسيس روما وتغنى بمجدها هو الشاعر:","options":["هوميروس","فرجيل","أينوس","استرابون"],"correct":1},{"id":"u4-mcq-39","q":"المؤرخ الروماني الملقب بـ 'أبو التاريخ الروماني' وكتب حوليات الملوك هو:","options":["فرجيل","أينوس","بوليبيوس","هيرودوت"],"correct":1},{"id":"u4-mcq-40","q":"كانت الإسكندرية في العصر البطلمي تمثل مركزاً لنشر الحضارة الهلينستية وكانت تسميتها بعاصمة:","options":["العلم والفن والثقافة","الجيوش والعجلات","الزراعة والري","الوثنية فقط"],"correct":0},{"id":"u4-mcq-41","q":"اشتهرت الألعاب الأوليمبية اليونانية بأنها كانت تقام بمدينة أوليمبيا كل:","options":["سنتين","4 سنوات","5 سنوات","10 سنوات"],"correct":1},{"id":"u4-mcq-42","q":"المعبد البطلمي البارز في الصعيد والمبني على الطراز الفرعوني المصري معبد:","options":["إدفو وفيلة","البارثنون","البانثيون","الكولوسيوم"],"correct":0},{"id":"u4-mcq-43","q":"المؤرخ الإغريقي الذي كتب تاريخ مصر باليونانية وقسمه 30 أسرة بعصر البطالمة هو:","options":["هيرودوت","مانيتون السمنودي","استرابون","بوليبيوس"],"correct":1},{"id":"u4-mcq-44","q":"العالم الفلكي بالعهد البطلمي بالسكندرية الذي قام بدراسات لقياس حجم الشمس والقمر والأرض هو:","options":["أريستارخوس","إقليدس","أبو قراط","بطلميوس الجغرافي"],"correct":0},{"id":"u4-mcq-45","q":"تميزت الديمقراطية في أثينا بـ أنها:","options":["منحت الجميع حقوقاً متساوية","ناقصة لأنها حرمت النساء والعبيد والأجانب","ديمقراطية عسكرية","نظام ملكي مطلق"],"correct":1},{"id":"u4-mcq-46","q":"كان الإمبراطور الروماني الذي أصدر مرسوماً بإلغاء الوثنية واختيار المسيحية ديانة رسمية الوحيدة عام 380م هو:","options":["قسطنطين","ثيودوسيوس الأول","دقلديانوس","نيرون"],"correct":1},{"id":"u4-mcq-47","q":"المدينة التاريخية التي أنشأها الإمبراطور الروماني هادريان بالصعيد بمصر تخليداً لصديقه هي:","options":["الإسكندرية","أنطينوبوليس (الشيخ عبادة)","نقراطيس","منف"],"correct":1},{"id":"u4-mcq-48","q":"أحد الفلاسفة المصريين السكندريين المشهورين في العصر الروماني وصاحب الفلسفة الأفلاطونية الحديثة هو:","options":["أفلوطين","سقراط","أرسطو","أفلاطون"],"correct":0},{"id":"u4-mcq-49","q":"تعتبر المسارح والملاعب الرومانية كـ 'الكولوسيوم' تمثيلاً لـ براعة الرومان في فن:","options":["العمارة والبناء الضخم","النساجات الأرجوانية","الكتابة المسمارية","صناعة الورق"],"correct":0},{"id":"u4-mcq-50","q":"الدليل على المساهمة الثقافية لمصر بالعهد البطلمي تأسيس مجمع البحوث والمكتبة الشهيرة بـ:","options":["منف","الإسكندرية","أثينا","روما"],"correct":1}],"ka":[{"id":"u4-ka-1","q":"تميزت حضارة إسبرطة بالتربية والنظام ........ الصارم.","model":"العسكري"},{"id":"u4-ka-2","q":"تعتبر مدينة ........ مهد النظام الديمقراطي في بلاد اليونان.","model":"أثينا"},{"id":"u4-ka-3","q":"أصدر الحكيم اليوناني ........ تشريعات ألغت الديون وشجعت على العمل.","model":"سولون"},{"id":"u4-ka-4","q":"بلغت الديمقراطية في أثينا ذروتها في عهد الزعيم ........","model":"بركليس"},{"id":"u4-ka-5","q":"نجح الملك ........ المقدوني في توحيد بلاد اليونان عام 338 ق.م.","model":"فيليب"},{"id":"u4-ka-6","q":"الحضارة الهلينستية هي مزيج بين الحضارتين المصرية و........","model":"اليونانية (أو الإغريقية)"},{"id":"u4-ka-7","q":"تأسست الدولة البطلمية في مصر على يد الملك بطلميوس الأول الملقب بـ ........","model":"سوتر (المنقذ)"},{"id":"u4-ka-8","q":"أنشئت منارة الإسكندرية لإرشاد السفن في البحر ........","model":"المتوسط"},{"id":"u4-ka-9","q":"طبق البطالمة في مصر نظام ........ الاقتصادي للسيطر على الزراعة والصناعة.","model":"الاحتکار"},{"id":"u4-ka-10","q":"تزودت روما سنوياً بـ قمح مصر والمسمى بـ شحنة القمح ........","model":"السعيد"},{"id":"u4-ka-11","q":"بلغ اضطهاد المسيحيين ذروته وعُرف بعصر الشهداء في عهد الإمبراطور ........","model":"دقلديانوس"},{"id":"u4-ka-12","q":"مؤسس الرهبنة الفردية في الصحراء هو القديس ........","model":"أنطونيوس"},{"id":"u4-ka-13","q":"أصدر الإمبراطور قسطنطين مرسوم ........ عام 313م لمنح الحرية الدينية للمسيحيين.","model":"ميلان"},{"id":"u4-ka-14","q":"انقسمت الإمبراطورية الرومانية عام 395م إلى قسمين شرقي و........","model":"غربي"},{"id":"u4-ka-15","q":"أقيم معبد ........ فوق الأكروبول بأثينا لعبادة الإلهة أثينا.","model":"البارثنون"},{"id":"u4-ka-16","q":"يُلقب الفيلسوف الإغريقي أرسطو لدى العرب بـ المعلم ........","model":"الأول"},{"id":"u4-ka-17","q":"دخلت المسيحية مصر في منتصف القرن الأول الميلادي على يد القديس ........","model":"مرقس"},{"id":"u4-ka-18","q":"أصبحت مصر ولاية رومانية عام 30 ق.م بعد هزيمة كليوباترا في معركة ........ البحرية.","model":"أكتيوم"},{"id":"u4-ka-19","q":"نقل القائد الروماني ........ التقويم الشمسي المصري إلى روما.","model":"يوليوس قيصر"},{"id":"u4-ka-20","q":"أقدم حضارات اليونان هي الحضارة المينوية في جزيرة ........","model":"كريت"},{"id":"u4-ka-21","q":"تسببت حروب ........ بين أثينا وإسبرطة في إنهاك وضعف المدن اليونانية.","model":"البيلوبونيز"},{"id":"u4-ka-22","q":"عالم الفيزياء صاحب قانون الطفو في جامعة الإسكندرية هو ........","model":"أرشميدس"},{"id":"u4-ka-23","q":"معبد البانثيون الشهير يوجد في مدينة ........ ويجمع بين الفن اليوناني والروماني.","model":"روما"},{"id":"u4-ka-24","q":"تولى أكتفيوس حكم روما وأطلق عليه لقب ........","model":"أغسطس"},{"id":"u4-ka-25","q":"أصدر الإمبراطور ثيودوسيوس الأول مرسوماً جعل المسيحية الديانة الرسمية عام ........م.","model":"380"},{"id":"u4-ka-26","q":"انتهى الحكم الروماني في مصر بالفتح العربي الإسلامي عام ........م بقيادة عمرو بن العاص.","model":"641"},{"id":"u4-ka-27","q":"فرض الرومان على المصريين أكثر من ........ نوع من الضرائب الباهظة.","model":"200"},{"id":"u4-ka-28","q":"الإله ........ جمع بين الصفات الدينية المصرية والإغريقية بالعهد البطلمي.","model":"سرابيس"},{"id":"u4-ka-29","q":"نظام الحكم البطلمي والروماني في مصر كان نظاماً استبدادياً ........","model":"مطلقاً"},{"id":"u4-ka-30","q":"أبو الطب لدى الإغريق والذي أكد أن المخ مركز السيطرة هو ........","model":"أبو قراط"},{"id":"u4-ka-31","q":"استخدم الرومان الفسيفساء المصنوعة من الأحجار لزخرفة ........ القصور.","model":"أرضيات"},{"id":"u4-ka-32","q":"سقطت الإمبراطورية الرومانية الغربية وعاصمتها روما عام ........م على يد البربر.","model":"476"},{"id":"u4-ka-33","q":"سقطت الإمبراطورية البيزنطية وعاصمتها القسطنطينية عام ........م على يد العثمانيين.","model":"1453"},{"id":"u4-ka-34","q":"مؤسس الرهبنة الجماعية في الديارات بمصر هو القديس ........","model":"باخوم"},{"id":"u4-ka-35","q":"تأسست مدينة ........ الإغريقية بالبحيرة بمصر قبل فتح الإسكندر الأكبر.","model":"نقراطيس"},{"id":"u4-ka-36","q":"انتصر أكتافيوس على أنطونيوس وكليوباترا في معركة أكتيوم البحرية عام ........ ق.م.","model":"31"},{"id":"u4-ka-37","q":"مؤسس علم الهندسة وصاحب كتاب الأصول في جامعة الإسكندرية هو ........","model":"إقليدس"},{"id":"u4-ka-38","q":"الشاعر الروماني الذي كتب ملحمة تأسيس روما هو ........","model":"فرجيل"},{"id":"u4-ka-39","q":"المؤرخ الروماني الملقب بـ أبو التاريخ الروماني هو ........","model":"أينوس"},{"id":"u4-ka-40","q":"كانت مدينة الإسكندرية بالعهد البطلمي عاصمة العلم والـ ........","model":"ثقافة (أو الفن)"},{"id":"u4-ka-41","q":"كانت تقام الألعاب الأوليمبية اليونانية كل ........ سنوات بمدينة أوليمبيا.","model":"4"},{"id":"u4-ka-42","q":"من المعابد البطلمية المبنية على الطراز المصري معبد إدفو ومعبد ........","model":"فيلة"},{"id":"u4-ka-43","q":"قسم المؤرخ مانيتون تاريخ مصر إلى 30 أسرة وكتبه باللغة ........","model":"اليونانية"},{"id":"u4-ka-44","q":"العالم أريستارخوس برع في علم ........ بجامعة الإسكندرية وحسب أبعاد الشمس والقمر.","model":"الفلك"},{"id":"u4-ka-45","q":"كانت الديمقراطية في أثينا ناقصة لأنها حرمت النساء والـ ........ والأجانب.","model":"عبيد"},{"id":"u4-ka-46","q":"جعل الإمبراطور ثيودوسيوس الأول المسيحية الديانة الرسمية وألغى الديانة ........","model":"الوثنية"},{"id":"u4-ka-47","q":"أنشأ الإمبراطور هادريان مدينة ........ بالصعيد تخليداً لذكرى صديقه.","model":"أنطينوبوليس"},{"id":"u4-ka-48","q":"الفيلسوف المصري السكندري صاحب الفلسفة الأفلاطونية الحديثة هو ........","model":"أفلوطين"},{"id":"u4-ka-49","q":"المسرح الشهير الكولوسيوم يعبر عن براعة الرومان في فن ........","model":"العمارة"},{"id":"u4-ka-50","q":"أول مكتبة حكومية عامة في العالم القديم هي مكتبة ........ البطلمية.","model":"الإسكندرية"}]}]}</script>
+<script>
+(function(){
+var DATA = JSON.parse(document.getElementById('qdata').textContent);
+"use strict";
+
+var UNITS = DATA.units;
+
+var SECTIONS = [
+  {key:'tf',  name:'صواب وخطأ',        desc:'مع التصويب والتعليل'},
+  {key:'mcq', name:'اختيار من متعدد',  desc:'أربعة بدائل لكل سؤال'},
+  {key:'ka',  name:'أكمل العبارات',    desc:'اكتب الإجابة أو اكشفها'}
+];
+var SNAME = {tf:'صواب وخطأ', mcq:'اختيار من متعدد', ka:'أكمل العبارات', all:'كل الأقسام'};
+var LETTERS = ['أ','ب','جـ','د'];
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function unitById(id){
+  for(var i=0;i<UNITS.length;i++){ if(UNITS[i].id===id) return UNITS[i]; }
+  return null;
+}
+function unitNo(id){
+  for(var i=0;i<UNITS.length;i++){ if(UNITS[i].id===id) return i+1; }
+  return 0;
+}
+function unitTotal(u){ return u.tf.length + u.mcq.length + u.ka.length; }
+function grandTotal(){ var n=0; for(var i=0;i<UNITS.length;i++){ n+=unitTotal(UNITS[i]); } return n; }
+
+var S = null;
+
+/* ---------- items ---------- */
+function buildItems(unitId, sec){
+  var us = (unitId==='all') ? UNITS : [unitById(unitId)];
+  var secs = (sec==='all') ? ['tf','mcq','ka'] : [sec];
+  var items = [];
+  for(var a=0;a<us.length;a++){
+    if(!us[a]) continue;
+    for(var b=0;b<secs.length;b++){
+      var arr = us[a][secs[b]] || [];
+      for(var i=0;i<arr.length;i++){
+        var s = arr[i];
+        items.push({id:s.id, type:secs[b], q:s.q, a:s.a, model:s.model,
+                    options:s.options, correct:s.correct, unitId:us[a].id});
+      }
+    }
+  }
+  return items;
+}
+
+function startSession(unitId, sec, items, keepSeed){
+  var list = items || buildItems(unitId, sec);
+  for(var i=0;i<list.length;i++){
+    var it = list[i];
+    if(it.type==='mcq'){
+      var pairs = [];
+      for(var j=0;j<it.options.length;j++){ pairs.push({t:it.options[j], ok:(j===it.correct)}); }
+      it.opts = shuffle(pairs);
+    }
+  }
+  S = {unitId:unitId, sec:sec, items:list, i:0, correct:0, graded:0, wrong:[], byType:{}, seed:keepSeed||null};
+  showScreen('play');
+  render();
+}
+
+function showScreen(name){
+  $('home').hidden = name!=='home';
+  $('unit').hidden = name!=='unit';
+  $('play').hidden = name!=='play';
+  $('result').hidden = name!=='result';
+  window.scrollTo(0,0);
+}
+
+/* ---------- answer normalisation (for أكمل) ---------- */
+function norm(s){
+  return String(s)
+    .replace(/[\u0610-\u061A\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g,'')
+    .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+    .replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ء/g,'')
+    .replace(/[^\u0621-\u064A0-9\s]/g,' ')
+    .replace(/\s+/g,' ').trim();
+}
+function variants(model){
+  var base = String(model).replace(/\([^)]*\)/g,' ');
+  var parts = base.split(/\/|\sأو\s|\sو\s/);
+  var out = [norm(base)];
+  for(var i=0;i<parts.length;i++){
+    var v = norm(parts[i]);
+    if(v) out.push(v);
+  }
+  return out;
+}
+function kaMatch(input, model){
+  var u = norm(input);
+  if(u.length < 2) return false;
+  var vs = variants(model);
+  for(var i=0;i<vs.length;i++){
+    var v = vs[i];
+    if(!v) continue;
+    if(u===v) return true;
+    if(v.indexOf(u)!==-1 && u.length>=4) return true;
+    var u2 = u.replace(/(^|\s)ال/g,'$1'), v2 = v.replace(/(^|\s)ال/g,'$1');
+    if(u2===v2) return true;
+    if(v2.indexOf(u2)!==-1 && u2.length>=4) return true;
+  }
+  return false;
+}
+
+/* ---------- labels ---------- */
+function chipLabel(unitId, sec){
+  if(unitId==='all') return (sec==='all') ? 'المنهج كامل' : SNAME[sec];
+  var u = unitById(unitId);
+  var head = 'الوحدة ' + unitNo(unitId);
+  if(sec==='all') return head;
+  return head + ' · ' + SNAME[sec];
+}
+function scopeLabel(unitId, sec){
+  if(unitId==='all') return 'منهج التاريخ للصف الأول الثانوي كاملاً — الوحدات الأربع';
+  var u = unitById(unitId);
+  if(sec==='all') return u.title + ' — كل الأقسام';
+  return u.title + ' — ' + SNAME[sec];
+}
+function scopeShort(unitId, sec){
+  if(unitId==='all') return 'المنهج كامل';
+  if(sec==='all') return 'الوحدة ' + unitNo(unitId) + ' كاملة';
+  return 'الوحدة ' + unitNo(unitId) + ' · ' + SNAME[sec];
+}
+
+/* ---------- rendering ---------- */
+function render(){
+  var it = S.items[S.i];
+  var n = S.items.length;
+  $('counter').textContent = (S.i+1) + ' من ' + n;
+  $('secchip').textContent = chipLabel(S.unitId, S.sec);
+  $('fill').style.width = (((S.i+1)/n)*100).toFixed(1) + '%';
+
+  $('qtext').innerHTML = '<span class="qnum">سؤال ' + (S.i+1) + ' · ' + esc(SNAME[it.type]||'') + '</span>' + esc(it.q);
+
+  var box = $('answer');
+  $('feedback').innerHTML = '';
+  $('nextwrap').hidden = true;
+  if($('leavebar')) $('leavebar').hidden = true;
+
+  if(it.type==='tf'){ renderTF(it, box); }
+  else if(it.type==='mcq'){ renderMCQ(it, box); }
+  else{ renderKA(it, box); }
+}
+
+function renderTF(it, box){
+  box.innerHTML =
+    '<div class="tfrow">' +
+      '<button class="tfbtn" data-v="1">صواب<small>العبارة صحيحة</small></button>' +
+      '<button class="tfbtn" data-v="0">خطأ<small>العبارة غير صحيحة</small></button>' +
+    '</div>';
+  var btns = box.querySelectorAll('.tfbtn');
+  for(var i=0;i<btns.length;i++){
+    btns[i].onclick = function(){
+      var v = this.getAttribute('data-v')==='1';
+      var ok = (v===it.a);
+      for(var k=0;k<btns.length;k++){ btns[k].disabled = true; }
+      this.classList.add(ok?'correct':'wrong');
+      if(!ok){
+        var other = btns[v?1:0];
+        other.classList.add('correct');
+      }
+      var head = ok ? 'إجابة صحيحة' : 'إجابة غير صحيحة — الصواب: ' + (it.a?'صواب':'خطأ');
+      feedback(ok, head, it.a ? 'التعليل' : 'التصويب', it.model);
+      mark(ok, it, ok ? '' : (it.a?'صواب':'خطأ') + ' — ' + it.model);
+      allowNext();
+    };
+  }
+}
+
+function renderMCQ(it, box){
+  var html = '';
+  for(var i=0;i<it.opts.length;i++){
+    html += '<button class="opt" data-i="' + i + '"><span class="b">' + LETTERS[i] + '</span><span class="tx">' + esc(it.opts[i].t) + '</span></button>';
+  }
+  box.innerHTML = html;
+  var btns = box.querySelectorAll('.opt');
+  for(var j=0;j<btns.length;j++){
+    btns[j].onclick = function(){
+      var idx = parseInt(this.getAttribute('data-i'),10);
+      var ok = !!it.opts[idx].ok;
+      for(var k=0;k<btns.length;k++){ btns[k].disabled = true; if(it.opts[k].ok) btns[k].classList.add('correct'); }
+      if(!ok) this.classList.add('wrong');
+      var rightText = '';
+      for(var m=0;m<it.opts.length;m++){ if(it.opts[m].ok) rightText = it.opts[m].t; }
+      var head = ok ? 'إجابة صحيحة' : 'إجابة غير صحيحة';
+      feedback(ok, head, 'الإجابة الصحيحة', rightText);
+      mark(ok, it, rightText);
+      allowNext();
+    };
+  }
+}
+
+function renderKA(it, box){
+  box.innerHTML =
+    '<div class="ka"><input type="text" id="kainput" placeholder="اكتب الإجابة هنا…" autocomplete="off" autocorrect="off" spellcheck="false"><button id="kacheck">تحقق</button></div>' +
+    '<button class="linkbtn" id="kashow">أظهر الإجابة النموذجية</button>' +
+    '<div id="kaself"></div>';
+  var input = $('kainput');
+  $('kacheck').onclick = function(){
+    var val = input.value;
+    if(!norm(val)){ input.focus(); return; }
+    var ok = kaMatch(val, it.model);
+    input.disabled = true;
+    this.disabled = true;
+    $('kashow').hidden = true;
+    if(ok){
+      feedback(true, 'إجابة صحيحة', 'الإجابة النموذجية', it.model);
+      mark(true, it, it.model);
+      allowNext();
+    } else {
+      feedback(false, 'تحتاج مراجعة', 'الإجابة النموذجية', it.model);
+      selfMark(it, 'إجابتي كانت صحيحة، احسبها لي', 'أخطأت فيها');
+    }
+  };
+  $('kashow').onclick = function(){
+    input.disabled = true;
+    $('kacheck').disabled = true;
+    this.hidden = true;
+    feedback(null, '', 'الإجابة النموذجية', it.model);
+    selfMark(it, 'إجابتي كانت صحيحة', 'لم أعرفها');
+  };
+  input.onkeydown = function(e){ if(e.key==='Enter'){ e.preventDefault(); $('kacheck').click(); } };
+}
+
+function selfMark(it, yesText, noText){
+  var self = $('kaself');
+  self.innerHTML = '<div class="selfrow"><button class="yes">' + esc(yesText) + '</button><button class="no">' + esc(noText) + '</button></div>';
+  var yb = self.querySelector('.yes'), nb = self.querySelector('.no');
+  yb.onclick = function(){
+    self.innerHTML = '';
+    feedback(true, 'تم حسابها صحيحة', 'الإجابة النموذجية', it.model);
+    mark(true, it, it.model);
+    allowNext();
+  };
+  nb.onclick = function(){
+    self.innerHTML = '';
+    feedback(false, 'سجّلناها ضمن الأخطاء', 'الإجابة النموذجية', it.model);
+    mark(false, it, it.model);
+    allowNext();
+  };
+}
+
+/* ---------- feedback + scoring ---------- */
+function feedback(ok, head, label, body){
+  var cls = ok===true ? 'ok' : (ok===false ? 'no' : 'info');
+  var icon = ok===true ? '✓ ' : (ok===false ? '✕ ' : '');
+  var html = '<div class="fb ' + cls + '">';
+  if(head){ html += '<div class="v">' + icon + esc(head) + '</div>'; }
+  if(label){ html += '<div class="lbl">' + esc(label) + '</div>'; }
+  html += '<div class="body">' + esc(body) + '</div></div>';
+  $('feedback').innerHTML = html;
+}
+
+function mark(ok, it, rightText){
+  if(it._done) return;
+  it._done = true;
+  var bt = S.byType[it.type] || (S.byType[it.type] = {c:0,g:0});
+  S.graded++;
+  bt.g++;
+  if(ok){ S.correct++; bt.c++; }
+  else { S.wrong.push({it:it, right:rightText}); }
+}
+
+function allowNext(){
+  var wrap = $('nextwrap');
+  $('next').textContent = (S.i === S.items.length-1) ? 'عرض النتيجة' : 'السؤال التالي';
+  wrap.hidden = false;
+}
+
+function next(){
+  if(S.i < S.items.length-1){ S.i++; render(); }
+  else { finish(); }
+}
+
+/* ---------- result ---------- */
+var BRAND_MARK = '<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6.4C16.2 3.6 11 2.6 5 2.6v21.2c6 0 11.2 1 15 3.8 3.8-2.8 9-3.8 15-3.8V2.6c-6 0-11.2 1-15 3.8Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M20 6.4v21.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>';
+
+function brandInner(cert){
+  return BRAND_MARK +
+    '<div class="brand-text"><div class="brand-name">دروس حجاج</div>' +
+    '<div class="brand-sub">التاريخ — الصف الأول الثانوي</div></div>' +
+    (cert ? '<div class="brand-rule"></div>' : '');
+}
+
+function studentName(){
+  var el = document.getElementById('stname');
+  return el ? el.value.trim() : '';
+}
+function todayArabic(){
+  try{
+    return new Date().toLocaleDateString('ar-EG', { day:'numeric', month:'long', year:'numeric' });
+  }catch(e){ return ''; }
+}
+function sectionStats(){
+  var order = ['tf','mcq','ka'], out = [];
+  for(var i=0;i<order.length;i++){
+    var k = order[i], d = S.byType[k];
+    if(d && d.g) out.push({ name:SNAME[k], c:d.c, g:d.g, pct:Math.round(d.c/d.g*100) });
+  }
+  out.sort(function(a,b){ return a.pct - b.pct; });
+  return out;
+}
+function copyItem(it){
+  return {id:it.id, type:it.type, q:it.q, a:it.a, model:it.model, options:it.options, correct:it.correct, unitId:it.unitId};
+}
+function restart(){
+  if(S.seed && S.seed.length) startSession(S.unitId, S.sec, S.seed.map(copyItem), S.seed.map(copyItem));
+  else startSession(S.unitId, S.sec);
+}
+
+function finish(){
+  var graded = S.graded, correct = S.correct;
+  var pct = graded ? Math.round(correct / graded * 100) : 0;
+  var name = studentName();
+  var passed = graded > 0 && pct >= 60;
+  var scopeLine = '<div class="cert-scope">' + esc(scopeShort(S.unitId, S.sec)) + '</div>';
+  var html = '';
+
+  if(passed){
+    html += '<div class="cert"><div class="cert-inner">' +
+      '<div class="brand brand-cert">' + brandInner(true) + '</div>' +
+      '<div class="cert-title">شهادة تقدير</div>' +
+      '<div class="cert-lead">تُمنح هذه الشهادة إلى</div>' +
+      '<div class="cert-name" id="certName">' + (name ? esc(name) : 'اسم الطالب') + '</div>' +
+      '<div class="cert-name-input no-print" hidden><input id="certNameInput" type="text" placeholder="اكتب اسمك ليظهر في الشهادة" autocomplete="off"><button type="button" id="certNameOk">تم</button></div>' +
+      '<button type="button" class="cert-edit no-print" id="certEdit">' + (name ? 'تعديل الاسم' : 'أضف اسمك') + '</button>' +
+      '<div class="cert-body">لاجتيازه مراجعة <b>' + esc(scopeLabel(S.unitId, S.sec)) + '</b> بنتيجة طيبة.</div>' +
+      '<div class="cert-score"><span>النتيجة</span><b>' + correct + '</b><span>من ' + graded + '</span><span>—</span><b>' + pct + '%</b></div>' +
+      scopeLine +
+      '<div class="cert-date">' + esc(todayArabic()) + '</div>' +
+      '<div class="cert-sign">' +
+        '<div class="cert-sign-name">مع تحياتي أ. حجاج أحمد عبد النبي</div>' +
+        '<div class="cert-sign-role">معلم بالأزهر الشريف وخبير ميكروسوفت</div>' +
+      '</div>' +
+      '<div class="cert-foot">جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي · واتساب <a href="https://wa.me/201004115026">01004115026</a></div>' +
+    '</div></div>';
+    html += '<div class="no-print">' +
+      '<button class="btn primary" id="printCert">اطبع الشهادة</button>' +
+      '<div class="btnrow"><button class="btn" id="again">أعد المحاولة</button><button class="btn" id="toHome">اختر قسماً آخر</button></div>' +
+    '</div>';
+  } else {
+    var stats = sectionStats();
+    var weak = [];
+    for(var i=0;i<stats.length && weak.length<3;i++){ if(stats[i].pct < 75) weak.push(stats[i]); }
+    if(!weak.length && stats.length) weak = [stats[0]];
+    var list = '';
+    for(var j=0;j<weak.length;j++){
+      list += '<li' + (j===0 ? ' class="top"' : '') + '><span>' + esc(weak[j].name) + '</span><b>' + weak[j].c + ' من ' + weak[j].g + ' — ' + weak[j].pct + '%</b></li>';
+    }
+    html += '<div class="fail">' +
+      '<h2>تحتاج مراجعة قبل الشهادة</h2>' +
+      '<div class="fail-score">نتيجتك ' + correct + ' من ' + graded + ' — ' + pct + '%</div>' +
+      '<div class="fail-scope">' + esc(scopeShort(S.unitId, S.sec)) + '</div>' +
+      '<p>الشهادة تحتاج ٦٠٪ أو أكثر. أضعف ما عندك الآن:</p>' +
+      '<ul class="fail-list">' + list + '</ul>' +
+      '<p>ارجع إلى مذكرة الدرس في هذه الأجزاء، ثم أعد المحاولة.</p>' +
+      '<div class="btnrow"><button class="btn primary" id="again">أعد المحاولة</button><button class="btn" id="toHome">اختر قسماً آخر</button></div>' +
+    '</div>';
+  }
+
+  if(S.wrong.length){
+    var rows = '';
+    for(var w=0;w<S.wrong.length;w++){
+      rows += '<div class="wr"><div class="wq">' + esc(S.wrong[w].it.q) + '</div><div class="wa">' + esc(S.wrong[w].right) + '</div></div>';
+    }
+    html += '<details class="review no-print" id="reviewBox"><summary><span>راجع الأسئلة التي أخطأت فيها</span><span>' + S.wrong.length + ' سؤال</span></summary>' + rows + '</details>';
+    html += '<button class="btn no-print" id="retryWrong">أعد الأسئلة التي أخطأت فيها</button>';
+  }
+
+  $('resultBody').innerHTML = html;
+
+  if($('printCert')) $('printCert').onclick = function(){ window.print(); };
+  if($('again')) $('again').onclick = restart;
+  if($('toHome')) $('toHome').onclick = function(){ openUnit(S.unitId==='all' ? null : S.unitId); };
+  if($('retryWrong')) $('retryWrong').onclick = retryWrong;
+  var ni = $('certNameInput'), ed = $('certEdit'), wrap = ni ? ni.parentNode : null, okBtn = $('certNameOk');
+  if(ni){
+    ni.oninput = function(){
+      $('certName').textContent = this.value.trim() || 'اسم الطالب';
+    };
+    ni.onkeydown = function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); if(okBtn) okBtn.click(); }
+    };
+  }
+  if(okBtn && ni && wrap && ed){
+    okBtn.onclick = function(){
+      wrap.hidden = true; ed.hidden = false;
+      ed.textContent = ni.value.trim() ? 'تعديل الاسم' : 'أضف اسمك';
+    };
+  }
+  if(ed && ni && wrap){
+    ed.onclick = function(){
+      var cur = ($('certName').textContent || '').trim();
+      ni.value = (cur && cur !== 'اسم الطالب') ? cur : '';
+      wrap.hidden = false; ed.hidden = true;
+      ni.focus();
+      try{ ni.setSelectionRange(ni.value.length, ni.value.length); }catch(err){}
+    };
+  }
+
+  showScreen('result');
+  window.scrollTo(0,0);
+}
+
+function retryWrong(){
+  var items = [];
+  for(var i=0;i<S.wrong.length;i++){ items.push(copyItem(S.wrong[i].it)); }
+  var copies = items.map(copyItem);
+  startSession(S.unitId, S.sec, copies, copies.map(copyItem));
+}
+
+/* ---------- home + unit screens ---------- */
+function buildHome(){
+  var grid = $('unitgrid');
+  var html = '';
+  for(var i=0;i<UNITS.length;i++){
+    var u = UNITS[i];
+    html += '<button class="card" data-unit="' + u.id + '">' +
+              '<span class="num">' + unitTotal(u) + ' <small>سؤال</small></span>' +
+              '<span class="t">' + esc(u.short) + '</span>' +
+              '<span class="d">' + esc(u.topic) + '</span>' +
+            '</button>';
+  }
+  grid.innerHTML = html;
+  var cards = grid.querySelectorAll('.card');
+  for(var j=0;j<cards.length;j++){
+    cards[j].onclick = function(){ openUnit(this.getAttribute('data-unit')); };
+  }
+}
+
+function openUnit(unitId){
+  S = null;
+  if(!unitId){ showScreen('home'); return; }
+  var u = unitById(unitId);
+  if(!u){ showScreen('home'); return; }
+  $('unitTitle').textContent = u.title;
+  $('unitSub').textContent = unitTotal(u) + ' سؤالاً في ثلاثة أقسام · الصف الأول الثانوي';
+  $('unitchip').textContent = 'الوحدة ' + unitNo(unitId);
+  var grid = $('sections');
+  var html = '';
+  for(var i=0;i<SECTIONS.length;i++){
+    var s = SECTIONS[i];
+    html += '<button class="card" data-sec="' + s.key + '">' +
+              '<span class="num">' + u[s.key].length + ' <small>سؤال</small></span>' +
+              '<span class="t">' + esc(s.name) + '</span>' +
+              '<span class="d">' + esc(s.desc) + '</span>' +
+            '</button>';
+  }
+  grid.innerHTML = html;
+  var cards = grid.querySelectorAll('.card');
+  for(var j=0;j<cards.length;j++){
+    cards[j].onclick = function(){ startSession(unitId, this.getAttribute('data-sec')); };
+  }
+  $('playUnit').onclick = function(){ startSession(unitId, 'all'); };
+  $('playUnit').textContent = 'كل الوحدة — ' + unitTotal(u) + ' سؤال';
+  showScreen('unit');
+}
+
+/* ---------- wiring ---------- */
+$('playAll').onclick = function(){ startSession('all','all'); };
+$('next').onclick = next;
+$('unitBack').onclick = function(){ S = null; showScreen('home'); };
+function goHome(){ S = null; if($('leavebar')) $('leavebar').hidden = true; showScreen('home'); }
+$('quit').onclick = function(){
+  var hasProgress = !!(S && (S.graded > 0 || S.i > 0));
+  if(!hasProgress){ goHome(); return; }
+  $('leavebar').hidden = false;
+};
+$('leaveYes').onclick = goHome;
+$('leaveNo').onclick = function(){ $('leavebar').hidden = true; };
+
+buildHome();
+if($('homeBrand')) $('homeBrand').innerHTML = brandInner(false);
+$('playAll').textContent = 'الكل — ' + grandTotal() + ' سؤال بترتيب المنهج';
+showScreen('home');
+})();
+</script>
+</body>
+</html>
