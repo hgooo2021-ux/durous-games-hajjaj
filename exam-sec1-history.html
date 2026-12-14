@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a16207">
+<title>امتحان الصف الأول الثانوي | دروس حجاج</title>
+<style>
+:root{
+  --accent:#a16207;
+  --accent-dark:#7d4c05;
+  --accent-soft:#fbf1dc;
+  --teal:var(--accent);
+  --ink:#1d2b2a;
+  --muted:#6d7f7a;
+  --paper:#fffdf8;
+  --line:#e3e8e3;
+  --ok:#1c7a4a;
+  --okbg:#eaf6ef;
+  --no:#a8283a;
+  --nobg:#fdeef0;
+  --warn:#8a5a12;
+  --warnbg:#fdf4e2;
+  --gold:#d9c07a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:#f3f5f2;
+  color:var(--ink);
+  font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;
+  font-size:16px;line-height:1.7;
+  -webkit-text-size-adjust:100%;
+}
+#app{max-width:760px;margin:0 auto;padding:16px 14px 40px}
+h1,h2,h3,p,ul,ol{margin:0}
+button{font-family:inherit}
+[hidden]{display:none !important}
+
+/* ---------- brand ---------- */
+.brand{display:flex;align-items:center;justify-content:center;gap:11px;margin:4px 0 14px}
+.brand-mark{
+  width:46px;height:46px;flex:0 0 46px;border-radius:13px;
+  background:linear-gradient(150deg,var(--accent),var(--accent-dark));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px rgba(10,40,35,.22);
+}
+.brand-mark svg{width:26px;height:26px;display:block;color:#fffdf8}
+.brand-text{text-align:right;line-height:1.3}
+.brand-name{font-size:19px;font-weight:700;color:var(--accent);letter-spacing:.2px}
+.brand-sub{font-size:11.5px;color:var(--muted);margin-top:1px}
+.brand-rule{height:2px;width:34px;background:var(--gold);border-radius:2px;margin:6px 0 0}
+.brand-cert{flex-direction:column;gap:7px;margin:0 0 10px}
+.brand-cert .brand-text{text-align:center}
+.brand-cert .brand-rule{margin:5px auto 0}
+
+/* ---------- hero ---------- */
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 18px;text-align:center;box-shadow:0 1px 3px rgba(29,43,42,.05)}
+.hero .kicker{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 14px;margin-bottom:10px}
+.hero h1{font-size:24px;line-height:1.55;font-weight:700}
+.hero .sub{font-size:13.5px;color:var(--muted);margin-top:6px}
+.hero.small{padding:18px 16px 16px}
+.hero.small h1{font-size:20px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+.pill{font-size:12px;font-weight:600;color:var(--accent-dark);background:var(--accent-soft);border:1px solid rgba(0,0,0,.05);border-radius:999px;padding:3px 11px}
+
+/* ---------- name + rules ---------- */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 16px;margin-top:12px;box-shadow:0 1px 3px rgba(29,43,42,.05)}
+.namerow label{display:block;font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.namerow input{
+  width:100%;font-family:inherit;font-size:17px;line-height:1.6;padding:13px 14px;
+  border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);
+}
+.namerow input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.rules{list-style:none;padding:0;margin:0}
+.rules li{position:relative;padding-right:26px;font-size:14.5px;color:#33433f;margin:7px 0}
+.rules li::before{content:"";position:absolute;right:6px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.rules b{color:var(--accent-dark)}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-size:15.5px;font-weight:700;color:var(--accent-dark);
+  background:#fff;border:1.5px solid var(--line);border-radius:14px;
+  padding:12px 18px;cursor:pointer;line-height:1.4;
+}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(10,40,35,.16)}
+.btn.big{width:100%;padding:15px 18px;font-size:17px;margin-top:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted);font-weight:600;font-size:14px;padding:8px 6px}
+a.btn{text-decoration:none}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btnrow .btn{flex:1 1 140px}
+.hint{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.7}
+.err{font-size:13px;color:var(--no);font-weight:700;margin-top:8px}
+.foot{
+  margin-top:22px;padding-top:14px;border-top:1px solid var(--line);
+  text-align:center;font-size:12px;color:#8a9a95;line-height:1.9;
+}
+.foot a{color:inherit;text-decoration:none;border-bottom:1px dotted #b9c6c2}
+
+/* ---------- exam ---------- */
+.ptop{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.ptop .spacer{flex:1}
+.quit{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:6px 11px;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.chip{font-size:12.5px;font-weight:700;color:var(--accent-dark);background:var(--accent-soft);border-radius:999px;padding:4px 12px}
+.chip.timer{background:#eef3ee;color:#41524d;border:1px solid #dde6de;font-variant-numeric:tabular-nums;letter-spacing:.4px}
+.chip.timer.warn{background:#fdf1d8;color:#8a5a12;border-color:#efd9ae}
+.chip.timer.danger{background:#fde9ec;color:#a8283a;border-color:#f2c7ce;animation:tpulse 1.1s ease-in-out infinite}
+@keyframes tpulse{50%{opacity:.5}}
+.durcard{padding:14px 14px 12px}
+.durhead{font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.durgroup{display:flex;gap:7px;flex-wrap:wrap}
+.durgroup label{flex:1 1 84px;position:relative;cursor:pointer;display:block}
+.durgroup input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.durgroup span{display:block;text-align:center;font-size:14px;font-weight:700;color:var(--muted);background:#fff;border:1.6px solid var(--line);border-radius:12px;padding:10px 6px;line-height:1.4}
+.durgroup input:checked + span{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-dark)}
+.durgroup input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.durhint{font-size:12px;color:var(--muted);line-height:1.7;margin-top:8px}
+.timebar{background:var(--warnbg);border:1px solid #efd9ae;border-radius:14px;padding:10px 13px;margin-bottom:10px;font-size:14px;font-weight:700;color:#7d4a10;text-align:center;line-height:1.7}
+.timeline{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.9}
+.timeline b{color:var(--ink);font-variant-numeric:tabular-nums}
+.tchip{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent-dark);background:var(--accent-soft);border-radius:999px;padding:2px 12px;margin-top:6px}
+.resumecard{border:1.6px solid var(--accent);background:var(--accent-soft)}
+.resumehead{font-size:16px;font-weight:700;color:var(--accent-dark);margin-bottom:6px}
+.resumetext{font-size:14px;color:#33433f;line-height:1.9}
+.pbar{height:7px;border-radius:999px;background:#e6ebe7;overflow:hidden;margin-bottom:12px}
+.pbar i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .18s ease}
+.qcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 16px 16px;box-shadow:0 1px 3px rgba(29,43,42,.05)}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{font-size:11.5px;font-weight:700;color:var(--accent-dark);background:var(--accent-soft);border-radius:999px;padding:2px 10px}
+.tag.plain{color:var(--muted);background:#f1f4f1}
+.qtext{font-size:19px;line-height:1.85;font-weight:600}
+.opts{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+.opt{
+  display:flex;align-items:flex-start;gap:10px;text-align:right;width:100%;
+  background:#fff;border:1.6px solid var(--line);border-radius:14px;
+  padding:13px 13px;font-size:16.5px;line-height:1.6;color:var(--ink);cursor:pointer;
+}
+.opt .ltr{
+  flex:0 0 26px;height:26px;border-radius:8px;background:#f1f4f1;color:var(--muted);
+  font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+.opt.on{border-color:var(--accent);background:var(--accent-soft)}
+.opt.on .ltr{background:var(--accent);color:#fff}
+.opt .txt{flex:1}
+.fillwrap{margin-top:14px}
+.fillwrap input{
+  width:100%;font-family:inherit;font-size:17px;padding:13px 14px;text-align:center;
+  border:1.6px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);
+}
+.fillwrap input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.fillwrap .flabel{font-size:12.5px;color:var(--muted);text-align:center;margin-bottom:6px}
+.nav{display:flex;gap:9px;margin-top:12px}
+.nav .btn{flex:1}
+
+/* ---------- review grid ---------- */
+.numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:7px;margin-top:12px}
+.num{font-family:inherit;font-size:14px;font-weight:700;padding:9px 0;border-radius:11px;border:1.5px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+.num.done{background:var(--accent-soft);border-color:var(--accent-soft);color:var(--accent-dark)}
+.num.blank{background:#fff;border-color:#e8c9a0;color:var(--warn)}
+.warn{background:var(--warnbg);border:1px solid #efd9ae;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14.5px;color:#6d4a10;line-height:1.8}
+.warn b{color:#8a5a12}
+.okline{background:var(--okbg);border:1px solid #c9e6d4;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14.5px;color:#14603a;line-height:1.8}
+
+/* ---------- result ---------- */
+.scorecard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 16px;text-align:center;box-shadow:0 1px 3px rgba(29,43,42,.05)}
+.scorecard .who{font-size:14px;color:var(--muted)}
+.scorecard .who b{color:var(--ink);font-size:15.5px}
+.pct{font-size:56px;font-weight:700;line-height:1.1;color:var(--accent);margin:6px 0 2px;letter-spacing:-1px}
+.pct small{font-size:24px;font-weight:700}
+.tally{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.tally div{background:#f4f7f4;border:1px solid var(--line);border-radius:13px;padding:7px 13px;font-size:13px;color:var(--muted);font-weight:600}
+.tally div b{display:block;font-size:19px;color:var(--ink);margin-top:1px}
+.tally .r b{color:var(--ok)}
+.tally .w b{color:var(--no)}
+.tally .b b{color:var(--warn)}
+.sectionhead{display:flex;align-items:baseline;gap:8px;margin:20px 2px 4px}
+.sectionhead h2{font-size:17px;font-weight:700}
+.sectionhead span{font-size:12.5px;color:var(--muted)}
+.qrow{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;margin-top:10px}
+.qrow .head{display:flex;align-items:flex-start;gap:8px;margin-bottom:6px}
+.qrow .n{flex:0 0 30px;height:30px;border-radius:9px;background:#f1f4f1;color:var(--muted);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.qrow .qt{flex:1;font-size:15.5px;font-weight:600;line-height:1.75}
+.qrow.right{border-color:#cfe6d8}
+.qrow.wrong{border-color:#f0cfd5}
+.qrow.blank{border-color:#efdcbb}
+.qrow .line{font-size:14.5px;line-height:1.8;margin-top:7px;padding:9px 11px;border-radius:11px;background:#f7f9f7}
+.qrow .line .lbl{font-size:11.5px;font-weight:700;color:var(--muted);display:block;margin-bottom:1px}
+.qrow .line.mine{background:#f7f9f7}
+.qrow .line.mine.bad{background:var(--nobg)}
+.qrow .line.key{background:var(--okbg)}
+.qrow .line.key .val{color:#14603a;font-weight:700}
+.qrow .line.blankline{background:var(--warnbg)}
+.qrow .expl{font-size:13.5px;color:#41524d;background:#fbfaf3;border:1px dashed #e6dcc0;border-radius:11px;padding:9px 11px;margin-top:7px;line-height:1.8}
+.qrow .expl .lbl{font-size:11.5px;font-weight:700;color:#8a6b1f;display:block;margin-bottom:1px}
+.badge{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.badge.no{background:var(--nobg);color:var(--no)}
+.badge.bl{background:var(--warnbg);color:var(--warn)}
+.locked{background:#f1f4f1;border:1px solid var(--line);border-radius:13px;padding:10px 13px;font-size:13px;color:var(--muted);margin-top:12px;line-height:1.75}
+
+/* ---------- certificate ---------- */
+.cert{
+  background:var(--paper);
+  border:2px solid var(--gold);
+  border-radius:18px;
+  padding:5px;
+  box-shadow:0 3px 14px rgba(29,43,42,.08);
+  margin-top:16px;
+}
+.cert-inner{
+  border:1px solid #e6d9ae;
+  border-radius:14px;
+  padding:20px 16px 16px;
+  text-align:center;
+  background:radial-gradient(circle at 50% 0%, #fffdf3 0%, #fffdf8 60%);
+}
+.cert-kicker{
+  display:inline-block;font-size:13px;font-weight:700;color:#8a6b1f;letter-spacing:1px;
+  background:#fbf3d8;border:1px solid #ecdca6;border-radius:999px;padding:3px 14px;margin-bottom:10px;
+}
+.cert-title{font-size:24px;font-weight:700;color:var(--accent);margin-bottom:10px}
+.cert-lead{font-size:14px;color:var(--muted);margin-bottom:4px}
+.cert-name{
+  font-size:26px;font-weight:700;line-height:1.6;margin:2px 0 10px;
+  padding:2px 10px 6px;border-bottom:2px dotted var(--gold);display:inline-block;min-width:60%;
+}
+.cert-body{font-size:15.5px;line-height:1.9;color:#33433f;margin:0 auto 12px;max-width:34em}
+.cert-score{
+  display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:center;
+  background:#f2f7f3;border:1.5px solid #cfe4d6;border-radius:14px;padding:8px 16px;font-size:16px;
+}
+.cert-score b{font-size:22px;color:var(--accent)}
+.cert-scope{font-size:13px;color:#8a6b1f;background:#fbf3d8;border:1px solid #ecdca6;border-radius:999px;display:inline-block;padding:2px 12px;margin-top:10px}
+.cert-date{font-size:13.5px;color:var(--muted);margin-top:10px}
+.cert-sign{margin-top:16px;padding-top:12px;border-top:1px solid #ece3c6}
+.cert-sign-name{font-size:16.5px;font-weight:700;color:#2a3b37}
+.cert-sign-role{font-size:13px;color:var(--muted);margin-top:2px}
+.cert-foot{
+  margin-top:14px;padding-top:10px;border-top:1px solid #ece3c6;
+  font-size:12px;color:#8a9a95;line-height:1.8;
+}
+.cert-foot a{color:inherit;text-decoration:none}
+.fail{background:var(--paper);border:1px solid #f0d9b8;border-radius:18px;padding:18px 16px;margin-top:16px;text-align:center}
+.fail h2{font-size:18px;color:var(--warn);margin-bottom:6px}
+.fail p{font-size:14.5px;color:#5d6b66;line-height:1.9}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(20,32,30,.5);display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
+.modal .box{background:var(--paper);border-radius:18px;padding:20px 18px;max-width:420px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.modal h3{font-size:18px;margin-bottom:8px}
+.modal p{font-size:14.5px;color:#4a5a55;line-height:1.85}
+.modal .btnrow{margin-top:16px}
+.modal .btnrow .btn{flex:1}
+
+@media (max-width:380px){
+  #app{padding:12px 10px 32px}
+  .brand-mark{width:42px;height:42px;flex-basis:42px;border-radius:12px}
+  .brand-name{font-size:17.5px}
+  .hero h1{font-size:21px}
+  .qtext{font-size:17.5px}
+  .opt{font-size:15.5px;padding:12px 11px}
+  .pct{font-size:48px}
+  .cert-name{font-size:23px}
+  .cert-title{font-size:21px}
+}
+/* projector / large screen: bigger reading size, same layout */
+@media (min-width:900px){
+  #app{max-width:820px}
+  .qtext{font-size:23px}
+  .opt{font-size:19px;padding:15px}
+  .hero h1{font-size:28px}
+}
+
+/* ---------- print ---------- */
+@media print{
+  @page{margin:12mm}
+  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #app{max-width:none;padding:0}
+  .no-print,.btn,.hint,.ptop,.pbar,.nav,.modal{display:none !important}
+  .card,.qcard,.qrow,.scorecard,.hero{box-shadow:none}
+  .qrow{break-inside:avoid;page-break-inside:avoid;padding:9px 11px 8px;margin-top:7px;border-radius:10px}
+  .qrow .head{margin-bottom:3px}
+  .qrow .n{flex:0 0 24px;height:24px;font-size:11.5px;border-radius:7px}
+  .qrow .qt{font-size:13.5px;line-height:1.6}
+  .qrow .line{margin-top:4px;padding:4px 8px;font-size:12.5px;line-height:1.6;border-radius:8px}
+  .qrow .line .lbl{display:inline;font-size:11.5px;margin:0 0 0 6px}
+  .qrow .expl{margin-top:4px;padding:4px 8px;font-size:12px;line-height:1.6;border-radius:8px}
+  .qrow .expl .lbl{display:inline;margin:0 0 0 6px}
+  .sectionhead{margin:10px 2px 2px}
+  .badge{font-size:10.5px;padding:1px 7px}
+  .cert{box-shadow:none;page-break-inside:avoid;break-inside:avoid}
+  .cert-inner{padding:26px 22px}
+  .cert-title{font-size:26px}
+  .cert-name{font-size:28px}
+  .locked{border:1px solid #ddd}
+}
+/* print exactly one thing: the certificate */
+html.print-cert #result > *:not(#certWrap.cert-ok){display:none !important}
+html.print-cert #result{padding:0}
+html.print-cert .cert{margin:0;page-break-after:avoid}
+html.print-cert .cert-foot{display:block}
+/* full result print: score + certificate page + review */
+html.print-full #result > *:not(.printable){display:none !important}
+html.print-full #certWrap{page-break-after:always;break-after:page}
+html.print-full .qrow .head{gap:6px}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= HOME ================= -->
+  <section id="home">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6.4C16.2 3.6 11 2.6 5 2.6v21.2c6 0 11.2 1 15 3.8 3.8-2.8 9-3.8 15-3.8V2.6c-6 0-11.2 1-15 3.8Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M20 6.4v21.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+      <div class="brand-text">
+        <div class="brand-name">دروس حجاج</div>
+        <div class="brand-sub">التاريخ</div>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="kicker">امتحان إلكتروني</div>
+      <h1>الصف الأول الثانوي</h1>
+      <p class="sub">التاريخ · ٤ وحدات دراسية</p>
+      <div class="pills"><span class="pill">٣٠ سؤالاً</span><span class="pill">بلا مؤقت</span><span class="pill">يعمل بدون إنترنت</span></div>
+    </div>
+
+    <div class="card resumecard" id="resumePanel" hidden>
+      <div class="resumehead">لديك محاولة لم تُسلَّم بعد</div>
+      <div class="resumetext" id="resumeText"></div>
+      <div class="btnrow" style="margin-top:12px">
+        <button class="btn primary" id="resumeBtn">متابعة المحاولة</button>
+        <button class="btn" id="newStartBtn">ابدأ من جديد</button>
+      </div>
+    </div>
+
+    <div class="card namerow" id="nameCard">
+      <label for="stname">اسم الطالب</label>
+      <input id="stname" type="text" placeholder="اكتب اسمك كما تريده في شهادة التقدير" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="60">
+      <div class="err" id="nameErr" hidden>اكتب اسمك أولاً لتبدأ الامتحان.</div>
+    </div>
+
+    <div class="card">
+      <ul class="rules">
+        <li><b>٣٠ سؤالاً</b> تُسحب عشوائياً من وحدات الترم الذي تختاره (من ٦٠٠ سؤالاً في البنك)، بلا تكرار في المحاولة الواحدة.</li>
+        <li>ترتيب الأسئلة وترتيب الاختيارات يتغير في كل محاولة.</li>
+        <li>لا يوجد وقت محدد افتراضياً؛ وإن اخترت وقتاً يظهر عد تنازلي ويُسلّم الامتحان تلقائياً عند انتهائه.</li>
+        <li>تستطيع الرجوع لأي سؤال وتغيير إجابتك قبل التسليم.</li>
+        <li><b>محاولة واحدة</b> فقط لكل طالب على هذا الجهاز. بعد التسليم يُقفل الامتحان.</li>
+        <li>لا تظهر الإجابة الصحيحة إلا بعد التسليم.</li>
+        <li>عند ٦٠٪ أو أكثر تحصل على شهادة تقدير قابلة للطباعة.</li>
+      </ul>
+    </div>
+
+    <div class="card durcard" id="termCard">
+      <div class="durhead">الترم الدراسي</div>
+      <div class="durgroup" id="termGroup">
+        <label><input type="radio" name="term" value="1"><span>الترم الأول</span></label>
+        <label><input type="radio" name="term" value="2"><span>الترم الثاني</span></label>
+        <label><input type="radio" name="term" value="0" checked><span>العام كله</span></label>
+      </div>
+      <div class="durhint">الترم الأول: الوحدتان الأولى والثانية. الترم الثاني: الوحدتان الثالثة والرابعة. العام كله: الوحدات الأربع.</div>
+    </div>
+    <div class="card durcard" id="durCard">
+      <div class="durhead">وقت الامتحان</div>
+      <div class="durgroup" id="durGroup">
+        <label><input type="radio" name="dur" value="0" checked><span>بدون وقت</span></label>
+        <label><input type="radio" name="dur" value="30"><span>٣٠ دقيقة</span></label>
+        <label><input type="radio" name="dur" value="45"><span>٤٥ دقيقة</span></label>
+      </div>
+      <div class="durhint" id="durHint">بدون وقت يعني أن الطالب يأخذ وقته كاملاً. إن اخترت ٣٠ أو ٤٥ دقيقة يبدأ العد التنازلي عند الضغط على «ابدأ الامتحان» ويُسلّم الامتحان تلقائياً عند انتهائه.</div>
+    </div>
+
+    <button class="btn primary big" id="startBtn">ابدأ الامتحان</button>
+    <p class="hint" id="storageNote" hidden></p>
+    <p class="hint">جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي — معلم بالأزهر الشريف وخبير ميكروسوفت<br>واتساب <a href="https://wa.me/201004115026">01004115026</a></p>
+  </section>
+
+  <!-- ================= EXAM ================= -->
+  <section id="exam" hidden>
+    <div class="ptop">
+      <button class="quit" id="homeBtn">→ الرئيسية</button>
+      <span class="spacer"></span>
+      <span class="chip timer" id="timerChip" hidden>٠٠:٠٠</span>
+      <span class="chip" id="counter">السؤال ١ من ٣٠</span>
+    </div>
+    <div class="pbar"><i id="pbarFill"></i></div>
+
+    <div class="qcard">
+      <div class="qmeta"><span class="tag" id="qtype"></span><span class="tag plain" id="qunit"></span></div>
+      <div class="qtext" id="qtext"></div>
+      <div class="opts" id="opts"></div>
+      <div class="fillwrap" id="fillwrap" hidden>
+        <div class="flabel">اكتب الكلمة أو العبارة المطلوبة في الفراغ</div>
+        <input id="fillInput" type="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="إجابتك هنا">
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="btn" id="prevBtn">السابق</button>
+      <button class="btn primary" id="nextBtn">التالي</button>
+    </div>
+    <p class="hint">يمكنك تغيير إجابتك في أي وقت قبل التسليم.</p>
+  </section>
+
+  <!-- ================= PRE-SUBMIT REVIEW ================= -->
+  <section id="pre" hidden>
+    <div class="ptop">
+      <button class="quit" id="backToQ">→ عودة للأسئلة</button>
+      <span class="spacer"></span>
+      <span class="chip timer" id="timerChip2" hidden>٠٠:٠٠</span>
+      <span class="chip" id="preChip">مراجعة</span>
+    </div>
+    <div class="hero small">
+      <h1>مراجعة قبل التسليم</h1>
+      <p class="sub" id="preSub"></p>
+    </div>
+    <div class="numgrid" id="preList"></div>
+    <div id="preMsg"></div>
+    <button class="btn primary big" id="submitBtn">تسليم الامتحان</button>
+    <p class="hint">بعد التسليم لا يمكن إعادة المحاولة على هذا الجهاز.</p>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section id="result" hidden></section>
+
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="box">
+    <h3 id="modalTitle">تأكيد التسليم</h3>
+    <p id="modalText"></p>
+    <div class="btnrow">
+      <button class="btn" id="modalNo">إلغاء</button>
+      <button class="btn primary" id="modalYes">تأكيد التسليم</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ====== injected data ====== */
+var STAGE = {"id":"s1","name":"الصف الأول الثانوي","subject":"التاريخ","units":["الوحدة الأولى: مدخل لدراسة حضارة مصر والعالم القديم","الوحدة الثانية: حضارة مصر القديمة (الحضارة الفرعونية)","الوحدة الثالثة: حضارات بلاد العراق القديم وفينيقيا","الوحدة الرابعة: حضارة اليونان والرومان ومصر تحت حكمهما"],"terms":[{"name":"العام كله","units":[0,1,2,3]},{"name":"الترم الأول","units":[0,1]},{"name":"الترم الثاني","units":[2,3]}]};
+var Q = [[0,"t","بدأت الحضارات العظمى في بلاد الغرب ثم انتقلت إلى الشرق.",null],[0,"t","تعتبر الحضارة عند ويل ديورانت ثمرة لأي مجهود يقوم به الإنسان نتيجة تفاعله مع البيئة.",null],[0,"t","يبدأ مفهوم الحضارة عند ويل ديورانت عندما ينتهي الاضطراب والقلق ويستقر الأمن.",null],[0,"t","علم التاريخ يساعد المجتمعات في استخلاص العبر من تاريخ الأمم السابقة.",null],[0,"t","تساعد دراسة التاريخ على تنمية التعصب للثقافات والحضارات المحلية.",null],[0,"t","تبدأ العصور التاريخية منذ اكتشاف الإنسان للزراعة واستقراره.",null],[0,"t","تميزت العصور القديمة بظهور الإسلام وانتشار الفتوحات الإسلامية.",null],[0,"t","حركة الكشوف الجغرافية والثورة الصناعية من أهم ملامح التاريخ المعاصر.",null],[0,"t","من سلبيات التاريخ المعاصر الحروب العالمية والتلوث البيئي وتفشي الأمراض.",null],[0,"t","تتميز المصادر الأولية بأنها أكثر دقة لمعاصرتها الأحداث وقت وقوعها.",null],[0,"t","تعتبر كتابات الفلاسفة مثل سقراط وأفلاطون من المصادر الأولية لدراسة الحضارات.",null],[0,"t","استُخدمت الأوستراكا في مصر القديمة من قبل الطبقة الغنية والملكية فقط.",null],[0,"t","تُعد بردية إيبرس أقدم مخطوطة علمية محفوظة في مجال الطب والعقاقير.",null],[0,"t","يُعد حجر بالرمو من النقوش البارزة مدون عليه أسماء الملوك حتى الأسرة الخامسة.",null],[0,"t","تعتبر صلاية الملك نعرمر من النقوش البارزة التي تعود للأسرة الأولى.",null],[0,"t","هيرودوت مؤرخ مصري قديم قسّم تاريخ مصر إلى 30 أسرة حاكمة.",null],[0,"t","لم تعرف مصر الفرعونية سك النقود أو العملات المسبوكة.",null],[0,"t","تعتبر الإلياذة والأوديسة للشاعر هوميروس مصدراً تاريخياً للحضارة الإغريقية.",null],[0,"t","تعد الأساطير مثل قصة الطوفان وإيزيس وأوزوريس مصادر أولية معاصرة للأحداث.",null],[0,"t","نهر النيل هو العامل الوحيد الذي أدى لقيام الحضارة المصرية القديمة.",null],[0,"t","ساعد المناخ الجاف في مصر على حماية الآثار القديمة وبقائها حتى اليوم.",null],[0,"t","الحدود الطبيعية لمصر مثل الصحاري والبحار كانت عائقاً أمام التواصل مع الجيران.",null],[0,"t","أدى تنوع الصخور والمعادن في مصر إلى بناء الأهرامات والمعابد ونحت التماثيل.",null],[0,"t","انحدر نهر النيل من الشمال إلى الجنوب فربط بين القرى والمدن.",null],[0,"t","علم التاريخ يعزز الشعور بالمسؤولية للمحافظة على مكاسب المجتمع.",null],[0,"t","المصادر الثانوية تتميز بتوفرها وسهولة الحصول عليها عند مفقودات الأولية.",null],[0,"t","كتب هيرودوت عن مصر في الجزء الثاني من كتابه تمحيص الأخبار.",null],[0,"t","سادت السيادة الكنسية والسيطرة الإقطاعية في أوروبا خلال العصور الحديثة.",null],[0,"t","من ملامح التاريخ المعاصر هبوط الإنسان على سطح القمر واكتشاف الفضاء.",null],[0,"t","تعتبر نقود مسكوكية معاصرة للأحداث وتساعد في تحديد العصور الملوك والوضع الاقتصادي.",null],[0,"t","بردية إيبرس تتضمن عمليات جراحية في التخصصات المختلفة كالتجميل والعيون والعظام.",null],[0,"t","صلاية نعرمر لوحة من حجر الشست الأخضر تصور ضرب الأعداء والتوحيد.",null],[0,"t","كان حجر بالرمو يتضمن أسماء من حكموا مصر من عصر ما قبل الأسرات حتى ثالث ملوك الأسرة الخامسة.",null],[0,"t","تتميز الأوستراكا بأنها متوفرة وغير مكلفة في محرر الخطابات والتدريب على الكتابة.",null],[0,"t","من عوامل نشأة الحضارات وجود نهر جاري وموقع جغرافي واعتدال المناخ.",null],[0,"t","مقولة مصر هبة النيل مقولة كاملة ودقيقة لا تحتاج أي تصويب.",null],[0,"t","الموقع الجغرافي المتوسط لمصر جعلها حلقة وصل بين قارات العالم القديم.",null],[0,"t","ساعد المناخ المعتدل وتنوع فصول السنة على تنوع الغلات الزراعية في مصر.",null],[0,"t","الجنادل في جنوب مصر كانت تمثل خطراً دائماً دمر التجارة والزراعة بالكامل.",null],[0,"t","انحدر النيل ووجود التيار الشراعي ساعدا على التواصل الجغرافي والتجاري الداخلي.",null],[0,"t","تبدأ العصور المعاصرة من أواخر القرن الثامن عشر وتستمر حتى وقتنا الحالي.",null],[0,"t","تتميز المراجع بكونها نتاج للبحث العلمي وتعتمد على المصادر الأولية.",null],[0,"t","تعد الآثار هي المصدر الرئيسي الأول للدراسات التاريخية وتشمل المباني والمومياوات.",null],[0,"t","النقوش الغائرة مثل صلاية الملك نعرمر والنقوش البارزة مثل حجر بالرمو.",null],[0,"t","تأثرت مصر القديمة بالحدود الشمالية والشرقية حيث البحر المتوسط والبحر الأحمر.",null],[0,"t","علم التاريخ يهتم بدراسة النشاط البشري في كافة الأزمنة لمعرفة الماضي وفهم الحاضر.",null],[0,"t","كانت الكتابة الهيروغليفية تكتب على رقوق جلدية وأوراق البردي فقط.",null],[0,"t","يعد الفلاسفة والشعراء والأساطير من المصادر الأولية الموثوقة بنسبة 100%.",null],[0,"t","ساعد كفاح الإنسان المصري على تحويل الموارد الطبيعية إلى حضارة عريقة.",null],[0,"t","مفهوم الحضارة يقتصر فقط على المباني والمنشآت العمرانية دون الجانب المعنوي.",null],[0,"m","مفهوم الحضارة عند المؤرخ ويل ديورانت يرتبط بـ:",["تأسيس الجيوش القوية","سك العملات الفضية","قيام الحروب والتوسع","استقرار الأمن وزوال الخوف"]],[0,"m","تبدأ العصور التاريخية منذ نجاح الإنسان القديم في:",["بناء الأهرامات","اكتشاف النار","صناعة أدوات الحجر","اختراع الكتابة وتدوين الأحداث"]],[0,"m","من ملامح العصور الوسطى التاريخية:",["هبوط الإنسان على القمر","حركة الكشوف الجغرافية","انتشار المسيحية وسيادة الإقطاع بأوروبا","الثورة الصناعية"]],[0,"m","تتميز العصور الحديثة بـ:",["اختراع الزراعة","ظهور الفتوحات الإسلامية","قيام الثورة الصناعية وحركة الاستعمار","ظهور العولمة والإنترنت"]],[0,"m","تعد من سلبيات التاريخ المعاصر:",["سقوط الإمبراطورية الرومانية","الكشوف الجغرافية","تفشي الحروب والتلوث الحراري والبيئي","ظهور الإقطاع"]],[0,"m","تعد من المصادر الأولية المقروءة والوثائقية لجميع جوانب الحضارة المصرية القديمة:",["الإلياذة والأوديسة","الأساطير","كتابات الفلاسفة","البرديات"]],[0,"m","تعتبر بردية إيبرس مرجعاً متكاملاً في مجال:",["الفلك والتقويم","الهندسة والبناء","الطب والعقاقير والجراحة","الفلسفة والمنطق"]],[0,"m","استخدمت الطبقتان الفقيرة والمتوسطة كسرات الفخار والأحجار المسماة بـ:",["الأوستراكا","المسكوكات","صلاية نعرمر","النقوش الغائرة"]],[0,"m","حجر بالرمو مدون عليه أسماء الملوك حتى ثالث ملوك الأسرة:",["السادسة","الثالثة","الخامسة","الأولى"]],[0,"m","تعتبر صلاية الملك نعرمر من النقوش:",["المكتوبة بخط هيراطيقي","المسكوكة على النقود","الغائرة","البارزة"]],[0,"m","أول مؤرخ مصري قديم حاول تدوين تاريخ مصر وقسمه إلى 30 أسرة هو:",["مانيتون السمنودي","بتا حتب","ويل ديورانت","هيرودوت"]],[0,"m","تتميز المصادر الأولية عن المراجع بأنها:",["صعبة الحصول عليها دائماً","أكثر دقة لمعاصرتها الأحداث","أقل دقة","تعتمد على التخيل الأدبي"]],[0,"m","تعتبر كتابات سقراط وأفلاطون وأرسطو من:",["الوثائق الرسمية","النقوش الغائرة","المراجع (المصادر الثانوية)","المصادر الأولية"]],[0,"m","تعد الإلياذة والأوديسة من مؤلفات الشاعر الإغريقي:",["هوميروس","هيرودوت","أرسطو","سولون"]],[0,"m","من الأساطير المصرية القديمة التي تعد مصدراً ثانوياً لدراسة الحضارة:",["قصة إيزيس وأوزوريس","ملحمة جلجامش","إلياذة هوميروس","قصة الطوفان"]],[0,"m","المظهر الذي لم تعرفه مصر القديمة في معاملاتها الاقتصادية والتجارية هو:",["استخدام الأوستراكا","التجارة النهرية","المقايضة","سك النقود والعملات"]],[0,"m","صوب المؤرخون مقولة هيرودوت 'مصر هبة النيل' لتصبح:",["مصر هبة الأهرامات","مصر هبة الجغرافيا","مصر هبة الفرعون","مصر هبة النيل والمصريين"]],[0,"m","ساعد المناخ الجاف في مصر على:",["حماية الآثار القديمة وبقائها","تنويع الغلات الزراعية","سهولة التبادل التجاري","زيادة الأمطار"]],[0,"m","علم التاريخ يعزز لدى الشعوب والمجتمعات قيمة:",["استخلاص العبر وتنمية المسؤولية","إهمال المراجع","التعصب الحضاري","تجاهل الماضي"]],[0,"m","العامل الأساسي في التواصل الجغرافي والتجاري الداخلي بين شمال مصر وجنوبها هو:",["نهر النيل وانحداره وتيار الرياح","الجنادل المائية","الصحراء الشرقية","البحر المتوسط"]],[0,"m","أقمت الحدود الطبيعية لمصر حماية وأمناً للبلاد دون أن تمنع:",["التبادل الزراعي","حدوث الفيضان","غزو الهكسوس","التواصل مع الحضارات المجهزة"]],[0,"m","ساعد وجود الأحجار والصخور والمعادن في مصر الفرعونية على:",["ظهور البرديات","بناء الأهرامات والمعابد ونحت التماثيل","سك النقود الذهبية","اختراع الكتابة"]],[0,"m","أي العصور التاريخية التالية شهدت ظهور العولمة وتطور التكنولوجيا والدراسات الفضائية؟",["العصور الحديثة","التاريخ المعاصر","العصور الوسطى","العصور القديمة"]],[0,"m","أي من التالي يمثل نقشاً غائراً مدوناً على حجر الديوريت الأسود؟",["حجر بالرمو","بردية إيبرس","أوستراكا دير المدينة","صلاية نعرمر"]],[0,"m","تتميز المراجع (المصادر الثانوية) بأنها:",["نقوش غائرة حجرية","متوفرة وسهولة الحصول عليها بديل للمفقود","تخلو تماماً من الأخطاء","معاصرة للحدث مباشرة"]],[0,"m","من فوائد دراسة علم التاريخ إبراز القدوة الصالحة من أجل:",["إعداد أجيال قادرة على القيادة والبناء","زيادة التعصب الإقليمي","إلغاء المراجع","نسيان الماضي"]],[0,"m","تتميز العصور القديمة بـ:",["تفشي الحروب العالمية","حركة الكشوف الجغرافية","قيام الحضارات الكبرى بالشرق والغرب","سيطرة الكنيسة في أوروبا"]],[0,"m","انحدر نهر النيل من الجنوب إلى الشمال متدفقاً باتجاه:",["البحر الأحمر","المحيط الهندي","الخليج العربي","البحر المتوسط"]],[0,"m","المادة التي صنعت منها الأوستراكا هي:",["الرخام والجرانيت","كسرات الفخار والأحجار","الذهب والفضة","ورق البردي"]],[0,"m","تعد بردية إيبرس من البرديات التي عثر عليها وتعود لعصر الدولة:",["القديمة","الوسطى","الحديثة","العصر المتأخر"]],[0,"m","أول من حاول تقسيم تاريخ مصر إلى 30 أسرة هو المؤرخ:",["مانيتون السمنودي","بوليبيوس","استرابون","هيرودوت"]],[0,"m","كتب هيرودوت عن مصر ومظاهر حضارتها في الجزء الثاني من كتابه:",["الجغرافيا","قصة الحضارة","الإلياذة","تمحيص الأخبار"]],[0,"m","أدى اعتدال المناخ وتنوع فصول السنة في مصر إلى:",["تنويع المحاصيل الزراعية والغلات","حفظ المومياوات","صعوبة المواصلات","توقف التجارة"]],[0,"m","من المقومات البشرية لقيام الحضارة المصرية القديمة:",["موقع مصر الجغرافي","كفاح الإنسان المصري واستغلال الموارد","وفرة الصخور","وجود نهر النيل"]],[0,"m","يعد حجر الشست الأخضر المادة التي صنعت منها:",["أوستراكا الطبقة الفقيرة","مسكوكات الإسكندر","بردية إيبرس","صلاية الملك نعرمر"]],[0,"m","تتميز الأوستراكا بأنها حلّت مشكلة اقتصادية للطبقات الفقيرة والمتوسطة هي:",["غياب الأثاث","ارتفاع سعر ورق البردي وصعوبة الحصول عليه","قلة المياه","ندرة الطعام"]],[0,"m","ظهرت الفتوحات الإسلامية وانتشار الإسلام خلال:",["العصور الحديثة","العصور الوسطى","العصور القديمة","التاريخ المعاصر"]],[0,"m","ترجع صلاية الملك نعرمر إلى عام 3200 ق.م وتخلد حدثاً وهو:",["توحيد القطرين (مصر العليا والسفلى)","إقامة الإمبراطورية","بناء سد اللاهون","طرد الهكسوس"]],[0,"m","تشمل المصادر الأولية كل مما يلي ما عدا:",["المسكوكات والنقود","البرديات والأوستراكا","كتابات الفلاسفة والشعراء","الآثار والنقوش"]],[0,"m","أقامت الحدود الطبيعية لمصر حماية طبيعية مثل الصحاري و:",["الجبال الثلجية","المحيطات الأطلسية","الجنادل والبحرين المتوسط والأحمر","الغابات الكثيفة"]],[0,"m","السؤال الرئيسي الذي تجيب عنه المصادر الأولية هو:",["ما هي توقعات المستقبل؟","كيف نبتكر الخيال؟","ماذا حدث في زمن وقوع الحدث بدقة؟","كيف نسك النقود في العصر الحديث؟"]],[0,"m","من فوائد نهر النيل إكساب المصريين قيمة الوحدة والتضامن بسبب:",["مواجهة فيضان النيل لبناء الجسور وتوزيع المياه","وجود الأسماك","صناعة الورق","شدة الحرارة"]],[0,"m","أكسب نهر النيل المصريين قيمة التواصل مع الآخرين بفضل:",["بناء السفن والرياح الشمالية السائدة","جفاف الجو","وجود الجبال","قلة الأشجار"]],[0,"m","تتميز العصور الحديثة بتغيرات كبرى بدأت بـ:",["ثورة 1919م","الفتح الإسلامي لمصر","سقوط القسطنطينية عام 1453م","اختراع النسيج"]],[0,"m","ينتهي التاريخ المعاصر بـ:",["الحرب العالمية الأولى","اختراع الطباعة","ثورة يوليو","تاريخ اليوم والوقت الحالي"]],[0,"m","تعتبر قصة الطوفان في بلاد العراق القديم من المصادر:",["المراجع والأسطورية الثانوية","البرديات الطباقية","النقوش الغائرة","الأولية الوثائقية"]],[0,"m","أي مما يلي يمثل مصدراً أولياً لا يمكن العثور عليه في مصر الفرعونية؟",["البرديات","النقود والمسكوكات","النقوش الحجرية","الأوستراكا"]],[0,"m","من مظاهر التاريخ المعاصر الإيجابية:",["ظهور الإقطاع","تلوث البيئة","اختراع التكنولوجيا وهبوط الإنسان على القمر","الحروب العالمية"]],[0,"m","ساعد الموقع الجغرافي لمصر بين قارات العالم القديم على:",["العزلة الحضارية","قلة الزراعة","انعدام التجارة","سهولة الاتصال والتأثير والتأثر بالحضارات"]],[0,"m","مفهوم الحضارة يتكون من جانبين أساسيين هما:",["الجانب المادي (عمران وآثار) والجانب المعنوي (فكر وأخلاق)","الجانب الشفهي والجانب المكتوب","الجانب البحري والجانب الجوي","الجانب العسكري والجانب الرياضي"]],[0,"f","الحضارة عند المؤرخ ويل ديورانت هي نظام ........ يعين الإنسان على الزيادة من إنتاجه الثقافي.",null],[0,"f","تبدأ العصور التاريخية بتمكن الإنسان من اختراع ........ وتدوين الأحداث.",null],[0,"f","استمرت العصور الوسطى حتى سقوط مدينة ........ عام 1453م على يد العثمانيين.",null],[0,"f","تميزت العصور الحديثة بظهور حركة الكشوف الجغرافية والثورة ........",null],[0,"f","تعتبر ........ كل ما كُتب أو نُقش وينتمي لزمن وقوع الحدث.",null],[0,"f","تعد كتابات الفلاسفة والشعراء والأساطير من المصادر ........ (المراجع).",null],[0,"f","استخدمت الطبقتان الفقيرة والمتوسطة كسرات الفخار المسماة ........ كبديل لورق البردي.",null],[0,"f","تعد بردية ........ أقدم مخطوطة علمية محفوظة في مجال الطب والعقاقير.",null],[0,"f","حجر بالرمو من النقوش ........ بينما صلاية نعرمر من النقوش البارزة.",null],[0,"f","أول مؤرخ مصري قديم حاول كتابة تاريخ مصر وقسمه لـ 30 أسرة هو ........",null],[0,"f","زار المؤرخ الإغريقي ........ مصر وألف كتاب تمحيص الأخبار.",null],[0,"f","تعد الإلياذة والأوديسة من مؤلفات الشاعر الإغريقي ........",null],[0,"f","من الأساطير المصرية القديمة التي تعتبر من المراجع قصة إيزيس و........",null],[0,"f","لم تعثر الحفائر في مصر الفرعونية على ........ مسكوكية لأن المعاملات اعتمدت على المقايضة.",null],[0,"f","صوب المؤرخون مقولة هيرودوت لتصبح مصر هبة النيل و........",null],[0,"f","ساعد المناخ ........ في مصر على بقاء الآثار القديمة وحمايتها من التلف.",null],[0,"f","انحدر نهر النيل من الجنوب إلى الشمال متدفقاً نحو البحر ........",null],[0,"f","أكسب نهر النيل المصريين قيمة ........ والتضامن لمواجهة أخطار الفيضان.",null],[0,"f","أكسب نهر النيل المصريين قيمة التواصل والتكامل من خلال تنوع المحاصيل والنقل بواسطة ........",null],[0,"f","من عوامل نشأة الحضارات الموارد الطبيعية وكفاح ........ المصري.",null],[0,"f","من أثر تنوع الصخور والمعادن إقامة الأهرامات ونحت ........",null],[0,"f","تتميز المصادر الأولية بأنها أكثر ........ لمعاصرتها الأحداث.",null],[0,"f","من المقومات الجغرافية لمصر موقعها المتوسط بين قارات العالم القديم: آسيا وأفريقيا و........",null],[0,"f","تميزت العصور الوسطى في أوروبا بسيطرة الكنيسة والنظام ........",null],[0,"f","تبدأ العصور المعاصرة من مطلع القرن العشرون وتتميز بهبوط الإنسان على سطح ........",null],[0,"f","تعد صلاية الملك نعرمر مخلدة لحدث توحيد القطرين ومصنوعة من حجر الشست ........",null],[0,"f","تضمنت بردية إيبرس مصطلحات خاصة بالتشريح الفسيولوجي والعلاج ووسائل ........",null],[0,"f","المصادر الثانوية تتميز بكونها متوفرة وسهلة الحصول عليها وتعد بديلاً للمصادر ........ المفقودة.",null],[0,"f","علم التاريخ يعزز لدى الإنسان تنمية الشعور بـ ........ للمحافظة على مكاسب المجتمع.",null],[0,"f","يسهم علم التاريخ في نشر التسامح والابتعاد عن ........ الحضاري.",null],[0,"f","تبدأ مرحلة العصور القديمة منذ اختراع الكتابة حتى سقوط الإمبراطورية الرومانية ........ عام 476م.",null],[0,"f","كان حجر بالرمو مدوناً عليه أسماء الملوك حتى ثالث ملوك الأسرة ........",null],[0,"f","الجنادل هي كتل صخرية تعترض مجرى نهر النيل في جنوب مصر شكّلت خط حماية و........ طبيعي.",null],[0,"f","ساعد اعتدال المناخ وتنوع الفصول في مصر القديمة على تنوع الغلات ........",null],[0,"f","تتكون الحضارة من جانب مادي مثل العمران وجانب معنوي مثل الأفكار و........",null],[0,"f","من كتابات الفلاسفة الإغريق التي تعد من المراجع كتابات سقراط وأفلاطون و........",null],[0,"f","تعتبر قصة الطوفان من الأساطير المشهورة في بلاد ........ القديم.",null],[0,"f","النقوش البارزة على صلاية نعرمر تمثل الملك وهو يضرب ........",null],[0,"f","تستخدم المسكوكات والنقود القديمة في تحديد العصور التاريخية والحالة ........ للدولة.",null],[0,"f","تتميز البرديات بأنها كانت مادة وثائقية خصبة لمختلف جوانب ........ المصرية.",null],[0,"f","تعتبر العصور الوسطى فترة ازدهار وتألق للحضارة العربية ........",null],[0,"f","من أهم ملامح العصور الحديثة قيام حركة الكشوف الجغرافية وظهور الثورة ........",null],[0,"f","من سلبيات التاريخ المعاصر تلوث البيئة وتفشي الأخطر من الأمراض والحروب ........",null],[0,"f","تسهم دراسة التاريخ في استخلاص ........ من تاريخ الأمم السابقة.",null],[0,"f","تساعد دراسة التاريخ على إبراز القدوة ........ للشخصيات التاريخية.",null],[0,"f","كان النيل يتدفق من الجنوب للـ ........ محمولاً بالمرسبات والطمي الخصب.",null],[0,"f","شكلت الصحاري والبحار حول مصر حماية طبيعية تُعرف بـ ........ الطبيعية.",null],[0,"f","تميزت الأوستراكا بأنها غير مكلفة وسهلة الحصول عليها واستخدمت في الخطابات و........ اليومية.",null],[0,"f","الشاعر الإغريقي هوميروس كتب ملحمته الشهيرة الإلياذة و........",null],[0,"f","تعد الحضارة ثمرة أي مجهود يقوم به الإنسان نتيجة تفاعله مع ........",null],[1,"t","يبدأ عصر الدولة القديمة في مصر بالأسرة الأولى وتأسيس العاصمة منف.",null],[1,"t","تعتبر فترة حكم الملك بيبي الثاني أطول فترة حكم ملكية معروفة في التاريخ.",null],[1,"t","نقل الملك أمنمحات الأول عاصمة مصر من طيبة إلى مدينة أثيت تاوي بالفيوم.",null],[1,"t","احتل الهكسوس مصر واتخذوا من مدينة طيبة عاصمة لمملكتهم.",null],[1,"t","انتصر الملك تحتمس الثالث على أمراء الشام في معركة مجدو الشهيرة.",null],[1,"t","قامت أول ثورة دينية في التاريخ تدعو للتوحيد على يد الملك حور محب.",null],[1,"t","أصدر الملك حور محب قوانين وتشريعات بهدف القضاء على الفوضى وإعادة الاستقرار.",null],[1,"t","كانت جميع الأراضي الزراعية في مصر القديمة ملكاً خالطاً للفلاح يورثها لأبنائه.",null],[1,"t","شيد الملك أمنمحات الثالث سد اللاهون عند مدخل إقليم الفيوم لحماية الأراضي وتوسيع الزراعة.",null],[1,"t","استورد المصري القديم خشب الأرز من بلاد بونت بينما استورد البخور والعاج من فينيقيا.",null],[1,"t","ظهر منصب الوزير لأول مرة في مصر القديمة خلال عصر الدولة الحديثة.",null],[1,"t","كان إيمحوتب ورخميرع من أشهر الوزراء الذين عرفتهم الحضارة المصرية القديمة.",null],[1,"t","تعتبر الإلهة ماعت إلهة الحق والعدل في عقيدة المصريين القدماء وشعارها الريشة.",null],[1,"t","ساد التعليم في الأسر الفقيرة بمصر القديمة عبر إرسال الأبناء إلى المدارس ومراكز العلم.",null],[1,"t","آمن المصري القديم بالبعث والخلود وهو ما دفعه لابتكار فن التحنيط وبناء المقابر الحصينة.",null],[1,"t","تعد الكتابة الهيراطيقية هي الخط المقدس الذي نُقش على جدران المعابد والمقابر.",null],[1,"t","تعتبر جامعة أون (عين شمس) أول مركز علمي وثقافي في التاريخ.",null],[1,"t","كان الإله أوزوريس يترأس محكمة الموتى المكونة من 42 قاضياً ينوبون عن أقاليم مصر.",null],[1,"t","تعتبر قصة سنوهي والملاح التائه من الأدب الديني المكتوب على جدران الأهرامات.",null],[1,"t","قاد الملك رمسيس الثاني معركة قادش ضد الحيثيين وانتهت بأول معاهدة سلام في التاريخ.",null],[1,"t","نجح الملك أحمس الأول في طرد الهكسوس واستخدام العجلات الحربية بتشجيع من والدته إياح حتب.",null],[1,"t","كانت المحاكم في مصر القديمة تفصل بين الناس بالعدل واستندت لإلهة العدالة ماعت.",null],[1,"t","احتل البقر المكانة الأولى بين الحيوانات في الرعي والزراعة عند المصري القديم.",null],[1,"t","تعتبر صناعة الورق من نبات البردي صناعة احتكرتها مصر القديمة وانفردت بها عالمياً.",null],[1,"t","تأسست الإدارة المركزية في مصر الفرعونية برئاسة حاكم الإقليم.",null],[1,"t","قسم الملك سنوسرت الثالث أرض النوبة إدارياً إلى أقاليم تشبه أقاليم مصر.",null],[1,"t","تعتبر الكتابة الديموطيقية هي الخط الشعبي الذي استُخدم في كافة معاملات الحياة اليومية.",null],[1,"t","قامت الثورة الاجتماعية الأولى في مصر القديمة في أواخر عصر الدولة الحديثة.",null],[1,"t","تعد مقابر وادي الملوك بطيبة من المقابر الجنائزية المنحوتة في الصخر بعصر الدولة الحديثة.",null],[1,"t","أطلق المصريون القدماء اسم تاستيو على سكان بلاد النوبة ويعني أصحاب الأقواس.",null],[1,"t","كانت الرياضة وصيد الصحراء من أدوات كسب العيش الرئيسية للطبقات الفقيرة.",null],[1,"t","نصوص التوابيت ظهرت ونُشطت في عصر الدولة الوسطى مكتوبة على التوابيت الخشبية.",null],[1,"t","استخدم المصري القديم علم الحساب في قيام الفيضان وتقدير الضرائب والمعاملات التجارية.",null],[1,"t","تعد معابد الآلهة مثل الكرنك والأقصر معابداً تُقام فيها الطقوس الجنائزية للملك فقط.",null],[1,"t","نجح الملك رمسيس الثالث في إنقاذ مصر من خطر بري وبحري لشعوب البحر المتوسط.",null],[1,"t","كان الكتان الخامة الأساسية لصناعة ملابس عامة الشعب والطبقات المتوسطة.",null],[1,"t","تعتبر الرسوم الجدارية في مقابر بني حسن من أروع نماذج الرسم والتصوير في الدولة الوسطى.",null],[1,"t","تولى الحكيم بتاح حتب والحكيم آني مكانة رفيعة في الأدب التهذيبي والنصائح الأخلاقية.",null],[1,"t","ظهرت الكتابة القبطية بعد مزج الحروف الإغريقية بالحروف الديموطيقية عقب انتشار المسيحية.",null],[1,"t","ألغى الملك سنوسرت الثالث وراثة منصب حاكم الإقليم لتقليص نفوذهم وتثبيت السلطة.",null],[1,"t","تعتبر قصة إيزيس وأوزوريس ملحمة أدبية دينية تعبر عن الانتصار الأبدي للخير على الشر.",null],[1,"t","انتهى العصر الفرعوني بسقوط مصر تحت الاحتلال الفارسي عام 525 ق.م على يد كامبيز.",null],[1,"t","تُعد مقبرة توت عنخ آمون النموذج الوحيد للمقابر الملكية التي وُجدت كاملة المحتويات دون نهب.",null],[1,"t","شهد عصر العصر المتأخر (الأسرة 26) نهضة تُعرف بعصر النهضة على يد إبسماتيك الأول ونخاو الثاني.",null],[1,"t","كانت المرأة في مصر القديمة محرومة تماماً من الملكية الخاصة أو ممارسة البيع والشراء.",null],[1,"t","استوردت مصر الزيوت والزيوت النباتية وخشب الأرز من بلاد الشام وفينيقيا.",null],[1,"t","تمثل كتابات الموتى (كتاب الموتى) تعاويذ ودعوات دينية كُتبت على البردي وضُعت مع المتوفى بالدولة الحديثة.",null],[1,"t","قُسم الجيش المصري في العهد القديم والحديث إلى فرقتين رئيسيتين هما المشاة والفرسان (العجلات).",null],[1,"t","اعتمد التقويم الشمسي الذي وضعه علماء أون على تقسيم السنة إلى 12 شهراً و365 يوماً.",null],[1,"t","تعتبر صناعة الزجاج من الرمال البيضاء من الصناعات التي ابتكرها وسجل سبقتها المصري القديم.",null],[1,"m","يبدأ عصر الدولة القديمة بالأسرة الثالثة ويُعرف بعصر:",["الرخاء الاقتصادي","الانحطاط الثاني","بناة الأهرام","المجد الحربي"]],[1,"m","الملك الذي صاحب أطول فترة حكم في التاريخ المصري القديم من الأسرة السادسة هو:",["بيبي الأول","مري نكارع","بيبي الثاني","تتي"]],[1,"m","نقل الملك أمنمحات الأول العاصمة من طيبة إلى مدينة أثيت تاوي بهدف:",["القرب من الدلتا وتوفير مشروعات زراعية","إقامة عبادة جديدة","التوسع العسكري بالجنوب","هروباً من الهكسوس"]],[1,"m","تأسست عاصمة الهكسوس في مصر بمدينة:",["أواريس (بشرقية)","منف","أثيت تاوي","طيبة"]],[1,"m","الملك قائد معركة مجدو ومؤسس الإمبراطورية المصرية بالدولة الحديثة هو:",["أمنحوتب الثالث","تحتمس الثالث","رمسيس الثاني","أحمس الأول"]],[1,"m","قامت أول ثورة دينية تدعو لتوحيد الآلهة وعبادة الإله آتون على يد الملك:",["رمسيس الأول","توت عنخ آمون","إخناتون (أمنحوتب الرابع)","حور محب"]],[1,"m","قضى على الفوضى الدينية وأصدر قوانين لإعادة الاستقرار في الدولة الحديثة الملك:",["إخناتون","حور محب","سيتي الأول","أحمس"]],[1,"m","ملكية الأرض الزراعية في مصر القديمة كانت ملكاً عاماً لـ:",["الملك (الدولة)","حاكم الإقليم","الفلاح","الكهنة"]],[1,"m","شيد الملك أمنمحات الثالث سد اللاهون لاستصلاح أراضي إقليم:",["طيبة","أسوان","الفيوم","الشرقية"]],[1,"m","أرسلت الملكة حشبسوت بعثة تجارية كبرى مكونة من 5 سفن إلى بلاد:",["النوبة","اليونان","بونت (الصومال)","فينيقيا"]],[1,"m","ظهر منصب الوزير لأول مرة في مصر القديمة خلال عصر الدولة:",["الوسطى","الحديثة","القديمة","العتيق"]],[1,"m","من أشهر الوزراء بالدولة القديمة واشتهر بالطب والهندسة وصمم الهرم المدرج:",["إيمحوتب","بتا حتب","رخميرع","حرخوف"]],[1,"m","شعار إلهة الحق والعدل (ماعت) في محكمة الموتى هو:",["زهرة اللوتس","رمز الشمس","مفتاح الحياة","الريشة"]],[1,"m","أقدم مخطوطة وتخصص علمي طبي محفوظ في العالم هي بردية:",["الرمسيوم","إيبرس","بالرمو","سنوهي"]],[1,"m","الكتابة الرسمية والخط المقدس المنقوش على جدران المعابد والمقابر هي:",["الهيراطيقية","الهيروغليفية","القبطية","الديموطيقية"]],[1,"m","أول مركز علمي ومؤسسة وثقافية عالمية في التاريخ هي جامعة:",["الإسكندرية","منف","أون (عين شمس)","طيبة"]],[1,"m","يترأس محكمة الموتى في العقيدة الدينية المصرية القديمة الإله:",["أوزوريس","آتون","آمون","رع"]],[1,"m","من قمم الأدب القصصي في مصر القديمة قصة تعبر عن الوفاء للوطن هي قصة:",["نصائح بتاح حتب","نصوص الأهرام","إيزيس وأوزوريس","سنوهي"]],[1,"m","عقد أول معاهدة سلام مكتوبة في التاريخ عقب معركة قادش الملك:",["رمسيس الثاني","أحمس","تحتمس الثالث","رمسيس الثالث"]],[1,"m","البطل الذي طرد الهكسوس واستخدم العجلات الحربية هو الملك:",["أحمس الأول","كامس","سقنن رع","سنوسرت الأول"]],[1,"m","احتلت المكانة الأولى بين الحيوانات في الرعي والزراعة عند المصري القديم:",["الأبقار (البقر)","الأغنام","الماعز","الخيول"]],[1,"m","انفردت مصر القديمة عالمياً بصناعة الورق من نبات:",["القمح","القصب","الكتان","البردي"]],[1,"m","كان رئيس الإدارة المركزية في الهيكل الإداري بمصر القديمة هو:",["حاكم الإقليم","الوزير","الملك","كبير الكهنة"]],[1,"m","قسّم أرض النوبة إدارياً إلى أقاليم تشبه أقاليم مصر وقضى على وراثة منصب حاكم الإقليم الملك:",["سنوسرت الثالث","تحتمس الأول","سنوسرت الأول","أمنمحات الأول"]],[1,"m","عُرفت الكتابة الديموطيقية بالخط الشعبية لأنها استخدمت في:",["جميع معاملات الحياة اليومية","النقوش الجنائزية","كتابة التعاويذ الدينية فقط","النقش على جدران المقابر الملكية"]],[1,"m","قامت أول ثورة اجتماعية في التاريخ في نهاية عهد الملك بيبي الثاني بالأسرة:",["الرابعة","الثامنة عشرة","الثانية عشرة","السادسة"]],[1,"m","أقام المصريون القدماء مقابرهم في الجانب الغربي للنيل في الصحراء من الأحجار لأنها:",["سهلة البناء","دار مؤقتة","قريبة من المزارع","دار الخلود والبقاء"]],[1,"m","أطلق المصريون اسم 'تاستيو' (أصحاب الأقواس) على سكان بلاد:",["النوبة","ليبيا","فينيقيا","بونت"]],[1,"m","كانت ممارسة صيد الصحراء (البر) في مصر القديمة تمثل رياضة لـ:",["الملوك وعلية القوم","الجنود في الجيش","فقراء الفلاحين","الكهنة والعلماء"]],[1,"m","ظهرت نصوص التوابيت الدينية وشاعت على التوابيت الخشبية في عصر الدولة:",["الحديثة","العتيق","القديمة","الوسطى"]],[1,"m","استخدم المصري القديم علم الحساب في كل مما يلي ما عدا:",["معاملات التجار والبيع","قياس منسوب الفيضان","تقدير الضرائب","رسم التماثيل والنحت"]],[1,"m","تعد معابد الرمسيوم والدير البحري من المعابد:",["الإلهية العامة","الشمسية المكشوفة","الجنائزية الخاصة بالملك","العسكرية"]],[1,"m","نجح الملك رمسيس الثالث في حماية مصر من خطر شعوب البحر المتوسط عند شواطئ:",["الدلتا ورفح","الإسكندرية","السويس","أسوان"]],[1,"m","الخامة التي صُنعت منها ملابس عامة الشعب والطبقات الوسطى هي:",["الصوف العريض","القطن","الكتان النقي أو الخشن","الحرير المطرز"]],[1,"m","من أشهر الحكماء في عصر الدولة القديمة وله نصائح أخلاقية تهذيبية الحكيم:",["بتاح حتب","إيمحوتب","حرخوف","آني"]],[1,"m","ظهرت الكتابة القبطية بعد مزج الحروف الإغريقية ببعض حروف الكتابة:",["الهيروغليفية","الديموطيقية","المسمارية","الهيراطيقية"]],[1,"m","انتهى العصر الفرعوني لسقوط مصر تحت الاحتلال الفارسي بالأسرة 30 على يد الملك الفارسي:",["دارا الأول","أحشويرش","قورش","كامبيز"]],[1,"m","تميزت مقبرة توت عنخ آمون التي اكتشفت عام 1922 بأنها المقبرة الملكية الوحيدة التي:",["بُنيت كـ هرم مدرج","خالية من الكنوز","بُنيت من الطوب اللبن","وُجدت كاملة المحتويات دون نهب"]],[1,"m","عُرف العصر المتأخر بالضعف لكن تخللته فترة استقرار ونهضة بالأسرة 26 على يد الملك:",["إبسماتيك الأول ونخاو الثاني","أحمس الأول","بيبي الثاني","منتوحتب الثاني"]],[1,"m","استورد المصري القديم خشب الأرز لإقامة السفن والمقابر من بلاد:",["النوبة","يونان","بونت","فينيقيا (الشام)"]],[1,"m","تعتبر كتابات 'كتاب الموتى' تعاويذ دينية دونت على ورق البردي بالدولة:",["القديمة","العتيق","الحديثة","الوسطى"]],[1,"m","القائد العسكري المصري الذي دُون على جدران مقبرته التعامل الإنساني الراقي للجيش عهد بيبي الأول هو:",["وني","رخميرع","أحمس بن نخبت","حرخوف"]],[1,"m","وضعت جامعة أون التقويم الشمسي وقسمت السنة إلى:",["300 يوم","10 أشهر","12 شهراً و365 يوماً","7 أشهر"]],[1,"m","الصناعة التي انفرد بتصنيعها المصريون من الرمال البيضاء هي الصناعة:",["النسيجية","الحجرية","الزجاجية","الخشبية"]],[1,"m","يُعرف الخط المقدس المنقوش على الأحجار بالمعابد والمقابر بالكتابة:",["القبطية","الديموطيقية","الهيروغليفية","الهيراطيقية"]],[1,"m","عرفت الكتابة الهيراطيقية بخط رجال الدين لأن مستخدميها هم:",["الملوك والفرسان","عامة الشعب في الأسواق","الكهنة والكتّاب في التدوين والبرديات","التجار الفينيقيون"]],[1,"m","المقبرة في مصر القديمة صُنعت من الحجر الصلب لأنها تعبر عن:",["دار الفناء والزوال","مكان للتجارة","دار الخلود والبقاء الأبدي","مقر الحكم الملكي"]],[1,"m","مؤسس الأسرة الـ 12 ونقل العاصمة من طيبة لـ أثيت تاوي هو الملك:",["أمنمحات الأول","أمنمحات الثالث","سنوسرت الأول","منتوحتب الثاني"]],[1,"m","رحلة نخاو الثاني الفينقية حول أفريقيا استغرقت نحو:",["خمس سنوات","ثلاث سنوات","سنة واحدة","عشر سنوات"]],[1,"m","رمز الحق والعدل في محكمة الموتى الإلهة ماعت تمثلت على شكل:",["ريشة","طائر الصقر","عصا الملكية","أسد بـ رأس إنسان"]],[1,"f","يبدأ عصر الدولة القديمة بالأسرة الثالثة ويُعرف بعصر بناة ........",null],[1,"f","الملك بيبي الثاني صاحب أطول فترة حكم من الأسرة ........",null],[1,"f","نقل الملك أمنمحات الأول العاصمة من طيبة إلى مدينة ........",null],[1,"f","اتخذ الهكسوس من مدينة ........ عاصمة لهم في شرق الدلتا.",null],[1,"f","انتصر الملك تحتمس الثالث على أمراء الشام في معركة ........",null],[1,"f","قامت أول ثورة دينية تدعو للتوحيد في مصر القديمة على يد الملك ........",null],[1,"f","الملك الذي أصدر القوانين والتشريعات لإعادة الاستقرار بعد الفوضى الدينية هو ........",null],[1,"f","كانت الملكية العامة للأراضي الزراعية في مصر القديمة ملكاً لـ ........",null],[1,"f","بنى الملك أمنمحات الثالث سد ........ لحماية أرض الفيوم وتوسيع الزراعة.",null],[1,"f","أرسلت الملكة حتشبسوت بعثة تجارية كبرى إلى بلاد ........ (الصومال حالياً).",null],[1,"f","ظهر منصب الوزير لأول مرة في مصر القديمة خلال عصر الدولة ........",null],[1,"f","من أشهر وزراء الدولة القديمة المهندس والطبيب المشهور ........",null],[1,"f","شعار إلهة الحق والعدل ماعت في محكمة الموتى هو ........",null],[1,"f","بردية ........ أقدم مخطوطة علمية طبية محفوظة في العالم.",null],[1,"f","تُعرف الكتابة الهيروغليفية بالخط ........ المنقوش على جدران المعابد.",null],[1,"f","تعتبر جامعة ........ (عين شمس) أول مركز علمي وثقافي في التاريخ.",null],[1,"f","يترأس الإله ........ محكمة الموتى المكونة من 42 قاضياً.",null],[1,"f","قصة ........ من أشهر قصص الأدب القصصي وتعبر عن حب الوطن والعودة إليه.",null],[1,"f","عقد أول معاهدة سلام في التاريخ الملك رمسيس الثاني بعد معركة ........",null],[1,"f","نجح الملك ........ الأول في طرد الهكسوس واستخدام العجلات الحربية.",null],[1,"f","احتل ........ المكانة الأولى بين الحيوانات في الرعي والزراعة عند المصري القديم.",null],[1,"f","انفردت مصر القديمة بصناعة الورق من نبات ........",null],[1,"f","تأسست الإدارة المركزية في مصر القديمة برئاسة ........",null],[1,"f","قسّم الملك سنوسرت الثالث أرض النوبة إدارياً إلى أقاليم وقضى على وراثة منصب حاكم ........",null],[1,"f","تُعرف الكتابة الديموطيقية بالخط ........ واستخدمت في المعاملات اليومية.",null],[1,"f","قامت أول ثورة اجتماعية في مصر القديمة في أواخر عهد الملك بيبي الثاني بالأسرة ........",null],[1,"f","بنى المصري القديم مسكنه من الطوب اللبن ومقبرته من ........",null],[1,"f","أطلق المصريون اسم تاستيو على سكان بلاد ........ ويعني أصحاب الأقواس.",null],[1,"f","صيد البر والصحراء كان رياضات مقتصرة على الملوك وعلية ........",null],[1,"f","نصوص التوابيت الدينية شاعت وظهرت في عصر الدولة ........",null],[1,"f","استخدم المصري القديم علم الحساب في مسح الأراضي وتقدير ........",null],[1,"f","تعد معابد الرمسيوم والدير البحري من المعابد ........ الخاصة بالملك.",null],[1,"f","أنقذ الملك رمسيس الثالث مصر من خطر شعوب البحر ........",null],[1,"f","صُنعت ملابس عامة الشعب في مصر القديمة من خامة ........",null],[1,"f","من أشهر حكماء الدولة القديمة وله تعاليم أخلاقية الحكيم ........",null],[1,"f","تكونت الكتابة القبطية من حروف إغريقية مضافاً إليها حروف ........",null],[1,"f","انتهى العصر الفرعوني بسقوط مصر تحت الاحتلال الفارسي على يد الملك ........",null],[1,"f","اكتشفت مقبرة توت عنخ آمون كاملة المحتويات عام ........م.",null],[1,"f","شهدت الأسرة 26 عصر نهضة على يد الملك إبسماتيك الأول والملك ........",null],[1,"f","استورد المصري القديم خشب الأرز لبناء السفن من بلاد ........",null],[1,"f","كتاب الموتى هو تعاويذ دينية كتبت على ورق البردي في عصر الدولة ........",null],[1,"f","القائد العسكري الذي سجل التعامل الإنساني للجيش في عهد بيبي الأول هو ........",null],[1,"f","وضع علماء أون التقويم الشمسي وقسموا السنة إلى 12 شهراً و........ يوماً.",null],[1,"f","انفرد المصري القديم بصناعة الزجاج من الرمال ........",null],[1,"f","تُعرف الكتابة الهيراطيقية بخط رجال ........",null],[1,"f","تعتبر المقبرة دار الخلود بينما يعتبر المسكن داراً ........",null],[1,"f","مؤسس الأسرة 12 ونقل العاصمة لـ أثيت تاوي هو الملك أمنمحات ........",null],[1,"f","استعانت البعثة الاستكشافية للملك نخاو بحارة من الجاليات ........ للالتفاف حول أفريقيا.",null],[1,"f","رمز العدل في محكمة الموتى الإلهة ماعت وشعارها ........",null],[1,"f","ترأس محكمة الموتى الإله أوزوريس بينما مثل إله الشمس الإله ........ في الدولة القديمة.",null],[2,"t","تعتبر ملكية الأرض الزراعية في بلاد العراق القديم ملكاً عاماً للدولة كـ مصر.",null],[2,"t","توحدت بلاد العراق القديم لأول مرة في تاريخها عام 2350 ق.م على يد الملك سرجون الأول الأكادي.",null],[2,"t","تعتبر قوانين حمورابي المكونة من 282 مادة قانونية منسوبة لإله الحكمة والعدل شمش.",null],[2,"t","اقتصرت وظيفة الزاقورات (المعابد) في العراق على الجانب الديني والعبادة فقط.",null],[2,"t","اخترع الفينيقيون الكتابة المسمارية لتسهيل معاملاتهم وتجارتهم البحرية.",null],[2,"t","سقطت الدولة الآشورية في العراق بسبب استخدام ملوكها الشدة والظلم وإهمال ثروات البلاد.",null],[2,"t","تعتبر حدائق بابل المعلقة من عجائب الدنيا السبع القديمة وبناها الملك نبوخذ نصر الثاني.",null],[2,"t","نجح الملك نبوخذ نصر الثاني في السيطرة على فينيقيا واحتلال مدنها المنيعة بسهولة.",null],[2,"t","تعتبر مدينة جبيل من أقدم المدن الفينيقية وأوثقها صلة بالحضارة المصرية القديمة.",null],[2,"t","استورد الفراعنة خشب الأرز من فينيقيا لصناعة السفن والمقابر الملكية منذ عهد سنفرو.",null],[2,"t","تعتبر مدينة قرطاجة في تونس مستوطنة فينيقية تنافست مع المدن الأم في التجارة البحرية.",null],[2,"t","كان نظام الحكم في المدن الفينيقية نظاماً ملكياً مطلقاً يترأسه الحاكم بمفرده دون مجلس.",null],[2,"t","تعد الأبجدية الفينيقية مكونة من 22 حرفاً اقتُبست وتطورت من الإشارات المصرية القديمة.",null],[2,"t","الصبغة الأرجوانية الحمراء استخرجها الفينيقيون من النباتات الجبلية في لبنان.",null],[2,"t","تعتبر الإلهة عشتار إلهة الحب والحرب في العراق القديم وانتقلت عبادتها إلى مصر بالدولة الحديثة.",null],[2,"t","استعان الملك المصري نخاو الثاني بـ بحارة فينيقيين للدوران حول أفريقيا في 3 سنوات.",null],[2,"t","تعتبر مدينة نينوى عاصمة الدولة الآشورية وتأنق في تعميرها الملك سنحاريب بعد تدمير بابل.",null],[2,"t","دمر الملك سنحاريب مدينة بابل وأعاد إعمار نينوى لتكون أجمل منها.",null],[2,"t","تواصلت العراق القديم مع مصر وتجلى ذلك في الأختام الأسطوانية الأربعة التي عُثر عليها بـ جرزة بالجيزة.",null],[2,"t","كانت الكتابة المسمارية تُكتب بأقلام خشبية على ألواح من الطين الطري ثم تُجفف.",null],[2,"t","تأثر العراقيون القدماء بالمصريين في فكرة البعث والخلود ولكن الحياة بعد الموت عندهم كانت غامضة.",null],[2,"t","كان الإله بعل يمثل رب الخصب والنماء والإصلاح الزراعي لدى الفينيقيين.",null],[2,"t","عرف الفينيقيون صناعة الزجاج والنساجات المطرزة بالصبغة الأرجوانية ورصعوا الحلي.",null],[2,"t","مدينة صور الفينيقية تميزت بسورها العظيم الذي حماها من الغزوات وأعطاها زعامة المدن.",null],[2,"t","مدينة صيدا أقيمت على لسان ممتد في البحر وتحيط بها جزر صغيرة وتزعمت المدن الفينيقية.",null],[2,"t","مدينة أوغاريت نالت شهرة واسعة في الفن والعمارة وكانت ميناءً تجارياً مكتظاً بالبضائع.",null],[2,"t","سقطت فينيقيا في يد الإسكندر الأكبر عام 332 ق.م ثم خضعت للرومان ثم الفتح الإسلامي.",null],[2,"t","اعتقد العراقيون القدماء بالحساب الدقيق بعد الموت مثل المصريين القدماء تماماً.",null],[2,"t","شهدت الدولة البابلية القديمة صدور قوانين حمورابي وتوسيع العاصمة بابل وبناء معبد مردوخ.",null],[2,"t","الخدمة العسكرية في العراق القديم كانت إجبارية وقت الحرب فقط ثم أصبحت دائمة بالدولة الآشورية.",null],[2,"t","أطلق اليونانيون اسم 'فينكس' على الفينيقيين ويعني الشعب الأرجواني.",null],[2,"t","من أشهر أساطير العراق القديم قصة الطوفان التي تتشابه مع قصة سيدنا نوح عليه السلام.",null],[2,"t","تميزت العمارة الآشورية بإنشاء القصور الضخمة مثل قصر سرجون الثاني ونحت الثيران المجنحة (اللاماسو).",null],[2,"t","كانت التجارة هي المورد الاقتصادي الأول والأساسي للمدن الفينيقية بسبب طبيعتها الجبلية.",null],[2,"t","أرسل الملك الفرعوني سنفرو أسطولاً تجارياً من 40 سفينة لجلب خشب الأرز من فينيقيا.",null],[2,"t","تعتبر ثيران اللاماسو المجنحة في العراق تمثيلاً لـ رأس إنسان وجسم ثور وأجنحة نسر.",null],[2,"t","تأسست الدولة السومرية في جنوب العراق وضمت مدناً مستقلة مثل أور ولجش وسومر.",null],[2,"t","تعرضت قرطاجة للسقوط والتدمير على يد الرومان عقب الحروب البونية الشهيرة.",null],[2,"t","الكهنة في فينيقيا كانوا يلونون الملابس بالأرجوان ويحتكرون منصب الملك بشكل دائم.",null],[2,"t","اخترع العراقيون القدماء نظام الختم الأسطواني ونقشوا عليه أحداثهم ورموز الآلهة.",null],[2,"t","استخدم الفينيقيون خشب الأرز وبنوا سفناً تجارية وحربية جابت البحر المتوسط.",null],[2,"t","تأثر الفينيقيون في نحت مقابرهم بالأسلوب المصري ونحتوا التوابيت على هيئة بشرية.",null],[2,"t","الموقع الجغرافي للفينيقيين وتوافر الغابات الجبلية دفعتهم للاتجاه نحو البحر والنشاط البحري.",null],[2,"t","استورد الفينيقيون البردي من مصر وصدروا لها الأخشاب والزيوت والصبغ الأرجواني.",null],[2,"t","تعتبر قوانين حمورابي من أقدم التشريعات المكتوبة التي عُثر عليها نقشت على حجر صلب.",null],[2,"t","كان الإله أدونيس (مهكر) يمثل قوة التجدد في الطبيعة بعد الشتاء لدى الفينيقيين.",null],[2,"t","أول من نقل الأبجدية الفينيقية إلى أوروبا هم الإغريق ثم طورها الرومان لتسود العالم.",null],[2,"t","كانت الكتابة المسمارية تُستخدم بواسطة السومريين لتدوين الوثائق والسجلات في الزاقورة.",null],[2,"t","تعرضت الدولة البابلية الحديثة (الكلدانية) للسقوط على يد الفرس بقيادة قورش عام 539 ق.م.",null],[2,"t","تواصلت مصر مع فينيقيا ثقافياً بدليل العثور على أقدم أبجدية وأسماء ملوك الفراعنة في مدينة جبيل.",null],[2,"m","تختلف الملكية الزراعية في العراق القديم عن مصر القديمة في أنها كانت ملكية:",["خاصة للأفراد","عامة للدولة","للكهنة فقط","للملوك حصرياً"]],[2,"m","نجح الملك سرجون الأول الأكادي عام 2350 ق.م في:",["اختراع الأبجدية","بناء السدود بالفيوم","حفر قناة سيزوستريس","توحيد بلاد العراق في مملكة واحدة"]],[2,"m","تعتبر قوانين حمورابي نُقشت على حجر صلب ويمثل حمورابي يتسلم القوانين من الإله:",["أنو","شمش (إله الشمس والعدل)","عشتار","مردوخ"]],[2,"m","من وظائف الزاقورة (المعبد) غير الدينية في العراق القديم:",["تتويج الملوك وحفظ السجلات والتعليم","جمع الضرائب الزراعية","صناعة السفن","سك النقود"]],[2,"m","الذين اخترعوا الكتابة المسمارية في العراق القديم هم:",["الآشوريون","السومريون","الأكاديون","الكلدانيون"]],[2,"m","سقطت الدولة الآشورية في العراق نتيجة لـ:",["سياسة الشدة والظلم وإهمال ثروات البلاد","ضعف الحدود الطبيعية","هجمات الإسكندر الأكبر","قلة السكان"]],[2,"m","تعد حدائق بابل المعلقة من عجائب الدنيا السبع وبناها الملك البابلي:",["نبوخذ نصر الثاني","سنحاريب","حمورابي","سرجون الثاني"]],[2,"m","حاول السيطرة على فينيقيا في القرن السادس ق.م وفشل بسبب قوة أسوارها الملك:",["سنحاريب","نبوخذ نصر الثاني","حمورابي","قورش الفارسي"]],[2,"m","أقدم المدن الفينيقية وأكثرها ارتباطاً وتواصلاً بالحضارة المصرية القديمة هي مدينة:",["جبيل","صور","صيدا","أوغاريت"]],[2,"m","استورد الملك الفرعوني سنفرو خشب الأرز لبناء الأسطول والمقابر من بلاد:",["العراق","فينيقيا","بونت","اليونان"]],[2,"m","تعد قرطاجة مستوطنة تجارية فينيقية تأسست على شواطئ دولة:",["تونس","مصر","المغرب","ليبيا"]],[2,"m","نظام الحكم في المدن الفينيقية كان نظاماً:",["ملكياً مطلقاً","جمهورياً خالصاً","ملكياً مقيداً (شبه ديمقراطي)","عسكرياً صارماً"]],[2,"m","تتكون الأبجدية الفينيقية التي اخترعوها لتسهيل المعاملات التجارية من:",["22 حرفاً","30 حرفاً","10 حروف","42 حرفاً"]],[2,"m","استخرج الفينيقيون الصبغة الأرجوانية الحمراء من:",["ثمار البردي","القواقع والكائنات البحرية","نباتات الجبال","معادن النحاس"]],[2,"m","انتقلت عبادة الإلهة عشتار إلهة الحب والحرب في العراق القديم إلى مصر في عهد الملك:",["إخناتون","أحمس الأول","رمسيس الثاني","تحتمس الثالث"]],[2,"m","استعان الملك المصري نخاو الثاني لرحلة الدوران حول أفريقيا ببحارة من:",["العراق","فينيقيا","النوبة","اليونان"]],[2,"m","الملك الآشوري الذي خرب بابل وأعاد إعمار مدينة نينوى لتكون أجمل منها هو:",["سرجون الأول","حمورابي","سنحاريب","نبوخذ نصر"]],[2,"m","الدليل على التواصل الاقتصادي القديم بين مصر والعراق العثور على 4 أختام أسطوانية في مدينة:",["جرزة بالجيزة","طيبة","منف","الإسكندرية"]],[2,"m","سميت الكتابة المسمارية بهذا الاسم لأن علاماتها تشبه شكل:",["الموجة البحرية","الريشة","الهرم","المسمار"]],[2,"m","الحياة بعد الموت في العقيدة الدينية لبلاد العراق القديم كانت اتسمت بـ:",["عدم وجود بعث مطلقاً","الغموض ولم يضعوا حساباً دقيقاً","الوضوح والعدالة الصارمة","التشابه الكامل مع مصر"]],[2,"m","من أشهر تشريعات وقوانين بلاد العراق القديم قوانين الملك:",["نبوخذ نصر","حمورابي (282 مادة)","سنحاريب","سرجون الأول"]],[2,"m","تعتبر الثيران المجنحة (اللاماسو) في العمارة الآشورية تمثيلاً لـ:",["رأس كبش وجسم إنسان","رأس صقر وجسم أسد","تمثال هرمي","رأس إنسان وجسم ثور وأجنحة نسر"]],[2,"m","أي المدن الفينيقية التالية اشتهرت بسورها العظيم الذي حماها من الغزوات؟",["أوغاريت","صور","صيدا","جبيل"]],[2,"m","المدينة الفينيقية التي تميزت بكونها ميناءً تجارياً مكتظاً ونالت شهرة في الفن والعمارة هي:",["صيدا","قرطاجة","جبيل","أوغاريت"]],[2,"m","أطلقت تسمية 'فينكس' (الشعوب الأرجوانية) على الفينيقيين بواسطة الإغريق نسبة لـ:",["الصبغة الحمراء الأرجوانية","خشب الأرز","سفنهم السريعة","الأبجدية"]],[2,"m","من الأساطير المشهورة في بلاد العراق وتتشابه مع أحداث الطوفان قصة:",["إيزيس وأوزوريس","سنوهي","الطوفان","الإلياذة"]],[2,"m","الملك المؤسس للدولة الآشورية وعاصمتها نينوى وأقام إمبراطورية هو:",["نبوخذ نصر الثاني","حمورابي","سرجون الثاني","أورنمو"]],[2,"m","المورد الاقتصادي الأساسي الذي قامت عليه نهضة المدن الفينيقية هو:",["صناعة الأهرامات","الزراعة الفيضية","تعدين الذهب","التجارة البحرية"]],[2,"m","أرسل الملك الفرعوني سنفرو أسطولاً مكوناً من 40 سفينة لجلب خشب الأرز بالدولة:",["الوسطى","المتأخرة","الحديثة","القديمة"]],[2,"m","سقطت الدولة البابلية الحديثة (الكلدانية) عام 539 ق.م على يد قورش ملك:",["الرومان","الهكسوس","الفرس","اليونان"]],[2,"m","كان الإله 'بعل' لدى الفينيقيين يمثل رب:",["البحار والأمواج","الموتى والحساب","الخصب والنماء وإصلاح الأرض","الشمس والقوة"]],[2,"m","أول الشعب الذي ابتكر الأبجدية المكونة من 22 حرفاً في التاريخ هم:",["الإغريق","الفينيقيون","المصريون القدماء","السومريون"]],[2,"m","انتقلت الأبجدية الفينيقية إلى أوروبا أولاً عن طريق:",["الفرس","الفراعنة","الإغريق (اليونان)","الرومان"]],[2,"m","المعابد في العراق القديم كانت تُعرف باسم:",["البانثيون","الأهرامات","الزاقورات","البارثنون"]],[2,"m","المدينة التي كانت لسان ممتد في البحر وتحيط بها جزر وقادت المدن الفينيقية أولاً هي:",["صور","أوغاريت","جبيل","صيدا"]],[2,"m","كانت الخدمة العسكرية في العراق القديم نظامية ودائمة في عهد الدولة:",["الآشورية","السومرية","الأكادية","البابلية القديمة"]],[2,"m","الدليل على التواصل الثقافي الفينيقي المصري العثور في مدينة جبيل على:",["تماثيل وأسماء فراعنة وأقدم أبجدية","حدائق معلقة","أختام أسطوانية","زاقورة مسمارية"]],[2,"m","تأثر الفينيقيون بالأسلوب المصري القديم في نحت:",["الأهرامات","الزاقورات المدرجة","التوابيت الحجرية على هيئة بشرية","المسلات المسمارية"]],[2,"m","أي العوامل التالية دفعت الفينيقيين نحو النشاط البحري وركوب البحر؟",["عدم وجود أشجار","طبيعة موقعهم الجبلي الضيق وتوفر الغابات","فيضان نهر النيل","سعة السهول الزراعية"]],[2,"m","تعتبر قصة الطوفان العرقية من مؤلفات الأدب:",["الديني الجنائزي","القصصي والأسطوري","التهذيبي النصحي","المديح الملكي"]],[2,"m","المالك الأول والأصل للسيطرة على الأراضي الزراعية في بلاد العراق القديم هم:",["الملك وحده","الأفراد والمواطنون","الكهنة والزاقورة","الجيش"]],[2,"m","شيد الملك سرجون الثاني مدينة عسكرية جديدة وأقام بها قصر ضخم وهي مدينة:",["نينوى","بابل","دور شروكين (نينوى جديدة)","أكاد"]],[2,"m","تضمن نظام الحكم شبه الديمقراطي في فينيقيا المكونات التالية ما عدا:",["الإمبراطور المباشر من روما","الملك","الكهنة","مجلس الشيوخ والمجالس النيابية"]],[2,"m","الصناعة التي برع فيها الفينيقيون وتفردوا بها بصباغة النسيج هي صناعة:",["التماثيل الذهبية","الورق البردي","الأواني الفخارية المسكوكية","المنسوجات الأرجوانية"]],[2,"m","تعتبر مدينة قرطاجة الفينيقية سقطت في النهاية ودمِّرت على يد الإمبراطورية:",["الفارسية","الرومانية (الحروب البونية)","المصرية","اليونانية"]],[2,"m","كان الإله أدونيس (مهكر) عند الفينيقيين يرمز لـ:",["إله الحروب والأمواج","رب الحساب والموت","قوة التجدد في الطبيعة بعد الشتاء","قوة الشمس الصيفية"]],[2,"m","سقطت الإمبراطورية البابلية الحديثة وسقطت بابل على يد قورش الفارسي عام:",["539 ق.م","1453م","332 ق.م","3200 ق.م"]],[2,"m","أثبت العثور على الأختام الأسطوانية الأربعة بجرزة التواصل بين مصر والعراق في عصر ما قبل الأسرات وعصر الأسرة:",["الرابعة والخامسة","الأولى والثانية","الثانية عشرة","الثامنة عشرة"]],[2,"m","السبب في قلة بقاء المباني والقصور البابلية القديمة مقارنة بآثار مصر هو استخدامهم لـ:",["الرخام الناصع","الحديد والصلب","الطين واللبن والآجر غير المحروق في البناء","الأحجار الجرانيتية"]],[2,"m","انتهى الحكم الوطني الفينيقي بسقوط المدن الفينيقية في يد الإسكندر الأكبر سنة:",["476م","332 ق.م","31 ق.م","525 ق.م"]],[2,"f","الملكية الزراعية في بلاد العراق القديم كانت ملكية خاصة لـ ........ بعكس مصر.",null],[2,"f","نجح الملك سرجون الأول في توحيد بلاد العراق عام 2350 ق.م وعاصمتها ........",null],[2,"f","نقشت قوانين حمورابي الـ 282 مادة على حجر صلب ويتسلمها من الإله ........",null],[2,"f","تُعرف المعابد في العراق القديم باسم ........ وشهدت تتويج الملوك والتعليم.",null],[2,"f","اخترع السومريون الكتابة ........ ذات العلامات الشبيهة بالمسمار.",null],[2,"f","سقطت الدولة الآشورية في العراق بسبب سياسة الشدة والظلم وإهمال ........ البلاد.",null],[2,"f","تعتبر حدائق بابل المعلقة من عجائب الدنيا السبع وبناها الملك نبوخذ نصر ........",null],[2,"f","حاول نبوخذ نصر الثاني احتلال فينيقيا في القرن السادس ق.م وفشل لصلابة ........ مدنها.",null],[2,"f","أقدم المدن الفينيقية وأوثقها صلة بمصر هي مدينة ........",null],[2,"f","أرسل الفرعون سنفرو أسطولاً من 40 سفينة لجلب خشب ........ من فينيقيا.",null],[2,"f","تعتبر ........ مستوطنة فينيقية شهيرة في تونس تنافست مع المدن الأم في البحر المتوسط.",null],[2,"f","نظام الحكم في المدن الفينيقية كان نظاماً ملكياً مقيداً (شبه ........).",null],[2,"f","اخترع الفينيقيون أول أبجدية في التاريخ المكونة من ........ حرفاً.",null],[2,"f","استخرج الفينيقيون الصبغة الأرجوانية الحمراء من ........ البحرية.",null],[2,"f","انتقلت عبادة الإلهة عشتار إلهة الحب والحرب من العراق إلى مصر في عهد رمسيس ........",null],[2,"f","استعان الملك المصري نخاو الثاني ببحارة ........ للدوران حول أفريقيا.",null],[2,"f","خرب الملك الآشوري سنحاريب مدينة بابل وعمر مدينة ........ لتكون أجمل منها.",null],[2,"f","العثور على أربعة أختام أسطوانية في مدينة ........ بالجيزة يثبت التواصل مع العراق.",null],[2,"f","تسمى الكتابة المسمارية بهذا الاسم لأن علاماتها تشبه شكل ........",null],[2,"f","الحياة بعد الموت في عقيدة العراق القديم كانت تتسم بـ ........",null],[2,"f","من أقدم التشريعات المكتوبة قوانين الملك حمورابي المكونة من ........ مادة قانونية.",null],[2,"f","تعتبر ثيران اللاماسو المجنحة في العمارة الآشورية تمثيلاً لـ رأس إنسان وجسم ........ وأجنحة نسر.",null],[2,"f","تميزت مدينة صور الفينيقية بـ ........ العظيم الذي حماها من الغزوات.",null],[2,"f","المدينة الفينيقية التي اشتهرت بالفن والعمارة ومينائها التجاري المكتظ هي ........",null],[2,"f","أطلق اليونانيون اسم فينكس على الفينيقيين ومعناه الشعوب ........",null],[2,"f","قصة ........ من أشهر الأساطير العراقية التي تتشابه مع أحداث نجاة نوح عليه السلام.",null],[2,"f","أسس الملك سرجون الثاني الدولة الآشورية وعاصمتها ........",null],[2,"f","كان المورد الاقتصادي الأول والأساسي للمدن الفينيقية هو النشاط ........",null],[2,"f","أرسل الفرعون سنفرو أسطول جلب خشب الأرز في عصر الدولة ........",null],[2,"f","سقطت الدولة البابلية الحديثة عام 539 ق.م على يد قورش ملك ........",null],[2,"f","الإله بعل عند الفينيقيين كان يمثل رب الخصب و........ للأرض.",null],[2,"f","أول من اخترع الأبجدية المكونة من 22 حرفاً هم الفينيقيون لتسهيل معاملاتهم ........",null],[2,"f","نُقلت الأبجدية الفينيقية إلى أوروبا عن طريق الإغريق ثم طورها ........",null],[2,"f","المعبد في بلاد العراق كان يُعرف باسم الزاقورة وكان يُحفظ فيه العقود و........",null],[2,"f","المدينة الفينيقية الممتدة على لسان في البحر وقادت المدن أولاً هي مدينة ........",null],[2,"f","أصبحت الخدمة العسكرية دائمة ونظامية في العراق خلال عهد الدولة ........",null],[2,"f","العثور على تماثيل وأسماء الفراعنة بمدينة ........ يثبت التواصل الثقافي مع مصر.",null],[2,"f","تأثر الفينيقيون بمصر فنحتوا توابيت حجرية على هيئة ........",null],[2,"f","طبيعة فينيقيا الجبلية وضيق السهول وتوفر الغابات دفعتهم نحو النشاط ........",null],[2,"f","تعتبر قصة الطوفان من نماذج الأدب القصصي و........ في العراق.",null],[2,"f","كانت ملكية الأرض الزراعية في العراق ملكاً لـ ........ بعكس الملكية بمصر.",null],[2,"f","بنى الملك الآشوري سرجون الثاني مدينة دور شروكين وقصره الضخم فيها بالقرب من ........",null],[2,"f","تكون نظام الحكم الفينيقي من الملك ومجلس الشيوخ والمجالس النيابية والـ ........",null],[2,"f","الصبغة الأرجوانية الفينيقية استخدمت في صباغة وتطريز ........",null],[2,"f","سقطت مدينة قرطاجة الفينيقية ودمّرت على يد الإمبراطورية ........ عقب الحروب البونية.",null],[2,"f","الإله أدونيس عند الفينيقيين كان يرمز لقوة التجدد في الطبيعة بعد ........",null],[2,"f","سقطت بابل في يد قورش الفارسي عام ........ ق.م.",null],[2,"f","تواصلت مصر مع العراق في عصر حضارتي الوركاء وجمدة نصر من خلال عثور أختام بـ ........",null],[2,"f","استخدم العراقيون القدماء الطين والآجر في البناء لقلة الأحجار مما أدى لتلف معظم ........ القديمة.",null],[2,"f","سقطت فينيقيا ودخلت تحت الحكم اليوناني بعد فتوحات الإسكندر الأكبر عام ........ ق.م.",null],[3,"t","تميزت حضارة إسبرطة اليونانية بنظامها العسكري الصارم الذي صبغ كل مناحي الحياة.",null],[3,"t","تعتبر أثينا مهد النظام الديمقراطي في بلاد اليونان بفضل إصلحات سولون وبركليس.",null],[3,"t","كانت الديمقراطية في أثينا ديمقراطية كاملة ومثالية شملت النساء والعبيد والأجانب.",null],[3,"t","نجح الملك فيليب المقدوني في توحيد المدن اليونانية تحت رايته عام 338 ق.م.",null],[3,"t","الحضارة الهلينستية هي مزيج بين الحضارة المصرية القديمة والحضارة اليونانية الإغريقية.",null],[3,"t","تأسست الدولة البطلمية في مصر على يد بطلميوس الأول الملقب بـ 'سوتر' (المنقذ).",null],[3,"t","كانت منارة الإسكندرية من عجائب الدنيا السبع وتُستخدم لإرشاد السفن في البحر.",null],[3,"t","احتكرت الدولة البطلمية في مصر أهم الصناعات كـ الزيوت والمنسوجات والبردي.",null],[3,"t","استُخدمت اللغة اليونانية كلغة رسمية للإدارة والتعليم في مصر خلال العصرين البطلمي والروماني.",null],[3,"t","تعتبر مصر 'مخزن القمح السعيد' للإمبراطورية الرومانية التي تزود روما بالقمح سنوياً.",null],[3,"t","نجح الإمبراطور الروماني نيرون في إقرار التسامح الديني ومنح الحرية للمسيحيين.",null],[3,"t","ظهرت الرهبنة المسيحية بنوعيها (الفردية والجماعية) لأول مرة في العالم في مصر.",null],[3,"t","أصدر الإمبراطور ثيودوسيوس الأول عام 380م مرسوماً أصبحت به المسيحية الديانة الرسمية الوحيدة للدولة وإلغاء الوثنية.",null],[3,"t","انقسمت الإمبراطورية الرومانية عام 395م إلى قسمين: إمبراطورية شرقية وإمبراطورية غربية.",null],[3,"t","أقام الزعيم الأثيني بركليس معبد البارثنون فوق الأكروبول لعبادة الإلهة أثينا.",null],[3,"t","يعتبر الفيلسوف أرسطو المعلم الأول لدى العرب لأنه بحث في كافة العلوم بجانب الفلسفة.",null],[3,"t","دخلت المسيحية مصر في منتصف القرن الأول الميلادي على يد القديس مرقس وتأسست الكنيسة الإسكندرية.",null],[3,"t","عُرف عهد الإمبراطور دقلديانوس بعصر الشهداء بسبب شدة اضطهاده وقتله للمسيحيين.",null],[3,"t","معركة أكتيوم البحرية عام 31 ق.م انتهت بنصر أنطونيوس وكليوباترا السابعة وسقوط روما.",null],[3,"t","نقل الإمبراطور يوليوس قيصر التقويم الشمسي المصري إلى روما بتعديل من علماء الإسكندرية.",null],[3,"t","أقدم حضارات بلاد اليونان هي الحضارة المينوية في جزيرة كريت واستخدمت الختم الملكي مبلطاً.",null],[3,"t","أدّت حروب البيلوبونيز بين أثينا وإسبرطة إلى ضعف وإنهاك المدن اليونانية وسهولة سيطرة مقدونيا عليها.",null],[3,"t","تعتبر جامعة الإسكندرية (دار العلم) بالعهد البطلمي المهد لاكتشافات قانون الطفو لأرشميدس وتأسيس الهندسة لإقليدس.",null],[3,"t","معبد البانثيون في روما يمثل دمجاً رائعاً بين العمارة اليونانية والرومانية.",null],[3,"t","كانت الطبقة العليا في مصر الرومانية تضم الرومان وحكام الولاية واحتكرت الوظائف العليا والثروة.",null],[3,"t","اعترف مرسوم ميلان عام 313م الصادر عن الإمبراطور قسطنطين بالحرية الدينية للمسيحيين في الدولة الرومانية.",null],[3,"t","انتهى الحكم الروماني في مصر بالفتح العربي الإسلامي على يد عمرو بن العاص عام 641م.",null],[3,"t","عاش المصريون تحت الحكم الروماني في رغد ورفاهية وتمتير بحري دون فرض أي ضرائب.",null],[3,"t","يعد الإله سرابيس مزيجاً بين الديانة المصرية (أوزوريس وبتاح) والديانة الإغريقية بالعهد البطلمي.",null],[3,"t","كان نظام الحكم البطلمي في مصر نظاماً استبدادياً مطلقاً اعتبر فيه الملك نفسه إلهاً وفرعوناً.",null],[3,"t","اشتهر الإغريق بالعلوم وأب الطب عندهم هو العالم السكندري هيروفيلوس وحكيم اليونان أبو قراط.",null],[3,"t","أول من استخدم الخشب والأحجار بالمرسومات اليدوية بالفسيفساء هم الرومان لزخرفة أرضيات المباني والقصور.",null],[3,"t","سقطت الإمبراطورية الرومانية الغربية وعاصمتها روما عام 476م على يد القبائل البربرية.",null],[3,"t","استمرت الإمبراطورية الرومانية الشرقية (البيزنطية) وعاصمتها القسطنطينية حتى فتحها المسلمون عام 1453م.",null],[3,"t","ألغى الحكيم اليوناني سولون نظام الديون وأعاد تنظيم أثينا قبل أن يسافر إلى مصر للاطلاع على علمها.",null],[3,"t","كان القديس أنطونيوس هو مؤسس الرهبنة الفردية في الصحراء الشرقية بمصر.",null],[3,"t","تأسست مدينة نقراطيس بمحافظة البحيرة بمصر كـ جالية ومدنية إغريقية تجارية قبل فتح الإسكندر.",null],[3,"t","تولى الإمبراطور أكتافيوس الحكم وألقب بـ 'أغسطس' وأسس الإمبراطورية الرومانية بعد مقتل يوليوس قيصر.",null],[3,"t","قسم البطالمة مصر إدارياً إلى 42 إقليماً واستبقوا الإدارة المصرية في التقسيم المحلي.",null],[3,"t","كان نظام التربية في إسبرطة يهدف لخروج مواطن محارب مقاتل منذ سن السابعة حتى الستين.",null],[3,"t","تعد الإلياذة والأوديسة من مؤلفات الشاعر الإغريقي هوميروس وتخلد حرب طروادة.",null],[3,"t","منح البطالمة الإغريق واليونانيين في مصر امتيازات وتسهيلات واعتبروهم الطبقة الحاكمة الثانية بعد الملوك.",null],[3,"t","تعد مكتبة الإسكندرية بالعهد البطلمي أول مكتبة حكومية عامة في العالم القديم واحتوت آلاف اللفافات والكتب.",null],[3,"t","كان الشاعر فرجيل أشهر شعراء الرومان وتغنى بمجد روما وقصة تأسيسها على يد إيناس.",null],[3,"t","تمتع المصريون في العصر الروماني بكافة الحقوق السياسية وحق الوظائف العليا والجيش.",null],[3,"t","تعتبر الشحنة السنوية للقمح من مصر لـ روما تُعرف بـ 'شحنة القمح السعيد'.",null],[3,"t","سقطت الإمبراطورية البطلمية في مصر بعد هزيمة كليوباترا السابعة في معركة أكتيوم البحرية.",null],[3,"t","تعتبر فنون النحت الروماني متسمة بالواقعية الشديدة ونحت تماثيل الأباطرة كـ رأس قيصر.",null],[3,"t","أقيمت الألعاب الأوليمبية لأول مرة في مدينة أوليمبيا بـ اليونان وكانت تقام كل 4 سنوات.",null],[3,"t","تأثرت العمارة البطلمية والرومانية بمصر بدليل بناء معابد على الطراز المصري كـ معبد إدفو وفيلة.",null],[3,"m","تميزت حضارة إسبرطة اليونانية بإعداد مواطن قادر على القتال من خلال نظام:",["ديمقراطي حر","عسكري صارم","تجاري بحري","ديني كهنوتي"]],[3,"m","مهد النظام الديمقراطي في بلاد اليونان هي مدينة:",["مقدونيا","إسبرطة","طيبة اليونانية","أثينا"]],[3,"m","أصدر تشريعات في أثينا ألغت الديون وشجعت العمل ثم زار مصر للاطلاع هو الحكيم:",["أفلاطون","سقراط","بركليس","سولون"]],[3,"m","بلغت الديمقراطية في أثينا ذروتها وأزهى عصورها في عهد الزعيم:",["بركليس","فيليب المقدوني","سولون","الإسكندر الأكبر"]],[3,"m","نجح في توحيد المدن اليونانية تحت رايته عام 338 ق.م عقب معركة خيرونيا الملك:",["بطلميوس الأول","فيليب المقدوني","الإسكندر الأكبر","سليوكوس"]],[3,"m","الحضارة الهلينستية التي أسسها الإسكندر الأكبر هي مزيج بين الحضارتين:",["العراقية والفينيقية","المصرية واليونانية (الإغريقية)","المصرية والآشورية","الرومانية والفارسية"]],[3,"m","مؤسس الدولة البطلمية في مصر والملقب بـ 'سوتر' (المنقذ) هو الملك:",["بطلميوس الأول","بطلميوس الخامس","بطلميوس الثاني","بطلميوس الثالث"]],[3,"m","كانت منارة الإسكندرية إحدى عجائب الدنيا السبع وهدف إنشائها الأساسي:",["مقبرة ملكية","برج عسكري دفاعي","إرشاد السفن في البحر المتوسط","معبد للإله سرابيس"]],[3,"m","طبق البطالمة في مصر نظاماً اقتصادياً يسيطر فيه الملك على الزراعة والصناعة هو نظام:",["الإقطاع","الاحتکار","المقايضة المفتوحة","الرأسمالية الحرّة"]],[3,"m","كانت مصر في العهد الروماني تُزود روما بشحنة القمح السنوية المسماة بـ:",["شحنة القمح السعيد","شحنة النيل","شحنة الإمبراطور","شحنة الخير"]],[3,"m","الشهداء والاضطهاد الشديد للمسيحيين بلغ ذروته في عهد الإمبراطور الروماني:",["ثيودوسيوس","دقلديانوس","نيرون","قسطنطين"]],[3,"m","مؤسس الرهبنة الفردية في الصحراء بمصر هو القديس:",["باخوم","أنطونيوس","مرقس","أثناسيوس"]],[3,"m","أصدر مرسوم ميلان عام 313م الذي أعطى الحرية الدينية للمسيحيين الإمبراطور:",["أغسطس","دقلديانوس","ثيودوسيوس الأول","قسطنطين"]],[3,"m","انقسمت الإمبراطورية الرومانية عام 395م إلى قسمين شرقي وغربي بعيد وفاة الإمبراطور:",["نيرون","ثيودوسيوس الأول","يوليوس قيصر","أكتافيوس"]],[3,"m","أقام البارثنون فوق الأكروبول بأثينا لعبادة الإلهة أثينا المصمم والنحات فيد ياس بعهد:",["سولون","بركليس","الإسكندر","فيليب"]],[3,"m","يُلقب بـ 'المعلم الأول' لدى العرب وبحث في كافة العلوم بجانب الفلسفة الفيلسوف الإغريقي:",["أفلاطون","سقراط","أرسطو","أبو قراط"]],[3,"m","دخلت المسيحية مصر في منتصف القرن الأول الميلادي على يد القديس:",["بولس","باخوم","مرقس","أنطونيوس"]],[3,"m","انتهى عصر البطالمة وأصبحت مصر ولاية رومانية عام 30 ق.م عقب هزيمة كليوباترا بمعركة:",["خيرونيا","مجدو","أكتيوم البحرية (31 ق.م)","قادش"]],[3,"m","نقل التقويم الشمسي المصري إلى روما بتعديل علماء الإسكندرية القائد الروماني:",["سولا","أكتافيوس","أنطونيوس","يوليوس قيصر"]],[3,"m","أقدم حضارات اليونان وقامت في جزيرة كريت وتأثرت بمصر هي الحضارة:",["الأثينية","المينوية","الإسبرطية","المقدونية"]],[3,"m","أدت الحروب الإقليمية الطويلة بين أثينا وإسبرطة والمعروفة بحروب البيلوبونيز إلى:",["انتصار أثينا المباشر","ازدهار الاقتصاد","ضعف وإنهاك المدن اليونانية وسهولة سيطرة مقدونيا","طرد الفرس"]],[3,"m","صاحب قانون الطفو وعالم الفيزياء والهندسة الشهير بمكتبة الإسكندرية البطلمية هو:",["مانيتون","إقليدس","هيروفيلوس","أرشميدس"]],[3,"m","أبرز مبنى معماري في روما يمزج بين الفن اليوناني والروماني هو معبد:",["الكولوسيوم","البانثيون","معبد فيلة","البارثنون"]],[3,"m","أول إمبراطور لروما وأطلق عليه لقب 'أغسطس' هو القائد:",["أنطونيوس","نيرون","يوليوس قيصر","أكتافيوس"]],[3,"m","منح الحرية الدينية للمسيحيين وألغى العقوبات المترتبة عليها مرسوم:",["ميلان (313م)","قادش","الإسكندرية","روما"]],[3,"m","انتهى الحكم الروماني المباشر لمصر بالفتح العربي الإسلامي عام 641م بقيادة:",["خالد بن الوليد","سعد بن أبي وقاص","عمرو بن العاص","عقبة بن نافع"]],[3,"m","فرض الرومان على المصريين أكثر من نوع من الضرائب تميزت بـ:",["القلة والمساواة","الاعتماد على التبرع","الإلغاء التام","البشاعة والكثرة (أكثر من 200 نوع)"]],[3,"m","الإله البطلمي الذي جمع بين الصفات الدينية المصرية والإغريقية هو الإله:",["آمون","سرابيس","أوزوريس","زيوس"]],[3,"m","نظام الحكم الذي طبقه البطالمة ثم الرومان في إدارة مصر كان نظاماً:",["عسكرياً ملغى","استبدادياً مطلقاً","ديمقراطياً نيابياً","جمهورياً شورياً"]],[3,"m","أبو الطب لدى الإغريق والذي أكد أن المخ هو مركز السيطرة في الجسم هو:",["أبو قراط","أرسطو","هيروفيلوس","إقليدس"]],[3,"m","استخدم الفسيفساء المصنوعة من الأحجار الملونة لزخرفة أرضيات القصور والمباني:",["الآشوريون","الفينيقيون","المصريون القدماء","الرومان"]],[3,"m","سقطت الإمبراطورية الرومانية الغربية وعاصمتها روما عام 476م على يد:",["الفينيقيين","البربر (القبائل الجرمانية)","المسلمين","الفرس"]],[3,"m","سقطت الإمبراطورية الرومانية الشرقية وعاصمتها القسطنطينية عام 1453م على يد:",["السلطان محمد الفاتح (العثمانيين)","الصليبيين","الإسكندر الأكبر","أكتافيوس"]],[3,"m","مؤسس الرهبنة الجماعية (المشتركة) في الديارات بمصر هو القديس:",["أنطونيوس","مرقس","باخوم","بولا"]],[3,"m","المدينة الإغريقية التجارية التي بنيت في دلتا مصر بالبحيرة قبل فتح الإسكندر هي:",["أنتينوبوليس","بطلمية","نقراطيس","الإسكندرية"]],[3,"m","تقاتل أنطونيوس وأكتافيوس على حكم الإمبراطورية الرومانية وحُسم الصراع بـ معركة:",["أكتيوم البحرية","كاناي","خيرونيا","مجدو"]],[3,"m","مؤسس علم الهندسة الرياضية وصاحب كتاب 'الأصول' في جامعة الإسكندرية هو:",["أريستارخوس","إقليدس","أرشميدس","مانيتون"]],[3,"m","الشاعر الروماني الذي خلد ملحمة تأسيس روما وتغنى بمجدها هو الشاعر:",["أينوس","استرابون","هوميروس","فرجيل"]],[3,"m","المؤرخ الروماني الملقب بـ 'أبو التاريخ الروماني' وكتب حوليات الملوك هو:",["فرجيل","هيرودوت","أينوس","بوليبيوس"]],[3,"m","كانت الإسكندرية في العصر البطلمي تمثل مركزاً لنشر الحضارة الهلينستية وكانت تسميتها بعاصمة:",["الزراعة والري","الوثنية فقط","العلم والفن والثقافة","الجيوش والعجلات"]],[3,"m","اشتهرت الألعاب الأوليمبية اليونانية بأنها كانت تقام بمدينة أوليمبيا كل:",["4 سنوات","10 سنوات","5 سنوات","سنتين"]],[3,"m","المعبد البطلمي البارز في الصعيد والمبني على الطراز الفرعوني المصري معبد:",["إدفو وفيلة","البانثيون","الكولوسيوم","البارثنون"]],[3,"m","المؤرخ الإغريقي الذي كتب تاريخ مصر باليونانية وقسمه 30 أسرة بعصر البطالمة هو:",["مانيتون السمنودي","بوليبيوس","استرابون","هيرودوت"]],[3,"m","العالم الفلكي بالعهد البطلمي بالسكندرية الذي قام بدراسات لقياس حجم الشمس والقمر والأرض هو:",["بطلميوس الجغرافي","إقليدس","أريستارخوس","أبو قراط"]],[3,"m","تميزت الديمقراطية في أثينا بـ أنها:",["ناقصة لأنها حرمت النساء والعبيد والأجانب","نظام ملكي مطلق","ديمقراطية عسكرية","منحت الجميع حقوقاً متساوية"]],[3,"m","كان الإمبراطور الروماني الذي أصدر مرسوماً بإلغاء الوثنية واختيار المسيحية ديانة رسمية الوحيدة عام 380م هو:",["ثيودوسيوس الأول","دقلديانوس","نيرون","قسطنطين"]],[3,"m","المدينة التاريخية التي أنشأها الإمبراطور الروماني هادريان بالصعيد بمصر تخليداً لصديقه هي:",["أنطينوبوليس (الشيخ عبادة)","الإسكندرية","نقراطيس","منف"]],[3,"m","أحد الفلاسفة المصريين السكندريين المشهورين في العصر الروماني وصاحب الفلسفة الأفلاطونية الحديثة هو:",["سقراط","أفلوطين","أرسطو","أفلاطون"]],[3,"m","تعتبر المسارح والملاعب الرومانية كـ 'الكولوسيوم' تمثيلاً لـ براعة الرومان في فن:",["العمارة والبناء الضخم","النساجات الأرجوانية","الكتابة المسمارية","صناعة الورق"]],[3,"m","الدليل على المساهمة الثقافية لمصر بالعهد البطلمي تأسيس مجمع البحوث والمكتبة الشهيرة بـ:",["أثينا","روما","الإسكندرية","منف"]],[3,"f","تميزت حضارة إسبرطة بالتربية والنظام ........ الصارم.",null],[3,"f","تعتبر مدينة ........ مهد النظام الديمقراطي في بلاد اليونان.",null],[3,"f","أصدر الحكيم اليوناني ........ تشريعات ألغت الديون وشجعت على العمل.",null],[3,"f","بلغت الديمقراطية في أثينا ذروتها في عهد الزعيم ........",null],[3,"f","نجح الملك ........ المقدوني في توحيد بلاد اليونان عام 338 ق.م.",null],[3,"f","الحضارة الهلينستية هي مزيج بين الحضارتين المصرية و........",null],[3,"f","تأسست الدولة البطلمية في مصر على يد الملك بطلميوس الأول الملقب بـ ........",null],[3,"f","أنشئت منارة الإسكندرية لإرشاد السفن في البحر ........",null],[3,"f","طبق البطالمة في مصر نظام ........ الاقتصادي للسيطر على الزراعة والصناعة.",null],[3,"f","تزودت روما سنوياً بـ قمح مصر والمسمى بـ شحنة القمح ........",null],[3,"f","بلغ اضطهاد المسيحيين ذروته وعُرف بعصر الشهداء في عهد الإمبراطور ........",null],[3,"f","مؤسس الرهبنة الفردية في الصحراء هو القديس ........",null],[3,"f","أصدر الإمبراطور قسطنطين مرسوم ........ عام 313م لمنح الحرية الدينية للمسيحيين.",null],[3,"f","انقسمت الإمبراطورية الرومانية عام 395م إلى قسمين شرقي و........",null],[3,"f","أقيم معبد ........ فوق الأكروبول بأثينا لعبادة الإلهة أثينا.",null],[3,"f","يُلقب الفيلسوف الإغريقي أرسطو لدى العرب بـ المعلم ........",null],[3,"f","دخلت المسيحية مصر في منتصف القرن الأول الميلادي على يد القديس ........",null],[3,"f","أصبحت مصر ولاية رومانية عام 30 ق.م بعد هزيمة كليوباترا في معركة ........ البحرية.",null],[3,"f","نقل القائد الروماني ........ التقويم الشمسي المصري إلى روما.",null],[3,"f","أقدم حضارات اليونان هي الحضارة المينوية في جزيرة ........",null],[3,"f","تسببت حروب ........ بين أثينا وإسبرطة في إنهاك وضعف المدن اليونانية.",null],[3,"f","عالم الفيزياء صاحب قانون الطفو في جامعة الإسكندرية هو ........",null],[3,"f","معبد البانثيون الشهير يوجد في مدينة ........ ويجمع بين الفن اليوناني والروماني.",null],[3,"f","تولى أكتفيوس حكم روما وأطلق عليه لقب ........",null],[3,"f","أصدر الإمبراطور ثيودوسيوس الأول مرسوماً جعل المسيحية الديانة الرسمية عام ........م.",null],[3,"f","انتهى الحكم الروماني في مصر بالفتح العربي الإسلامي عام ........م بقيادة عمرو بن العاص.",null],[3,"f","فرض الرومان على المصريين أكثر من ........ نوع من الضرائب الباهظة.",null],[3,"f","الإله ........ جمع بين الصفات الدينية المصرية والإغريقية بالعهد البطلمي.",null],[3,"f","نظام الحكم البطلمي والروماني في مصر كان نظاماً استبدادياً ........",null],[3,"f","أبو الطب لدى الإغريق والذي أكد أن المخ مركز السيطرة هو ........",null],[3,"f","استخدم الرومان الفسيفساء المصنوعة من الأحجار لزخرفة ........ القصور.",null],[3,"f","سقطت الإمبراطورية الرومانية الغربية وعاصمتها روما عام ........م على يد البربر.",null],[3,"f","سقطت الإمبراطورية البيزنطية وعاصمتها القسطنطينية عام ........م على يد العثمانيين.",null],[3,"f","مؤسس الرهبنة الجماعية في الديارات بمصر هو القديس ........",null],[3,"f","تأسست مدينة ........ الإغريقية بالبحيرة بمصر قبل فتح الإسكندر الأكبر.",null],[3,"f","انتصر أكتافيوس على أنطونيوس وكليوباترا في معركة أكتيوم البحرية عام ........ ق.م.",null],[3,"f","مؤسس علم الهندسة وصاحب كتاب الأصول في جامعة الإسكندرية هو ........",null],[3,"f","الشاعر الروماني الذي كتب ملحمة تأسيس روما هو ........",null],[3,"f","المؤرخ الروماني الملقب بـ أبو التاريخ الروماني هو ........",null],[3,"f","كانت مدينة الإسكندرية بالعهد البطلمي عاصمة العلم والـ ........",null],[3,"f","كانت تقام الألعاب الأوليمبية اليونانية كل ........ سنوات بمدينة أوليمبيا.",null],[3,"f","من المعابد البطلمية المبنية على الطراز المصري معبد إدفو ومعبد ........",null],[3,"f","قسم المؤرخ مانيتون تاريخ مصر إلى 30 أسرة وكتبه باللغة ........",null],[3,"f","العالم أريستارخوس برع في علم ........ بجامعة الإسكندرية وحسب أبعاد الشمس والقمر.",null],[3,"f","كانت الديمقراطية في أثينا ناقصة لأنها حرمت النساء والـ ........ والأجانب.",null],[3,"f","جعل الإمبراطور ثيودوسيوس الأول المسيحية الديانة الرسمية وألغى الديانة ........",null],[3,"f","أنشأ الإمبراطور هادريان مدينة ........ بالصعيد تخليداً لذكرى صديقه.",null],[3,"f","الفيلسوف المصري السكندري صاحب الفلسفة الأفلاطونية الحديثة هو ........",null],[3,"f","المسرح الشهير الكولوسيوم يعبر عن براعة الرومان في فن ........",null],[3,"f","أول مكتبة حكومية عامة في العالم القديم هي مكتبة ........ البطلمية.",null]];
+var KEYBLOB = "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";
+var SP = ["7924", "2eb7", "f49c"];
+var NQ = 30, PASS = 60;
+var RECKEY = "hj_exam_" + STAGE.id;
+var DRAFTKEY = "hj_exam_draft_" + STAGE.id;
+
+/* ====== helpers ====== */
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+var ARD = "٠١٢٣٤٥٦٧٨٩";
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return ARD[+d]; }); }
+function todayArabic(){
+  try{
+    return new Date().toLocaleDateString("ar-EG", { day:"numeric", month:"long", year:"numeric" });
+  }catch(e){ return ""; }
+}
+function dateOnly(ts){
+  try{
+    return new Date(ts).toLocaleDateString("ar-EG", { day:"numeric", month:"long", year:"numeric" });
+  }catch(e){ return todayArabic(); }
+}
+function stamp(ts){
+  try{
+    var d = new Date(ts);
+    return d.toLocaleDateString("ar-EG", { day:"numeric", month:"long", year:"numeric" }) + " · " +
+           d.toLocaleTimeString("ar-EG", { hour:"2-digit", minute:"2-digit" });
+  }catch(e){ return ""; }
+}
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+
+/* ====== storage (file:// friendly, never throws) ====== */
+var Store = (function(){
+  var ok = true;
+  try{ var k="__hj_t"; localStorage.setItem(k,"1"); localStorage.removeItem(k); }catch(e){ ok=false; }
+  function get(k){ if(!ok) return null; try{ var v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return null; } }
+  function set(k,v){ if(!ok) return false; try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+  function del(k){ if(!ok) return; try{ localStorage.removeItem(k); }catch(e){} }
+  return { ok:ok, get:get, set:set, del:del };
+})();
+
+/* ====== answer key (sealed until submit) ====== */
+var KeyBox = (function(){
+  var open = false;
+  function fnv(str){
+    var h = 2166136261;
+    for(var i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h >>> 0;
+  }
+  function ks(seed, n){
+    var st = seed >>> 0; if(st === 0) st = 1;
+    var out = new Uint8Array(n);
+    for(var i=0;i<n;i++){
+      st ^= (st << 13); st >>>= 0;
+      st ^= (st >>> 17); st >>>= 0;
+      st ^= (st << 5);  st >>>= 0;
+      out[i] = (st >>> 16) & 0xff;
+    }
+    return out;
+  }
+  function u8str(u){
+    if(typeof TextDecoder !== "undefined"){ return new TextDecoder("utf-8").decode(u); }
+    var s = "";
+    for(var i=0;i<u.length;i++){ s += "%" + ("0"+u[i].toString(16)).slice(-2); }
+    try{ return decodeURIComponent(s); }catch(e){ return ""; }
+  }
+  return {
+    unlock: function(){
+      open = true;
+      var raw = atob(KEYBLOB);
+      var n = raw.length;
+      var b = new Uint8Array(n);
+      for(var i=0;i<n;i++){ b[i] = raw.charCodeAt(i); }
+      var nonce = "";
+      for(var j=0;j<4;j++){ nonce += ("0"+b[j].toString(16)).slice(-2); }
+      var seed = fnv(SP[0] + nonce + SP[1] + SP[2]);
+      var stream = ks(seed, n-4);
+      var out = new Uint8Array(n-4);
+      for(var m=4;m<n;m++){ out[m-4] = b[m] ^ stream[m-4]; }
+      return JSON.parse(u8str(out));
+    }
+  };
+})();
+
+/* ====== fill-in-the-blank matching ====== */
+function normAr(s){
+  s = String(s == null ? "" : s);
+  s = s.replace(/[\u064B-\u0652\u0670\u0653-\u0655\u0640]/g, "");
+  s = s.replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ة/g, "ه");
+  s = s.replace(/[٠-٩]/g, function(d){ return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); });
+  s = s.replace(/[^\w\u0600-\u06FF]+/g, " ");
+  return s.replace(/\s+/g, " ").trim();
+}
+function noAl(s){ return s.replace(/^ال/, ""); }
+function lev(a, b){
+  var m = a.length, n = b.length;
+  if(!m) return n; if(!n) return m;
+  var prev = [], cur = [], i, j;
+  for(j=0;j<=n;j++) prev[j] = j;
+  for(i=1;i<=m;i++){
+    cur[0] = i;
+    for(j=1;j<=n;j++){
+      cur[j] = Math.min(prev[j] + 1, cur[j-1] + 1, prev[j-1] + (a.charAt(i-1) === b.charAt(j-1) ? 0 : 1));
+    }
+    for(j=0;j<=n;j++) prev[j] = cur[j];
+  }
+  return prev[n];
+}
+function fillCands(model){
+  var base = String(model == null ? "" : model), list = [];
+  function add(x){ x = String(x == null ? "" : x).trim(); if(x && list.indexOf(x) < 0) list.push(x); }
+  add(base);
+  add(base.replace(/\([^)]*\)/g, " "));
+  var g = base.match(/\([^)]*\)/g) || [];
+  for(var i=0;i<g.length;i++){ add(g[i].replace(/[()]/g, "")); }
+  var seed = list.slice();
+  for(var k=0;k<seed.length;k++){
+    var parts = seed[k].split(/\s+أو\s+|\s+أياً\s+|\s*\/\s*/);
+    for(var p=0;p<parts.length;p++){ add(parts[p]); }
+  }
+  var out = [];
+  for(var z=0;z<list.length;z++){
+    var c = normAr(list[z]);
+    if(c){ out.push(c); out.push(noAl(c)); }
+  }
+  return out;
+}
+function matchFill(got, model){
+  var g = normAr(got);
+  if(!g) return false;
+  var cs = fillCands(model);
+  var g2 = noAl(g);
+  for(var i=0;i<cs.length;i++){
+    var c = cs[i];
+    if(g === c || g2 === c) return true;
+    var L = Math.max(g.length, c.length);
+    if(L >= 4 && lev(g, c) <= (L >= 9 ? 2 : 1)) return true;
+  }
+  return false;
+}
+
+/* ====== state ====== */
+var S = { name:"", order:[], perms:[], ans:[], i:0, started:0, limit:0, endsAt:0, submitted:false, timedOut:false, term:0 };
+
+function termUnits(idx){
+  if(!STAGE.terms || !STAGE.terms.length) return null;
+  var t = STAGE.terms[idx] || STAGE.terms[0];
+  return t && t.units ? t.units : null;
+}
+
+function buildAttempt(limitMin, termIdx){
+  var units = termUnits(termIdx || 0);
+  var pool = [];
+  for(var i=0;i<Q.length;i++){
+    if(units && units.indexOf(Q[i][0]) < 0){ continue; }
+    pool.push(i);
+  }
+  shuffle(pool);
+  var pick = pool.slice(0, Math.min(NQ, pool.length));
+  S.order = pick;
+  S.perms = [];
+  S.ans = [];
+  for(var k=0;k<pick.length;k++){
+    var qi = pick[k], it = Q[qi];
+    S.ans.push(it[1] === "f" ? "" : -1);
+    if(it[1] === "m"){
+      var p = [];
+      for(var o=0;o<it[3].length;o++){ p.push(o); }
+      S.perms.push(shuffle(p));
+    } else {
+      S.perms.push(null);
+    }
+  }
+  S.i = 0;
+  S.submitted = false;
+  S.timedOut = false;
+  S.started = Date.now();
+  S.limit = limitMin || 0;
+  S.term = termIdx || 0;
+  S.endsAt = S.limit ? S.started + S.limit * 60000 : 0;
+  saveDraft();
+}
+function saveDraft(){
+  Store.set(DRAFTKEY, { name:S.name, order:S.order, perms:S.perms, ans:S.ans, i:S.i,
+    started:S.started, limit:S.limit, endsAt:S.endsAt, term:S.term });
+}
+function loadDraft(){
+  var d = Store.get(DRAFTKEY);
+  if(!d || !d.order || !d.order.length) return null;
+  for(var i=0;i<d.order.length;i++){ if(typeof Q[d.order[i]] === "undefined") return null; }
+  return d;
+}
+
+/* ====== countdown ====== */
+var _tick = null;
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+function fmtDur(sec){
+  sec = Math.max(0, Math.round(sec));
+  var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  var t = h ? (h + ":" + pad2(m) + ":" + pad2(s)) : (pad2(m) + ":" + pad2(s));
+  return ar(t);
+}
+function timerEls(){
+  var out = [];
+  var a = $("timerChip"); if(a) out.push(a);
+  var b = $("timerChip2"); if(b) out.push(b);
+  return out;
+}
+function paintTimer(){
+  var els = timerEls();
+  if(!S.endsAt){
+    for(var i=0;i<els.length;i++){ els[i].hidden = true; }
+    return;
+  }
+  var left = Math.max(0, S.endsAt - Date.now());
+  var txt = "⏱ " + fmtDur(Math.ceil(left / 1000));
+  for(var j=0;j<els.length;j++){
+    var el = els[j];
+    el.hidden = false;
+    el.textContent = txt;
+    el.className = "chip timer" + (left <= 60000 ? " danger" : (left <= 300000 ? " warn" : ""));
+  }
+}
+function tickTimer(){
+  paintTimer();
+  if($("home") && !$("home").hidden && typeof syncHome === "function"){ syncHome(); }
+  if(S.endsAt && Date.now() >= S.endsAt){ stopTicker(); autoSubmit(); }
+}
+function startTicker(){
+  stopTicker();
+  paintTimer();
+  if(S.endsAt){ _tick = setInterval(tickTimer, 500); }
+}
+function stopTicker(){ if(_tick){ clearInterval(_tick); _tick = null; } }
+function autoSubmit(){
+  if(S.submitted) return;
+  S.submitted = true;
+  S.timedOut = true;
+  stopTicker();
+  doSubmit(true);
+}
+
+/* ====== screens ====== */
+function show(id){
+  ["home","exam","pre","result"].forEach(function(x){ $(x).hidden = (x !== id); });
+  window.scrollTo(0, 0);
+}
+
+function renderQ(){
+  var it = Q[S.order[S.i]], t = it[1];
+  $("counter").textContent = "السؤال " + ar(S.i + 1) + " من " + ar(S.order.length);
+  $("pbarFill").style.width = Math.round((S.i) / S.order.length * 100) + "%";
+  $("qtype").textContent = t === "t" ? "صواب وخطأ" : (t === "m" ? "اختر الإجابة" : "أكمل");
+  $("qunit").textContent = STAGE.units[it[0]] || "";
+  $("qtext").textContent = it[2];
+
+  var opts = $("opts"), fill = $("fillwrap");
+  opts.innerHTML = "";
+  if(t === "f"){
+    opts.hidden = true;
+    fill.hidden = false;
+    $("fillInput").value = S.ans[S.i] || "";
+  } else {
+    fill.hidden = true;
+    opts.hidden = false;
+    var list = t === "t" ? [["صواب", 1], ["خطأ", 0]] : S.perms[S.i].map(function(oi, k){
+      return [it[3][oi], oi];
+    });
+    var letters = ["أ", "ب", "ج", "د", "هـ"];
+    for(var k=0;k<list.length;k++){
+      (function(label, val, pos){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt" + (S.ans[S.i] === val ? " on" : "");
+        b.innerHTML = '<span class="ltr">' + (t === "t" ? (pos === 0 ? "✓" : "✕") : letters[pos]) + '</span>' +
+                      '<span class="txt">' + esc(label) + '</span>';
+        b.onclick = function(){ S.ans[S.i] = val; saveDraft(); renderQ(); };
+        opts.appendChild(b);
+      })(list[k][0], list[k][1], k);
+    }
+  }
+  $("prevBtn").disabled = (S.i === 0);
+  $("nextBtn").textContent = (S.i === S.order.length - 1) ? "مراجعة وتسليم" : "التالي";
+}
+
+function next(){
+  if(S.i < S.order.length - 1){ S.i++; saveDraft(); renderQ(); }
+  else { saveDraft(); openPre(); }
+}
+function prev(){
+  if(S.i > 0){ S.i--; saveDraft(); renderQ(); }
+}
+
+function answered(i){
+  var it = Q[S.order[i]];
+  if(it[1] === "f") return normAr(S.ans[i]).length > 0;
+  return S.ans[i] !== -1 && S.ans[i] !== null && typeof S.ans[i] !== "undefined";
+}
+
+function openPre(){
+  var blanks = [];
+  for(var i=0;i<S.order.length;i++){ if(!answered(i)) blanks.push(i + 1); }
+  $("preSub").textContent = blanks.length
+    ? ("لم تجب عن " + ar(blanks.length) + " سؤالاً بعد.")
+    : "أجبت عن كل الأسئلة. راجع ثم سلّم.";
+  var g = $("preList");
+  g.innerHTML = "";
+  for(var k=0;k<S.order.length;k++){
+    (function(idx){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "num " + (answered(idx) ? "done" : "blank");
+      b.textContent = ar(idx + 1);
+      b.onclick = function(){ S.i = idx; show("exam"); renderQ(); };
+      g.appendChild(b);
+    })(k);
+  }
+  $("preMsg").innerHTML = blanks.length
+    ? '<div class="warn"><b>تنبيه:</b> الأسئلة <b>' + blanks.map(ar).join(" · ") +
+      '</b> بلا إجابة. اضغط على رقم السؤال للعودة إليه، أو سلّم كما هو وستُحسب ضمن «بلا إجابة».</div>'
+    : '<div class="okline">كل الأسئلة مجابة. اضغط «تسليم الامتحان» لتصحيح ورقة إجابتك.</div>';
+  show("pre");
+}
+
+/* ====== grading ====== */
+function doSubmit(timedOut){
+  if(S.submitted && !timedOut) return;
+  S.submitted = true;
+  stopTicker();
+  var key = KeyBox.unlock();
+  var rows = [], right = 0, wrong = 0, blank = 0;
+  for(var i=0;i<S.order.length;i++){
+    var bi = S.order[i], it = Q[bi], t = it[1];
+    var k = key[bi], ka = k[0], expl = k[1] || "";
+    var row = { n:i + 1, t:t, q:it[2], unit:STAGE.units[it[0]] || "", expl:expl };
+    if(t === "m"){ row.opts = it[3]; }
+    if(!answered(i)){
+      blank++;
+      row.state = "blank";
+      row.mine = "";
+    } else if(t === "t"){
+      var mineT = S.ans[i] ? 1 : 0;
+      row.state = (mineT === (ka ? 1 : 0)) ? "right" : "wrong";
+      row.mine = mineT ? "صواب" : "خطأ";
+    } else if(t === "m"){
+      row.state = (S.ans[i] === ka) ? "right" : "wrong";
+      row.mine = it[3][S.ans[i]];
+    } else {
+      row.state = matchFill(S.ans[i], ka) ? "right" : "wrong";
+      row.mine = String(S.ans[i]).trim();
+    }
+    if(row.state === "right") right++;
+    else if(row.state === "wrong") wrong++;
+    if(t === "t"){ row.key = ka ? "صواب" : "خطأ"; }
+    else if(t === "m"){ row.key = it[3][ka]; }
+    else { row.key = ka; }
+    rows.push(row);
+  }
+  var total = S.order.length;
+  var pct = total ? Math.round(right / total * 100) : 0;
+  var elapsed = S.started ? Math.max(0, Math.round((Date.now() - S.started) / 1000)) : 0;
+  if(S.limit && elapsed > S.limit * 60){ elapsed = S.limit * 60; }
+  var rec = {
+    v:1, name:S.name, ts:Date.now(), total:total, right:right, wrong:wrong, blank:blank,
+    pct:pct, rows:rows, stage:STAGE.name, subject:STAGE.subject,
+    term:(STAGE.terms && STAGE.terms[S.term]) ? STAGE.terms[S.term].name : "",
+    startedAt:S.started || 0, limitMin:S.limit || 0, elapsedSec:elapsed, timedOut:!!timedOut
+  };
+  Store.set(RECKEY, rec);
+  Store.del(DRAFTKEY);
+  S.name = "";
+  renderResult(rec, Store.ok);
+}
+
+/* ====== result + certificate ====== */
+function brandInner(cert){
+  return '<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6.4C16.2 3.6 11 2.6 5 2.6v21.2c6 0 11.2 1 15 3.8 3.8-2.8 9-3.8 15-3.8V2.6c-6 0-11.2 1-15 3.8Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M20 6.4v21.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>' +
+    '<div class="brand-text"><div class="brand-name">دروس حجاج</div>' +
+    '<div class="brand-sub">' + esc(STAGE.subject) + ' · ' + esc(STAGE.name) + '</div></div>' +
+    (cert ? '<div class="brand-rule"></div>' : '');
+}
+
+function certHTML(rec){
+  return '<div class="cert"><div class="cert-inner">' +
+    '<div class="brand brand-cert">' + brandInner(true) + '</div>' +
+    '<div class="cert-title">شهادة تقدير</div>' +
+    '<div class="cert-lead">تُمنح هذه الشهادة إلى</div>' +
+    '<div class="cert-name">' + esc(rec.name || "الطالب") + '</div>' +
+    '<div class="cert-body">لاجتيازه امتحان <b>' + esc(rec.stage) + '</b>' + (rec.term ? ' (' + esc(rec.term) + ')' : '') + ' بنتيجة طيبة.</div>' +
+    '<div class="cert-score"><span>النتيجة</span><b>' + ar(rec.right) + '</b><span>من ' + ar(rec.total) + '</span><span>·</span><b>' + ar(rec.pct) + '%</b></div>' +
+    '<div><div class="cert-scope">' + (rec.term ? esc(rec.term) + ' · ' : '') + 'امتحان شامل من ' + ar(rec.total) + ' سؤالاً عشوائياً</div></div>' +
+    '<div class="cert-date">' + esc(dateOnly(rec.ts)) + '</div>' +
+    '<div class="cert-sign">' +
+      '<div class="cert-sign-name">مع تحياتي أ. حجاج أحمد عبد النبي</div>' +
+      '<div class="cert-sign-role">معلم بالأزهر الشريف وخبير ميكروسوفت</div>' +
+    '</div>' +
+    '<div class="cert-foot">جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي · واتساب <a href="https://wa.me/201004115026">01004115026</a></div>' +
+  '</div></div>';
+}
+
+function rowHTML(r){
+  var cls = r.state === "right" ? "right" : (r.state === "wrong" ? "wrong" : "blank");
+  var badge = r.state === "right" ? '<span class="badge ok">صحيحة</span>'
+            : r.state === "wrong" ? '<span class="badge no">خطأ</span>'
+            : '<span class="badge bl">بلا إجابة</span>';
+  var h = '<div class="qrow ' + cls + '">' +
+    '<div class="head"><span class="n">' + ar(r.n) + '</span><span class="qt">' + esc(r.q) + '</span>' + badge + '</div>';
+  if(r.state === "blank"){
+    h += '<div class="line blankline"><span class="lbl">إجابتك</span><span class="val">لم تُجب عن هذا السؤال</span></div>';
+  } else {
+    h += '<div class="line mine' + (r.state === "wrong" ? " bad" : "") + '"><span class="lbl">إجابتك</span><span class="val">' + esc(r.mine) + '</span></div>';
+  }
+  h += '<div class="line key"><span class="lbl">الإجابة الصحيحة</span><span class="val">' + esc(r.key) + '</span></div>';
+  if(r.expl){
+    h += '<div class="expl"><span class="lbl">' + (r.t === "t" ? "التصويب" : "التعليل") + '</span>' + esc(r.expl) + '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+function timeLineHTML(rec){
+  var el = fmtDur(rec.elapsedSec || 0);
+  var parts = [];
+  if(rec.timedOut){
+    parts.push('الوقت المستغرق: <b>' + el + '</b> من ' + fmtDur((rec.limitMin || 0) * 60));
+  } else if(rec.limitMin){
+    parts.push('الوقت المستغرق: <b>' + el + '</b> من ' + fmtDur(rec.limitMin * 60));
+  } else {
+    parts.push('الوقت المستغرق: <b>' + el + '</b>');
+  }
+  return '<div class="timeline">' + parts.join(' · ') + '</div>';
+}
+
+function waText(rec){
+  var l = [];
+  l.push("نتيجة امتحان " + rec.stage + (rec.term ? " (" + rec.term + ")" : ""));
+  l.push("الطالب: " + (rec.name || "الطالب"));
+  l.push("النسبة: " + ar(rec.pct) + "% (" + ar(rec.right) + " صحيحة، " + ar(rec.wrong) + " خطأ، " + ar(rec.blank) + " بلا إجابة)");
+  l.push("الوقت: " + fmtDur(rec.elapsedSec || 0) + (rec.limitMin ? " من " + fmtDur(rec.limitMin * 60) : ""));
+  l.push(rec.timedOut ? "انتهى وقت الامتحان وسُلّمت الورقة تلقائياً." : "سُلّمت الورقة قبل انتهاء الوقت.");
+  return l.join("\n");
+}
+
+function renderResult(rec, locked){
+  var passed = rec.pct >= PASS;
+  var h = '<div class="brand">' + brandInner(false) + '</div>';
+  if(rec.timedOut){
+    h += '<div class="timebar">انتهى وقت الامتحان، وسُلّمت ورقتك تلقائياً. تُحسب الإجابات التي سجلتها حتى تلك اللحظة، وما لم تُجب عنه يُحسب «بلا إجابة».</div>';
+  }
+  h += '<div class="scorecard">' +
+        '<div class="who">نتيجة <b>' + esc(rec.name || "الطالب") + '</b> في ' + esc(rec.stage) + '</div>' +
+        (rec.term ? '<div class="tchip">' + esc(rec.term) + '</div>' : '') +
+        '<div class="pct">' + ar(rec.pct) + '<small>%</small></div>' +
+        '<div class="who">' + ar(rec.right) + ' من ' + ar(rec.total) + '</div>' +
+        '<div class="tally">' +
+          '<div class="r">صحيحة<b>' + ar(rec.right) + '</b></div>' +
+          '<div class="w">خطأ<b>' + ar(rec.wrong) + '</b></div>' +
+          '<div class="b">بلا إجابة<b>' + ar(rec.blank) + '</b></div>' +
+        '</div>' +
+        timeLineHTML(rec) +
+        '<div class="hint">' + (passed ? "مبروك! نتيجة ناجحة، وشهادتك في الأسفل." : "النجاح من " + ar(PASS) + "٪. راجع الأسئلة بالأسفل ثم عُد إلى مذكرتك.") + '</div>' +
+      '</div>';
+
+  h += '<div class="no-print" style="margin-top:12px"><div class="btnrow" style="margin-top:0">' +
+       '<a class="btn primary" id="waSend" href="https://wa.me/201004115026?text=' + encodeURIComponent(waText(rec)) + '" target="_blank" rel="noopener">ابعت النتيجة للمعلم</a>' +
+       '<button class="btn" id="newAttempt">محاولة جديدة</button>' +
+       '</div></div>';
+
+  h += '<div id="certWrap"' + (passed ? ' class="cert-ok"' : '') + '>';
+  if(passed){
+    h += certHTML(rec);
+  } else {
+    h += '<div class="fail"><h2>لا شهادة هذه المرة</h2>' +
+         '<p>تحتاج ' + ar(PASS) + '٪ للحصول على شهادة التقدير. راجع الأسئلة التي أخطأت فيها بالأسفل، ثم عُد إلى مذكرتك.</p></div>';
+  }
+  h += '</div>';
+
+  if(locked){
+    h += '<div class="locked">سُلم هذا الامتحان على هذا الجهاز في ' + esc(stamp(rec.ts)) +
+         '. المحاولة محفوظة ولا يمكن إعادتها هنا.</div>';
+  }
+
+  h += '<div class="sectionhead"><h2>مراجعة الأسئلة</h2><span>' + ar(rec.total) + ' سؤالاً</span></div>';
+  for(var i=0;i<rec.rows.length;i++){ h += rowHTML(rec.rows[i]); }
+
+  h += '<div class="no-print" style="margin-top:16px">' +
+       (passed ? '<button class="btn primary big" id="printCert">اطبع الشهادة</button>' : '') +
+       '<div class="btnrow"><button class="btn" id="printAll">اطبع النتيجة كاملة</button></div>' +
+       '</div>';
+  h += '<p class="hint">جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي — معلم بالأزهر الشريف وخبير ميكروسوفت<br>واتساب <a href="https://wa.me/201004115026">01004115026</a></p>';
+
+  $("result").innerHTML = h;
+  show("result");
+  stopTicker();
+  var pc = $("printCert");
+  if(pc){ pc.onclick = function(){ printMode("print-cert"); }; }
+  var pa = $("printAll");
+  if(pa){ pa.onclick = function(){ printMode(""); }; }
+  var na = $("newAttempt");
+  if(na){
+    na.onclick = function(){
+      askConfirm("محاولة جديدة",
+        "ستُحذف نتيجة هذه المحاولة من هذا الجهاز نهائياً، ولا يمكن استرجاعها. يبدأ بعدها امتحان جديد بأسئلة واختيارات مختلفة.<br>هل تريد المتابعة؟",
+        "نعم، ابدأ من جديد", resetAttempt);
+    };
+  }
+}
+
+function printMode(cls){
+  var de = document.documentElement;
+  de.classList.remove("print-cert", "print-full");
+  if(cls){ de.classList.add(cls); }
+  setTimeout(function(){ window.print(); }, 30);
+}
+window.addEventListener("afterprint", function(){
+  document.documentElement.classList.remove("print-cert", "print-full");
+});
+
+/* ====== modal ====== */
+var _modalAction = null;
+function askConfirm(title, text, yesLabel, action){
+  $("modalTitle").textContent = title;
+  $("modalText").innerHTML = text;
+  $("modalYes").textContent = yesLabel;
+  _modalAction = action;
+  $("modal").hidden = false;
+}
+
+/* ====== fresh attempt ====== */
+function resetAttempt(){
+  Store.del(RECKEY);
+  Store.del(DRAFTKEY);
+  stopTicker();
+  S = { name:"", order:[], perms:[], ans:[], i:0, started:0, limit:0, endsAt:0, submitted:false, timedOut:false, term:0 };
+  $("result").innerHTML = "";
+  $("result").hidden = true;
+  $("stname").value = "";
+  $("nameErr").hidden = true;
+  $("startBtn").textContent = "ابدأ الامتحان";
+  var radios = document.querySelectorAll('input[name="dur"]');
+  for(var i=0;i<radios.length;i++){ radios[i].checked = (radios[i].value === "0"); }
+  var tr = document.querySelectorAll('input[name="term"]');
+  for(var j=0;j<tr.length;j++){ tr[j].checked = (tr[j].value === "0"); }
+  paintTimer();
+  show("home");
+  syncHome();
+  window.scrollTo(0, 0);
+}
+
+/* the home screen always reflects whether an attempt is already in progress */
+function syncHome(){
+  var has = S.order.length > 0 && !S.submitted;
+  if($("startBtn")){ $("startBtn").hidden = has; }
+  if($("resumePanel")){ $("resumePanel").hidden = !has; }
+  if($("nameCard")){ $("nameCard").hidden = has; }
+  if($("durCard")){ $("durCard").hidden = has; }
+  if($("termCard")){ $("termCard").hidden = has; }
+  if(!has){ return; }
+  var done = 0;
+  for(var i=0;i<S.order.length;i++){ if(answered(i)){ done++; } }
+  var bits = [];
+  bits.push("الطالب: " + (S.name || "—") + ".");
+  bits.push("أجبت عن " + ar(done) + " من " + ar(S.order.length) + " سؤالاً.");
+  if(STAGE.terms && STAGE.terms[S.term]){ bits.push("الترم: " + STAGE.terms[S.term].name + "."); }
+  if(S.endsAt){
+    var left = Math.max(0, S.endsAt - Date.now());
+    bits.push("الوقت المتبقي: " + fmtDur(Math.ceil(left / 1000)) + " من " + fmtDur((S.limit || 0) * 60) + ".");
+  } else {
+    bits.push("بلا وقت محدد.");
+  }
+  $("resumeText").textContent = bits.join(" ");
+}
+
+/* ====== boot ====== */
+function startExam(){
+  if(!S.name){ $("nameErr").hidden = false; $("stname").focus(); return; }
+  var el = document.querySelector('input[name="dur"]:checked');
+  var lim = el ? parseInt(el.value, 10) : 0;
+  if(isNaN(lim)) lim = 0;
+  var te = document.querySelector('input[name="term"]:checked');
+  var tm = te ? parseInt(te.value, 10) : 0;
+  if(isNaN(tm)) tm = 0;
+  buildAttempt(lim, tm);
+  show("exam");
+  renderQ();
+  startTicker();
+}
+
+function boot(){
+  if(!Store.ok){
+    var n = $("storageNote");
+    n.hidden = false;
+    n.innerHTML = "تنبيه: هذا المتصفح لا يسمح بحفظ النتيجة محلياً، لذلك لن يُقفل الامتحان بعد التسليم ولن تُحفظ النتيجة عند إغلاق الصفحة.";
+  }
+  // ?new wipes the stored attempt once, then drops the query so a later reload behaves normally
+  try{
+    if(/[?&]new\b/.test(location.search)){
+      Store.del(RECKEY);
+      Store.del(DRAFTKEY);
+      try{ history.replaceState(null, "", location.pathname); }catch(e){}
+    }
+  }catch(e){}
+  var rec = Store.get(RECKEY);
+  if(rec && rec.rows){
+    renderResult(rec, true);
+    return;
+  }
+  var d = loadDraft();
+  if(d){
+    S.name = d.name || "";
+    S.order = d.order; S.perms = d.perms; S.ans = d.ans;
+    S.i = Math.min(d.i || 0, d.order.length - 1);
+    S.started = d.started || Date.now();
+    S.limit = d.limit || 0;
+    S.endsAt = d.endsAt || 0;
+    S.term = d.term || 0;
+    S.submitted = false;
+    $("stname").value = S.name;
+    // a timed attempt whose clock ran out while the page was closed is submitted as it stands
+    if(S.endsAt && Date.now() >= S.endsAt){ autoSubmit(); return; }
+  }
+  syncHome();
+}
+
+$("startBtn").onclick = function(){
+  S.name = $("stname").value.trim();
+  if(!S.name){ $("nameErr").hidden = false; $("stname").focus(); return; }
+  $("nameErr").hidden = true;
+  if(S.order.length){ saveDraft(); show("exam"); renderQ(); startTicker(); }
+  else { startExam(); }
+};
+$("stname").addEventListener("input", function(){ $("nameErr").hidden = true; });
+$("stname").addEventListener("keydown", function(e){ if(e.key === "Enter"){ $("startBtn").click(); } });
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = prev;
+$("fillInput").addEventListener("input", function(){
+  S.ans[S.i] = this.value; saveDraft();
+});
+$("homeBtn").onclick = function(){ show("home"); paintTimer(); syncHome(); };
+$("backToQ").onclick = function(){ show("exam"); renderQ(); paintTimer(); };
+$("resumeBtn").onclick = function(){ show("exam"); renderQ(); startTicker(); };
+$("newStartBtn").onclick = function(){
+  var pick = (STAGE.terms && STAGE.terms.length) ? "لتختار الترم ووقت الامتحان من جديد" : "لتختار وقت الامتحان من جديد";
+  askConfirm("ابدأ من جديد",
+    "ستُحذف إجابات المحاولة الحالية من هذا الجهاز، وتعود إلى الصفحة الرئيسية " + pick + " ثم تبداً محاولة جديدة بأسئلة مختلفة.<br>هل تريد المتابعة؟",
+    "نعم، ابدأ من جديد", function(){
+      var nm = S.name;
+      Store.del(DRAFTKEY);
+      stopTicker();
+      S = { name:nm, order:[], perms:[], ans:[], i:0, started:0, limit:0, endsAt:0, submitted:false, timedOut:false, term:0 };
+      $("stname").value = nm;
+      $("nameErr").hidden = true;
+      var radios = document.querySelectorAll('input[name="dur"]');
+      for(var i=0;i<radios.length;i++){ radios[i].checked = (radios[i].value === "0"); }
+      var tr = document.querySelectorAll('input[name="term"]');
+      for(var j=0;j<tr.length;j++){ tr[j].checked = (tr[j].value === "0"); }
+      $("startBtn").textContent = "ابدأ الامتحان";
+      paintTimer();
+      show("home");
+      syncHome();
+      window.scrollTo(0, 0);
+    });
+};
+$("submitBtn").onclick = function(){
+  var blanks = 0;
+  for(var i=0;i<S.order.length;i++){ if(!answered(i)) blanks++; }
+  askConfirm("تأكيد التسليم",
+    (blanks
+      ? "لديك <b>" + ar(blanks) + "</b> سؤالاً بلا إجابة، وتُحسب في النتيجة ضمن «بلا إجابة»."
+      : "أجبت عن كل الأسئلة.") +
+    "<br>بعد التسليم تُصحح ورقتك ويُقفل الامتحان على هذا الجهاز، ولا يمكن إعادة المحاولة.",
+    "تأكيد التسليم", function(){ doSubmit(false); });
+};
+$("modalNo").onclick = function(){ $("modal").hidden = true; _modalAction = null; };
+$("modalYes").onclick = function(){
+  $("modal").hidden = true;
+  var a = _modalAction;
+  _modalAction = null;
+  if(a){ a(); }
+};
+boot();
+
+</script>
+</body>
+</html>

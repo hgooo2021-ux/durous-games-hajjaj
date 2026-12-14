@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#be123c">
+<title>امتحان الصف الثاني الثانوي | دروس حجاج</title>
+<style>
+:root{
+  --accent:#be123c;
+  --accent-dark:#960e2f;
+  --accent-soft:#fdebed;
+  --teal:var(--accent);
+  --ink:#1d2b2a;
+  --muted:#6d7f7a;
+  --paper:#fffdf8;
+  --line:#e3e8e3;
+  --ok:#1c7a4a;
+  --okbg:#eaf6ef;
+  --no:#a8283a;
+  --nobg:#fdeef0;
+  --warn:#8a5a12;
+  --warnbg:#fdf4e2;
+  --gold:#d9c07a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:#f3f5f2;
+  color:var(--ink);
+  font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;
+  font-size:16px;line-height:1.7;
+  -webkit-text-size-adjust:100%;
+}
+#app{max-width:760px;margin:0 auto;padding:16px 14px 40px}
+h1,h2,h3,p,ul,ol{margin:0}
+button{font-family:inherit}
+[hidden]{display:none !important}
+
+/* ---------- brand ---------- */
+.brand{display:flex;align-items:center;justify-content:center;gap:11px;margin:4px 0 14px}
+.brand-mark{
+  width:46px;height:46px;flex:0 0 46px;border-radius:13px;
+  background:linear-gradient(150deg,var(--accent),var(--accent-dark));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px rgba(10,40,35,.22);
+}
+.brand-mark svg{width:26px;height:26px;display:block;color:#fffdf8}
+.brand-text{text-align:right;line-height:1.3}
+.brand-name{font-size:19px;font-weight:700;color:var(--accent);letter-spacing:.2px}
+.brand-sub{font-size:11.5px;color:var(--muted);margin-top:1px}
+.brand-rule{height:2px;width:34px;background:var(--gold);border-radius:2px;margin:6px 0 0}
+.brand-cert{flex-direction:column;gap:7px;margin:0 0 10px}
+.brand-cert .brand-text{text-align:center}
+.brand-cert .brand-rule{margin:5px auto 0}
+
+/* ---------- hero ---------- */
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 18px;text-align:center;box-shadow:0 1px 3px rgba(29,43,42,.05)}
+.hero .kicker{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 14px;margin-bottom:10px}
+.hero h1{font-size:24px;line-height:1.55;font-weight:700}
+.hero .sub{font-size:13.5px;color:var(--muted);margin-top:6px}
+.hero.small{padding:18px 16px 16px}
+.hero.small h1{font-size:20px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+.pill{font-size:12px;font-weight:600;color:var(--accent-dark);background:var(--accent-soft);border:1px solid rgba(0,0,0,.05);border-radius:999px;padding:3px 11px}
+
+/* ---------- name + rules ---------- */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 16px;margin-top:12px;box-shadow:0 1px 3px rgba(29,43,42,.05)}
+.namerow label{display:block;font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.namerow input{
+  width:100%;font-family:inherit;font-size:17px;line-height:1.6;padding:13px 14px;
+  border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);
+}
+.namerow input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.rules{list-style:none;padding:0;margin:0}
+.rules li{position:relative;padding-right:26px;font-size:14.5px;color:#33433f;margin:7px 0}
+.rules li::before{content:"";position:absolute;right:6px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.rules b{color:var(--accent-dark)}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-size:15.5px;font-weight:700;color:var(--accent-dark);
+  background:#fff;border:1.5px solid var(--line);border-radius:14px;
+  padding:12px 18px;cursor:pointer;line-height:1.4;
+}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(10,40,35,.16)}
+.btn.big{width:100%;padding:15px 18px;font-size:17px;margin-top:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted);font-weight:600;font-size:14px;padding:8px 6px}
+a.btn{text-decoration:none}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btnrow .btn{flex:1 1 140px}
+.hint{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.7}
+.err{font-size:13px;color:var(--no);font-weight:700;margin-top:8px}
+.foot{
+  margin-top:22px;padding-top:14px;border-top:1px solid var(--line);
+  text-align:center;font-size:12px;color:#8a9a95;line-height:1.9;
+}
+.foot a{color:inherit;text-decoration:none;border-bottom:1px dotted #b9c6c2}
+
+/* ---------- exam ---------- */
+.ptop{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.ptop .spacer{flex:1}
+.quit{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:6px 11px;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.chip{font-size:12.5px;font-weight:700;color:var(--accent-dark);background:var(--accent-soft);border-radius:999px;padding:4px 12px}
+.chip.timer{background:#eef3ee;color:#41524d;border:1px solid #dde6de;font-variant-numeric:tabular-nums;letter-spacing:.4px}
+.chip.timer.warn{background:#fdf1d8;color:#8a5a12;border-color:#efd9ae}
+.chip.timer.danger{background:#fde9ec;color:#a8283a;border-color:#f2c7ce;animation:tpulse 1.1s ease-in-out infinite}
+@keyframes tpulse{50%{opacity:.5}}
+.durcard{padding:14px 14px 12px}
+.durhead{font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.durgroup{display:flex;gap:7px;flex-wrap:wrap}
+.durgroup label{flex:1 1 84px;position:relative;cursor:pointer;display:block}
+.durgroup input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.durgroup span{display:block;text-align:center;font-size:14px;font-weight:700;color:var(--muted);background:#fff;border:1.6px solid var(--line);border-radius:12px;padding:10px 6px;line-height:1.4}
+.durgroup input:checked + span{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-dark)}
+.durgroup input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.durhint{font-size:12px;color:var(--muted);line-height:1.7;margin-top:8px}
+.timebar{background:var(--warnbg);border:1px solid #efd9ae;border-radius:14px;padding:10px 13px;margin-bottom:10px;font-size:14px;font-weight:700;color:#7d4a10;text-align:center;line-height:1.7}
+.timeline{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.9}
+.timeline b{color:var(--ink);font-variant-numeric:tabular-nums}
+.tchip{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent-dark);background:var(--accent-soft);border-radius:999px;padding:2px 12px;margin-top:6px}
+.resumecard{border:1.6px solid var(--accent);background:var(--accent-soft)}
+.resumehead{font-size:16px;font-weight:700;color:var(--accent-dark);margin-bottom:6px}
+.resumetext{font-size:14px;color:#33433f;line-height:1.9}
+.pbar{height:7px;border-radius:999px;background:#e6ebe7;overflow:hidden;margin-bottom:12px}
+.pbar i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .18s ease}
+.qcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 16px 16px;box-shadow:0 1px 3px rgba(29,43,42,.05)}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{font-size:11.5px;font-weight:700;color:var(--accent-dark);background:var(--accent-soft);border-radius:999px;padding:2px 10px}
+.tag.plain{color:var(--muted);background:#f1f4f1}
+.qtext{font-size:19px;line-height:1.85;font-weight:600}
+.opts{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+.opt{
+  display:flex;align-items:flex-start;gap:10px;text-align:right;width:100%;
+  background:#fff;border:1.6px solid var(--line);border-radius:14px;
+  padding:13px 13px;font-size:16.5px;line-height:1.6;color:var(--ink);cursor:pointer;
+}
+.opt .ltr{
+  flex:0 0 26px;height:26px;border-radius:8px;background:#f1f4f1;color:var(--muted);
+  font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+.opt.on{border-color:var(--accent);background:var(--accent-soft)}
+.opt.on .ltr{background:var(--accent);color:#fff}
+.opt .txt{flex:1}
+.fillwrap{margin-top:14px}
+.fillwrap input{
+  width:100%;font-family:inherit;font-size:17px;padding:13px 14px;text-align:center;
+  border:1.6px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);
+}
+.fillwrap input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.fillwrap .flabel{font-size:12.5px;color:var(--muted);text-align:center;margin-bottom:6px}
+.nav{display:flex;gap:9px;margin-top:12px}
+.nav .btn{flex:1}
+
+/* ---------- review grid ---------- */
+.numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:7px;margin-top:12px}
+.num{font-family:inherit;font-size:14px;font-weight:700;padding:9px 0;border-radius:11px;border:1.5px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+.num.done{background:var(--accent-soft);border-color:var(--accent-soft);color:var(--accent-dark)}
+.num.blank{background:#fff;border-color:#e8c9a0;color:var(--warn)}
+.warn{background:var(--warnbg);border:1px solid #efd9ae;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14.5px;color:#6d4a10;line-height:1.8}
+.warn b{color:#8a5a12}
+.okline{background:var(--okbg);border:1px solid #c9e6d4;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14.5px;color:#14603a;line-height:1.8}
+
+/* ---------- result ---------- */
+.scorecard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 16px;text-align:center;box-shadow:0 1px 3px rgba(29,43,42,.05)}
+.scorecard .who{font-size:14px;color:var(--muted)}
+.scorecard .who b{color:var(--ink);font-size:15.5px}
+.pct{font-size:56px;font-weight:700;line-height:1.1;color:var(--accent);margin:6px 0 2px;letter-spacing:-1px}
+.pct small{font-size:24px;font-weight:700}
+.tally{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.tally div{background:#f4f7f4;border:1px solid var(--line);border-radius:13px;padding:7px 13px;font-size:13px;color:var(--muted);font-weight:600}
+.tally div b{display:block;font-size:19px;color:var(--ink);margin-top:1px}
+.tally .r b{color:var(--ok)}
+.tally .w b{color:var(--no)}
+.tally .b b{color:var(--warn)}
+.sectionhead{display:flex;align-items:baseline;gap:8px;margin:20px 2px 4px}
+.sectionhead h2{font-size:17px;font-weight:700}
+.sectionhead span{font-size:12.5px;color:var(--muted)}
+.qrow{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;margin-top:10px}
+.qrow .head{display:flex;align-items:flex-start;gap:8px;margin-bottom:6px}
+.qrow .n{flex:0 0 30px;height:30px;border-radius:9px;background:#f1f4f1;color:var(--muted);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.qrow .qt{flex:1;font-size:15.5px;font-weight:600;line-height:1.75}
+.qrow.right{border-color:#cfe6d8}
+.qrow.wrong{border-color:#f0cfd5}
+.qrow.blank{border-color:#efdcbb}
+.qrow .line{font-size:14.5px;line-height:1.8;margin-top:7px;padding:9px 11px;border-radius:11px;background:#f7f9f7}
+.qrow .line .lbl{font-size:11.5px;font-weight:700;color:var(--muted);display:block;margin-bottom:1px}
+.qrow .line.mine{background:#f7f9f7}
+.qrow .line.mine.bad{background:var(--nobg)}
+.qrow .line.key{background:var(--okbg)}
+.qrow .line.key .val{color:#14603a;font-weight:700}
+.qrow .line.blankline{background:var(--warnbg)}
+.qrow .expl{font-size:13.5px;color:#41524d;background:#fbfaf3;border:1px dashed #e6dcc0;border-radius:11px;padding:9px 11px;margin-top:7px;line-height:1.8}
+.qrow .expl .lbl{font-size:11.5px;font-weight:700;color:#8a6b1f;display:block;margin-bottom:1px}
+.badge{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.badge.no{background:var(--nobg);color:var(--no)}
+.badge.bl{background:var(--warnbg);color:var(--warn)}
+.locked{background:#f1f4f1;border:1px solid var(--line);border-radius:13px;padding:10px 13px;font-size:13px;color:var(--muted);margin-top:12px;line-height:1.75}
+
+/* ---------- certificate ---------- */
+.cert{
+  background:var(--paper);
+  border:2px solid var(--gold);
+  border-radius:18px;
+  padding:5px;
+  box-shadow:0 3px 14px rgba(29,43,42,.08);
+  margin-top:16px;
+}
+.cert-inner{
+  border:1px solid #e6d9ae;
+  border-radius:14px;
+  padding:20px 16px 16px;
+  text-align:center;
+  background:radial-gradient(circle at 50% 0%, #fffdf3 0%, #fffdf8 60%);
+}
+.cert-kicker{
+  display:inline-block;font-size:13px;font-weight:700;color:#8a6b1f;letter-spacing:1px;
+  background:#fbf3d8;border:1px solid #ecdca6;border-radius:999px;padding:3px 14px;margin-bottom:10px;
+}
+.cert-title{font-size:24px;font-weight:700;color:var(--accent);margin-bottom:10px}
+.cert-lead{font-size:14px;color:var(--muted);margin-bottom:4px}
+.cert-name{
+  font-size:26px;font-weight:700;line-height:1.6;margin:2px 0 10px;
+  padding:2px 10px 6px;border-bottom:2px dotted var(--gold);display:inline-block;min-width:60%;
+}
+.cert-body{font-size:15.5px;line-height:1.9;color:#33433f;margin:0 auto 12px;max-width:34em}
+.cert-score{
+  display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:center;
+  background:#f2f7f3;border:1.5px solid #cfe4d6;border-radius:14px;padding:8px 16px;font-size:16px;
+}
+.cert-score b{font-size:22px;color:var(--accent)}
+.cert-scope{font-size:13px;color:#8a6b1f;background:#fbf3d8;border:1px solid #ecdca6;border-radius:999px;display:inline-block;padding:2px 12px;margin-top:10px}
+.cert-date{font-size:13.5px;color:var(--muted);margin-top:10px}
+.cert-sign{margin-top:16px;padding-top:12px;border-top:1px solid #ece3c6}
+.cert-sign-name{font-size:16.5px;font-weight:700;color:#2a3b37}
+.cert-sign-role{font-size:13px;color:var(--muted);margin-top:2px}
+.cert-foot{
+  margin-top:14px;padding-top:10px;border-top:1px solid #ece3c6;
+  font-size:12px;color:#8a9a95;line-height:1.8;
+}
+.cert-foot a{color:inherit;text-decoration:none}
+.fail{background:var(--paper);border:1px solid #f0d9b8;border-radius:18px;padding:18px 16px;margin-top:16px;text-align:center}
+.fail h2{font-size:18px;color:var(--warn);margin-bottom:6px}
+.fail p{font-size:14.5px;color:#5d6b66;line-height:1.9}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(20,32,30,.5);display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
+.modal .box{background:var(--paper);border-radius:18px;padding:20px 18px;max-width:420px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.modal h3{font-size:18px;margin-bottom:8px}
+.modal p{font-size:14.5px;color:#4a5a55;line-height:1.85}
+.modal .btnrow{margin-top:16px}
+.modal .btnrow .btn{flex:1}
+
+@media (max-width:380px){
+  #app{padding:12px 10px 32px}
+  .brand-mark{width:42px;height:42px;flex-basis:42px;border-radius:12px}
+  .brand-name{font-size:17.5px}
+  .hero h1{font-size:21px}
+  .qtext{font-size:17.5px}
+  .opt{font-size:15.5px;padding:12px 11px}
+  .pct{font-size:48px}
+  .cert-name{font-size:23px}
+  .cert-title{font-size:21px}
+}
+/* projector / large screen: bigger reading size, same layout */
+@media (min-width:900px){
+  #app{max-width:820px}
+  .qtext{font-size:23px}
+  .opt{font-size:19px;padding:15px}
+  .hero h1{font-size:28px}
+}
+
+/* ---------- print ---------- */
+@media print{
+  @page{margin:12mm}
+  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #app{max-width:none;padding:0}
+  .no-print,.btn,.hint,.ptop,.pbar,.nav,.modal{display:none !important}
+  .card,.qcard,.qrow,.scorecard,.hero{box-shadow:none}
+  .qrow{break-inside:avoid;page-break-inside:avoid;padding:9px 11px 8px;margin-top:7px;border-radius:10px}
+  .qrow .head{margin-bottom:3px}
+  .qrow .n{flex:0 0 24px;height:24px;font-size:11.5px;border-radius:7px}
+  .qrow .qt{font-size:13.5px;line-height:1.6}
+  .qrow .line{margin-top:4px;padding:4px 8px;font-size:12.5px;line-height:1.6;border-radius:8px}
+  .qrow .line .lbl{display:inline;font-size:11.5px;margin:0 0 0 6px}
+  .qrow .expl{margin-top:4px;padding:4px 8px;font-size:12px;line-height:1.6;border-radius:8px}
+  .qrow .expl .lbl{display:inline;margin:0 0 0 6px}
+  .sectionhead{margin:10px 2px 2px}
+  .badge{font-size:10.5px;padding:1px 7px}
+  .cert{box-shadow:none;page-break-inside:avoid;break-inside:avoid}
+  .cert-inner{padding:26px 22px}
+  .cert-title{font-size:26px}
+  .cert-name{font-size:28px}
+  .locked{border:1px solid #ddd}
+}
+/* print exactly one thing: the certificate */
+html.print-cert #result > *:not(#certWrap.cert-ok){display:none !important}
+html.print-cert #result{padding:0}
+html.print-cert .cert{margin:0;page-break-after:avoid}
+html.print-cert .cert-foot{display:block}
+/* full result print: score + certificate page + review */
+html.print-full #result > *:not(.printable){display:none !important}
+html.print-full #certWrap{page-break-after:always;break-after:page}
+html.print-full .qrow .head{gap:6px}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= HOME ================= -->
+  <section id="home">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6.4C16.2 3.6 11 2.6 5 2.6v21.2c6 0 11.2 1 15 3.8 3.8-2.8 9-3.8 15-3.8V2.6c-6 0-11.2 1-15 3.8Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M20 6.4v21.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+      <div class="brand-text">
+        <div class="brand-name">دروس حجاج</div>
+        <div class="brand-sub">التاريخ</div>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="kicker">امتحان إلكتروني</div>
+      <h1>الصف الثاني الثانوي</h1>
+      <p class="sub">التاريخ · ٤ وحدات دراسية</p>
+      <div class="pills"><span class="pill">٣٠ سؤالاً</span><span class="pill">بلا مؤقت</span><span class="pill">يعمل بدون إنترنت</span></div>
+    </div>
+
+    <div class="card resumecard" id="resumePanel" hidden>
+      <div class="resumehead">لديك محاولة لم تُسلَّم بعد</div>
+      <div class="resumetext" id="resumeText"></div>
+      <div class="btnrow" style="margin-top:12px">
+        <button class="btn primary" id="resumeBtn">متابعة المحاولة</button>
+        <button class="btn" id="newStartBtn">ابدأ من جديد</button>
+      </div>
+    </div>
+
+    <div class="card namerow" id="nameCard">
+      <label for="stname">اسم الطالب</label>
+      <input id="stname" type="text" placeholder="اكتب اسمك كما تريده في شهادة التقدير" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="60">
+      <div class="err" id="nameErr" hidden>اكتب اسمك أولاً لتبدأ الامتحان.</div>
+    </div>
+
+    <div class="card">
+      <ul class="rules">
+        <li><b>٣٠ سؤالاً</b> تُسحب عشوائياً من وحدات الترم الذي تختاره (من ٥٩٨ سؤالاً في البنك)، بلا تكرار في المحاولة الواحدة.</li>
+        <li>ترتيب الأسئلة وترتيب الاختيارات يتغير في كل محاولة.</li>
+        <li>لا يوجد وقت محدد افتراضياً؛ وإن اخترت وقتاً يظهر عد تنازلي ويُسلّم الامتحان تلقائياً عند انتهائه.</li>
+        <li>تستطيع الرجوع لأي سؤال وتغيير إجابتك قبل التسليم.</li>
+        <li><b>محاولة واحدة</b> فقط لكل طالب على هذا الجهاز. بعد التسليم يُقفل الامتحان.</li>
+        <li>لا تظهر الإجابة الصحيحة إلا بعد التسليم.</li>
+        <li>عند ٦٠٪ أو أكثر تحصل على شهادة تقدير قابلة للطباعة.</li>
+      </ul>
+    </div>
+
+    <div class="card durcard" id="termCard">
+      <div class="durhead">الترم الدراسي</div>
+      <div class="durgroup" id="termGroup">
+        <label><input type="radio" name="term" value="1"><span>الترم الأول</span></label>
+        <label><input type="radio" name="term" value="2"><span>الترم الثاني</span></label>
+        <label><input type="radio" name="term" value="0" checked><span>العام كله</span></label>
+      </div>
+      <div class="durhint">الترم الأول: الوحدتان الأولى والثانية. الترم الثاني: الوحدتان الثالثة والرابعة. العام كله: الوحدات الأربع.</div>
+    </div>
+    <div class="card durcard" id="durCard">
+      <div class="durhead">وقت الامتحان</div>
+      <div class="durgroup" id="durGroup">
+        <label><input type="radio" name="dur" value="0" checked><span>بدون وقت</span></label>
+        <label><input type="radio" name="dur" value="30"><span>٣٠ دقيقة</span></label>
+        <label><input type="radio" name="dur" value="45"><span>٤٥ دقيقة</span></label>
+      </div>
+      <div class="durhint" id="durHint">بدون وقت يعني أن الطالب يأخذ وقته كاملاً. إن اخترت ٣٠ أو ٤٥ دقيقة يبدأ العد التنازلي عند الضغط على «ابدأ الامتحان» ويُسلّم الامتحان تلقائياً عند انتهائه.</div>
+    </div>
+
+    <button class="btn primary big" id="startBtn">ابدأ الامتحان</button>
+    <p class="hint" id="storageNote" hidden></p>
+    <p class="hint">جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي — معلم بالأزهر الشريف وخبير ميكروسوفت<br>واتساب <a href="https://wa.me/201004115026">01004115026</a></p>
+  </section>
+
+  <!-- ================= EXAM ================= -->
+  <section id="exam" hidden>
+    <div class="ptop">
+      <button class="quit" id="homeBtn">→ الرئيسية</button>
+      <span class="spacer"></span>
+      <span class="chip timer" id="timerChip" hidden>٠٠:٠٠</span>
+      <span class="chip" id="counter">السؤال ١ من ٣٠</span>
+    </div>
+    <div class="pbar"><i id="pbarFill"></i></div>
+
+    <div class="qcard">
+      <div class="qmeta"><span class="tag" id="qtype"></span><span class="tag plain" id="qunit"></span></div>
+      <div class="qtext" id="qtext"></div>
+      <div class="opts" id="opts"></div>
+      <div class="fillwrap" id="fillwrap" hidden>
+        <div class="flabel">اكتب الكلمة أو العبارة المطلوبة في الفراغ</div>
+        <input id="fillInput" type="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="إجابتك هنا">
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="btn" id="prevBtn">السابق</button>
+      <button class="btn primary" id="nextBtn">التالي</button>
+    </div>
+    <p class="hint">يمكنك تغيير إجابتك في أي وقت قبل التسليم.</p>
+  </section>
+
+  <!-- ================= PRE-SUBMIT REVIEW ================= -->
+  <section id="pre" hidden>
+    <div class="ptop">
+      <button class="quit" id="backToQ">→ عودة للأسئلة</button>
+      <span class="spacer"></span>
+      <span class="chip timer" id="timerChip2" hidden>٠٠:٠٠</span>
+      <span class="chip" id="preChip">مراجعة</span>
+    </div>
+    <div class="hero small">
+      <h1>مراجعة قبل التسليم</h1>
+      <p class="sub" id="preSub"></p>
+    </div>
+    <div class="numgrid" id="preList"></div>
+    <div id="preMsg"></div>
+    <button class="btn primary big" id="submitBtn">تسليم الامتحان</button>
+    <p class="hint">بعد التسليم لا يمكن إعادة المحاولة على هذا الجهاز.</p>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section id="result" hidden></section>
+
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="box">
+    <h3 id="modalTitle">تأكيد التسليم</h3>
+    <p id="modalText"></p>
+    <div class="btnrow">
+      <button class="btn" id="modalNo">إلغاء</button>
+      <button class="btn primary" id="modalYes">تأكيد التسليم</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ====== injected data ====== */
+var STAGE = {"id":"s2","name":"الصف الثاني الثانوي","subject":"التاريخ","units":["الوحدة الأولى: الحضارات العربية وظهور الإسلام","الوحدة الثانية: الفتوحات الإسلامية وانتشار الإسلام","الوحدة الثالثة: مصر والدول المستقلة","الوحدة الرابعة: الحضارة الإسلامية وإسهاماتها"],"terms":[{"name":"العام كله","units":[0,1,2,3]},{"name":"الترم الأول","units":[0,1]},{"name":"الترم الثاني","units":[2,3]}]};
+var Q = [[0,"t","ساد النظام شبه الملكي في معظم أرجاء شبه الجزيرة العربية قبل الإسلام.",null],[0,"t","قامت مملكة سبأ في جنوب شبه الجزيرة العربية وكانت عاصمتها مأرب.",null],[0,"t","ترتب على انهيار سد مأرب هجرة قبائل الأزد واستقرارها بيثرب والشام والعراق.",null],[0,"t","تُعد مدينة مكة المكان الديني والتجاري الأول في الحجاز بفضل الكعبة ورحلتي الشتاء والصيف.",null],[0,"t","كانت مملكة الغساسنة حليفاً استراتيجياً للإمبراطورية الفارسية ضد الروم.",null],[0,"t","تأثر العرب في شبه الجزيرة العربية بعلم الأنواء لمعرفة مواعيد سقوط الأمطار وهبوب الرياح.",null],[0,"t","تمتعت المرأة في شبه الجزيرة العربية ببعض الأدوية الاقتصادية والسياسية مثل الملكة بلقيس والملكة زنوبيا.",null],[0,"t","كانت الديانة الحنيفية هي ديانة إبراهيم عليه السلام واعتنقها بعض أهل مكة قبيل بعثة النبي ﷺ.",null],[0,"t","نشأت دولة الحيرة في شمال شبه الجزيرة العربية بالقرب من نهر النيل.",null],[0,"t","ساد التحالف الإقليمي بين الغساسنة والحيرة طوال تاريخهما قبل الإسلام.",null],[0,"t","عمل النبي ﷺ في حرفة الرعي بمكة المكرمة ليكتسب الصبر والشجاعة والتواضع.",null],[0,"t","شارك النبي ﷺ قبل البعثة في حلف الفضول الذي نص على نصرة المظلوم بمكة.",null],[0,"t","استمرت مرحلة الدعوة السرية للإسلام بمكة لمدة خمس سنوات كاملة.",null],[0,"t","كانت دار الأرقم بن أبي الأرقم أول مدرسة وسياسة تنظيمية للمسلمين في مكة.",null],[0,"t","اقتصرت محاربة قريش للدعوة الإسلامية على أسلوب الإيذاء والتعذيب البدني فقط.",null],[0,"t","هاجر المسلمون الهجرة الأولى إلى الحبشة لأن ملكها النجاشي كان ملكاً عادلاً لا يُظلم عنده أحد.",null],[0,"t","فرضت قريش حصاراً اقتصادياً واجتماعياً شاملاً على بني هاشم وبني المطلب في شعب أبي طالب.",null],[0,"t","نجحت رحلة النبي ﷺ إلى الطائف في كسب ثقيف ودخولهم في الإسلام فوراً.",null],[0,"t","كانت بيعة العقبة الثانية بمثابة تمهيد سياسي وعسكري لبناء الدولة الإسلامية بيثرب.",null],[0,"t","تولى عامر بن فهيرة مهمة تتبع أخبار قريش أثناء رصد الهجرة النبوية إلى يثرب.",null],[0,"t","تُعد المؤاخاة بين المهاجرين والأنصار الدعامة الأولى التي قام عليها بناء الدولة الإسلامية بالمدينة.",null],[0,"t","مثّل المسجد النبوي الشريف مركزاً دينياً وسياسياً وعسكرياً واجتماعياً للدولة الإسلامية.",null],[0,"t","نصت صحيفة المدينة (الدستور) على أن الدفاع المشترك عن يثرب مسئولية المسلمين واليهود معاً.",null],[0,"t","حرص النبي ﷺ على إحياء الأرض الموات بالمدينة لتنمية الاقتصاد الإسلامي ومواجهة البطالة.",null],[0,"t","كان سوق المناخة بالمدينة خاضعاً لسيطرة وتأثير تجار اليهود والربا.",null],[0,"t","ارتبط مبدأ الصفة بالمسجد النبوي كإيواء للمهاجرين المستضعفين والفقراء.",null],[0,"t","هدف النبي ﷺ من حفر قناة وبطاح بالمدينة إلى تنظيم الري والتوسع في الزراعة.",null],[0,"t","شملت بنود صحيفة المدينة حرية العقيدة وممارسة الشعائر الدينية لليهود.",null],[0,"t","اعتمد البناء العسكري للدولة الإسلامية على إحصاء الرجال القادرين على حمل السلاح في السنة الأولى.",null],[0,"t","خرجت السرايا والبعوث الإسلامية في بداية عهد المدينة بهدف الفتح الخارجي للشام والعراق.",null],[0,"t","تزعم عبد الله بن أبي ابن سلول حركة النفاق بالمدينة لإضعاف الجبهة الداخلية للمسلمين.",null],[0,"t","حاول المنافقون إقامة مركز للتآمر ضد المسلمين عن طريق بناء مسجد ضرار.",null],[0,"t","تسبب انسحاب عبد الله بن أبي ابن سلول بثلث الجيش في اضطراب المسلمين بسباق غزوة أحد.",null],[0,"t","حافظ يهود بني قينقاع على بنود صحيفة المدينة عقب نصر المسلمين في غزوة بدر.",null],[0,"t","تم إجلاء بني النضير عن المدينة بسبب محاولتهم اغتيال النبي ﷺ بإلقاء صخرة عليه.",null],[0,"t","نقض يهود بني قريظة عهدهم مع النبي ﷺ أثناء حصار غزوة الأحزاب (الخندق).",null],[0,"t","اقترح الصحابي سلمان الفارسي حفر الخندق لحماية المدينة من الأحزاب.",null],[0,"t","شهدت غزوة مؤتة أول مواجهة عسكرية مباشرة بين المسلمين والروم وحلفائهم الغساسنة.",null],[0,"t","استطاع خالد بن الوليد تنفيذ انسحاب تكتيكي منظم بجيش المسلمين في معركة مؤتة دون خسائر كبرى.",null],[0,"t","خرج النبي ﷺ في غزوة تبوك (9 هـ) لردع الروم وحلفائهم بجيش العسرة.",null],[0,"t","تضمن صلح الحديبية (6 هـ) هدنة بين المسلمين وقريش مدتها عشر سنوات.",null],[0,"t","أدى نقض قريش وبني بكر لصلح الحديبية والاعتداء على خزاعة إلى فتح مكة (8 هـ).",null],[0,"t","قابل النبي ﷺ أهل مكة يوم الفتح الشامل بالانتقام والعقاب الشديد لزعماء قريش.",null],[0,"t","شكل فتح مكة نقطة تحول في دخول قبائل شبه الجزيرة العربية في الإسلام أفواجاً.",null],[0,"t","كانت غزوة حنين ضد قبيلتي هوازن وثقيف واختبرت ثبات المسلمين بعد الاغترار بكثرتهم.",null],[0,"t","أعلن النبي ﷺ في خطبة حجة الوداع حقوق الإنسان ومبادئ المساواة وحرمة الدماء والأموال.",null],[0,"t","نجح المنافقون في إعادة العصبية القبلية بين الأوس والخزرج نهائياً بعد الهجرة.",null],[0,"t","استعان النبي ﷺ بعبد الله بن أريقط الخبير بالطرق لتأمين طريق الهجرة النبوية.",null],[0,"t","تولى حاطب بن أبي بلتعة كتابة صحيفة المدينة بالتنسيق مع المهاجرين والأنصار.",null],[0,"t","انتهى وجود اليهود كقوة عسكرية وسياسية بيثرب وما حولها بعد فتح حصون خيبر.",null],[0,"m","ترتب على انهيار سد مأرب ببلاد اليمن حدوث تغيرات ديموغرافية أدت إلى استقرار قبائل الأزد في:",["يثرب والشام والعراق","مكة والطائف","اليمن وعسير","البحرين وعمان"]],[0,"m","ساد النظام شبه الملكي قبيل ظهور الإسلام في مناطق شمال وجنوب شبه الجزيرة العربية مثل ممالك:",["قريش وثقيف والأوس","بني أسد وتميم وزهوان","سبأ وحمير والغساسنة","يثرب والطائف ومكة"]],[0,"m","تعد مدينة مكة المركز التجاري والديني الأول في الحجاز بفضل موقعها وتنظيمها لـ:",["رحلتي الشتاء والصيف وحماية الكعبة","التحالف مع الساسانيين","الزراعة في الأودية","استخراج المعادن"]],[0,"m","كانت مملكة الحيرة في شمال شبه الجزيرة العربية حليفاً عسكرياً للإمبراطورية:",["الفارسية (الساسانية)","الرومانية (البيزنطية)","الحبشية","الحميرية"]],[0,"m","ظهرت العصبية القبلية بشكل إيجابي يخدم الحق والمظلوم بمكة قبل الإسلام في موقف:",["حلف الفضول","أسواق مجنة","حرب الفجار","يوم بعاث"]],[0,"m","اتخذ النبي ﷺ من دار الأرقم بن أبي الأرقم مقراً للمسلمين في بداية الدعوة لتحقيق أهداف:",["التخطيط التجاري","سرية التثقيف والتنظيم بعيداً عن قريش","جمع السلاح والعتاد","استقبال الوفود الخارجية"]],[0,"m","استخدمت قريش ضد النبي ﷺ والدعوة الإسلامية في بداية الجهر أسلوب الحرب النفسية من خلال:",["التحالف مع الروم","الشائعات والتهم المفتراة في موسم الحج","بناء حصون مكة","فرض الضرائب المالية"]],[0,"m","كان الهدف الأساسي للنبي ﷺ من اختيار الحبشة كمقصد للهجرة الأولى للمسلمين هو:",["حفر الأودية للزراعة","عدل ملكها النجاشي وحماية الدعوة","السيطرة على تجارة البحر الأحمر","القرب الجغرافي من مكة"]],[0,"m","نصت صحيفة المدينة على مبدأ المواطنة والتعايش السلمي وكان من أهم بنودها الدفاع عن يثرب بـ:",["التكافل والدفاع المشترك بين المسلمين واليهود","قتال قريش في مكة فقط","دفع جباية سنوية للروم","استدعاء جيوش الحبشة"]],[0,"m","كانت بيعة العقبة الثانية (13 من البعثة) نقطة تحول مفصلية في تاريخ الإسلام لأنها تضمنت:",["فرض الزكاة والصوم","مقاطعة قريش تجارياً","النصرة والحماية والتأسيس لبناء الدولة بيثرب","شروط صلح الحديبية"]],[0,"m","تمثلت الدعامة الأولى التي ارتكّز عليها النبي ﷺ في تأسيس هيكل الدولة الإسلامية بالمدينة في:",["إرسال السرايا","حفر الخندق","إنشاء سوق المناخة","بناء المسجد النبوي الشريف"]],[0,"m","عالجت 'المؤاخاة بين المهاجرين والأنصار' الأزمة الاقتصاديّة والاجتماعية بالمدينة النبوية من خلال:",["الاستدانة من يهود يثرب","إجلاء بني قينقاع","تحويل خبرة المهاجرين التجارية وتكاملها مع زراعة الأنصار","فرض الضرائب على التجارة"]],[0,"m","أسس النبي ﷺ 'سوق المناخة' بالمدينة بهدف تحرير الاقتصاد الإسلامي وكسر احتكار:",["قوافل قريش الشامية","أعراب البادية","تجار الفرس","اليهود وتجارتهم القائمة على الربا"]],[0,"m","حاول عبد الله بن أبي ابن سلول إيجاد مركز للتآمر وشق صف المسلمين بالمدينة عبر إقامة:",["سوق المناخة","دار الندوة","حلف الفضول","مسجد ضرار"]],[0,"m","حدث أول تصادم بين المسلمين واليهود بيثرب عقب غزوة بدر تمثل في إجلاء قبيلة بني:",["مصطلق","قريظة","قينقاع لاكتشاف غدرهم بالاعتداء على امرأة مسلمة","النضير"]],[0,"m","تم إجلاء يهود بني النضير عن المدينة المنورة بسبب محاولتهم التآمر لـ:",["اغتيال النبي ﷺ بإلقاء صخرة عليه","حفر الخندق مع قريش","حرق المسجد النبوي","تسميم آبار بطحان"]],[0,"m","شاركت قبيلة يهود بني قريظة في الخيانة الكبرى وخيانة بنود الدستور خلال أحداث غزوة:",["أحد","مؤتة","بدر","الخندق (الأحزاب)"]],[0,"m","تجلت عبقرية سلمان الفارسي العسكرية في التخطيط الدفاعي عن المدينة من خلال مقترحه بـ:",["إرسال السرايا لمؤتة","حفر الخندق شمال المدينة","بناء الأسوار الجرانيتية","إحصاء الرجال القادرين على السلاح"]],[0,"m","شكلت غزوة مؤتة (8 هـ) أول مواجهة عسكرية خارجية مباشرة بين المسلمين وحلفاء الإمبراطورية البيزنطية من:",["الغساسنة","يهود خيبر","قريش","مناذرة العراق"]],[0,"m","تمكن القائد خالد بن الوليد في غزوة مؤتة من حماية جيش المسلمين بفضل:",["وصول إمدادات من الحبشة","إعادة تنظيم الجيش والانسحاب التكتيكي الذكي","حفر الخندق حول مؤتة","صلح الحديبية"]],[0,"m","تضمن صلح الحديبية (6 هـ) مكاسب استراتيجية وسياسية كبرى للإسلام كان أبرزها:",["الاعتراف بقوة الدولة الإسلامية وتفرغ النبي لنشر الدعوة عالمياً","فتح مكة فوراً","إنهاء حكم الغساسنة","إجلاء يهود خيبر"]],[0,"m","تجسدت أسمى معاني العفو والتسامح في السيرة النبوية عند فتح مكة (8 هـ) عندما قال النبي لزعماء قريش:",["«ادفعوا الجزية»","«هاجروا إلى يثرب»","«اذهبوا فأنتم الطلقاء»","«أنتم أسراء الحرب»"]],[0,"m","أعد النبي ﷺ 'جيش العسرة' في غزوة تبوك (9 هـ) لردع الروم بفضل تكافل الصحابة وتبرع عثمان بن عفان و:",["عبد الله بن أبي ابن سلول","أبي بكر الصديق وعمر بن الخطاب","النجاشي","الأنصار فقط"]],[0,"m","كان المبدأ السياسي الأساسي الذي أرسته صحيفة المدينة بين جميع فئاتها هو مبدأ:",["السيطرة الاقتصادية التامة","العصبية القبلية","المواطنة والعدالة وحرية الاعتقاد","الحكم العشائري المطلق"]],[0,"m","حاولت قريش محاصرة النبي ﷺ وبني هاشم اقتصادياً واجتماعياً لمدة 3 سنوات في أسلوب عُرف بـ:",["بيعة العقبة","المقاطعة والحصار بشعب أبي طالب","حرب الشائعات","صلح الحديبية"]],[0,"m","نجح المسلمون بيثرب قبل الهجرة في نشر الإسلام بفضل جهود أول سفير في الإسلام وهو الصحابي:",["مصعب بن عمير","عثمان بن عفان","سعد بن معاذ","زيد بن حارثة"]],[0,"m","تأثرت العمارة في مملكة الحيرة والأنباط بالنحت في الجبال والصخور وهو ما يشبه معماريًا بمصر في:",["مسجد شاهين الخلوتي","قلعة صلاح الدين","جامع عمرو بن العاص","الجامع الأزهر"]],[0,"m","عُرفت المصانع ومتاجر إنتاج الأسلحة في صدر الدولة الإسلامية باسم 'دار الصناعة' أو 'الزردخانة' وكان هدفها:",["نسج الملابس","تزويد الجيش بالعتاد والسلاح والقوة العسكرية","سك النقود","صناعة الورق"]],[0,"m","اصطحب النبي ﷺ أثناء الهجرة النبوية دليلاً خبيراً بطرق الصحراء الوعرة وهو:",["عامر بن فهيرة","عبد الله بن أريقط","زيد بن ثابت","مصعب بن عمير"]],[0,"m","استهدفت السرايا والبعوث النبوية الأولى قبل غزوة بدر فرض الحصار الاقتصادي على قريش من خلال:",["قطع طريق القوافل التجارية المتجهة للشام","إحراق مزارع مكة","هدم دار الندوة","إغلاق ميناء جدة"]],[0,"m","كانت ديانة الإمبراطورية الفارسية الساسانية السائدة قبل الإسلام هي الديانة:",["الحنيفية","اليهودية","المجوسية (عبادة النار)","المسيحية"]],[0,"m","اتسمت بيعة العقبة الأولى (12 من البعثة) بطابعها الاجتماعي والأخلاقي ونفي:",["القتال والحرب","الهجرة للحبشة","الشرك والسرقة والزنا وقتل الأولاد","البيع والشراء"]],[0,"m","تولى علي بن أبي طالب رضي الله عنه دوراً هادئاً في الهجرة النبوية تمثل في:",["قيادة الجيش","النوم في فراش النبي لرد الأمانات وتضليل قريش","تأمين المؤن","رعي الغنم للتعمية"]],[0,"m","كان الهدف من حفر النبي ﷺ لوادي بطحان وقناة بالمدينة المنورة هو:",["غسل السلاح","إقامة خط دفاعي عسكري","تنظيم عمليات الري والتوسع الزراعي","استخراج المياه المعدنية"]],[0,"m","تسببت 'حادثة الإفك' التي قادها المنافقون بزعامة ابن سلول في محاولة النيل من السيدة عائشة بهدف:",["فرض الضرائب","منع الهجرة","التحالف مع الروم","شق الصف الإسلامي وهز الاستقرار الاجتماعي بيثرب"]],[0,"m","مثّل مكان 'الصفّة' في المسجد النبوي الشريف دوراً:",["تجارياً للربا","إيؤائياً واجتماعياً للفقراء والمهاجرين","زراعياً","عسكرياً بحرياً"]],[0,"m","استقر الأوس والخزرج في يثرب بعد انهيار سد مأرب وهم ينتسبون إلى قبائل:",["الأزد اليمنية","نزار بن معد","عدنان","مضر"]],[0,"m","حدثت حروب الجاهلية الطاحنة بين الأوس والخزرج بيثرب قبل الهجرة وكان آخرها يوم:",["بسوس","ذي قار","بعاث","الفجار"]],[0,"m","تضمن الدستور الإسلامي (صحيفة المدينة) بند الاستقلال المالي لكل طائفة مما يعني أن اليهود:",["يدفعون زكاة المال","يمولون الجيش الإسلامي بالكامل","يعفون من جميع المصاريف","يتحملون نفقة أنفسهم أثناء الحرب دون إلزام المسلمين بها"]],[0,"m","كانت غزوة خيبر (7 هـ) حسماً لأكبر معقل للتآمر والتحريض ضد الدولة الإسلامية حيث كانت خيبر مركزاً لـ:",["التجارة الشتوية","تدبير المؤامرات والتحالف مع الأحزاب والأعراب","سك العملة الرومانية","صناعة السفن"]],[0,"m","تميزت مملكة الغساسنة بعاصمتها الشهيرة وهي مدينة:",["البتراء","مأرب","الجابية","الحيرة"]],[0,"m","كانت عاصمة مملكة الأنباط القديمة في شمال شبه الجزيرة العربية هي مدينة:",["البتراء","يثرب","قرناو","ريدان"]],[0,"m","اشتهر العرب في شبه الجزيرة العربية علمياً بعلم 'الهندسة' وتجلى ذلك واضخاً في:",["بناء السدود مثل سد مأرب وشق الطرق الجبلية","معالجة الجروح","التداوي بالأعشاب","التنجيم والأنواء"]],[0,"m","أول معركة بين المسلمين وقبائل العرب الموالية للروم في الشام قبل مؤتة هي سرية:",["بني قينقاع","بدر الكبرى","مؤتة / ذات السلاسل / مؤتة","حنين"]],[0,"m","تمثلت الاستراتيجية العسكرية للنبي ﷺ في تأمين حدود المدينة من خطر قريش عبر إرسال:",["التحالف مع ساسان","فتح مصر فوراً","حفر الآبار في مكة","السرايا والبعوث لاستطلاع الطرق وشل تجارة قريش"]],[0,"m","أدى مبدأ 'إحياء الأرض الموات' بالمدينة إلى نتائج اقتصادية كبرى منها:",["زيادة الإنتاج الزراعي وتوفير فرص عمل للمهاجرين","الاعتماد على استيراد القمح","تراجع التجارة","كثرة الربا"]],[0,"m","استهدفت مقاطعة قريش لبني هاشم في شعب أبي طالب كسر إرادة المسلمين ومحاولة:",["تهجير المسلمين للحبشة","بيع آبار مكة","تسليم النبي ﷺ لقريش وقتله","فرض جباية مالية"]],[0,"m","أدت رحلة النبي ﷺ إلى الطائف وعودته بحماية مطعم بن عدي إلى إثبات أسلوب البحث عن:",["التحالف مع الفرس","مراكز جديدة ونصرة خارج مكة","القتال المباشر","ترك الدعوة"]],[0,"m","تأسس حلف الفضول في دار عبد الله بن جدعان وكان يهدف أساساً إلى:",["تنظيم رحلة الصيف","محاربة الظلم ونصرة المظلوم في مكة","جمع الضرائب","بناء الكعبة"]],[0,"m","نصت خطبة حجة الوداع للنبي ﷺ على التأكيد على المساواة بين البشر وحرمة:",["الزراعة في الأودية","الدماء والأموال والأعراض","البناء في الجبال","التجارة البحرية"]],[0,"f","قامت مملكة ......... في جنوب شبه الجزيرة العربية وكانت عاصمتها مأرب.",null],[0,"f","ترتب على انهيار سد مأرب هجرة قبائل ......... واستقرارها بيثرب والشام والعراق.",null],[0,"f","كانت عاصمة مملكة الغساسنة في بلاد الشام هي مدينة .........",null],[0,"f","اتخذت مملكة الحيرة في العراق من مدينة ......... عاصمة لها.",null],[0,"f","تُعد مدينة ......... المركز التجاري والديني الأول في الحجاز قبل الإسلام.",null],[0,"f","استقر في يثرب قبيل الإسلام قبيلتان عربيتان هما الأوس و.........",null],[0,"f","عُرف حلف ......... بمكة بنصرة المظلوم ومحاربة الظلم في الجاهلية.",null],[0,"f","اشتهر العرب بعلم ......... لمعرفة أوقات هبوب الرياح وسقوط الأمطار.",null],[0,"f","كانت الديانة السائدة في الإمبراطورية الفارسية الساسانية هي الديانة .........",null],[0,"f","كانت الديانة الحنيفية هي ديانة النبي ......... عليه السلام.",null],[0,"f","عمل النبي ﷺ في شباب بمكة بحرفة ......... ليكتسب التواضع والصبر.",null],[0,"f","اتخذ النبي ﷺ من دار ......... مقراً لسريّة الدعوة الإسلامية والتثقيف بمكة.",null],[0,"f","استمرت مرحلة الدعوة السرية في مكة المكرمة لمدة ......... سنوات.",null],[0,"f","أول سفير في الإسلام أرسله النبي ﷺ ليعلم أهل يثرب هو الصحابي .........",null],[0,"f","كان ملك الحبشة الذي هاجر إليه المسلمون يُدعى ......... وكان ملكاً عادلاً.",null],[0,"f","فرضت قريش حصاراً ومقاطعة ضد المسلمين في شِعب بني ......... بمكة.",null],[0,"f","وقعت بيعة العقبة الثانية في العام ......... من البعثة النبوية.",null],[0,"f","نام الصحابي الجليل ......... في فراش النبي ﷺ ليلة الهجرة لرد الأمانات وتضليل قريش.",null],[0,"f","اصطحب النبي ﷺ في رحلة الهجرة النبوية رفيقه الصحابي .........",null],[0,"f","كان الدليل الخبير بطرق الصحراء في رحلة الهجرة النبوية هو .........",null],[0,"f","تُعد الدعامة الأولى لبناء الدولة الإسلامية بالمدينة هي بناء ......... النبوي.",null],[0,"f","آخى النبي ﷺ بين المهاجرين و......... لتحقيق التكافل الاجتماعي والاقتصادي.",null],[0,"f","أصدر النبي ﷺ دستور المدينة المنورة وحقوق المواطنة ويُعرف بـ ......... المدينة.",null],[0,"f","أنشأ النبي ﷺ بالمدينة سوقاً مستقلاً للمسلمين كسر احتكار اليهود سُمي سوق .........",null],[0,"f","كان مكان ......... بالمسجد النبوي مأوى للمهاجرين المستضعفين والفقراء.",null],[0,"f","هدف النبي ﷺ من إحياء الأرض ......... إلى زيادة الإنتاج الزراعي ومواجهة البطالة.",null],[0,"f","تزعم حركة النفاق والخذلان بالمدينة رأس المنافقين عبد الله بن أبي ابن .........",null],[0,"f","أقام المنافقون مركزاً للتآمر وشق الصف السامي سُمي مسجد .........",null],[0,"f","أول قبيلة يهودية تم إجلاؤها عن المدينة بعد غزوة بدر هم يهود بني .........",null],[0,"f","تم إجلاء يهود بني النضير عن المدينة لمحاولتهم اغتيال النبي ﷺ بإلقاء ......... عليه.",null],[0,"f","نقض يهود بني ......... عهدهم مع النبي ﷺ أثناء حصار الأحزاب للمدينة.",null],[0,"f","صاحب فكرة حفر الخندق لحماية المدينة من الأحزاب هو الصحابي .........",null],[0,"f","شهدت غزوة ......... (8 هـ) أول مواجهة عسكرية بين المسلمين والروم وحلفائهم الغساسنة.",null],[0,"f","استطاع القائد البطل ......... تنفيذ انسحاب تكتيكي منظم للجيش الإسلامي في مؤتة.",null],[0,"f","عُقد صلح الحديبية بين المسلمين وقريش في العام ......... الهجري.",null],[0,"f","خرج النبي ﷺ في فتح مكة في العام ......... الهجري عقب نقض قريش للعهد.",null],[0,"f","قال النبي ﷺ لأهل مكة يوم الفتح الأعظم: «اذهبوا فأنتم .........».",null],[0,"f","أعد النبي ﷺ جيش ......... في غزوة تبوك (9 هـ) لمواجهة الروم وحلفائهم.",null],[0,"f","كانت غزوة ......... ختام المعارك ضد التآمر اليهودي بيثرب وما حولها.",null],[0,"f","تأثر المعمار الإسلامي بنحت الجبال في ديار ثمود والأنباط ويظهر بمصر في مسجد ......... الخلوتي.",null],[0,"f","تولى الصحابي ......... مهمة رعي الغنيمات لإخفاء آثار أقدام النبي وأبي بكر في الهجرة.",null],[0,"f","كانت ابنة أبي بكر الصديق التي تنقل الطعام للنبي في غار ثور هي السيدة .........",null],[0,"f","نصت صحيفة المدينة على أن حرية ......... مكفولة للجميع واليهود أمة مع المؤمنين.",null],[0,"f","تأسست مملكة سبأ باليمن وأشهر سدودها هو سد ......... التاريخي.",null],[0,"f","ساد النظام القبلي بالجزيرة وكانت الرابطة التي تربط أفراد القبيلة هي رابطة ......... والنسب.",null],[0,"f","كانت عاصمة مملكة حمير باليمن هي مدينة ......... (ريدان).",null],[0,"f","تُعد مدينة ......... العاصمة الدينية والمركز التجاري الأساسي لمدن الحجاز.",null],[0,"f","وقعت المعركة الأخيرة الشرسة بين الأوس والخزرج بيثرب وعُرفت بيوم .........",null],[0,"f","تضمن صلح الحديبية إيقاف الحرب والهدنة بين الطرفين لمدة ......... سنوات.",null],[0,"f","أعلن النبي ﷺ في خطبة ......... الوداع مبادئ حقوق الإنسان وحرمة الأموال والدماء.",null],[1,"t","عُقد اجتماع سقيفة بني ساعدة لاختيار خليفة للمسلمين عقب وفاة النبي ﷺ مباشراً.",null],[1,"t","تولدت عن اجتماع السقيفة البيعة العامة التي تمت في المسجد النبوي لأبي بكر الصديق.",null],[1,"t","وافقت جميع قبائل الجزيرة العربية على دفع الزكاة عقب وفاة النبي ﷺ دون استثناء.",null],[1,"t","اقتصرت حركة الردة على ادعاء النبوة فقط من قِبل مسيلمة الكذاب والأسود العنسي.",null],[1,"t","أجمع الصحابة من البداية على استخدام القوة العسكرية الشاملة ضد مانعي الزكاة.",null],[1,"t","قسم أبو بكر الصديق جيش المرتدين إلى 11 لواء وجعل القيادة العامة لخالد بن الوليد.",null],[1,"t","اتخذ أبو بكر الصديق من منطقة 'ذي القصة' مقراً لإدارة وحسم عمليات حرب الردة.",null],[1,"t","كان الهدف الأساسي للفتوحات الإسلامية هو بناء إمبراطورية كبرى واستغلال ثروات الشعوب.",null],[1,"t","نصت وصايا الرسول ﷺ والخلفاء الراشدين للفاتحين على عدم قتل النساء والأطفال والرهبان.",null],[1,"t","مهدت حروب الردة لإعادة توحيد الجزيرة العربية وانطلاق الفتوحات الإسلامية خارجياً.",null],[1,"t","انطلقت الجيوش الإسلامية للفتح الخارجي في عهد أبي بكر الصديق على جبهتي العراق والشام.",null],[1,"t","تمكن خالد بن الوليد من فتح أكثر من نصف العراق في بضعة أشهر دون إكراه أحد على الإسلام.",null],[1,"t","قاد سعد بن أبي وقاص معركة القادسية (15 هـ) وانتهت بمصرع رستم قائد الفرس.",null],[1,"t","عُرفت معركة نهاوند (21 هـ) بـ 'فتح الفتوح' لأنها زلزلت وقضت على دولة الفرس تماماً.",null],[1,"t","تولى النعمان بن مقرن قيادة المسلمين في معركة نهاوند واستشهد خلال المعركة.",null],[1,"t","انتصر المسلمون بقيادة خالد بن الوليد على الروم في معركة اليرموك (13 هـ).",null],[1,"t","اشترط البطريرك صفرونيوس حضور الخليفة عمر بن الخطاب بنفسه لتسلم مفاتيح القدس.",null],[1,"t","منح عمر بن الخطاب أهل القدس 'العهدة العمرية' للأمان على أنفسهم وأموالهم وكنائسهم.",null],[1,"t","وقعت معركة أجنادين بقيادة عمرو بن العاص وتمكن فيها من هزيمة البيزنطيين بالشام.",null],[1,"t","استمرت فتح حمص ودمشق في الشام تحت قيادة أبي عبيدة بن الجراح وخالد بن الوليد.",null],[1,"t","عرض عمرو بن العاص على الخليفة عمر بن الخطاب في مؤتمر الجابية فتح مصر لتأمين الشام.",null],[1,"t","سقطت حصون المقوقس حاكم مصر البيزنطي عقب حصار المسلمين لحصن بابليون.",null],[1,"t","عُقدت صلح الإسكندرية عام 21 هـ وجاءت بنوده رحيمة بأهل مصر وتأمين آرائهم وأديانهم.",null],[1,"t","نجح عبد الله بن سعد بن أبي السرح في فتح بلاد النوبة وعقد 'اتفاق البقط' مع أهلها.",null],[1,"t","ضمن اتفاق البقط تأمين الحدود الجنوبية لمصر وفتح التبادل التجاري مع أهل النوبة.",null],[1,"t","شارك أقباط مصر في بناء الأسطول البحري وميناء تونس في عهد حسان بن النعمان.",null],[1,"t","تولى عمرو بن العاص ولاية مصر وأعاد حفر قناة سيزوستريس وسماها خليج أمير المؤمنين.",null],[1,"t","قاد عقبة بن نافع حركة الفتوحات في شمال إفريقيا وأسس مدينة القيروان.",null],[1,"t","نجح حسان بن النعمان في القضاء على الكاهنة وحماية الفتوحات بالمغرب العربي.",null],[1,"t","أكمل موسى بن نصير فتح باقي بلاد المغرب الأقصى وتأمين الحدود حتى المحيط الأطلنطي.",null],[1,"t","واصلت الدولة الأموية حركة الفتوحات الإسلامية شرقا وغرباً وعبر البحر المتوسط.",null],[1,"t","نجح قتيبة بن مسلم الباهلي في فتح بلاد ما وراء النهر ووصل إلى مدينة سمرقند وحدود الصين.",null],[1,"t","تمكن محمد بن القاسم الثقفي من فتح بلاد السند (باكستان حالياً) ووصل إلى مدينة الملتان.",null],[1,"t","عبر طارق بن زياد مضيق جبل طارق وحقق نصراً حاسماً على القوط في معركة وادي لكة (92 هـ).",null],[1,"t","تولى موسى بن نصير وطارق بن زياد استكمال فتح معظم مدن الأندلس.",null],[1,"t","وقعت معركة بلاط الشهداء (تور) عام 114 هـ بين المسلمين بقيادة عبد الرحمن الغافقي والفرنجة.",null],[1,"t","انتصر الفرنجة بقيادة شارل شارل برتل في معركة بلاط الشهداء وتوقف التوسع الإسلامي غرب فرنسا.",null],[1,"t","حاول الأمويون فتح القسطنطينية عاصمة الدولة البيزنطية مرات متعددة وفرضوا عليها الحصار.",null],[1,"t","تراجع التوسع الإسلامي نحو القسطنطينية في العصر الأموي بسبب مناعة أسوارها وسلسلة القرن الذهبي والنار الإغريقية.",null],[1,"t","نجحت الفتوحات الأموية في نقل الثقافة والإسلام واستقرار الشعوب المفتوحة.",null],[1,"t","حرصت الدولة العباسية في عصرها الأول على تقوية نظام الثغور والعواصم لمواجهة البيزنطيين.",null],[1,"t","قاد الخليفة هارون الرشيد والخليفة المأمون بنفسهما بعض الحملات العسكرية ضد الإمبراطورية البيزنطية.",null],[1,"t","تم فتح جزيرة صقلية في البحر المتوسط في العصر العباسي على يد القائد أسد بن الفرات.",null],[1,"t","نجح القائد الفاطمي جوهر الصقلي في ضم مصر ونقل عاصمة الخلافة الفاطمية إليها.",null],[1,"t","لعبت الدولة الطولونية والدولة الإخشيدية بمصر والشام دوراً دفاعياً في حماية ثغور الإسلام.",null],[1,"t","شكلت الدولة الحمدانية في شمال الشام خط الدفاع الأول ضد اعتداءات البيزنطيين.",null],[1,"t","كفلت الفتوحات الإسلامية حرية العقيدة وحماية دور العبادة لجميع سكان البلاد المفتوحة.",null],[1,"t","نجح المسلمون في فتح جزيرة كريت بالبحر المتوسط في العصر العباسي لتأمين السواحل.",null],[1,"t","استخدم المسلمون الشدة والبطش في التعامل مع الشعوب المفتوحة لإجبارهم على الدخول في الدين.",null],[1,"t","انتهت الدولة الساسانية الفارسية كلياً ككيان سياسي عقب انتصار المسلمين في معركة نهاوند.",null],[1,"m","اجتمع الأنصار والمهاجرون عقب وفاة النبي ﷺ لاختيار خليفة للمسلمين في مكان يُعرف بـ:",["دار الندوة","سقيفة بني ساعدة","المسجد النبوي","دار الأرقم"]],[1,"m","تمت المبايعة العامة لأبي بكر الصديق بالخلافة عقب اجتماع السقيفة في:",["شعب أبي طالب","المسجد النبوي الشريف","دار الأرقم","قباء"]],[1,"m","قسّم الخليفة أبو بكر الصديق جيوش حرب المرتدين إلى 11 لواء وجعل القيادة العامة لـ:",["خالد بن الوليد","سعد بن أبي وقاص","عمرو بن العاص","أبي عبيدة بن الجراح"]],[1,"m","اتخذ الخليفة أبو بكر الصديق مركزاً لقيادة العمليات والتخطيط العسكري لحرب المرتدين في منطقة:",["ذي القصة","الطائف","الجابية","الخندق"]],[1,"m","تمكن المسلمون بقيادة سعد بن أبي وقاص (15 هـ) من هزيمة الفرس ومقتل قادهم رستم في معركة:",["بلاط الشهداء","نهاوند","اليرموك","القادسية"]],[1,"m","سُميت معركة نهاوند (21 هـ) بـ 'فتح الفتوح' لأنها ترتب عليها:",["فتح الأندلس","الانتهاء التام والإسقاط النهائي للدولة الساسانية الفارسية","فتح قيسارية","تسلم القدس"]],[1,"m","انتصر المسلمون بقيادة خالد بن الوليد على الروم البيزنطيين (13 هـ) في معركة مفصلية هي:",["القادسية","أجنادين","وادي لكة","اليرموك"]],[1,"m","اشترط البطريرك صفرونيوس تسليم مفاتيح بيت المقدس شخصياً إلى الخليفة:",["عثمان بن عفان","عمر بن الخطاب","أبي بكر الصديق","علي بن أبي طالب"]],[1,"m","أعطى الخليفة عمر بن الخطاب لأهل القدس وثيقة أمان شهيرة عُرفت بـ:",["صلح الحديبية","صحيفة المدينة","العهدة العمرية","اتفاق البقط"]],[1,"m","عرض عمرو بن العاص خطة فتح مصر على الخليفة عمر بن الخطاب خلال المؤتمر العسكري بـ:",["مكة","الجابية بالبلقاء","الفسطاط","العريش"]],[1,"m","استطاع عبد الله بن سعد بن أبي السرح عقد اتفاق دائم مع أهل النوبة عُرف بـ:",["صلح الإسكندرية","العهدة العمرية","اتفاق البقط","دستور يثرب"]],[1,"m","نجح القائد قتيبة بن مسلم الباهلي في العصر الأموي في فتح بلاد ما وراء النهر ووصل إلى مدينة:",["الملتان","نيسابور","طليطلة","سمرقند"]],[1,"m","نجح القائد الشاب محمد بن القاسم الثقفي في فتح بلاد السند (باكستان حالياً) ووصل إلى مدينة:",["كابل","كاشغر","بخارى","الملتان"]],[1,"m","عبر القائد طارق بن زياد المضيق وزميله موسى بن نصير لفتح الأندلس وهزما القوط في معركة:",["حطين","الزلاقة","بلاط الشهداء","وادي لكة (شذونة)"]],[1,"m","توقف التوسع الإسلامي في غرب أوروبا عقب معركة بلاط الشهداء (تور) التي قاد فيها الفرنجة:",["لذريق","رولان","هرقل","شارل مارتل"]],[1,"m","استشهد القائد المسلم عبد الرحمن الغافقي في معركة بلاط الشهداء عام 114 هـ ببلاد:",["إيطاليا","فرنسا (الفرنجة)","اليونان","إسبانيا"]],[1,"m","أسس القائد عقبة بن نافع مدينة عسكرية وثقافية كبرى في المغرب العربي هي مدينة:",["القيروان","طنجة","تونس","فاس"]],[1,"m","استعان القائد حسان بن النعمان بمهارة وخبرة أقباط مصر لبناء وتأسيس ميناء:",["سبتة","طرابلس","تونس الحربي","الإسكندرية"]],[1,"m","نجح القائد أسد بن الفرات في العصر العباسي في فتح جزيرة مهمة بالبحر المتوسط هي جزيرة:",["مالطة","رودس","قبرص","صقلية"]],[1,"m","استخدمت الدولة البيزنطية سلاحاً نارياً فتاكاً لمنع الأساطيل الإسلامية من فتح القسطنطينية عُرف بـ:",["البارود الساساني","النفط الأسود","النار الإغريقية","المنجنيق الرومي"]],[1,"m","أعاد عمرو بن العاص حفر قناة سيزوستريس القديمة لربط النيل بالبحر الأحمر وسماها:",["بحر يوسف","القناة الإخشيدية","خليج أمير المؤمنين","ترعة الإسماعيلية"]],[1,"m","أول مدينة تم فتحها في مصر على يد عمرو بن العاص وتعد المفتاح الشرقي لمصر هي مدينة:",["أم دنين","بلبيس","الفَرَما (بورسعيد حالياً)","الإسكندرية"]],[1,"m","حاصر المسلمون حصن بابليون بمصر لمدة 7 أشهر حتى اضطر حاكم مصر البيزنطي للصلح وهو:",["قورش","سيرجيو","أرطبون","المقوقس"]],[1,"m","كانت العاصمة الأولى لمصر الإسلامية التي أسسها عمرو بن العاص عام 21 هـ هي مدينة:",["العسكر","القطائع","القاهرة","الفسطاط"]],[1,"m","تم فتح بلاد المغرب الأقصى وتأمين حدودها حتى المحيط الأطلنطي بفضل جهود القائد الأموي:",["موسى بن نصير","طارق بن زياد","عقبة بن نافع","حسان بن النعمان"]],[1,"m","اصطدم المسلمون في المغرب العربي بقائدة بربرية عُرفت بـ 'الكاهنة' وتمكن من القضاء عليها القائد:",["يزيد بن أبي سفيان","عبد الله بن سعد","حسان بن النعمان","عقبة بن نافع"]],[1,"m","عُقد مؤتمر الجابية العسكري بقيادة الخليفة عمر بن الخطاب لبحث ودراسة فتح جبهة:",["فارس والعراق","الأندلس","مصر وشمال إفريقيا","سند والهند"]],[1,"m","قاد النعمان بن مقرن المزني جيش المسلمين ونال الشهادة في المعركة الخالدة نهاوند الملقبة بـ:",["فتح الفتوح","بلاط الشهداء","أجنادين","ذات السلاسل"]],[1,"m","أصبحت القدس مدينة مقدسة تجمع بين الأديان السماوية وتجلت فيها التسامح الإنساني بفضل:",["اتفاق البقط","العهدة العمرية لعمر بن الخطاب","صلح الإسكندرية","صلح الحديبية"]],[1,"m","امتدت فتوحات الدولة الأموية شرقاً حتى وصلت حدودها المتاخمة لبلاد:",["الصين للهند والسند","إيطاليا","ألمانيا","روسيا"]],[1,"m","قسّم الخلفاء العباسيون حدودهم العسكرية مع الدولة البيزنطية إلى نطاق حماية يُعرف بـ:",["الثغور والعواصم","أجناد الشام","الولايات الجنوبية","الأقاليم البحرية"]],[1,"m","قاد القائد طارق بن زياد الجيش الإسلامي المكون معظم رجاله من البربر لفتح بلاد:",["كشمير","النوبة","الأندلس","الصقالبة"]],[1,"m","ترتب على اتفاق البقط بين عبد الله بن سعد بن أبي السرح وأهل النوبة نتائج كبرى منها:",["استقرار وتأمين الحدود الجنوبية لمصر وانصهار النوبة","دفع جباية مضاعفة","بناء حصون في الخرطوم","قطع التجارة"]],[1,"m","أول معركة فاصلة فتحت أبواب بلاد الفارس للمسلمين قبل نهاوند هي معركة:",["ذات السلاسل","القادسية (15 هـ)","الجسر","اليرموك"]],[1,"m","تولى قيادة فتح جبهة الشام في البداية أربعة جيوش وتولى التنسيق العام فيها الصحابي:",["أبو عبيدة بن الجراح","خالد بن الوليد","شرحبيل بن حسنة","يزيد بن أبي سفيان"]],[1,"m","تضمن صلح الإسكندرية (21 هـ) جلاء القوات البيزنطية عن مصر خلال فترة مدتها:",["شهر واحد","11 شهراً","3 سنوات","5 سنوات"]],[1,"m","شهد العصر العباسي الثاني اعتماد الخلافة العباسية لحماية الحدود الشمالية على الدول المستقلة مثل:",["المماليك فقط","الطولونية والإخشيدية والحمدانية","الأغالبة فقط","الأيوبية فقط"]],[1,"m","استطاع الخليفة العباسي المأمون والرشيد الحفاظ على هيبة الخلافة العباسية ضد البيزنطيين من خلال:",["حرق ميناء تونس","التنازل عن الثغور","قيادة الحملات الصيفية والشاتية وتجديد الصلح","دفع التبرعات للروم"]],[1,"m","اشتهر الملك القوطي الذي واجهه المسلمون في معركة وادي لكة بالأندلس باسم:",["هرقل","قورش","لذريق (رودريجو)","شارل شارلمان"]],[1,"m","نجح المسلمون في نقل عواصمهم وتشييد مدن جديدة ذات أهداف عسكرية وثقافية مثل الفسطاط و:",["روما","القسطنطينية","أثينا","القيروان والواسط وبغداد"]],[1,"m","تجسدت حكمة الصحابة في اختيار أبي بكر الصديق بالخلافة في اجتماع السقيفة بدعم من الأنصار و:",["النجاشي","رستم الفارس","عمر بن الخطاب وأبي عبيدة بن الجراح","المقوقس"]],[1,"m","كان الدافع الاجتماعي والنفسي للمرتدين عن الإسلام عقب وفاة النبي ﷺ هو:",["العصبية القبلية والتنافس على الزعامة والحنين للجاهلية","الخوف من الفرس","الرغبة في السفر","قلة الأموال"]],[1,"m","تُعد وصايا الفتوحات الإسلامية دليلاً قاطعاً على أن الحرب في الإسلام كانت لـ:",["استعباد الشعوب","الدفاع ونشر الهداية والحرية وليست للقتل والنهب","فرض الثقافة بالقوة","كسب الجباية والمال"]],[1,"m","تم فتح حصن بابليون الاستراتيجي بمصر بعد وصول إمدادات عسكرية للمسلمين بقيادة الزبير بن العوام و:",["طارق بن زياد","سعد بن أبي وقاص","عبادة بن الصامت والمقداد بن عمرو","قتيبة بن مسلم"]],[1,"m","تميز قائد فتح مصر عمرو بن العاص بالدهاء والحكمة العسكرية والسياسية ولُقب بـ:",["الفاتح العباسي","أمين الأمة","داهية العرب","سيف الله المسلول"]],[1,"m","تم فتح جزيرة كريت بالبحر المتوسط في العصر العباسي على يد القائد المجاهد:",["حسان بن النعمان","أسد بن الفرات","عمر بن حفص (أبو حفص عمر البلوطي)","عقبة بن نافع"]],[1,"m","ترتب على معركة وادي لكة (92 هـ) الانهيار السريع لدولة:",["الفرنجة بفرنسا","الفرس بمدائن","القوط في الأندلس","البيزنطيين بالشام"]],[1,"m","كان البطريرك صفرونيوس بطريرك الكنيسة المارونية / الأرثوذكسية بـ:",["الإسكندرية","أنطاكية","روما","بيت المقدس (أورشليم)"]],[1,"m","حقق الأسطول الإسلامي الأموي أول نصر بحري حاسم ضد الأسطول البيزنطي في معركة:",["أجنادين","ذات الصواري (34 هـ)","اليرموك","بلاط الشهداء"]],[1,"m","انتهت معركة نهاوند سنة 21 هـ بمقتل القائد الفارس وسقوط العاصمة الفارسية وهي مدينة:",["المدائن","أصبهان","شيراز","مرو"]],[1,"f","عُقد اجتماع بين الأنصار والمهاجرين لاختيار خليفة المسلمين في سقيفة بني .........",null],[1,"f","تولى الخلافة عقب وفاة النبي ﷺ الصحابي الجليل أبو بكر .........",null],[1,"f","قسّم أبو بكر الصديق جيوش حرب المرتدين إلى 11 لواء وجعل القيادة العامة لـ ......... بن الوليد.",null],[1,"f","اتخذ أبو بكر الصديق من منطقة ذي ......... مقراً لقيادة العمليات العسكرية بحرب الردة.",null],[1,"f","انتصر المسلمون بقيادة سعد بن أبي وقاص في معركة ......... عام 15 هـ ومُتل القائد رستم.",null],[1,"f","سُمت معركة نهاوند (21 هـ) بـ 'فتح .........' لأنها أنهت وجود دولة الفرس.",null],[1,"f","استشهد القائد النعمان بن ......... المزني في معركة نهاوند بعد تحقيق النصر.",null],[1,"f","انتصر المسلمون على البيزنطيين في معركة ......... (13 هـ) بقيادة خالد بن الوليد.",null],[1,"f","تسلم الخليفة عمر بن الخطاب مفاتيح القدس من البطريرك .........",null],[1,"f","منح عمر بن الخطاب أهل القدس وثيقة أمان عُرفت بـ 'العهدة .........'.",null],[1,"f","عرض عمرو بن العاص فتح مصر على الخليفة عمر بن الخطاب في مؤتمر ......... العسكري.",null],[1,"f","أول مدينة فتحها عمرو بن العاص بمصر هي مدينة ......... (بورسعيد حالياً).",null],[1,"f","حاصر المسلمون حصن ......... بمصر لمدة 7 أشهر حتى خضع المقوقس للصلح.",null],[1,"f","أسس عمرو بن العاص العاصمة الأولى لمصر الإسلامية وهي مدينة .........",null],[1,"f","عقد عبد الله بن سعد بن أبي السرح مع أهل النوبة عهداً حاسماً يُعرف باتفاق .........",null],[1,"f","أعاد عمرو بن العاص حفر قناة سيزوستريس وسماها خليج أمير .........",null],[1,"f","أسس القائد عقبة بن نافع مدينة ......... بالمغرب العربي لتكون قاعدة الفتوحات.",null],[1,"f","استعان القائد حسان بن النعمان بأقباط مصر لبناء ميناء ......... الحربي.",null],[1,"f","قضى حسان بن النعمان على حركة المعارضة بالمغرب العربي التي قادتها ......... البربرية.",null],[1,"f","أكمل القائد موسى بن ......... فتح باقي بلاد المغرب الأقصى حتى المحيط الأطلنطي.",null],[1,"f","فتح القائد قتيبة بن مسلم بلاد ما وراء النهر ووصل إلى مدينة .........",null],[1,"f","فتح القائد الشاب محمد بن القاسم الثقفي بلاد ......... ووصل لمدينة الملتان.",null],[1,"f","عبر طارق بن زياد وموسى بن نصير لفتح بلاد ......... وهزما القوط.",null],[1,"f","انتصر المسلمون على القوط في معركة وادي ......... (شذونة) عام 92 هـ.",null],[1,"f","قاد المسلمين في معركة بلاط الشهداء (تور) القائد عبد الرحمن .........",null],[1,"f","انتصر الفرنجة في معركة بلاط الشهداء بقيادة القائد الفرنجي شارل .........",null],[1,"f","حاول الأمويون فتح عاصمة البيزنطيين وهي مدينة ......... مرات عديدة.",null],[1,"f","استخدم البيزنطيون سلاحاً نارياً حارقاً لمنع فتح القسطنطينية يُعرف بـ النار .........",null],[1,"f","قسّم العباسيون الحدود الشمالية لحمايتها من البيزنطيين إلى منطقة الثغور و.........",null],[1,"f","نجح القائد أسد بن الفرات في فتح جزيرة ......... بالبحر المتوسط في العصر العباسي.",null],[1,"f","تولى قيادة المعركة البحرية الشهيرة 'ذات الصواري' عام 34 هـ القائد عبد الله بن سعد بن أبي .........",null],[1,"f","سميت معركة ذات الصواري بهذا الاسم لكثرة صواري ......... المشاركة فيها.",null],[1,"f","دخل الفاطميون مصر وفتوحها على يد القائد جوهر ......... عام 358 هـ.",null],[1,"f","بنى جوهر الصقلي مدينة ......... لتكون عاصمة جديدة للدولة الفاطمية.",null],[1,"f","أنشأ الفاطميون الجامع ......... ليكون مركزاً علمياً وثقافياً وفقهياً كبيراً.",null],[1,"f","استشهد القائد عبد الرحمن الغافقي ببلاد الفرنجة (فرنسا) في معركة بلاط .........",null],[1,"f","كان ملك القوط الذي هُزم في معركة وادي لكة يُدعى .........",null],[1,"f","تعهد عمر بن الخطاب في العهدة العمرية بعدم سكنى ......... مع أهل القدس بناءً على طلبهم.",null],[1,"f","تم فتح حصن بابليون عقب وصول إمدادات المسلمين وعلى رأسهم الصحابي الزبير بن .........",null],[1,"f","كانت عاصمة الدولة الساسانية الفارسية التي سقطت في أيدي المسلمين هي مدينة .........",null],[1,"f","تُعد معركة ......... في الشام (13 هـ) السبب المباشر في فرار الإمبراطور هرقل من الشام.",null],[1,"f","واصل المسلمون الفتوحات في جزر المتوسط وتم فتح جزيرة كريت على يد أبي ......... عمر البلوطي.",null],[1,"f","استشهد القادة الثلاثة زيد بن حارثة وجعفر بن أبي طالب وعبد الله بن رواحة في معركة .........",null],[1,"f","نصت وصايا الفتوحات الإسلامية على النهي عن تخريب العمران أو قطع ......... المثمرة.",null],[1,"f","قاد أبو عبيدة بن الجراح القيادة العامة لجيوش فتح الشام بالتنسيق مع القائد الفذ ......... بن الوليد.",null],[1,"f","تم فتح حصن نقيوس واستكمال فتح مصر بسقوط مدينة ......... العاصمة البيزنطية لمصر.",null],[1,"f","لعبت الدولة الطولونية والإخشيدية والدولة ......... بالشام دوراً كبيراً في حماية الحدود العباسية.",null],[1,"f","كان المبدأ الإسلامي الحاكم في التعامل مع الشعوب المفتوحة هو عدم ......... على الدين.",null],[1,"f","وصلت الفتوحات الأموية في الشرق إلى حدود بلاد ......... المتاخمة لفرغانة وسرقند.",null],[1,"f","تأمن حدود مصر الجنوبية بفضل التبادل التجاري واتفاق البقط مع أهل بلاد .........",null],[2,"t","كانت مصر قبل الفتح الإسلامي تعاني من الظلم والاضطهاد الديني والمذهبي على يد البيزنطيين.",null],[2,"t","تمثلت الدوافع العسكرية لفتح مصر في تأمين الفتوحات الإسلامية ببلاد الشام وغرب شبه الجزيرة.",null],[2,"t","أول مدينة مصريّة فتحها عمرو بن العاص وتُعد المفتاح الشرقي لمصر هي مدينة بلبيس.",null],[2,"t","حاصر المسلمون حصن بابليون لمدة 7 أشهر حتى اضطر المقوقس لحضور مفاوضات الصلح.",null],[2,"t","نص صلح الإسكندرية (21 هـ) على جلاء القوات البيزنطية عن مصر خلال 11 شهراً.",null],[2,"t","أسس عمرو بن العاص مدينة الفسطاط عام 21 هـ لتكون أول عاصمة إسلامية بمصر وإفريقيا.",null],[2,"t","أعاد عمرو بن العاص حفر القناة القديمة لربط النيل بالبحر الأحمر وسماها خليج أمير المؤمنين.",null],[2,"t","نجح عبد الله بن سعد بن أبي السرح في فتح بلاد النوبة وعقد اتفاق البقط مع أهلها.",null],[2,"t","استمرت مصر ولاية تابعة مباشرة للمدينة المنورة ثم دمشق وبغداد طوال عهد الولاة.",null],[2,"t","تولى أقباط مصر أسرار وبناء الأسطول البحري وميناء تونس في العصر الإسلامي.",null],[2,"t","أنشأ أحمد بن طولون الدولة الطولونية بمصر واستقل بها استقلالاً ذاتياً مع التبعية الاسمية للعباسيين.",null],[2,"t","بنى أحمد بن طولون عاصمة جديدة لمصر تُعرف بمدينة القطائع ومسجده الشهير بها.",null],[2,"t","تولى خمارويه الحكم بعد وفاة أبيه أحمد بن طولون وحقق انتصارات عسكرية على العباسيين.",null],[2,"t","زوج خمارويه ابنت قطر النصر للخليفة العباسي المعتضد لتأمين العلاقات والصلح مع الخلافة.",null],[2,"t","سقطت الدولة الطولونية وعادت مصر لسيطرة الخلافة العباسية المباشرة على يد محمد بن سليمان الكاتب.",null],[2,"t","أسس محمد بن طغج الإخشيد الدولة الإخشيدية بمصر والشام بعد تصديه لهجمات الفاطميين.",null],[2,"t","منح الخليفة العباسي لقب 'الإخشيد' لمحمد بن طغج ومعناه ملك الملوك في فرغانة.",null],[2,"t","اتخذ محمد بن طغج الإخشيد من مدينة العسكر عاصمة لدولته ثم نقلها للعسكر والفسطاط.",null],[2,"t","تولى كافور الإخشيدي وصاية علي بن الإخشيد ورفض التلقب بالملك حتى وفاته.",null],[2,"t","سقطت الدولة الإخشيدية بمصر على يد القائد الفاطمي جوهر الصقلي عام 358 هـ.",null],[2,"t","تطلع الفاطميون لفتح مصر لأهميتها الجغرافية وثرواتها وموقعها بين المغرب والشرق.",null],[2,"t","نجح جوهر الصقلي في فتح مصر دون مقاومة شديدة وعقد صلحاً أمن فيه أهل مصر.",null],[2,"t","بنى جوهر الصقلي مدينة القاهرة والجامع الأزهر الشريف لتكون مقراً للفتوى والخلافة الفاطمية.",null],[2,"t","وصل الخليفة المعز لدين الله الفاطمي لمصر عام 362 هـ وأصبحت مصر مقراً للخلافة الفاطمية.",null],[2,"t","اتسعت الدولة الفاطمية في عهد الخليفة العزيز بالله وشملت الشام والحجاز واليمن.",null],[2,"t","شهدت مصر أزمة اقتصادية ومعيشية طاحنة في عهد الخليفة المستنصر بالله عُرفت بالشدة المستنصرية.",null],[2,"t","استعان الخليفة المستنصر بالله بالوالي بدر الدين الجمالي والي عكا لإنقاذ مصر من الشدة المستنصرية.",null],[2,"t","ضعفت الخلافة الفاطمية في عصرها الثاني بسبب صراع الوزراء على السلطة والنفوذ.",null],[2,"t","استعان الوزير شاور بنور الدين محمود أمير دمشق، بينما استعان درغام بالصليبيين.",null],[2,"t","نجح أسد الدين شيركوه وابن أخيه صلاح الدين الأيوبي في حماية مصر والقضاء على النفوذ الصليبي بها.",null],[2,"t","أسس صلاح الدين الأيوبي الدولة الأيوبية بمصر عام 567 هـ وأعاد المذهب السني لمصر.",null],[2,"t","حصّن صلاح الدين مصر وبنى قلعته الشهيرة على جبل المقطم وسور القاهرة.",null],[2,"t","وقعت معركة حطين الخالدة عام 583 هـ (1187 م) بين المسلمين والصليبيين ببلاد الشام.",null],[2,"t","كان السبب المباشر لمعركة حطين اعتداء أرناط (رينو دي شاتيون) حاكم حصن الكرك على قوافل المسلمين.",null],[2,"t","انتصر المسلمون بقيادة صلاح الدين في معركة حطين وتم أسر ملك بيت المقدس وأرناط.",null],[2,"t","عفا صلاح الدين الأيوبي عن ملك بيت المقدس بينما قتل أرناط بيده جزاء غدره.",null],[2,"t","دخل صلاح الدين الأيوبي بيت المقدس وحرره بعد ما يقرب من 90 عاماً من الاحتلال الصليبي.",null],[2,"t","قاد الإمبراطور الألماني والملك الإنجليزي ريتشارد قلب الأسد الحملة الصليبية الثالثة لاسترداد القدس.",null],[2,"t","عُقد صلح الرملة بين صلاح الدين وريتشارد قلب الأسد ونض على بقاء القدس في أيدي المسلمين.",null],[2,"t","توفى صلاح الدين الأيوبي بدمشق عام 589 هـ وقسم تركته بين أبنائه وإخوته.",null],[2,"t","تصدى الملك الكامل الأيوبي للحملة الصليبية الخامسة على دمياط وأجبرهم على الجلاء.",null],[2,"t","انتصر المسلمون بالمنصورة على الحملة الصليبية السابعة بقيادة ملك فرنسا لويس التاسع.",null],[2,"t","قُتل توران شاه آخر سلاطين الأيوبية وقامت دولة المماليك بتولية شجر الدر ثم عز الدين أيبك.",null],[2,"t","قاد السلطان سيف الدين قطز المسلمين في معركة عين جالوت الخالدة (658 هـ / 1260 م) ضد المغول.",null],[2,"t","نجحت معركة عين جالوت في حماية العالم الإسلامي والحضارة الإنسانية من التدمير المغولي.",null],[2,"t","استعاد الظاهر بيبرس إحياء الخلافة العباسِية بالقاهرة بعد أن دمر المغول بغداد.",null],[2,"t","نجح المنصور قلاوون والأشرف خليل بن قلاوون في فتح عكا (690 هـ) وإنهاء الوجود الصليبي بالشام.",null],[2,"t","اعتمد المماليك في حسم معاركهم البحرية ضد الصليبيين والمغول على قوة الأسطول المصري.",null],[2,"t","تحولت تجارة الشرق والغرب بعيداً عن مصر الصليبية عقب اكتشاف طريق رأس الرجاء الصالح عام 1498 م.",null],[2,"t","انتهت دولة المماليك بمصر والشام عقب هزيمتهم أمام العثمانيين في معركتي مرج دابق والريدانية (1517 م).",null],[2,"m","كانت مصر قبل الفتح الإسلامي تخضع للاحتلال والاضطهاد المذهبي والضرائب الباهظة من قِبل:",["المماليك","الروم البيزنطيين","القوط","الفرس الساسانيين"]],[2,"m","عرض القائد عمرو بن العاص خطة فتح مصر لتأمين الشام وإعادة النشاط الاقتصادي في مؤتمر:",["سمرقند","القيروان","الجابية العسكري","الفسطاط"]],[2,"m","تُعد مدينة الفَرَما (بورسعيد حالياً) أول مدينة مصريّة فتحها المسلمون وتُمثل المقصد الاستراتيجي لـ:",["ميناء النيل الرئيسي","حصن الروم الجنوبي","المفتاح الشرقي لمصر","العاصمة الفاطمية"]],[2,"m","سقط حصن بابليون الاستراتيجي عقب حصار دام 7 أشهر ودخول الصحابي البطل:",["طارق بن زياد","قتيبة بن مسلم","عقبة بن نافع","الزبير بن العوام الحصن"]],[2,"m","أسس عمرو بن العاص أول عاصمة إسلامية بمصر وإفريقيا عام 21 هـ وسماها مدينة:",["القاهرة","العسكر","القطائع","الفسطاط"]],[2,"m","أعاد عمرو بن العاص حفر القناة القديمة بين النيل والبحر الأحمر وأطلق عليها اسم:",["القناة الإخشيدية","ترعة الإسماعيلية","خليج جوهر","خليج أمير المؤمنين"]],[2,"m","عقد عبد الله بن سعد بن أبي السرح مع أهل النوبة عهداً حاسماً استمر قروناً يُعرف بـ:",["اتفاق البقط","العهدة العمرية","صلح الإسكندرية","صلح الرملة"]],[2,"m","استقل أحمد بن طولون بمصر استقلالاً ذاتياً مع اعترافه بالسيادة والتبعية الاسمية لـ:",["الخلافة العباسية ببغداد","الدولة الأموية","البيزنطيين","الخلافة الفاطمية"]],[2,"m","أنشأ أحمد بن طولون عاصمة جديدة لدولته بمصر جُمّلت بالمباني العظيمة وسُميت مدينة:",["الفسطاط","العسكر","القطائع","القاهرة"]],[2,"m","تزوجت ابنة خمارويه 'قطر النصر' من الخليفة العباسي المعتضد في إطار توثيق الصلح بين:",["الإخشيديين والفاطميين","الأيوبيين والفاطميين","المماليك والمغول","الدولة الطولونية والخلافة العباسية"]],[2,"m","تلقب محمد بن طغج بلقب 'الإخشيد' الذي منحه إياه الخليفة العباسي ومعناه في فرغانة:",["السلطان الأعظم","خادم الحرمين","ملك الملوك","الفاتح الكبيرة"]],[2,"m","استطاع القائد جوهر الصقلي ضم مصر للفاطميين عام 358 هـ وبنى عاصمة جديدة هي مدينة:",["القاهرة","المنصورة","الفسطاط","العسكر"]],[2,"m","أنشأ جوهر الصقلي مؤسسة علمية ودينية وفقهية عالمية أصبحت قلعة الإسلام وهي:",["جامع عمرو بن العاص","المدرسة المستنصرية","جامع ابن طولون","الجامع الأزهر الشريف"]],[2,"m","أصبحت مصر مقراً رسمياً ورئيساً للخلافة الفاطمية عقب وصول الخليفة الفاطمي:",["العزيز بالله","المستنصر بالله","المعز لدين الله الفاطمي","الحاكم بأمر الله"]],[2,"m","تعرضت مصر لأزمة اقتصادية ومعيشية جارفة نتيجة انخفاض منسوب النيل في عهد المستنصر بالله عُرفت بـ:",["طاعون عمواس","مجاعة القاهرة","عام الرمادة","الشدة المستنصرية"]],[2,"m","نجح بدر الدين الجمالي والي عكا عند استدعائه لمصر في إعادة الاستقرار وإنهاء الشدة في عهد:",["المستنصر بالله الفاطمي","العاضد لدين الله","المعز لدين الله","الحاكم بأمر الله"]],[2,"m","استعان الوزير الفاطمي شاور في صراعه على الوزارة ضد درغام بنور الدين محمود أمير:",["بغداد","دمشق والشام","الموصل","حلب"]],[2,"m","نجح القائد صلاح الدين الأيوبي في إنهاء الخلافة الفاطمية بمصر وإعادة المذهب السني عام:",["583 هـ","358 هـ","567 هـ (1171 م)","658 هـ"]],[2,"m","شيد صلاح الدين الأيوبي قلعته الشهيرة لحماية القاهرة ومقر الحكم على جبل:",["الطور","عتاقة","موسى","المقطم"]],[2,"m","كان السبب المباشر لمعركة حطين (583 هـ) اعتداء أرناط حاكم حصن الكرك الصليبي على:",["قوافل الحجاج والتجار المسلمين وغدره بالعهد","ميناء جدة","حصون عكا","سفن مصر"]],[2,"m","انتصر صلاح الدين الأيوبي انتصاراً حاسماً على الصليبيين ودمر جيشهم في معركة:",["عين جالوت","حطين الخالدة","مرج دابق","المنصورة"]],[2,"m","استرد صلاح الدين الأيوبي مدينة بيت المقدس ورُفع الأذان بها بعد احتلال صليبي دام حوالي:",["5 سنوات","200 سنة","10 سنوات","90 عاماً (قرابة قرن)"]],[2,"m","عُقد صلح الرملة بين صلاح الدين الأيوبي والملك الإنجليزي ريتشارد قلب الأسد ونص على:",["بقاء القدس في أيدي المسلمين مع السماح للمسيحيين بالحج إليها","هدم قلعة المقطم","تسليم القدس للصليبيين","دفع جباية سنوية"]],[2,"m","تصدى المسلمون بمصر للحملة الصليبية السابعة وأسروا ملك فرنسا لويس التاسع في معركة:",["المنصورة (دار ابن لقمان)","حطين","عكا","عين جالوت"]],[2,"m","قُتل توران شاه آخر سلاطين الدولة الأيوبية وقامت دولة المماليك بتولية شجر الدر ثم زوجها:",["عز الدين أيبك","الظاهر بيبرس","سيف الدين قطز","المنصور قلاوون"]],[2,"m","قاد السلطان سيف الدين قطز جيش المسلمين وحقق نصراً تاريخياً كسر أسطورة المغول في معركة:",["وادي لكة","الريدانية","حطين","عين جالوت (658 هـ / 1260 م)"]],[2,"m","أعاد السلطان الظاهر بيبرس إحياء الخلافة العباسية في القاهرة عقب تدمير بغداد على يد:",["المغول بقيادة هولاكو","البيزنطيين","الصليبيين","العثمانيين"]],[2,"m","تمكن السلطان المملوكي الأشرف خليل بن قلاوون عام 690 هـ من فتح أخر معاقل الصليبيين وهي مدينة:",["صيدا","عكا","أنطاكية","صور"]],[2,"m","تدهور اقتصاد مصر والمماليك في أواخر القرن 15 م بسبب تحول التجارة العالمية عقب اكتشاف:",["قناة السويس","خليج أمير المؤمنين","طريق رأس الرجاء الصالح (1498 م)","طريق الحرير"]],[2,"m","انتهت دولة المماليك وأصبحت مصر ولاية عثمانية عقب هزيمتهم في معركة الريدانية بقيادة:",["طومان باي أمام السلطان سليم الأول","قطز","بيبرس","قلاوون"]],[2,"m","تميز الفتح الإسلامي لمصر بعقد صلح الإسكندرية الذي كفل لأهل مصر الحرية الدينية وجلاء قوات:",["الفرس","الفرانجة","البيزنطيين الروم","الهكسوس"]],[2,"m","استعان خمارويه بأسلوب المصاهرة السياسية لتثبيت حكمه بمصر والشام بتزويج ابنه للخليفة:",["العباسي المعتضد","الهادي","المأمون","المعتصم"]],[2,"m","كان السبب الرئيسي لاستعانة الخليفة المستنصر الفاطمي ببدر الدين الجمالي هو:",["إعادة الأمن وتفريج الشدة المستنصرية وضبط الجيش","فتح النوبة","بناء الأزهر","محاربة المغول"]],[2,"m","تولى الملك العادل الأيوبي شقيق صلاح الدين توحيد الجبهة الأيوبية وتصدى للحملة الصليبية:",["الخامسة","الأولى","الثالثة","السابعة"]],[2,"m","برزت شجر الدر في تاريخ مصر الإسلامي بدورها السياسي والعسكري الخالد في إدارة الدولة عقب وفاة زوجها:",["الصالح نجم الدين أيوب بالمنصورة","قطز","صلاح الدين","المعز أيبك"]],[2,"m","صرخ السلطان قطز في معركة عين جالوت بعبارته الشهيرة التي ألهبت حماس الجند وهي:",["«يا لثارات بدر!»","«الله أكبر!»","«واإسلاماه!»","«النصر أو الشهادة!»"]],[2,"m","استعاد الظاهر بيبرس إمارة أنطاكية الصليبية واستولى على حصون الصليبيين كـ:",["حصن الأكراد والقباب","عكا فقط","الإسكندرية","بيت المقدس فقط"]],[2,"m","نجح السلطان المنصور قلاوون في طرد الصليبيين من حصون طرابلس واستعد لفتح مدينة:",["صور","اللاذقية","عكا","بيروت"]],[2,"m","أدى اكتشاف البرتغاليين لطريق رأس الرجاء الصالح إلى ضرب التجارة المملوكية وهزيمة أسطولهم في معركة:",["ذات الصواري","عين جالوت","بلاط الشهداء","ديو البحرية (1509 م)"]],[2,"m","انتهت الدولة الفاطمية بمصر بعد حكم استمر قرابة قرنين من الزمان بفضل جهود صلاح الدين وقائده:",["ابن طولون","جوهر الصقلي","بدر الجمالي","أسد الدين شيركوه"]],[2,"m","تولى كافور الإخشيدي إدارة الحكم بمصر وعُرف بحكمته ورفض التنازل عن لقب:",["السلطان","خادم الحرمين","الأستاذ وتفضيله على لقب الملك","الخليفة"]],[2,"m","تم فتح بلاد النوبة وتأمين الحدود الجنوبية لمصر في عهد والي مصر العباسي / الراشدي:",["يزيد بن أبي سفيان","عبد الله بن سعد بن أبي السرح","عقبة بن نافع","عمرو بن العاص"]],[2,"m","شهدت مصر في العهد الفاطمي بناء مساجد وقلاع ومظاهر عمرانية راقية في عهد العزيز بالله مثل:",["الفسطاط","قصر البحر وجامع الحاكم وقصر الذهب","قلعة المقطم","القطائع"]],[2,"m","قاد صلاح الدين الأيوبي توحيد الجبهة الإسلامية بضم مصر والشام و:",["الأندلس","الهند","الموصل والحجاز واليمن","فرنسا"]],[2,"m","اتسمت العهدة والتسامح مع أهل القدس عند فتحها على يد صلاح الدين بمشابهتها لـ:",["صلح الحديبية","العهدة العمرية للخليفة عمر بن الخطاب","اتفاق البقط","صلح الإسكندرية"]],[2,"m","تصدى السلطان المظفر قطز لخطر المغول عقب سقوط بغداد ومقتل الخليفة العباسي:",["المستعصم بالله","الرشيد","المستنصر بالله","المعتصم"]],[2,"m","تولى قيادة الجيش المغولي في معركة عين جالوت القائد المغولي السافك:",["بركة خان","هولاكو بنفسه","كتبغا (نائب هولاكو)","جنكيز خان"]],[2,"m","استطاع المماليك البحرية والبرجية حماية مصر والعالم الإسلامي لمدة تزيد عن:",["قرنين ونصف من الزمان (250 سنة)","10 سنوات","500 سنة","50 سنة"]],[2,"m","انتقلت مصر من ولاية تابعة إلى مقر رئيسي وإمبراطورية كبرى لأول مرة في العصر الفاطمي بفضل الخليفة:",["العاضد","المستنصر","المعز لدين الله الفاطمي","الحاكم"]],[2,"m","أدى إنشاء خليج أمير المؤمنين إلى تسهيل نقل البضائع والمؤن من مصر مباشرة إلى:",["الأندلس","الحجاز (مكة والمدينة)","الشام","العراق"]],[2,"f","كانت مصر قبل الفتح الإسلامي تابعة للإمبراطورية البيزنطية وتُعاني من الاضطهاد .........",null],[2,"f","عُقد المؤتمر العسكري لبحث فتح مصر بقيادة عمر بن الخطاب في مدينة .........",null],[2,"f","أول مدينة تم فتحها في مصر على يد عمرو بن العاص هي مدينة .........",null],[2,"f","حاصر المسلمون حصن ......... بمصر لمدة 7 أشهر حتى اضطر المقوقس للصلح.",null],[2,"f","نص صلح الإسكندرية على جلاء البيزنطيين عن مصر خلال مدة ......... شهراً.",null],[2,"f","عقد عبد الله بن سعد بن أبي السرح اتفاق ......... مع أهل بلاد النوبة.",null],[2,"f","أسس أحمد بن طولون الدولة الطولونية وعاصمتها مدينة .........",null],[2,"f","تزوجت ابنة خمارويه الشهيرة بـ ......... من الخليفة العباسي المعتضد.",null],[2,"f","منح الخليفة العباسي محمد بن طغج لقب ......... ومعناه ملك الملوك.",null],[2,"f","تولى الخادم والمربي ......... الإخشيدي وصاية علي بن الإخشيد ورفض لقب الملك.",null],[2,"f","فتح القائد الفاطمي جوهر ......... مصر عام 358 هـ وبنى مدينة القاهرة.",null],[2,"f","أنشأ الفاطميون الجامع ......... الشريف ليكون مركزاً للعلوم والفقه الإسلامي.",null],[2,"f","أصبحت مصر مقراً رسمياً للخلافة الفاطمية بعد وصول الخليفة المعز لدين الله .........",null],[2,"f","شهدت مصر أزمة اقتصادية ومعيشية جارفة عُرفت بـ الشدة .........",null],[2,"f","أنقذ والي عكا بدر الدين ......... مصر من الشدة المستنصرية وأعاد الأمن.",null],[2,"f","تنافس الوزيران شاور و......... على حكم مصر واستعانا بالخارج.",null],[2,"f","قضى القائد صلاح الدين الأيوبي على الخلافة الفاطمية وأعاد المذهب ......... لمصر.",null],[2,"f","بنى صلاح الدين قلعته الشهيرة لحماية القاهرة على جبل .........",null],[2,"f","وقعت معركة حطين الخالدة عام ......... هجري ضد الصليبيين.",null],[2,"f","كان السبب المباشر لمعركة حطين اعتداء أمير حصن الكرك الصليبي ......... على القوافل.",null],[2,"f","عفا صلاح الدين الأيوبي عن ملك القدس بينما قتل الصليبي الخائن ......... بيده.",null],[2,"f","حرر صلاح الدين الأيوبي مدينة ......... القدس بعد احتلال دام قرابة 90 عاماً.",null],[2,"f","عُقد صلح ......... بين صلاح الدين والملك الإنجليزي ريتشارد قلب الأسد.",null],[2,"f","انتصر المسلمون بالمنصورة وأسروا ملك فرنسا لويس التاسع في دار ابن .........",null],[2,"f","قُتل آخر سلاطين الأيوبيين وتولى المماليك الحكم وعُرف بالسلطان توران .........",null],[2,"f","تولت ......... الدر حكم مصر وكانت أول ملكة إسلامية بمصر بالعهد المملوكي.",null],[2,"f","تزوجت شجر الدر من القائد المملوكي المعز عز الدين ......... لتبدأ دولة المماليك.",null],[2,"f","انتصر المسلمون بقيادة السلطان سيف الدين قطز على المغول في معركة ......... جالوت.",null],[2,"f","صرخ السلطان قطز في معركة عين جالوت بعبارته الشهيرة: «وا.........!» لتثبيت الجند.",null],[2,"f","أعاد السلطان الظاهر ......... إحياء الخلافة العباسية بالقاهرة بعد تدمير بغداد.",null],[2,"f","فتح السلطان الأشرف خليل بن قلاوون آخر معاقل الصليبيين ببلاد الشام وهي مدينة .........",null],[2,"f","تدهور اقتصاد المماليك عقب اكتشاف البرتغاليين لطريق رأس ......... الصالح.",null],[2,"f","هزم العثمانيون المماليك بمصر في معركة ......... عام 1517 م وصارت مصر ولاية عثمانية.",null],[2,"f","استعان شاور بالوزير الفاطمي بنور الدين محمود فأرسل قواته بقيادة أسد الدين .........",null],[2,"f","بنى أحمد بن طولون البيمارستان لعلاج المرضى وتوفير الدواء ......... لجميع الفئات.",null],[2,"f","تلقب محمد بن طغج بالإخشيد بعد تصديه لخطر الفاطميين وحماية ثغور .........",null],[2,"f","اتخذ جوهر الصقلي مدينة ......... عاصمة جديدة لتكون مقراً للخليفة الفاطمي.",null],[2,"f","اشتهر الخليفة الفاطمي العزيز بالله بالبناء والتوسع وشيّد قصر البثينة وقصر .........",null],[2,"f","كان القائد الفاطمي الذي فتح مصر وبنى القاهرة هو جوهر .........",null],[2,"f","استولى الصليبيون على بيت المقدس عام 492 هـ في اعقاب الحملة الصليبية .........",null],[2,"f","تصدى الملك الكامل الأيوبي للحملة الصليبية الخامس وحرر مدينة .........",null],[2,"f","استشهد السلطان قطز عقب معركة عين جالوت وتولى بعده السلطان الظاهر .........",null],[2,"f","استعاد الظاهر بيبرس إمارة ......... الصليبية وتعد أقوى الإمارات الصليبية بالشام.",null],[2,"f","فتح السلطان المنصور قلاوون طرابلس واستعد لفتح عكا وتوفى فخلفه ابنه الأشرف .........",null],[2,"f","أدى تدهور التجارة المملوكية البحرية لهزيمتهم في معركة ......... البحرية عام 1509 م.",null],[2,"f","انتهى الحكم الأيوبي بمصر عقب مقتل السلطان الشاب ......... شاه بالمنصورة.",null],[2,"f","تأمن الحد الجنوبي لمصر في عهد ولاة الراشدين بعقد اتفاق ......... مع النوبة.",null],[2,"f","تُعد مدينة الفسطاط التي أسسها عمرو بن العاص أول عاصمة إسلامية في القارة .........",null],[3,"t","تُعد الخلافة رئاسة عامة في الدين والدنيا نيابة عن النبي ﷺ لحراسة الدين وسياسة الدنيا.",null],[3,"t","عُرِفت الوزارة بالمعنى اللفظي فقط في عهد الرسول ﷺ والخلفاء الراشدين دون أن تُسمى باسمها الرسمي.",null],[3,"t","ظهرت وزارة التفويض في العصر العباسي وتولى فيها الوزير صلاحيات واسعة تفوق وزارة التنفيذ.",null],[3,"t","أنشأ الخليفة عمر بن الخطاب بيت المال وديوان الجند تنظيمًا للجيش والدولة.",null],[3,"t","استحوذ ديوان الخاتم الذي أنشأه معاوية بن أبي سفيان على مهمة ختم الرسائل ومنع التزوير.",null],[3,"t","تولى 'صاحب الشرطة' حفظ الأمن الداخلي وتنفيذ أحكام القضاء وملاحقة المجرمين.",null],[3,"t","كان ديوان المظالم أعلى هيئة قضائية في الدولة الإسلامية وينظر في قضايا كبار رجال الدولة.",null],[3,"t","تولى المحتسب مهارة الإشراف على الأسواق والموازين والمكاييل والآداب العامة.",null],[3,"t","أنشأ المسلمون دور الصناعة البحرية (الزردخانة) لتزويد الجيش بالعتاد وصناعة السفن.",null],[3,"t","تميز القضاء في الدولة الإسلامية بالاستقلالية التامة وعدم خضوعه لأهواء الحكام.",null],[3,"t","تأسس بيت المال في عهد الخليفة عمر بن الخطاب نتيجة اتساع الرقعة وتدفق الأموال.",null],[3,"t","تُعد الزكاة ركناً إسلامياً مالياً يُفرض على المسلمين القادرين وتُصرف في مصارفها الثمانية.",null],[3,"t","الخراج هو ضريبة فرضها المسلمون على الأرض الزراعية المفتوحة أنوة أو صلحاً.",null],[3,"t","تسقط الجزية عن أهل الذمة إذا دخلوا في الإسلام أو شاركوا مع المسلمين في قتال الأعداء.",null],[3,"t","ضريبة 'العشور' هي رسوم جمركية تُفرض على تجارة التجار الأجانب القادمين من الخارج.",null],[3,"t","الركاز هو كل ما يُستخرج من باطن الأرض من معادن وكنوز دفينة ويدفع فيه الخمس لبيت المال.",null],[3,"t","قام الخليفة الأموي عبد الملك بن مروان بتعريب النقود وسك أول دينار إسلامي خالٍ من صور الروم.",null],[3,"t","كانت النقود المتداولة قبل الإصدار الأموي هي الدينار البيزنطي الذهبي والدرهم الفارسي الفضي.",null],[3,"t","تضمن بيت المال قسماً خاصاً للمصروفات والنفقات الدورية والخيرية للمحتاجين.",null],[3,"t","كانت الجزية تُفرض على جميع أهل الذمة بما فيهم النساء والأطفال والفقراء والرهبان.",null],[3,"t","اهتم المسلمون بإنشاء مقاييس النيل مثل مقياس الروضة بمصر لتحديد قيمة الخراج والضرائب.",null],[3,"t","أنشأ المسلمون سد بلنسية في الأندلس للتحكم في مياه نهر الدوري وتنظيم الزراعة.",null],[3,"t","تُعد صناعة 'الكاغد' (الورق) من أهم الصناعات التي نقلها المسلمون من سمرقند إلى العالم الإسلامي وأوروبا.",null],[3,"t","عُرف نظام تنظيم الحرفيين في الحضارة الإسلامية بنظام 'طوائف الحرف' ويترأسه 'شيخ الطائفة'.",null],[3,"t","تولى التجار الكارمية بالبحر الأحمر ومصر احتكار وتأمين تجارة التوابل مع الهند والشرق.",null],[3,"t","ساهمت التجارة الإسلامية في انتشار الإسلام في شرق إفريقيا وجنوب شرق آسيا بفضل أخلاق التجار.",null],[3,"t","تكون المجتمع الإسلامي من طبقات متعددة صهرها الدين في إطار التكافل والمواطنة.",null],[3,"t","تُعد 'البيمارستانات' مستشفيات علاجية ومؤسسات تعليمية لتدريس الطب والعلاج مجاناً.",null],[3,"t","اهتمت الحضارة الإسلامية برعاية ذوي الاحتياجات الخاصة والفقراء والأيتام عبر الأوقاف الخيرية.",null],[3,"t","انتشرت الوكالات والخانقاوات والأسواق المتخصصة في المدن الإسلامية الكبرى كالقاهرة وبغداد.",null],[3,"t","كانت الكتاتيب والمساجد أولى المؤسسات التعليمية التي تولت محو الأمية وتعليم القرآن.",null],[3,"t","تُعد المدرسة المستنصرية ببغداد والجامع الأزهر بالقاهرة وجامع القرويين بفاس مراكز علمية عالمية.",null],[3,"t","أسس الخليفة المأمون 'دار الحكمة' ببغداد لتكون أكبر مركز للترجمة والبحث العلمي.",null],[3,"t","يُعد الخوارزمي مؤسس علم الجبر ومبتكر الأرقام والحساب الهندي في الرياضيات.",null],[3,"t","تُعد البصريات وعلم الضوء من أهم إسهامات العالم المسلم الحسن بن الهيثم.",null],[3,"t","اشتهر جابر بن حيان بتأسيس علم الكيمياء القائم على التجربة والمعمل.",null],[3,"t","وضع جابر بن حيان وأطباء الإسلام كابن سينا (صاحب كتاب القانون) والرازي (صاحب الحاوي) أصول الطب.",null],[3,"t","عُرف علم التاريخ والجغرافيا بعلوم بشرية برع فيها ابن خلدون والإدريسي والمسعودي.",null],[3,"t","نقلت أوروبا العلوم والمعارف الإسلامية عبر منافذ رئيسية منها الأندلس وصقلية والشام.",null],[3,"t","اقتصرت علوم المسلمين على نقل الفلسفة اليونانية دون إضافة أو ابتكار جديد.",null],[3,"t","تنوعت العمارة الإسلامية وشملت العمارة الدينية كالمدارس والمساجد، والمدنية ك القصور والبيمارستانات.",null],[3,"t","مثّلت القلاع والأسوار والحصون نمط العمارة العسكرية للحماية من الأخطار الخارجية.",null],[3,"t","تأثر معمار مسجد شاهين الخلوتي بالقاهرة بنحت الجبال والصخور الشبيهة بديار ثمود والأنباط.",null],[3,"t","تميّزت العمارة الإسلامية باستعمال العناصر الزخرفية كالمقرنصات والقباب والأقواس والمآذن.",null],[3,"t","استخدم المسلمون الخط العربي كعنصر زخرفي وهندسي راقٍ على جدران المساجد والقصور.",null],[3,"t","برع المسلمون في فن التذهيب والزخرفة على المصاحف والكتب والمنسوجات والمحاريب.",null],[3,"t","تجلت حكمة المسلمين في إنشاء الاستحكامات الحربية بقلعة صلاح الدين بالقاهرة وقلعة الجبل.",null],[3,"t","تسببت الحركة العلمية والترجمة في كسر الجمود الفكري وإحياء العلوم التطبيقية في العالم.",null],[3,"t","حرص المحتسب على منع الغش في البضائع والمقاييس ومراقبة المباني المائلة حماية للمواطنين.",null],[3,"t","شكلت الأوقاف الخيرية (الوقف) المصدر المالي الأساسي لاستدامة المدارس والمستشفيات والمساجد.",null],[3,"m","تُعرف رئاسة الدولة الإسلامية العامة في الدين والدنيا نيابة عن النبي ﷺ لحراسة الدين وسياسة الدنيا بـ:",["الوزارة","الخلافة","الحسبة","الإمارة"]],[3,"m","ظهرت 'وزارة التفويض' في العصر العباسي وكانت تتميز بـ:",["جباية الزكاة فقط","تفويض الخليفة للوزير مطلق الصلاحيات وتدبير الشؤون بنفسه","قيادة الجيش فقط","اقتصار دور الوزير على تنفيذه"]],[3,"m","أنشأ الخليفة الأموي معاوية بن أبي سفيان ديواناً خصيصاً لمنع التزوير وتأمين الرسائل عُرف بـ:",["ديوان الجند","ديوان البريد","ديوان الخاتم","ديوان الخراج"]],[3,"m","تولى الإشراف على ضبط الأسواق والموازين والمكاييل والآداب العامة موظف يُعرف بـ:",["والي الخراج","قاضي المظالم","صاحب الشرطة","المحتسب"]],[3,"m","تأسست دور الصناعة البحرية ومتاجر السلاح ومصانع الأسلحة للدولة الإسلامية وتُعرف بـ:",["الزردخانة / دار الصناعة","الخانقاه","البيمارستان","بيت المال"]],[3,"m","تأسس 'بيت المال' كمنظومة مالية متكاملة لضبط الموارد والنفقات في عهد الخليفة:",["عبد الملك بن مروان","عمر بن الخطاب","هارون الرشيد","أبي بكر الصديق"]],[3,"m","تُفرض ضريبة 'الخراج' في الإسلام على:",["المعادن في باطن الأرض","الرؤوس الذمية","التجارة البحرية","الأراضي الزراعية المفتوحة صلحاً أو عنوة"]],[3,"m","ضريبة رأس فرضها المسلمون على الرجال القادرين من أهل الذمة مقابل الحماية والخدمات تُسمى:",["الزكاة","العشور","الخراج","الجزية"]],[3,"m","تسقط الجزية نهائياً عن الذمي في حالة:",["دخوله في الإسلام أو مشاركته بالقتال مع المسلمين","سفره للروم","عمله بالتجارة","تعثره الاقتصادي المؤقت"]],[3,"m","الرسوم الجمركية المالية التي تُفرض على بضائع التجار الأجانب القادمين من خارج الدولة تُسمى:",["الفيء","الركاز","العشور","الغنائم"]],[3,"m","المال أو الكنز أو المعادن الثمينة المستخرجة من باطن الأرض بدون كلفة ويُدفع خمسها لبيت المال يُعرف بـ:",["الفيء","الركاز","العشور","الغنيمة"]],[3,"m","نجح الخليفة الأموي عبد الملك بن مروان في تعريب ضرب النقود وسك أول عملة إسلامية ذهبية هي:",["الدينار الإسلامي","الفلس النحاسي","الدرهم الفضي","الريال الأموي"]],[3,"m","أنشأ المسلمون بمصر مقياساً دقيقاً لفيضان النيل لتحديد قيمة الخراج يُعرف بـ:",["مقياس الروضة","مقياس الإسكندرية","مقياس الفسطاط","سد أسوان"]],[3,"m","تُعد السدود الهندسية الضخمة التي أنشأها المسلمون في الأندلس للتحكم في الري سد نهر الدوري بـ:",["قرطبة","طليطلة","إشبيلية","بلنسية"]],[3,"m","صناعة دقيقة نقلها المسلمون من سمرقند وطوروها وصنعت الثورة العلمية ونقل الورق تُعرف بـ:",["الكاغد (صناعة الورق)","الزردخانة","الخزف المذهب","الدباغة"]],[3,"m","تولى الإشراف على طوائف الحرفيين وتنظيم جودة المنتجات وحماية أسرار المهنة موظف يُلقب بـ:",["صاحب الشرطة","المحتسب","الناظر","شيخ الطائفة"]],[3,"m","تجار المسلمين المتخصصون في التجارة الكبرى والتوابل عبر البحر الأحمر والهند ومصر هم التجار:",["البصرة","الكارمية","الشاميين","الأندلسيين"]],[3,"m","تُعد المؤسسات العلاجية والتعليمية التي أنشأها المسلمون لعلاج المرضى وتدريس الطب مجاناً:",["الخانقاوات","البيمارستانات","الكتاتيب","المدارس"]],[3,"m","تأسست مدرسة علمية وفقهية عالمية في فاس بالمغرب الإسلامي وتُعد أقدم جامعة مستمرة وهي جامع:",["القرويين","الزيتونة","الأزهر","المستنصرية"]],[3,"m","أنشأ الخليفة العباسي المأمون ببغداد أكبر بيت للترجمة والبحث العلمي عُرف بـ:",["دار الأرقم","دار الحكمة","دار العلوم","دار الندوة"]],[3,"m","تُعد الرياضيات وعلم الجبر وتأسيس الحساب الهندي المبتكر من إسهامات الخالدة للعالم:",["جابر بن حيان","محمد بن موسى الخوارزمي","ابن الهيثم","الكندي"]],[3,"m","تأسست البصريات وعلم الضوء وتشريح العين وتصحيح مفاهيم الإغريق على يد العالم المسلم:",["الحسن بن الهيثم","الرازي","البيروني","ابن سينا"]],[3,"m","يُعد العالم جابر بن حيان مؤسس ورائد التجربة العملية في علم:",["الفلك","الجغرافيا","الكيمياء","الفيزياء"]],[3,"m","ألّف العالم المسلم ابن سينا موسوعته الطبية الشهيرة عالمياً والمعروفة بكتاب:",["التصريف","القانون في الطب","الحاوي","المجموع"]],[3,"m","ألّف الطبيب المسلم أبو بكر الرازي كتاباً طبياً جامعاً وموسوعياً عُرف بـ:",["طب العيون","القانون","الحاوي في الطب","الكليات"]],[3,"m","يُعد مؤلف كتاب 'نزهة المشتاق في اختراق الآفاق' ورسام أول خريطة دقيقة للعالم هو الجغرافي:",["الإدريسي","المسعودي","المقدسي","ابن حوقل"]],[3,"m","يُعتبر مؤسس علم الاجتماع وفلسفة التاريخ وصاحب المقدمة الشهيرة في التاريخ العالم:",["الطبري","ابن الأثير","المقريزي","عبد الرحمن بن خلدون"]],[3,"m","تُمثل القلاع والأسوار والأبراج نموذجاً راقياً في الحضارة الإسلامية للعمارة:",["العسكرية","الدينية","المدنية","التجارية"]],[3,"m","شُيّد في القاهرة نموذج معماري فريد منحوت في الجبل يعكس التأثر بنحت الصخور بالأنباط وهو مسجد:",["الرفاعي","شاهين الخلوتي","أحمد بن طولون","السلطان حسن"]],[3,"m","أدى التكافل الاجتماعي والتبرعات في الحضارة الإسلامية إلى استدامة البيمارستانات عبر نظام:",["الركاز","الأوقاف الخيرية (الوقف)","الخراج","العشور"]],[3,"m","تولى النظر في جرائم القضاة وكبار الموظفين والولاة هيئة قضائية عليا هي محكمة:",["الشرطة","ديوان المظالم","الحسبة","قاضي الجماعة"]],[3,"m","أنشأ الخليفة العباسي المعتصم ديواناً خاصاً لشؤون الموالي والترك عُرف بـ:",["ديوان الخاتم","ديوان بيت المال","ديوان الرسائل","ديوان الأتراك / العرض"]],[3,"m","تُعتبر ضريبة 'الفيء' في المالية الإسلامية هي كل ما أُخذ من أموال الأعداء بدون:",["حفر آبار","دفع جباية","عقد صلح","قتال أو إيجاف خيل ولا ركاب"]],[3,"m","أول معبر لنقل العلوم والترجمة الإسلامية لأوروبا كان عبر الأندلس و:",["الهند","روسيا","صقلية وجنوب إيطاليا والشام","الصين"]],[3,"m","برع أطباء الإسلام في الكحل وجراحة العيون وعُرف المتخصص منهم باسم:",["الجراح","البيمارستاني","الكحّال","الصيدلاني"]],[3,"m","اهتم المسلمون بدراسة علوم الفلك وشيّدوا لها مراكز علمية دقيقة لرصد النجوم هي:",["المحاريب","المراصد الفلكية (كالمرصد المقطم ومراغة)","الخانقاوات","الكتاتيب"]],[3,"m","تُشير المدارس العظيمة كالجامع الأزهر والمدرسة المستنصرية ببغداد إلى تطور العمارة:",["الدينية والتعليمية","المائية","الحربية","العسكرية"]],[3,"m","تُعد صناعة النسيج والكتان والحرير الموشى بالذهب في مصر والشرق من أهم المنتجات لـ:",["دار السك","دار الزردخانة","دار النقود","دار الطراز"]],[3,"m","تميز المجتمع الإسلامي بانصهار العناصر والقبائل والشعوب المفتوحة على أساس مبدأ:",["المساواة والمواطنة والتقوى","العصبية القومية","الطبقية المادية","السيطرة الفارسية"]],[3,"m","اعتمدت العمارة الإسلامية على تحسين التهوية والإضاءة والجمال الهندسي باستعمال:",["الحجارة السوداء","الخرسانة المسلحة","المقرنصات والشبابيك الجصية والمعشقة بالزجاج","الخشب الحبيبي"]],[3,"m","عُرف القاضي الذي يتولى القضاء العالي والأشراف على القضاة بالأندلس والمغرب بـ:",["المحتسب","قاضي المظالم","قاضي العسكر","قاضي الجماعة"]],[3,"m","تأسس ديوان 'الرسائل والإنشاء' في الدولة الإسلامية لتنظيم وصياغة:",["رواتب الجند","مكاتبات السلاطين والخلفاء وتوثيق المعاهدات","توزيع الزكاة","جباية الخراج"]],[3,"m","من الموارد المالية الدورية التي تُجمع سنوياً من الأراضي المفتوحة زراعياً ضريبة:",["الغنيمة","الخراج","الركاز","الفيء"]],[3,"m","اشتهرت مدينة فاس بالمغرب بجامعها وعالمها الكبير وهو جامع:",["القرويين","الأزهر","الأموي","الزيتونة"]],[3,"m","تولى العالم المسلم الكندي وأبناء موسى بن شاكر والبيروني إسهامات رائعة في علم:",["النحو","الطبيعيات والفلك والفيزياء","القراءات","الفقه فقط"]],[3,"m","تُعرف دور العبادة والاستضافة والتعبد الصوفي في العصر الإسلامي بالـ:",["البيمارستانات","الأسواق","الخانقاوات والربط","المدارس"]],[3,"m","تضمن نظام الحسبة حماية البيئة والمواطنين بـ:",["منع إلقاء القاذورات ومنع بروز المباني المائلة والأحمال الثقيلة","ضرب النقود","قيادة الجيش","جمع الخراج"]],[3,"m","تأسس أسطول إسلامي قوي بالمتوسط عقب معركة ذات الصواري بفضل اهتمام الخليفة الراشدي:",["علي بن أبي طالب","عثمان بن عفان ومعاوية بن أبي سفيان","عمر بن الخطاب","أبي بكر"]],[3,"m","تميز البيمارستان العضدي ببغداد والبيمارستان المنصوري بالقاهرة بـ:",["الاقتصار على الجيش","بيع الأدوية للروم","فرض رسوم للعلاج","التخصص الطبي والأقسام والرعاية المباشرة ومجانية العلاج"]],[3,"m","تعتبر الحضارة الإسلامية حضارة إنسانية عالمية نتاج تكامل وتضافر جهود جميع:",["الفرس فقط","الشعوب والأمم المفتوحة تحت مظلة الإسلام","العرب فقط","الروم فقط"]],[3,"f","تُعرف رئاسة الدولة الإسلامية العامة في الدين والدنيا بـ الخلافة .........",null],[3,"f","تولى الوزير في وزارة ......... مطلق الصلاحيات والتصرف في الشؤون الدينية والدنيوية.",null],[3,"f","أنشأ الخليفة الأموي معاوية بن أبي سفيان ديوان ......... لمنع التزوير وتوثيق الرسائل.",null],[3,"f","تولى موظف ينوب عن الدولة الإشراف على الأسواق والمكاييل والموازين ويُعرف بـ .........",null],[3,"f","تُعرف مصانع عتاد الأسلحة والسفن في الدولة الإسلامية باسم دار الصناعة أو .........",null],[3,"f","تأسس بيت المال لمنظومة المالية الإسلامية في عهد الخليفة الراشدي ......... بن الخطاب.",null],[3,"f","تُفرض ضريبة ......... على الأراضي الزراعية المفتوحة صلحاً أو عنوة.",null],[3,"f","تُسمى ضريبة الرأس التي يدفعها الرجال القادرون من أهل الذمة مقابل الحماية بـ .........",null],[3,"f","تسقط الجزية نهائياً عن الذمي عند دخوله في ......... أو مشاركته بالقتال مع المسلمين.",null],[3,"f","تُعرف الرسوم الجمركية على البضائع القادمة من تجار خارج الدولة بـ .........",null],[3,"f","يُسمى الكنز أو المعدن المستخرج من باطن الأرض بـ ......... ويدفع خمسها لبيت المال.",null],[3,"f","قام الخليفة الأموي عبد الملك بن مروان بتعريب النقود وسك أول دينار ......... ذهبي.",null],[3,"f","أنشأ المسلمون بمصر مقياساً دقيقاً للنيل بالروضة لتحديد قيمة ضريبة .........",null],[3,"f","أنشأ المسلمون بالأندلس سد ......... التحكمي في المياه على نهر الدوري.",null],[3,"f","نقل المسلمون صناعة الورق من سمرقند وتُعرف في الحضارة الإسلامية بـ .........",null],[3,"f","يرأس كل حرفة وصناعة في الحضارة الإسلامية موظف وخبير يُلقب بـ شيخ .........",null],[3,"f","تولى التجار الكارمية بالبحر الأحمر ومصر احتكار تجارة التوابل مع بلاد .........",null],[3,"f","تُعرف المستشفيات العلاجية والتعليمية التي أنشأها المسلمون بـ .........",null],[3,"f","أنشئت أقدم جامعة إسلامية مستمرة في فاس بالمغرب وتُعرف بجامع .........",null],[3,"f","أنشأ الخليفة المأمون ببغداد أكبر بيت للترجمة والبحث العلمي وسماه دار .........",null],[3,"f","يُعتبر العالم المسلم محمد بن موسى الخوارزمي مؤسس علم ......... في الرياضيات.",null],[3,"f","أسس العالم المسلم الحسن بن الهيثم علم الضوء والبصريات وتصحيح نظرية .........",null],[3,"f","يُعد العالم جابر بن حيان رائد التجربة العملية والمختبرية في علم .........",null],[3,"f","ألّف ابن سينا موسوعته الطبية الخالدة عالمياً وتُعرف بكتاب ......... في الطب.",null],[3,"f","ألّف الطبيب أبو بكر الرازي موسوعته الطبية الشهيرة وتُعرف بكتاب .........",null],[3,"f","رسم الجغرافي المسلم ......... أول خريطة دقيقة للعالم وألّف نزهة المشتاق.",null],[3,"f","يُعتبر عالم الاجتماع والتاريخ المسلم ومؤسس العمران هو عبد الرحمن بن .........",null],[3,"f","تُمثل القلاع والحصون والأسوار نمط العمارة ......... لحماية الدولة.",null],[3,"f","يقع مسجد شاهين الخلوتي المنحوت في الجبل بمصر بالقرب من جبل ......... بالقاهرة.",null],[3,"f","تستمر المدارس والبيمارستانات والمؤسسات الخيرية في أداء دورها بفضل نظام ......... الخيري.",null],[3,"f","تولى ديوان المظالم الفصل في قضايا كبار الموظفين ورجال الدولة ويترأسه أحياناً ......... بنفسه.",null],[3,"f","أول عملة فضية إسلامية معربة تم سكها تُعرف بالدرهم .........",null],[3,"f","تأمن التجار والأسواق من الغش بفضل مراقبة وتفتيش موظف .........",null],[3,"f","تولى القضاء العالي والمشرف على القضاة بالمغرب والأندلس قاضي .........",null],[3,"f","تُصنع المنسوجات والملابس السلطانية الفاخرة الموشاة بالذهب في دار .........",null],[3,"f","برع أطباء الإسلام المتخصصون في جراحة العين وأمراضها وعُرف الطبيب بـ .........",null],[3,"f","شُيّدت المراكز الفلكية لرصد النجوم والكواكب وتُعرف بالمرصد .........",null],[3,"f","تُعرف دور الاستضافة والعبادة الصوفية في العصر الإسلامي بالخانقاوات و.........",null],[3,"f","تضمنت خطبة حجة الوداع وصحيفة المدينة التأكيد على حرية العقيدة ومبدأ .........",null],[3,"f","انتقلت علوم المسلمين إلى أوروبا عبر ثلاثة منافذ رئيسية هي الأندلس وصقلية و.........",null],[3,"f","تُسمى الأموال المأخوذة من الأعداء بدون قتال أو إيجاف خيل بـ .........",null],[3,"f","تُفرض ضريبة الزكاة على القادرين وتُصرف في مصارفها الشرعية الـ .........",null],[3,"f","اهتم المسلمون بتدوين السيرة النبوية والمغازي والتاريخ الإسلامي ومن أبرز مؤرخيهم ابن ......... والطبري.",null],[3,"f","برع العالم العربي الكندي في علم الطبيعيات والموسيقى والفلسفة ولُقب بـ فيلسوف .........",null],[3,"f","تأثر المعمار الإسلامي بالأقواس والمقرنصات والشبابيك المعشقة بالزجاج .........",null],[3,"f","شيد السلطان قلاوون في القاهرة أضخم مستشفى ومؤسسة طبية تُعرف بالبيمارستان .........",null],[3,"f","أقيم مقياس النيل بمصر على جزيرة ......... بأسوان والقاهرة لتحديد الخراج.",null],[3,"f","كانت دار السك بالدولة الإسلامية مخصصة لسك وصناعة النقود والـ ......... الرسمية.",null],[3,"f","تأسس ديوان الرسائل والإنشاء لصياغة المعاهدات والمكاتبات وتوثيق عهود .........",null],[3,"f","تُعد الحضارة الإسلامية نتاج تضافر كافة الشعوب والعناصر في ظل إطار المساواة والـ .........",null]];
+var KEYBLOB = "EZtWeMnGiP4rJIqo5IWmyV6KaUOZsfpsg/LaYWZv0BsMwVmxpAtkfwaHhxFZQ6SwcKN1GtjlL5BDg7MhoErV4qRokV6Bk4zGTR8MhT//Xx6HO80uJGBdeZTz2lH5hexOC48XgtqXNBDTU+a3BedV/Ojx9+eRbXeF0O5JXc4PhTrY1a83aEQtHuYDWQR3iXq2We2nzvy7rwR883MsJmnHT/b/BPEh57S7xdM8XK/DfTxAgQ9G7YrGGPG+mBKf3lMpqr8gxKw02b77XndIaKUtGsI22KBj2YTdoRNOV6da0jXm68bzOeIw2jpv9Fx8fFDObSEYcn5LHk7amoZBcjJdon4jK/l570S0pxzQGftGS1zZj+8J49VWsvledq10Q8x7auxfAfdzFMwiRp/huWvXTwmZ4UuG0ckynFXlOHrbb+x9+w8zT5weCjGBrgBm8MrVPTYjrjDibhPP4k96zBU6U23otG5rXbEORsTtly2bRWfzGxmuAyu9gR7687X2/0LNYBrOzeEkyIq42BMN39eRySJoQSBspx6as+KtatxJ4G7zLugVE3FSAbdlJpoWm8f58PjUYpN0MrIksVHUS2v2jMyBVC5Ro4Fsr8bM7At8Ahqex53eF/q4329yjTL/DbqJqJC8PoCM32PCO5nfeErRhVzIeSIuuBIJNroA5qby2zIdYH7oG/qoaYPxaXO5+Urf+YfQ7GzvNzG5rSUqMpHvHLBHrTgAGsm7cgveYjVuYoCBxc6dkVFR6f4aW/R81P0LDUcgQ3AoOpWfC8Vm2+elPNOh/4m4cw9oyrwpOK8TdFXHxGkpVB9DfH1mDPE13VAFLjqakQ4UlMRuivLBRzHqI2Sw9mkOSKYBtOTH84W1S4rcnpI8guwpwsZmMa64LkLYY3J4gdkSJB/LTmSoU7E++KxGkQFMpt1/JDca5Db0FfewUpYlla1PcHat7D8DgozIotXM7mfi6/F3lzFIDhz1DQ3VmjEPg7CrSOv0mKv6fzif1/KVWdpcIZSvCvEIo7AX9h+tgTyn8XwEMEEgN/ofOm5iOBbBA3lE7kFhi2ZuDWLKpMLeC5jDJOeXEEvU7EAbJ+8C5ssQZoL+dbSRglZ3tgwSK6lg8EohERjYF5vVDgBzb7PfN4DvkW96jK2NzY3rEA4CsEwchgCOsygVLLBL1FLN06WH6EsTLa9wZXmcJIlK/pZpePVv0srd5SYFDixksI37uelbh1D3kmJ8D+s3Lhs44SaWbIIkSBXxFNZD6hnvfFm7poUzqsbu6ZFuQ/eFYckKt+TEeZ/lgqOysWqHRa4w8Ted+n+1N+oRw6en/K0qZK1GJ4Z+j2PNyfccxK+Ko1qFZ+qUefEVDK3Nwj9mXYtndHK2KmURmujNzwiMciDlYmO6K1SyctUHp+98UjaJP1yZw7wZAgSHRD6zGcOdd2nYRRGsr4N5f+we+0srxBb2GynHuVKCxD9G7+zQsJ0yY28PxQkFZng7X2SKABDN/YeI7BBbJVuDoexnsK4P7rIV6m/sTkgaEdaDUzt/1To/L4Nl28GT5lKWQvVynHrmlSwpBpdHSTlWBSOKTvkvOd2bgUCkbgCYI6ZaR6sYjXE/dHtMvuk5waGUJx7pGIYxRdZQQwgJs5EhRolXY4w5IcKRwjuZp3lDwlYAV5dZ6R65ICvxdH5xJr+vjqWVEtL2FG1yzKCeYzRdjKo6ueLFw6i+MJU5z6SZDphkifZsx2RT3HKUOQ8+pWDRxAvt5OMKm1C/8K7A5gjZj8Hx5aHQZipAlWr1HYvejhuavacwFnZu5hRY3thfO0bIMDYoiMIM2SLceFBSCuYFCBZzFrqxf+XqpoWbTeS1+tdDJ3kH7JRdGC1t3OUCHvBbDyKOZ9KfsnyRPWsxFEc2iza77o2Y62vtwu8j3npl4nK5yiBtaAm6rlAx24YkuU7m3C2RIlZLnJgdIGkNU/sH0+3RcHH6EgT7kD0b1mJvIy9QWmmQh0JhX2ZmtBgabbcMYQzOpVeRuSPfmUF0/UUkTTqM0frwVryTOL7zPpSD+zeV9uq8mmv4gqZ3QfM72Hz1pNb7uZ6rtKsi9mPbHzTH0DlS7/kgZ9z1QBMBdAhbRSWAy3QYzyIPKjh8LvB0TrrmKyrZERJ1r4RGYGJKRMee1oXGkY+DH1jNQberme0akrV2UtlwmPdcA/MjbIwm2qHwg2o8nOcziar8gHv22skUzpzzufxhvwcrbUOAh/Udn67OIv3m61eJAkJ4pslmCbAuZxtY4Hi9ElxzdliELSdQICiDVoYgOwn7Qo/+dTBSMjLFNiBXe4np0aFvBSvzKErcxklM7o5RcC/hoqmG/RU0DaWWzppVXAPp1Zq2bq9c9E7iK1PLihbD8z9+oEupfo+fO0iy/EiyZeES7ToHwustuyDyUUfb3hSgMvQacpQX1/KF27LFTLfbflL3kgSHMCn6RujUQypizxs5Fn04sFHpjXBHMNm91k4YVGuliNlUinY+W4E108Q9SyLGAJPUPWUH1hAuS2H1pXkNZ7Q/WbEl4G19itvy7L/m825ZSzvzpbpNdkFLzb2n5SPbQV6O2Btg0He5KEaKFmiXhMalJPk6e/YB+b9Ds4oDx8OlZGC+xTkKswk8Woo8n3zgrtPluweG8d50I+IRNKUNkuJRbRP0ZsCfGvW1u1LF1nkDz/5NhMyrFap69cMsN0ifLi5t7zmhHz7c1y+2aTYXVxFuSjtqhffkKcXJloY3P/wCkk3/jWOXcWl/3EmeJV2CjIscNesrxGhAmN+7ZZdTToedN3CHLLQesSYZdSZMl/qQfAr43esg4k18LlVYjVzpwxc2JI1B4TpasoCsinsHas76r6+aoQqZUmTBSMs+42Uu/IaHG5dY1wbXUCF8X/eDYu+yARm8hCu9omfue3y+o1R+VL7R4gL7BXPUQLz3A3ndtLs5bq3wX27Mr9g2c/8/f8E+nq/5dy5Op6Z1ijRitQ9jv4spIZR9GCN1SppWKo3/7zmjwgloUvclNfca9tUr88GR3q9p5zLhHAJNv32yxMgB8uvGDOYzWtSERgsz6m3F9VRwcs06/PIsFAE4ztir/S8/QxOnNzoyghEhDFpHRmtvPjqgSL0rdHLqvMFWWlSyxLwbfX9AjktkGg5R6gqJTVryXNBuxxIUU3f8yT36o9K8jXvwFCDTRmd9ntodk6FP58SHIOULUBcfEO5qB3ZQITlTK68WQLLUjbGtctMreTljS6d2trWIZ7xU/biUZsF2I1fQuFmHG6OsXydZ8blthG8w4E2weKsYU0M6r0+4GTCinOAq003S+LN9BqXwbQq3Yya91fQGiLV7j09DetJgCJtiJUBUFCLKB1wG/5rFC+5Ld9jz2tkVAq6PNYmbfu8tf+9f+DqKWVg9V//sW1tUaprb/nHp0ettzSS7Y1DSwA7Ys59VKGkq+HEEftsdVsUF8+cjvRIyRB4C63Rzj6UpTxKYHE7lcZEdahnKNul4jIsBhmRAp/tJSeNyfevvhat3cwuY9zJwT7EFBDjm5l4aSDHJhqkSm9C2Mh2eqTLpl78Ie5Px7JxtauAtDjTyeuxmZY8hnfenDEULSGX4PtCPPhknYjd40eVjcieoMpns+X/2vtnNRsSoiYCKOrDA6Vwjo2MXIOs4683rsgJWv6dsFZHnv5ny92791F99efnCPkr3RsriAvGswwgBrM85bZmwI8le3qTCw51eQ13dKcWO5yXofoEArcEwGyuaIo3Km6Hiply56xp0c08epQfW3GypNzQPMlMQxKhKs0/uxAm/7tTeVWWaad/gQuM06o6fDSMpndMzXWtR3iVtj4pI/ROF1vi+jttKRJTfLJu9bdYbQSTlmupFFqTTm0D3ELu+YFKn/oh7D6nVjqGyRVhvM8CyUlezRrrG+4mGeF2ljlXkGRcSa5c7XEso+UHMzY9e1eejemv4FUo9u3I1fKpN8WfaWdG52L0bnTrog0m8SI2FQ04iiHhdyE4wYiX87Ov/P0wY8YW27H8eh5XWO6cT72Xow5iSdVjTUy2q/UcK6sTgsZeIBesBnnX/bO8vz8o3Mh13AJopjOY9/RIOHsEXCuKDEUqXaLoow0/cQaOwhPWaaYUP2QxIozaC8wlNFKbeFbuh7Sk1Q8Kwo22KHj8Kr8Tg5Sv+jhogp1DHfZGxDQovOv/53q1X+8PIvgVhPOc/Xw37We+sN4sQczse4fY7ceytbVNuZOfkui9Vc1PZXj6UjKfmhNIoVj8kKAsk7ev73Z2orME+TqHfmEigFDWTOatbg/2EPEhg7HDRYkis+2qb9/baCWSgRA1QOO3tjniq1aaxWRkEim00xaRMj+4QPosg2ns7qldG3LBfI2T4dUi/Ye3VfmKc3uY+ddsZT+hpHYMwFHVkalzeAxU79MmBBfGr1ip3TzfPB6SPgz6oelMQwqpl3g6+5tiFZRABMb1tFyaPZ2+nYCF/GL3hux/sf6sH5TkrUHjhUvvEITv8GlMJL0FyMfybS8kO8Tky1EQukd2X9gpgRvhHTEsBOXUPHKuxsdEZnFWEEPMAKr7RXm9fXLeZceUGMFzl4pnaMfNm0cRAlJkN4FG1V4XG/jLzfaGdAe28bupNGkoQQK6o0UZi1dqADCwjbH/EvAoqTQGO+s+O8CsxeJWKWM+useeNCFXbvxucme0dEYlKjkfZrlyBvjB4lKRbDNQsalAjoe8jpVojmJt3JlwvNNcrrTbDcZ/tBOtDvNeFeiT0ABnWdGvsKXJsbVvegWwWRu3teiE5WjA2ng+CFFUkYmTOkP8oxowOFwIAzMPobKpc5HwyfLcghBdigY7/y9MfCaRlq94QziquMpXrtbzIYhZqonxpC6GcWem7YEAg/Okenxy6NByaHIXcbx81hxsnIMpeyYpmeK9r/gpouNRkmfL/cM00cXGwP0eNtgf5jb664blRg7/NCxzeIeFvZW/NGA4ed5C5+xUpP42H+0qV/ABj8u6RsLXIZz/nPAoWUJo85siHzBadKRuvJz83rYBzpwoPpQRN+OpFs944sonqel6GfnTcy8YW9k9Nl5YPvoQ+WdIScjyKqIogRtGLQzEh+sclCWNmLsDPXuYsfzKIs6sHADs9fy4tDTZ/ADcOoTzWChQrNV9yKxCWzB9utax632i9k+LrEC/jrtLE5BXzoWAEn+PD+LHp4CCi/YtttqIo0Mwadk/ajB3ePZVuoDNybAhokfIJLQm+YzXmqYUXSyFmSA554uQCqTahSgbtfy/Ifix4wj5fUwSlrZfk3FtP/xbl/7kJf9mCBNt2cPkvis5acPCDZ1gOnTnyLKV8uESpVN25dL74zoe+agOOYCG561tEu5nn9tDvFx9ZTNlcGL7SVQUtbt0LcymWC5Bh7fs69jm97z1BLLgZHcuNP4TLuTgi6r8aKMu1IUfTrj4UN5dRiLIQiVg/N8/LSZiRTKXGl67YBYqDL3zj0o3Lt+6Wv5pt8vxn/VSYAcDIBUvMvrKIVd8CNaL8nwqKADQFtl7igr/iF99Ka24+LUZ1+gf4fF7lLSylsaUxqAYV5D9c6JsXCaPMk3q7u7SKvp6ojw+xL4gxTTN/1rqjrzWE0s/UfRNwx/Qo9FStDh73FjxWDwMzPGE+F+SfE+PPCKDkGlxmU+j1i6JZ37yLtGQpHSfg8K9mhQN+5oa/MEQa9LZjp++ZdSuYcaFYDc4AjdJbbah9XLEIcbp5aeD3og4RZC8xpQZDyTsQ4i1Zv2VzjU1Yze0860DuXvCrbrmsc2jIw9ZjVW89Tmc2dHKxa52taZDvcL8LlOTxE8vTPM4jIjYtc/E5Y9ay4CP4T96jijwVVV5wg8q9PLFG+FUfralM9AatvOd4hxvi4tXnhf51HPxwXmAe6jq8LWl3TMWlLMRfwh2TFGBFCc+LYKuW363ff5Pzcg9BIAbN+piWIdlzT32u8/lBSS+llrS2LGlVevKevKI+EyqFpYKr9wQ+OXx+u8JCXfixMsPu7YolZTemt09g/dCDWl9Z1feONBWVFDHc1HTUFjqco93gChFqP+z95+gV4u30Ve+PdeuBTJUsfxAgcIWOPhyVamgZJ3qeupyYW68mqncBSGqjGWSDBQ7vBZRN4H1Y9mUzeTvgeJLTVwkPQWSNZoDvfSbhy8OiOKZq9KDcQRosuep7uy7+6W/4MJUip9zsXUHTmkcLHGV4cyotzWDZGjS70t/9R/tMDi3OIusaDVUTLM9km3Xmrt7l+dCT50I4InAHiW2dAIKFXF6mu/ZdblsTkOFFKO4QIhlyJeFnBRE/9SSlCie0IVmOF6XDzeJ7xLUxZjMWx2eXRVm5Tv9QVlUkMBRb1f967ZeflRdUqfCGg/lYMAcU+5WfM81nIPhjAGfLkWXrUGvHluGokkNJkCylLOjIrJK3r2lii/Y1N1goU3tSTbZwX08sExSqeEanMHF996cWTFW72maFyKcS6v/yQfB3036uwDV8a/mcTU2OyN9Rbv1+R7H/dV8wuG+/pfVjWIe12Z2kZqjsjJM2JeeYh3hTSJhDLu+B7AjFQ9hlnLgKm8iFmX3uiOq+rMbM82B+aIofAr4seHM9nAq1ExVSix/CoMCqaJeaeAtJkvcdPvBz/kiLuwBFaewUWczmZoFPueX5tPG1DbQliTKXNW8A0lttyrZ351F17c/IsUo4QDlPXl8hoO0tmoeg5v/n7NQnr/0JKAXL9Ox/R3wWIkOHINUkAWdOJ5aSGAGWGpSNUfDWvN0qPn9hFzHxkmxppJMhU/fkympkiWHxmm+r8vCMX3/YZkIRlgRDNpJR6bi9cCGxDuRRkSHeAa+bptEufjQKSiIDl/nI9/4Kw/vMN2c7jxjJmw/yxWnpJ8YyLXdHJlkXbsxqYks+jZ10o3AY1bYj/LQLftfRRd+r20QxjLs6GAmAaBxJlOeksYIM/eQ4ihzWhw8wBN5t+WARKqAYysz/QdEe1FbvafkDMDy+pBx73aQGCxzTQhN2yV7PNl9rSdc2UmKidCWccUI7eOr+IKdiNbb6FnkyMlarjzWnTbC7GQ6hQIfzV5PW77itjzybTVPZGX8fR6xYVeJn+Ll1j/q66aQgKbiNrZBNWqUlHxQYsAQ/cvy3s4GgG4iY15z15j45HYBdo+oxydbI6hKjFJpid+ZTKEFKdNve2Yc4SyKYZYkUEML0D9hDM/gnx24KZ89Sn7jHKYzwq4wPJtj+dH6Xdu5TJcj2MNbA4q506gAlyaGts9sFnKM9DfFuLFGEZsAs5A8L2zQsn/lhRzctQf3kY+UmddNT4nFwktIF/EhHhGfJBt3lwRDtwKL7GpB3MxjAc7L0/WeTu51A5k8dZ2LyGnMaKP3V9I0CrJ6DVZnuedsBM7R2n1AxoVqHSFAoyFD62USAQVYfJ0cz6gmUsScne5puei850JE095V/soNjRHSr7/KQAUmkpE8AmWqLFqh3KFOZantRHWYWB2iWSaLDCJeQVFGYIMxJlXFeV+Wd4JiXrCOE3EftHB8yR+3g6mIFKIuvCaiPfMc2WTozxsLWc90Hkov/5AH+6564DXF8adL5dZx03Idrh2AHZmrXD/egrfkcqK9h93/tDZW3y5VZ8BJYLE94ExGYkICmLQE5ByEIjMy5nNtobu8sFR5Ooh9Q9sFxiz+mrEQKYKFSvXhT1VeeqniJFJ9PWQ416HJ+lzwY4oGIr+dMEuAb4JPHHJTKqGk4Z4vRfjiP/DK7MMNvvDtVJM9UTCvC0YvzQSVabMDcSPRC8uoylMrt/Qlr2s2aGc/sm3PFwywSv2fLJo0xTtRw065IFjHtvpfptsnZdJWfw3or4YAzgcm9dxD4XrEhL6f400fXInyt+IQCwUCBkxQGlfWuUHz5eMpzobzXdOcMz/ZxXKgkBqX7+oNEeVGBXziGdHH82pkLMWEeJ54RF5KCmyKOQ2R7/8LdTxbhUkmTSwO9R74MBCJ3JtBveUY9XuD3yMDrEHQyoOY3ybCITdvffXSCSs6/7Iqp67MeIjFopKOokpaXlCh1yvReVWqMZXIAG9/wWh0fzDScCXuR+E3Bw+4VKoN3H/43kdOdNHr7TUpPk4r9nysTEP/GHVv6dkT0ZYEk7srgkRBgSmF8emclTourcUrYdDtxuYtwVLSNkocUataW/X2z7JnFxZbRCk3P2rC7heQhtxEa2Gr81ht/CJnRiClsGuPCGz1WoNFU7e5yv03iW8Jyx6zn8tbjKg15uj07EIRmRUDK2wSYp9SEdzJPHADflwSlB+tQdzUrTJxm4aytZrRMx/GiDI7MWm6CM1dKnyRbHnUj/dEef2frsbyIZ1bVqNEyow7PZDg1tPArnE9zzBzoiPe0WeZdwj3Xzo12LjkKwsiw65kwA9Je0HpLDzGJ5XxXCK/PurumgcRtEeir5C1LDw3KTpiKuQjHhjMIax2DX4B1dmKkv/H/uwvxQVko+SaNseilUnjGUY1ZVqhznHRTUgqmXI+SJjolLLhKUz3E2oj6OHLoeMZyRDYGqQMQApEI+ZuxxgnVLKnuiTCVCluYDcuoDPYGy5d3Gr6NzEdjDzsp6N2E5Xzm8pbynceuHc2ElrAh3Is7cX53p3lFKw9nCThd82kKIdkadBiTTUvcEHM5AzkFll9eHWWJ7nm1XGYICDBlZg3L7gfZzf+5VcF0a2DUnU+bqY0fJ2kQHaw1H47nrK3cR2YKFuq+XBZzRss6KAXvoVhnVuCbjhVy79kAEYRfhn700dEDbUE2gQBqXuPrcRETCb89yekFyzZEBpWK6eoSJAJuzq8hGONCIsblwhJ4XIcOBIfd3m0IUd/qM2Kbt8Pnl9/X2dMHJ+K2RxiKzUl9tGy9SX7OI9vUVxh/Adn6GswXGoZPcijpH5K6HSixJOpEX5stMUNmoACZb0NUtki9FPHXy1UQDxbee37sdaRWeBW+lzBI7U6pDQXkUGa7y0TLWJWo9lOxOydPJhlf3VQk7wO91jMxFz8pSVLRtbpRTpErwmyqGlIHCRp6B4hKSyLevQqc3/4xrEWTIL77D/F+vfsrm03s3a3Z2ggmGJoapZcgBocYTG0R6kJ/JwaCj+8E+scT+QnO6X6lHNE1d3SkapkBiKJ4xWPu+70L+p34Agz1otZNVPPXYuQ7QSQH/qcI5i4218xj9N1NL7jmSAIZNTabFH6lgl3EJzhBSCgalYyQ3fdzXd7QGHFtfpuxNIWOYXAfYb9Aitvvive+6EAMS9xlPzvqm0yuOAq3QETkUniZC94QAitRqzRsGsKg6+R9QZdiOnDF1mQh3/JYyfKUg/nlStTIhN5pd5VJYRhs391y4XKV36tvDFEyLLPTk2d3z14z5wp8s3SWiXmpBuSM9mp1vJYNFDpWDM9NrkejBdI0WdraDx4rhAQ760+1m9l/tYgaJ4CAcpv7CaJOfb7OJgW/tYVVkVzmEfzYLLny2D9WymEWgdf3DC+mgmRRFDa460sH9qH1NfKYYgMk5G9Z7YP6JEHCStC2GMUKRE/fVq3tYV+9z5ld0FmK/BzrOMt99ajU+tkCsH2aXdIrT3KU64np0160uYaBINjZAGRNsBquQ2rTcPO3G0+CSoNYGZAP7PxQthdMCtS6i2xOdp2gnzAr18c1ZFb/ohgLgb8+QrOUVd00eOdxDyn53FObZxUdEbPXQABhcXqd0AHLUXK5eSUVR84sFkdF4g713J/Fqoc32kF3PvoIVzz0H4eyMgRixOJZSEVDCqoFZ5oliTPviImM4EvXml3osqLT0xDTapmlvWmNgyTZtcp/jZH1Uklmu6XIKdRLpnaoY5tEXKuq2sZ2ARo03+e33M5Wwu8MXRm1i1lCB2HT0fmIYNkT18iUHuEtmS4e3AhdBzsCnnTckhbaV1P6jTVRzWL2JcktPz6nMCTyGWuSpy4tujVux/Cd3DsRuLvcVEoth6LHMjjKUuVF02lD1hkakGDeVyG5hE0h36RK3aNGxrKuFrfn5MPK4Ukpcq1AOJq9wZgC9JTVjxNX70YTcvmJg5C5VxMq0+pKDZ8GJR1kIF95uUGMuwS2g7BytKUp5h/LKkb20LMFRiz7JMNhHIZ3LBKjErg5+u3mu/TF5isOXG0unrUJ4zfmkaq1BVetTEwVuOd5XxvFofiTdU49uXWaZpglU85a57N3jRNQkY3EWTxy2XqfRe4v5kcDLyFdRjyIwyUXHxQ2nz8jUYPq5sVcuuvnmNH/fXE2w1IMzRBrR6jfnHrNX9kUTvHRYeAnTaR8w8NdXYNBid5OuD17q+WXSArHbfhxXDhXOLWCCUdj5qtZ6R5F6WZh8VXwZL0OTG9LcwbLkbFmsdLQjYe06SjoUDSzVsuytj2iv9wnXGkp5D3PaOLCluDYUpcuXt+cYySGN6VaB6ycdfsBMgaURkHv7KlvdnpN3MCBGrWhP8NTUd31Bj+u/685kdl0V6fwoaVsP1tU/O3GGFyZ6Ck1C13hg3qOm5iXv93ambEhO330SHF7RMdx6S2nM+1x0M+dMJlaqoMFOTZouc4ut5z/vgNy0+gP2gKnKteP41vI9U+cmPaB6/IgPan27u75JPgyM+m6uEuTqOb0NqGnS+LswklP/2GS7kE+nGrgWFRxFp5YK3Z+EeUh7iKAiAyC05WO8+5CSjcau7ysENu+MhexGy2mJoay4wKDULlH4jOP+1QuKA3Nyuo9pS3vDXZKUz5JATsMQFfbitWAUvO4Z6pmhdRPpo+Nww0EJ+B/EZtg8xJOVjCvpbdDE5O3uRI1PeRJGVfaUPkUSgy9rfrYmP+HrEQ/LK4gOXnrrk+IsRlydQHDUo0qb7jok9lCTuQrzB9ENIrYhLkgcvQnfmnp3bfcixByFWzvM8bkgQ6nhkopebLgdtktei+wtnRxDXAzRq85l/TSm6W8aaZ8AOtI4PnwVZOhjGR/Y09L4ss0zagbMouAwEvYsMo5xNp6jKa5/nTFKeHSnukcey9uiTYMVNlngLWpypteORlus2P3ngRN1pMLZuSDpQpCgrewjHGCLXhYuusAA0QPTg8G2/g/x9nepCMZgeuGCtCKqY/+JD34A9ovQHt8jlKQkLoXVq5UEURquujQycIz0DZvDbXurrfOyHHwJZG2fVtudehG89AbazgKhxmuP75Qb+vdOSwaWeHmC7sVGyqaQl99f6PKr45zOC3HJJsBqHNW30LziAts2Hoo1QMrGfAoqzbihfdQqhKisgSQ+eNRqnhmQSE7vXTL5AqHzO91wyQV2TVjHq13rRPzuopHpHV+Gi9nA3doQ0cmy2ovmaTjX+3LjvqBX0rohYt6ViLsf5K+C7xFEhCfwoi8hxcaM5+LsNGUtm9tSjpYuCnxXSkSyM84iIB03CX2J4GtR/VzQYDjBb1OlMqg6xSV7efG1PwSAczqry6udFB0/8AR9YgLxAtXK9/q4WGKkPUUsIssFzMJUEv1VqM+zi2MIEIHEjCUCT5wcXtduuRzhDQogaaKLVLadJ6hjgprMe0eYJoHHO2EoeFPRCttqZvaDXIMQp+uS836f/0TKYCnRKqYroEvfmAnuEMV3NknQmYWwafqb7SFp+O77oKnWi2Tt9niH7HMJgmXvmSs+BMdQ6H29iz8Omsqbx7V2AOx0TJpVWE82+DrGZ8w2Mp9Iv+2YpI3QKjCNG0t9ecdVstQsmNTmv/RBFNVwo7rxm9ne6DEnjwxhvWxb8x1ZWkVuLK3gXGGTzVdmtemobxlYrmyBfe71qOCrIrfafMba0AuiiGZJdVyjg2D7DbvCqSWddTWD56wQCImAZk7dW8mWg/sekJJPUOb9/4G43s9N/X9Mcls1C3khkDMQ2Sftyn5v8CgTtKeS+sQikhbgbKqQY4bo3QBPqxuvtxYb6/Zq/f5OIcYvpAMstxYthFFPbYgEqQM6H1Lsy99DL6bT5s0dNiNgmr+W7WeVDXdkqSOf2eYXrsBGQXkXzE+GQmE79A/9TKcn3eRHu9zmNNui/WpETJPrhI/h5L4M9gSxvZPHMSRrzyxwgx9+3tG81dFsqO6XPBX0QsBSd2xrukQmwNAwB1bvVj3164amQ35nUdl+yYTsQIp5ZhjlpUnjkPVC8CojcE1oFMNtGhuSrKKTNpbKpj6jh1++WOlNEnLcTZLrjudg0yIzuE+Znl7vYQEshf2IWf+CJ2U3QBF3LetfrTk0DpjerORZ9mbcP1unWei/S70+rE9YDAr+xzZeuj7jOeEoZ1gzCYT4fmwW2vAaYj7jD+diFEiF6yylqLHYL05ij4IyBDTJWx2ugypFUa/zOW2Ca8zQXMbl8xGecESrFODMmTbQ6nzo0DN2d1ntehkF+yYLFhYX7NRGxGyUm9iSGAqZJRYtDiL4ldOTFGrSMKrlkqOnbOi9N84JgqFz1nV0uMIlggmxuw5pZaPdIu1Pbj2uSsZ3G6sb9IJ+4lI4Uf0W7kLXDfDxTZwYqBmSCJ8B9IhapB6AAKqsp33jN5nu3n6FSBME/81iE2VeHET/9EYWxb6ZDCWTpTZ3nP8LYYawDSWZQMeJ3grGei/9inNNoM4AItHeQ/NhKoWE2oLEixOy9R3RN3KXNgDlp9nJjZPhxLmYPqIpKSwrHqaVzJ8URmOH+aaKzsRebDXRYEW7o/oBrszHOwyFaDyOIg4iHQ7UxB3o5STcLkrN3HlwF5pzPuvD6e4Uxu/B0H5a9zZdN8O4hgXB88eeB+ps0Qyox2KTa2rQpfwnk8JpT7MIIW2EQ81JE0diSDbCCk3R3pbW3tUUx8r0bu0XvnAO6FzvmM1likoQ7F7wIataYiY25ym/ZpA2tNFWMkLtolbG6E4KWA+UkTRhCufkMvHQi8ipbzlpruT4AsWmOIx53oYG61NszTn0jAF3T/OZHeBij54MW9ecdqye29OG1Krf03qzpsMei4SbFmjAjpo38hANutQX1dpyRUYHfLVPV+kPhD01sWYKWS9ONRNkVwO4vFmiot7ikCLLUgC1KAYOlYrRJBsxSrwMGIQy/9/qsuuvMHH4+uBv8C4rlOiA3lRISfOHLVdTqfrridFUVyJZo+gZy02aNWL6hSyZULQv+xdBraRGA103XfDbSQGoz8faxs2NLAb1mi/u1cCq9Km9VqnRI4VG5lwwmOn/kW1pW89yPKnI0NYKHXEkgpSL/Op+wQ0BIKoY9R0ndbXHEuR7Id8autL0l8LPaqwCXouKehvplprdWRWbl9BXqrftB1qhQ/6qYWRogQqIeXe+HrMEbXoaBrVdLL1BtpIB6vULXKNbs501iq7FF8waWU0i0FFAli8Hn3dGjQ0a+jMc/SBLPNS6U7fMf1llfL+3A8FK0uM/OxlacimTP2d047EY650uUuMnkE29SFIlK3E85zwt4GEo0xsfI9mIFYFU5BgDWUeIK8YuznbZNT37f6OzNZAolvqKbnEVQFM/ZqMfvDYAUJe/kksdwHGWIF2HyqFENyl3z6caMeyY1CcsidhKcYgKlW/HmxP09pPtUmFpgia7sqcSvCo6cNgjMUSFbZrC/iGVB59z2o7p6m0woA96mlxA5QjFxd6ZUk8l+NRqXUqRKIin5/QsevOVVNV4reT4LHRUhpQusnKZyYZp3L+T/SEy0BObPYnv12q/AjpU5SSTY1nY9n9eZqpYAleNbvw+RMaBmsuGw+bHzI5nIhbOC+wufr0bm8D6vcpW7XFDqLkhPr0AzSDInOsN8uZ8CPG/yhmXddTOn5RjOhrxLOBgaoiCSvkeD99jtlrXETGSofBzVP+Nm6JrRyF2svSde/oPUuNprjMW0g7yXim7j2rE0skIOjf0J4v75uymvPvOpPaLOXDObMOmQ/E2Y2EqwAzQooXKfLw90anoAmT24gb0Bcwd4Lw7422ecJcR6afO2Y9QX3U0zJBuWkilYUtV7ORq7sPGiC6e84tL08ZVy6MOvEP90eG1+VwUtjQulShTURB9hQjzk38lMtvNTRMzPMbVd418VHvOk5QeOzFqEr8Ji5Wn/iD8OuLp4Xo5yzIKrd35HY/RGkYWYVbEGkcHtwMSoEmzWy/+Xf+2ewY97P4ZJG46pigFfJ/3r3ulhrQcI+ip1O5k+UtvOfO9x5DMCZXN5naG3Ht2J+gPfVH4r7Zw3kN8j2jX2Du/GqRdVKoWHslYbOFbeN2OM4FCdLutebN9o8KbcvNSGJyNl3Jdt+9Ps+6w4FOUCNnNdQz4mPiBpJ/xkuX9PuIBCgmfDLSa4C6eeZcoSEsji5Cy0+46gD+tmEfNq4Yg2uNHm8ahUPdaIEnjc947G0L9Y2He4s6TRs/RHFgghSqglDXYtMsMBO2/EGgdWEOzCI9jBAmjJAXrXvR1KIJ64bY9+7xVk6StxfMvc1CTYKm+t+Azm5UTW0psnffI6SqheDpRzEHcN2i3z9A2LKrqhkzAAOu8Rxl6+9YT44Lv3XRo5rqmUxE5B0MYOuR5yELIjNekLXauqELbVZmGr+jNyAfag30lY+IGVzGgIGxtB8sIR69gzY50BWaj51w5yQ8UpNs9M+jcxAHZ46k2bvnQ0RJ5wkXnGbp7Z7y2gnhk3e3YO4a6Um22hm7zhh1okG1JcEyrPkm0PT+X0U5xTWVoEthjbpD1eAdTvGjkBtng5y5hFavvpekyPPk/UhjQrzbsL99UdU8YqmJSuTk98SETy/8tJeBC5AeIgl3vfJlMS1BoUYg/e/K6VgZ+8XmFEhwa457PAZayrNKXYgFiSDC98zW8vedxIXhACP+jd2evyNPRPHD9TU76UlvrHeDPb1tRMMquOXq3vD4CFkndFo0ZRPQmCQ4e4pj/NFVpQ4xMErPF38Bw14oiRAarzheh592XYrA+bhJ7yYRczSuM1aAhSqxm3ux7VZpOFFYZ9i8dZL3HJShBEFSKK3VRTWfw4oJEwAqHIDGNjXVVHFDa+nmGVNq7mky2ld361nGdszTyjRKIEJMLQmqrSR5UPpROrbqZh8lpaVLy+wlcCZPNOjWbmUPjODuMNLdokVlFVl1aHcB5mmCHcDiEFA+zI91Gog3a2jmzPhDamAQwXGfDboQcDO+6CbFT6o/vwmF9rmPVseSkHkUXpfu4WLGWP/Fr46ihGzSNq0Bw38FaRHyMDF7v+htoYIEJZKblKYcuezKnu5klLA/vesBJ7+CERGG3mtMS5oNyjq3NzIJKpYvv1aYHgw9LtNHeiBFuCHhtyCUpdJbRVslXfR/h1QtLEKxwjXcHDBoyu5js6+HuCBmymIp/9PmPHNr2b3GVtSFiTIkwaVI0CQ0QlFuHG/GrCI4vi+jcH1fzYXPfjYki1bTiclVlcU/R3T4ZMdD+SnDl6dUFhiDvMX8HncYj7sOBiu8uAdy67RJECNa7IOaZoUkrJEKFHB14Td8Ql+I9MkHiNp4Qh5Ip2uQqT9LESIJpYsQxLVMETwz4NLk/Zz1pDxXKTTX2hJLsbUAl4npFZ6ZeBQlFm2Ya5u4U3Iuu8HtFD3mmhyffvIksT9zTDAcsCQ8PWE6DwN+H95+kfbiU2yxFlF0Q6dYLkojfyGaijM8VSiVkXrcMz88klAgwD1i5vVo7xZEYxUobW5Lxtpkq3t1elmBWekgxmBKOBdHK5PlV0OyqVeBKiEhdoviHgNSLzCQZ4jQTxdQj7q2mgbxBtBh3/EfoVtWg2nb8bz/xyXag11UougZ2QJOidsU6Ts7REM7eVlJrvOm8wWVv4CUyANgVi0wocBvrbEqgRYg9x6Ry54QqgZLbOpdv0ASm0Iy4qfihtsTS1vwE5qJxGcfl7s0ee2+NK7K7ZCy9jSLsac9CUNsE3lKw5g+Ffce0TULWQWDyub1jXuLYO+RNME3Qf0jPBF8mxBvCz7734kI8M9AKvZJzQ9qovrhyhXHwo7BC0c+kS5kzkCxrMgcSbJQGfdbADGOUVLl8chFXzPRzUdMyRsqfuhKW0rxv0QLKCJ/t808LREheTnUptULggSfGEl4qYPrVlv4YxdRTMj1tzWiMvM1GjKIsRUlZL2nc98Acm4G0zf4T6H/8laeRcjnE/Y9eMg3g2Mm2T5UVbnatF/QXQYyx/TmIQVdwUaJFyzND8nvZubCmsy8mm4L/z+KaF2h1aUSJOWFkJHpyPH8+y0P57Vq61FDHyXlFc54fShvmxRP6VEyQ3Lfrdm8xTvCinLkLHEK1cVDx6TxbeAjJLJ6NktHGX/7yx/mk+XbbdK4u2NnySfw9K2YynE/BzoQFumPhLsC/w6JRp7mTFxHupcq8SF2p3cQFoF0Fz7HvAaFpvsjTP9K+DIo716dWhgl3WaEo9WI+c4DnHMIwMfkH8SzI0yjFRW9OsTW2P7Aw0iXDTpqT8mVsY00N7vTBZ/aN86Rt/by/QwrqtKhAXz3YNL58khj7/JifNX71yK3KxF3zbH+2uADa/PPhFEBI1R65tc7afqcdiUMJGEWeUFvEEy4wwAQ6ylFcM9KAzBasdsC5nCBY0hsZWBiunnonNQvzvK1DolCdiHRQhkm2m1Znjb6/UlCj8c1/eD0JnTEbpeElMJgAW8hskneJWwVvoC/i/eBfZ28bMubBj1wVnRyo0bGR/mqXYP4sYr1wHiuQEmbFNarR3HadAZDnRZ7pWkuU7K4fFViBJhnaCXEcpbtuDdcsnJx2vVKB4DtAaLcYqMcOC7R/KxvnF3lEB38UZPbLs/YinCOqTigx1PSldf+GoR3QFGxRSCPpGjmMNMrWbwevHQqiv117YHlX9ISR1G/mNn6dRAFfezcDeeuFaE9MWr3po0Ym4CPUWNcYLH51m6KiFfF4SlhsyWkhT8cqy+PoNxw9W/vNtJS1vGnMPsFVw/rmdbtcVa5MXlaFNv0n8EQE+5g2bE55nlERsQFTAgboERPfNXcTUatPUT9fh347MzEezb5xg535w9UwRLIZMhIPLd8PrErP4zeGzTZi7m329F7CvYuYDsd0XAzQFh448sPdmvqc6siEM/tXcFqV7PVuCcDK0X4APt0lzzstyWNuQEUkF/iz4WflZWI7urXOsA+ZRdjx880GBACYC8QvPNOi0MrMJGU6GOOhn+RELr2ZbpUKUCygp2F5GYN8gezY4RtIClzwZS+UD5fIgubRbAUV6v/7yJXwuMB9SWEhbM5aZ4tMlQJGwApSaPh+dJQOu8kYvUrNFmOG3Lk0HuXKQHXe19KW512vi5PAHpf/OsE60SlA8mNZxRW/HWXCplOR1eqbwoTP7x5rpJgZt6QKOv/1LqcfLbXw3BDDuXxtzZmfUVrVm7GDwveYp05xcJB6whFhwUKAxjJZKwo2J8mIr0waBaAcZoHpp15mEo50+2zPINFUV04tam0fOV52oR/bO/NSOq+cmZNt9zR3sexdd6xG0JZIoM7Wo54oGMkPfTqtHXKgG/tZcP8Kv0DNlwnUvE6VKxwy9fZz+i1zxb3JqHRq9vSg/pGu99XPqMM/3FcZ5FcqMKrLm8EOXa46dls2AgU3Xu4PdMzlvGX1ZHgLfKX8CCFCas0azUEmdQYY2C9Lw1I+vMyUHUN3JzFad03VmjpjZzQv7OUibbfxsbfn/4GKd/IZerW3hDXj+tY6PgDkXg074FHAzJUhVIppm13VN5z/wECg2lzjKApHL4VYod9ADqe/t5H4X8BUCi+0AlXmAB9KmesTjo6BbbueHrtKTTW0KA0TyBf94OXCDTTAq6M962pOOgwWMhR/6DhxHX8oDV5ciScj3sC3zFaIGzhV4WQa7XXzsIErIqb0rNdOBN2JBwDDD52xiRKD0ce45fPM/yqnZDJNp+xQF81NoTf8pSK4u/P5tjxBOh8Wm9YaSw3INFAGlOQFgYLE4ViiPpRKE+f1U0O2tXDdyRlwh2EnpgNe20ld7Iu4KUdnhYpsFsGEXSPdTTH+0ZUtkVcHYe+Q1OmVjtdaW7uzlmjcPdtEyUvzYGl+fb1HwsgA3ZDjCY/M7VP4EZK6nqhjvMWmhAYHDNFhKE9OX2HN3HC7KqrCE5Gt/t9cVoGTWzIzhnociQUEfFs3jwHt/iWW09HYcmwHbGDl9TdZyYV4Dj6Llth/YSL6tfdEockBxnXiDX/cfNpeyRu1nY6P8RpIygKUE0O2xiTPHj6/W3KDerXFk+ok+9k+B/e4dx3AdfdTxpDLkO/D7HdhyjemWmBB08CNT1iyXGwFI+As9Jqy/RYEvGUV1lHG0ISlImr81sOWnVLOOOw+jd6tVQmx6gL0G49zfUlUGr4UCcgUPIWI3tc9fx0bnPBzmDvDp6rDyFnEK7xVb5teQJctZVzmwZNJxOnaVLe/Iz1IdwgS8uoCeEl7j7OG9MzumZeEK6UWEMfkY9ReDNdLG5YCMxc0OZHAzBrUxgjbje3RwzsIROXaxyE/YyLNgU8dqSMnCi+i17EH1fv4rybRV7eDLoI+3s4sjUWg+5cfL/+y7mUcpwoUyUC3mSwpxyRbIe3qoBH3HXsXvcdgtYgMKp6UMjgcruUF/7g+vvO9NE0hCD5zLXERTOkV4LPPTSJZHl84fF3rCOzz73Y0zoHAYwH/CqcUTjA0gH2T3ZE+KvUCj4BUfEAHL709s+ceaKJmn7I+0qB/eUTS0ODXQu0x6LxlAnJqGLP++8sJEYh1cDR2hXDZQQ0eszSmj0iFqHgCD1EGHkxSJQR6QUzmyHzcttp8zHWir7nHNkh+1EvFsZ6+pyb0yQv4SQ7s+7PCJXpE2/ARACrK467kS87zTBno5sw/pSe3IuUxAUrPdcAQqvHoXARCK6y3cdMhONvGMqqzRtBHUmRAnnIgrdzAD78YTd7f3ohB8NPSjIEQZVEntGBznD6scFQNhape86tIz2hiQx9v4Ci9Zn/alUFANWlgqpvRNb5RpsDg9q34kCNQ2QUCAqnUMj8gVIkz+tv6A0alR0tUHq/T3Krz/8ui5VrhUzlArQ67D3sDeEqiVhP71C4gUSNH18c7qA4wbR/V20KFAG4iM+x6V3JZ2UdUC1ME9eb5OMKRBJDHn7gekbnW1MArR+9Vis24f3FV1K1q0OV2ZzgkKB9/nOvE7SIWSokqJzvk6ERjB0ht11SgjsbmCPAzGbr8Q4KTdr6W9NKeNBepTEFSxmD8VdMvKy8t7yFFDi6QTBlMagK0w/gDsK+9IJ29rN0dDNbxSYSL7wQG5PeBFF1LN9E59NC4syrofpIlZyQkzUV+roYG2lbZ/Ck/xqDRG/d7fEr6M8SolntSwvMw/PQ8x7lTZX4HZFqEBbe3VxJvZEbJWoggKSUbhkLPlQ7iGD2YWkMK49iSi2uKPnrMqHtt2qnuq39iQrmtVunpCCoC3Bhj325khZHAA+G+6Ja0MrC6WwOw+jAhT+fUzwZo51nQ9WdESTA65zaNg/gJIgrkzAhd2+jlE6SOd7bTUYmoLAJJrDcksvlR/d13xWi1+/REp5CFZ3S5/V8mAfft+0M748gP7yyKlyhvf6VyM4PISSmQ2lhXiZTQreH/LpDCS0+iHDlAGBfuCHfoj5hPQTc78TukH/A05XD5pOiohtPQGG6C2fJwa3w41XZ+wpkEoVpOHnK53lyB1SlQseFiUFn+OEkvtQjAfcu5Qa4zBbzbKV76S1sNj+s7xIY6oi9u15uall+MggunLoK0O3PivaP8kDiMxSCtp3cnbnmyluCqzg6YC7VMuDDC+OOxoGIuPWfkvOgblXChr0Z7cUSr2Ruktpi79cjZ074HmrFJFsUbBqo9Cihz2B+oRbHMr+ZAeDnKD1NhIpGjccvwZypLHUxLIX3Cv9oMRXMfkJt1S488CrYhixlzRnmwY5rpLZZh7SGQeXYD9mPBgZPjGrvRRxZ3YPEB6lRiVw8SYe3yT2BkoD56cl0O8sLX8i7TBvAU0/rZXhHX9OrEge4G/Oee2xx3DFpkcHi5pVVgI/N9w4SlWR2WY5+Q/E+c2YyD97/v7j6qj+0r97+HlgPVWx4OEyJHlRXe1AAS7EwDpCWoW2qGytPYgA9rKTIBm0rcnLd7wx3VL50EIWoV0jRZEFCHPzK7EhJppYC9QHqXq4hFll7+RccoD9Pw6J5M4rWCaPTSAxkk+FJIH/FYO41RQujAG9mk3oSW58o1tzUrHLSsj64mUTGwowlsOLChFdsifjbduc3gVLU+n+aGRb8+bYjLNVVMMaboO6ztvmk3lyaJ0l/+JPO0dVlfATzy1JpcCCEv7hs4yGvDVIUzhT8pkGtjKrvNAlsPREmAca8yJXu1sHTVhnY076/AG3hVk7J354rduVjT8OexBm5pn39izT3g6wkK9nSGScY5sp/EDqKoFNFejSs7AUu8/fBabac+COUrNxVpCQPHOpWBxwxIsDKoDjdUE2aikAdymiUPCaqQJ0+Orr4Kq/reF1Lv8743ZxgFPWxQxtFGAKUnqW6piVTx6rYq1w9QVg7arDCbFM0zK49QJp5bRRFTH3vQB3KqxzbOAippLisyWIwdwmkWlZuDGS+cBsH8hVdwkSCOrD3MzArKmF7R/Ttv+wxHUnv9zLS6Y3tF+nFPBO9aAqAmXrqMFZ3TT0+HFAEb/8MMyTbQVKYQpQ3Qx9tf0zf7R2/1Q6rTbDBWV249hZlGUxp2KE10f3ezaTp9naA9FBEUdpatfFcYR28hdmO/ts8ZrtvoF2/HTiSLOJh7V8+eSuH3r6edPUDgTwihZGJ4lO4br4401FNR2ZfBzxOVzN/cY9kO4j+CDZz3UPW5xBSEN/vP+rIGUg+zxqRDWxc/yD1/m8Lh7HLY0bnT6poWyDTuH7lBKSh+EdvYhVWMe8L1+DHukNCEY1UzjfiZcnrG574LgwZYe/MK9GWpUbeFVbZl9d9QG5iq20c5gdGNdSb7ehdfhxtiFdN92pxcHOxnUxzUGVfXSG3Lc2rNTRxq+GCp1f0ziE5voTmXTNQZ3bTCVI8Be1vVfBSYSa+jH9sDUi463VIHl2u/2M7huDHktDYPGP5ipGyizLncnnbmYtqn/vA6T2EQwnMaruk4R9sz4bcurtgaQIRoQhSQwdTHlR+kUyrkNsX+sX9iQY9unwQyOPoJZrvwj50WBr9WEGUU/xWCVLiEuqEMvgZfHyBQpYTa7//Jp3SHVfeCG64MSh/HLIXMtOISMagBlnKfG5toV52eGeNRZ+jEGPpU+7fZpiXRmSq82/CprHbJz2Fm6cosvg5KLCGwusg/ZTs9YJ+vV6pVxSzRGvF3AAyicwZxlXCkYSrFjLzf51PTEyV+eNvYJNOz+qOmfK1S0Yj65TrVKwMxfxr4iuFKK6pDh1T5ttqGYUmQxWMyfXwAz4Wn1AO7gKyhwZKMjTtUgrw+hDGzXvZOu1ItegSXUnk+W48zx/1gG9K43QM9SWDpMdvpvjx0uEfNwrH5WGkI+GNvt8xavnW/FGGgsMnG08it1cOj2/jNkU28km3PMlO6e8JLjreN6eiN/ofgeCc4ctG5qVuYQjc+y6rhNVz05wGVjHOCN/QBZ9e4RXnJ1/I0pylViY7RBxedQ20nMtHJEQoBTA14wQFrSVSXLQStgfjKMkF2k/uBvWy16TU714iblsWKpi7XBYhEvVJMmsZBMGTmIjbu1GXY3EchWf08CoiHZm6rZMPWlY0UNA190lhAiy4CkDW75y14999khsVvheb1J7YqXdzfK8ONu0QVOi1RZ4Ttdu4dkvWUnCKPpeipUvf3j/t5nqRagTfY43TizZMRS1QQaSreWxyR5CYNUciRgXQt8sAHMaOEekpiKIixsTWV1/8zOoUd78eNjwKjtNe+//6A8Ihk4y+XYnXwStg9Va3LVbvtKg54GuQCV5ePi6y2h2hsKAsLCQrc2YI8vskjJrs6ZgdhxbhiSPzUf2v3AlbvjtuPbj6J1TqBcc+cESlp5YrnqiSFNrAseK+7H/YitRVezTZpRmKzxC8QAV6vB9heMCJASMRE9UiSN2HbICOwVK146tto9dM9kLVgm1ev2l4SK44IfeXuewf+fz2lHltRrEuQ0/pYncP2mSnURLXbdBd/5lYcvpEKyrjp8FLwmyT1WCAGwCqAdDx3p5C1g73JnrXNHVPz3MdyFhY9ra9f/VUywo+hFBO7IKvIKv29/4MFRO18tUdog0W0Gjk71z0YPCgBq1Moa1w+KW5djIrizHLkLteLbmFOu6FL1aLwJyDejvloi6Cni3ucpnUMcA4UpMv/pBxL6rFOpS337q285g6fwW5Ic2j0RwnyCo6RIfDy3xb8mhzhhw5VmijUeHrasYoipy5Wf2k2+uA2GTxkZI2HfVvvHqSgHQZvlIA+myXvbqSe1nfh3Pzx5vnJCncydmPkpNaYgP0faL7/ABKX572f13oM4XZx6VQb9umYJy6HSTvdicPYZK932i3s95XAUOsVTDEMpZUtxlOH/xkaO0cz3QxLTKudvjBulsfTm2xIuN4hSxRR/FquMegzUTN1X1wolI1HObov3S5ou5sqGss8znRP9ItRAOrQUb1hVDGZExu7ggdfy4jcNH2QQI4HwgN8MR98lMTIRy+/nAoWj3rfmRxbF5fUDpj0OwKz+PQTD7Wk8nNxRuoeYXorRcvEXJAWSedNm6V9c1wH5nj6nf787uBM/I9yNr4+ZucdSTccN/zjG4Ak8TtvUPq0JGDLfVUz8CCklX9/AC1UWa+r2nRo6H09dhSYDrwyt0D+WqIeNFudYX/Uz32AlGzZeU1RgT/IcYFiVQXDZJjSuudfD6bmlElgM/uekcgPL/ykkKXclV6bL/mddXaEMPXGUA3RZwc53Cvs3zlccqywXNIE5epN6l8y9MjWQbXQa/RO9UlCjva8Fh4RFakBtZnG5kQ+p3UYlzPOZzO+vJNNgs48zbxNq/Q2K415ysg+sAbM/nTTgAUZNl9PVVfZ49+RWXD9VkvDowcWBsdDJN1Yst2HDbFpHHPHbV1vKORYWsmM/0s1a7b+qtxKDMZO1BUEx1+JZx63djxhJX0mYi+dBrIckc/Wjzy1wVPnkcSJdyXX7aCkoq9XPMNLPACTv3Q0c7SXf7KgRHovCRyaHhrSNYFwn7mHJLXFua33jZsKX+mX9LYuIOxvzs3KWgH4RxMSJU2C0HeVczkZgQ5MJDRrngfuiqkjw0uzdxJOQJsGD35TeGxDbPnpaGWYpHEfMCXcyZfWMhly87vtAAIBW7QCSsWNYbNwHUKNJmcx8IEGhY1YBn6tWVFWDFueECLnj51fK02hCSGxNU/EYcrcbCN02O5V51ZJ0r9UvBqJkjzxZbUnF76ggfkRnd1uYP+ywNDkgjbujcOrmcNQdYGGjmKN2nbMTFUU695EWNeqzsMd9o2OqxH7kXRZRqXCprCXP9XIMylX6wRkwBmkBL7pll5GU4vGPZ+7opkczQcb/S0oPAXhUKI1fdB/XwA5kRm2u4C70BxEz8Ys249mj1cH6JZsrRFmR82k1MWgTxsCla/xHcNL3BYFCmOoxPofT21IH4LPZg7cFjqzMnH2LV/MnDxc8vvwWfK8l2n46yOdnv/Zy2AtgbId1mWVhnBv7oUPoCeUK+ZiGZnguYQuD5lZUQMi8kRlqnjRyWHKmP4ILj/kjRlZ8KG2Nz1+dw86KrFlXML6BDwZPffgckwWU15WDg/7fZ2PHwtqfSGBcuMdDmOTz6t84L/UHadlIt5bnn7R3oiGyDagYctUxbEtJ4x8g3JIO+93AXAipFkMVNsrD4ksnMpi6ZJQwmbYPduS05bkOEG+cUPE+H4vhEy4KnGbe/wMBIhJF2AfFHWWKWxcPjdRLT72eo+ILDLQBKpGEXeTCU8yho2LFIhfORrGEMUC8lD4NpWU0pcj2o2yKpTOS8ldJ9ic3TxcNQgvO9JlsNHcd9FJMOvQc/PxDgrhkU+iy7RM8iSVzw3O3XZt57n8sWcAPnSg65qtCgT5ls6OAL2rFyP/ZcO4/IamVHK2VHNzKn/i3EpUDmx7Kr0gFGlAcuaCWFhwKdLUtRjuS+Ro2qnoTXBrNIRE51fDYQS836TTOgyIrnQgv/rMWTkOFghLG3N2OF7KPV47IPLLn9s9yCTG7XYA+ZkSed9h+YQzgkov0UXTqKW+9bBPM06c+TsPzMWT0H57mOEF46wD3eR02b2jfDYzCIn+SKLOjKNElVLo6f8mrKTnsC9pxKq6fl/fFE4+FwRHoToDoxhirZLtjUsmDth/cDRR7B0TOIVKWzGrPSu7t2bESw06AgDrKq+aBOGNhabrpEu3Ta4tNkMaEP9nVPp8ws6rE6yTZeFJm1NFvMVIpu4sBHLlk4+JfOHwCieNy2BhaL9GYOGmVd9fmsroXD1cgJPp8G0wtsiF9KBRQS4FSwU5SlrVxDLgViC31wVkjKxbfAv9CCvKnLvF8K9Z8VKKL93FKA0wwP85snf9tEEiqywNe8w3C4yQSsdJrgwInF1FMoZFSNEDK4O3a5WGCvVe08tNHdP/+SqDxBiZ1avRAOLLcuqtEJFinmPoiDzJPC4gcLpSv3MrjK69YgKDBZYB+fdQ7Xs1/t2xn+oJgH3zpZEI7T9EBfQ47rRBzw0hrM7FW2u8MZlMRnLe3mKGjdbvdnLQDHFNrFEN0R2HhjXYB2SMWP+KM5oGczqBsKHIsmbz9CKS2bKSaIoYibUKB8UYvlrAaYTD59qZi2Z1k6VtlxaKEwrXUA4gjiFciPQFfjy9dkYweN2LmleE+fkDklXe6wZk5R6JwRSC0GO8sER8c0Z56aEOenapi3VVwXMBK20nX3VkyqYrkR7x4o5i0Hfu7OxJgT9zgDL6J6om5ZyAHVP2/Emb5pPQNpTm31alK0+at4pRT7ghP2fqSf1knk92ocgJNvoYt6HAgVA0kNkLffSyaaQkywVT1MAa2TKy4h1j2arbJzY/NeI/+DSPsvgQu5COFVKxkZkh+dcAAW5ha7Pfp23Zdh8CCk55gOO8AXntrtLhBFSi/XgU5jG+n2KMGb2K24FJAa6UvveH6WJuEBuoykHyoaBKXbQy+OxgpMchWQAE8egSUESD3Zl53KhrOndElVkZTxnOIuUCm9KFlFmRg1wMWNx8C0DNP5qLbvpM2OZTDGRb5ZDBAxU126/G2oLocn4qP/gosB1+9DNj1L3fUOZyHu2wYvKtwHyLoD5tKcLkp42yjjGVsZpIkIDW0GHW6uve1Cf/EFr4Ze6DeqZDOH2oGb1+lGvknhnZT1wWQ2sLMfqPG2cd+tczinDvG779TS+qdbDMymA4GXR2yJ6EPWZSDHFcgf5NK3zHOCurNjE4DehTZVndcjck0eGSVv+j7tU2wYUVwH2vSREJFZW4DUyJme+ZvGnP5cCoL0aCrP64PPNhSDun6MeTJuPiIDY1/4zUaUFgLlMtR53JXtEPZQcuDo7McG7swHZoaWbUE81x53zzUYr46Lb0jXeqtZSDM+8JxEuP2TRBqDwbTeNCTdm/X0Zuw5ahZNFdPf0ajpSzlDumHPIko2k6Uj9tFC9cYsBlLAjd1Lk16QWOWjYBJl3M6SLGPYLdT6xxBgIfKmPJaNTKrR+Nw2H68Uaw2QkfdgKkDBb4PzhdXNQz+du76700IxJuYLMTNokb7Xy9tm1aKwdfyjcx25AGUNlWHFqkqD+kb4WTZglbguWbiWm1IDxBlCZ6Ia/EhjuSTO1HDdfR1LDPim/a77SAbfnHMhKISFMeNRvyqqoX5FmLNK1feSMAf65nl2ozRYMSUGjixz5V2aQXagRF39MtweSN+vcl6LbRkSkTZnncV2cxZH904Nthb0OMbvmC5nOmdMCGGrh/eliAqj/KxnzzX4HRkPp+8A3+YXrjpz9uJfJjF5mpYAgbCSmiKhhC4+pLg7g12KU0G6LNR7JsaoGgCP0KP72CwNcZ2yXY+R96pOyaJQs0ne5zZ0sQcTJBmJRb/ZIJMFGiwCkT3XneAcnhlMb2lLj3DiZI48tbG1cScginmFw4g9Nqp2S26iBhC0c2GXuf6z/4pyN+gp+Ug/yZ2yFs5Ln+mvCM1XDPDy5DAV9lrfc0d/ntgCVjPrZxscsGBe2xa0oddolxSCh2w1niS26z5UuYQ1tEDYHalGd48wiBJPMMxdGnW0vbDjgaRLw7nJvh0f6ohCPviomDHwHiXXVpE2VADN7e0pgKUbQqTMVoqiYyy00b3hmcQbHk11WqezRCGSw9O6YIh42MVNZvvpHS/Cgeog1qtasMH7Tu1L5PN5/K2QvAVyfc2RrssfGAK4SVL3uccz4jQ6sGTJX59P/ps1cahzH1ssW5C572rnY71pFlz0QsF75W4yMJve328QpFNmpctUWaGzRBd9c2LY9tOw4v8kAu0SDCp02pxB+iE8x6Bmj+lmUUwGMl6Vqhlbvf9KHf+bPhxzm+h1MuoAvfBDIIN7RLVr3Z6yE1Lv+hgHxNlAlkadNPj7NSA4RxaiwOU/gyg4pnDPaMzmIGSq/WwjSA1goT9kxYD72M9cfJtzTKeutyf42vrcwEkU/SMv2aLx2hg6L4ul5x8h5uuX07MtC1XK4YMPWsetZhne1sYjTIjYsxubP8kKMkRMoLuaIkh3ryTPEO7x44C1vycYAuOCIxKUsdVI2NnFi+NtrNr/ThRNjWGfdRbkEFZh8MIblcYdlPsAadIGXOWZJgvDGDG54dVqoJKttzY8grmlx6JCOtsLiG07I5VS71CO67urcEoL5/47P44soiZNrW+Y7R3Y7zyF3y5TfG5dW2c1Q9GboXc6bPrAMTbCBtuIPdAUUG453U4kmTCOZqcGgvvFZ+wQEKnYJ24MGIpNd57ilLvs36Pck3oSNVCNk3pIAeEDaWekrzTVH8J0gFGFbfvjLCJSfrhMNfrjfpyXzj7P0/SQIAw2Mc2PFahEtt+amITeZmo00zdYXXyd+3TkuagWUachjMmMnz6Sl9fNi/YrNjbr7imAsUmEzWPEI49C0gfRqrRskXMYp8uofnG5k5B/22oFpplctuZFzsNl7intz+mHAdKkAcFLLrTUEwJ1J2L9GfbH9H8OKc4rWoeaLuq8E9mUjPf+NHpqNuo9hbvPpJHlwOqPfJ5jnvYDjgX2XkfajxDPE9gVN3scf4KilLFoIsDFEKzqPVgsKlfw83FpeZcPF5tXDArH7NdU9y4Z8ierESl4hFN8l+uZJHINqJQJNy/f0/2AQ9jA0jTOjyc70o2JZ7rVngmERA8kfFZHHl51CpsOgKJyQ6vniKzPg6GcH9JMcLCQKRfNligAZlDw+0qCaXiUA82iXoysXXwF384ywQv6fbg9uNee7biQg/628CWtFi2ItmVJ+TTpMA3QnmweVRNI31+6doJPOjJp+i+Hefel4oCgkLxilDJvhjhKcp5FMXVTJnimhtML6ujrtyKaR07tK5Pjt0TVvggxjA0+/zelCAdy1qfKiOQ8QVVYSGVOIZmBCmeq1s3grBlgg4tPt8x/l4FfnNIlyq9/53wfceWrzQiNaugWrIK7DTe/HSS+ENSKgBv8kDdYjsXH6ValAwopRQO6r0UJ90ZoADWBVj5CO97Dh4EURZGaf6LpMJgkYCnARfnXyiW0jGFwOdrVzM8KF8YVJe+ABmUh5CbjQKASVylGyflUO4OOC2XK4pmfmneoeXDRYqkbHHfwPE/p1hg+fK1XRiONXT78BHKs38eoFSASuZYdq8bCWPCOhPnAFTDYsc1TPJjOuud/lTMIyVI60zM5FCnz1tti6t1+KhGVPwAPQKfLyOkuLfcQmoDfv9cmVotKl6ZUeJcVV+3Z9gC/HBuprzE3NQntljvvnmV62BLjJ8jdWNBlGb1LqbGWPzq59733b13lgTm0FKgOmA13plKOkhd1Gt8TnoqDK65YZwd+R8a3zvMvRsc0+8YWjtmNMGNvRc4JrZk2lbxab4pgdp4+S82xzV1fDl8YUSOQC5E2i/F26En84RZGT8WS4uHGlH5X6izQVKlKdld6RUahkjwl5gqShG5nV6pdBWnWxnC6rm95/ERnxf5YGmoCTU2Ui9GJCKeIv0r2w+aLLPfwxa6avrFmkmuDaBKwJ9Fud+NiTi1J41/STMx2B7y7NNej9anH4tKyUQlMLq93F2xUdu3tqDhmqyEj7NFN2772Mwh+8GT7nqiz/yvwDEuJVWy8QhUlAvA1BUzO5m96pcsQpELBbZ7iGPuU/sbKaQs0aR4p3q/w1cXLqk0awSZj7yQ4tRgjuHR6zzl0bb0y3K+y7/KTU43Mt3Lml+9rRl4RbVqzC6Bd1LHrKqmY/lmKVRM/DszDg5QbxXRZ1y4UX0vrg+pv52nYaIrcxwxJ8ZOPMcLNQNI+loZod8PeTqQSB0EkArfRX1zgo4riuR0Sk9Cy1Sk6Qovru1SdG6qbMKOWF4Fnw6g4aoJ3tJFZmm/PpHH9qlleU0zGMk01Sfk6femdY8Tqj6GOS6ujeLIdcImbJbVt2BvLqwYjGmQWxFWDukkOiK4KGMS7c1St9tvmhytuneJxQTVfPH9YaMOzYvEbf13/BYkcXShxffPdcA98TffZ0kbzWmnQ1IYUy4h6Hz6F7b7CTgdYYVyg1Ijevw4KauZJSwMj7+XUsw/lXakiSCuaEj8qqpXteXFQHXoRAiuquNU8z/9pNWDs9bUOZpCwCEL2KOxesQYZP6fryaeCklr1jlk1R3+EzlYo/85wolst//MCwHVizBbar7qSM0i7dBSltQHWtyw9c24+Z4ITPNUzTRcezWN52Gnc6htScLyj6w926w2RHhPIguu0YqW7dL8dt1d18vqVO8zdR69tKJZ5PcZqcfLVrEe/f/DeWw2xEX/BoddaqPYQS4nExJlf5Gay0IQVf0CoBLKBjILpKnoFlHRHcyYfg5kIsJrRL0QoxsORwhr1J9+R4zQuMquPByWYzgupeePmL89RUfpWwgTEl9Lgzk0Zqwtr5v40CPvWNfDo/TNXvLVykMr5WvdpoX/Wgb6hM/segA+cQSlgtHNAbCJlgwxBPrDrnqUe73em3Vq7L8/EN0uFFGGkvv4dFHatIQ0gFbTmrz/u4ELrnd6Xao97WIb7T32OTLaX7HZAv2A7ZBtV9pa+xd4eDFhqQV/56fWS/siJl8YznhQ3Ko1KFaMURl9pWtbbywpRD2VsPClOo08M5IDGJG0CTjvPj133RMfrLLtAa6ebtZUy/T9dcQud8YB0TCItHYlKxe+OL5IyACjx6KYe1AOoCeBE+8+e9FM6RJHcS5uGyUuHyIgZW4VEh/tghVfseDyUdtQ9rEUz+P1XrZ+2PypHdWSXaZCwXSD+I+cWF4P0hERjdo2pL8zvZdF8mEf3SCLkU2myN+K+P7QnzJ99fvTpj+EcJ7iYhKEd2ZdQ800gbF9HLj4l/NSVUoDL55SiFGUNRHo0nlJ4T4mKFyFXqZZdnzHCNMcjIleCvrta7b4MrVHqbfn3CpcTE+P4qiKSRcEg3g0G0Vo38mLynIWb1j8AjI3cpd/HXFtjti9ZJzo1zAQFJX4fb8RoaD9/urOKKzReX0e4Gv9cDqaIzXai/0Q0ZcpVvyFgG4QAIapS/P+1QuEglgsEtCitc4+fC6nGNVCDZIFjiQYoofbX8nz+f26uo1s76CH6MyVD4DAv21hOmqqUPCBUS7xjCVHrwUHsybjlgZqzL7BWkxStAjkZ887JgRnyg+jfOVIhJlm6+EfJ7azmgZQk93q5bhl4MkReaoW11xgR5I4FU99NTkTylKyXRL6U8qesgW0DEpzxGqsgGPwMFh/MMPE+4IU8E7Xzo8BGxwa46SsiuYmVNdpYxysyZ6CmKyzeeaewjRXvsJ+jKuM0JmzZMofzzk2V2EoOQBoR/0ZFnGHN5qa+oJGvvKm423/H9vPPy6pizRyb/FinHC75Nx5tIDfwdteGEQzOtDKtvALXx0LTr2YAeQrYZNhooSEwXnBdK17rptINw/HpbI/2JlUu+fTs95PxQLd/Y2wMrplhj33ddEXdGHXcsM4s7n0MluOrI19qYmfnllIQrl6DrDQHxRM9BUFLyWsGD3F8d632xvQePyy+n3a6A12knX09FamS3SsTQbVM4RZATJM0/zz9MhUtuKutIA6rdhxaTZLu2HN1o8xUN+2olfTy89FVAAFLfCDK7YwUf/17wAvbA7LsPcdADqiJrAzB5AyV2/hkmjsUXmjhvPafzozZrIaIpicxBj3N1s0L7h2SmJ2phorUXOX5TQH+egCLpM6E/2wgeX54hfD6SR9v+qWR6zszfH8orKb7kbCqD+LkdTkWj1pYUccnkYze6CvIRSCZMoKD45IaRYev41CD19MzkQDgYFnWf+Z5GEFYWH4MB1DocQmrn/zWlpuGl7iEJVBn2mi7XQoVX3JASjuIy90rdpmejTu7sPD7ntMPWeLfUUnTaK4vqwlynrxFrsQFHage+5LVN0Q7IB73BvPetXIf7X+j8zX8yhwGYFkiQaZsX/0SbISypWg9GG/6JuwXO6L/xiAayObnc2fBFOWDW+ssoqCUIja6E11fgC2XwP+Hu78L3bzfkuM7IjPb6rTLIMXSI/p5ZdHpomUsafeBQMN8+OZmKAAFZGEjwF1RuN3razPr5jQMR3WA2IJ1tGPyTQ7Tm2851bsITx1eV/n4M4R6/45OWUzbAkydb6dYbMwHXV+/r8HSrnsxHqLjNab2sVcG/xFH4PvaIs9RObJtfnoSv02mgZTeOigF+KCnbQuhyfxo65K8FMsAz6CsU9EnkbtWcevkEgspNeUsIN3YKzrD+2EANyfCscC8uFyIFEJfW2aUM6tAHc7x33kHoieKMpajoImxgZCFvFy5Ohgy3CJXdFB2K9+TVjZiFmDtnuW7/WaTEEXk8CBQccgsV6k8nGo0dCWOsNIaD03eCoLmlqBo9Wa3UxzDfmMTS7YLrvSiPQv1Da+tuFeBiTOKwDRfz5OfUr9UGJGEGvKiOtuxxgt452+Q8zV+s+H7lDYdtfTBOMxAtzRI/y0ZJ3PK01lnMwfRxh5s18wOI8elIIq4AvH2s6J7UGfe/WgyASQiI0XsYwgmk6ffT2U1OGV9J8foTfoZdZMqRv8mQRT3L92neg/cbigZe49vH2CZJndynlZsThySY3u5r5wau8MDFujW9do49+xaceEqhnR6u8HwGLFRFcxMILiYtWQWzHl6oZ+UR+/y21h/UKvjcOGe9Kr7oRtePI2FY7MeovK9XLIt6NVyZGp3WdgrgEkTzQaoJHvMcSSp3W1C7XWRe+KPEGnrFnibMW8D+LE31B2xFw1OxyefykIQyAklYmmJ20U7ICR3rNUmamvaxjOdJyXsXMXMHnXJIipW7+vboQuSrGCl2qJ2K4Y5y0heQ9Ds1RYmFmLmAkIFHSYxv3zqTM5+fZDGI1PwMPrc4MqhKm1ju3RPChYe7fzGazpGij+A+tYv597jM92Vx0rjj64a1sDY49LMCLyolp9eWkbU71JW2NBIjrgGAkK5YFuE1RQIUrZYalPfpdqJEQbYC7yVJdD5F1+wO9NK1N818tfqGOvy5f2zE4kGCnx7AnX8di9G33L+pypbACGPsfLQYD+73XAwFYlhPnojWvfh0Dzd9x7erPywV4mZEmX2V0D9abdM/jbRyEQGvXjJsXadf+Eg+FLcw1wBHFLhk8+Fc5pby9He12yKduy9jzVXLfzF4knkrIcSw/NkHwZ2HPNGbNsAuNtxpfK9HltDiHce2r20o3cWilXsfYvViAODBPuG+lofwuuAsGps6XSTVc3oMI/BZdXxXoA7w5vJkmjo8Znvw5nliNOaxl/w9w//pLESNv1CS87b0Urb8cunzWiC3g3q1t2Y6qhP2oGinxKskOWW2amwDObM0+3NYHvma4dSJ3dGQCEPZ5nRpd2XmUfU6aUPLt5BURjhP4DOWmtIB3Ys2ZbRRKvWZHQH9HRrUA+9qBt5lLqkEWB4HsbfAiYCMy7OaGrRdinwnMrq9fdmb4fAGw0gPFmW+m+jBfutp/BDM1iqJTrAGVTQ7G1sNlcSRDQes6qlyFainUZwbB8G82HgqD6wrtIHydwEVIzsYIJYX5HKCyqil8zarE2dzghfVzCsiPyeXwk+2hcuoXsL0DnujsYYo5B3R3H+0PZNQj/WNAE4iajhX5bMolS5l/jssOoV/F8ANwvR7fE7hAb6KCDm/ij1wlmv5nxUm3N4GBRTxA/caPfHVW6TCZYZUBwaPWKPGxJofSlMX1U+AXcLk1WwT7/QySzvUp5hsLx4ZPIMjekB8McRTXCys8xPTtPSDpzxj21/lnnE6HTtWrmS2dZqoFEBJhCknwpkHsQXTGLXn3DEQLShgg8sMMzLtwtRyEho41DRhBWIZzL/19XttymWOsxGw5kIHS2t7K8wZ7Zyk+iigHStl/15v/9IlVr0/BKOZaHf34hZmqFNQUngblBcjZ5DDT5Nsb6WMZTew22m2HV9ZcPYxkRQXJkIyxHm4LJhXERaI1FBUTjQPg8n/cgIgTHjbtyA3ozVNgQmpp0YbrkgYbNhT+jyb1qf78k9Qp6f/iUGjIIWy0z+d2T+iCDG8hoPOqZu8tC5ZH365/QeCp8OeZpElaN0rdxbjoN5Trh5Da1V5x5c0n7m7tTmujHsXdQiB2CYgORPeDH+TK8aDqakfK5Cn7SW4TKTTgWYTkCCYqiluljNjGU/lxSDPi1HPo9MfB44LDrvl6HzIepxmuj96GpQX/xsG3ERKmutabuzVZMZos+ZhciQVxWPMJvNN9HiFZbKVWD8YjuriHg/q2QPl3KHMU+rkTsy5wsibTRKeck1RPwD/psxKJOVpRdqDorTuajXDjZ5t7Vq94LIBNlXSRJAbNJcL14bCc6gNZhx8mCuPKltwNFahjTuc2/0i2D7D6GER38qYAsqrirPfR5hcAkRrg/8iPf2QdFNGybZnu5RsqU0vd8q6u5d3fewDbUTquyG8R4gzzA6YQJZRbPk6+n+4Bqgy5SoiLSEKVZtbc9/tFH3PEgur7dsEMgVuq2pJlDXZpzDzAdOHrxAKz/1f95Tfx3ncGlNNyaRbJb+iA0lEPZjBJByVoo8lRDRlGtUStZyRXeM6JwDFfWa/NiNqKyw5l7s2tuIHpdRuF+y8Rj/aCNCw7K7QbmCweyLWtaCmAX2L7waIrwvknbsdI+FTwhjXa8gq6sMwyQeFD4TF8RZUkn1dE67TWnrPRqj9FrsGDic42vNgyEOiy/Z3epWmH5sNb4sHuFlA+vGYqKUAsrHIVXNtlI9aGDYA2DM4ll24Rcrer0rf05wjTUqNZcnzTxFnvJIVSkNC8XDq9dpNeApAW4vWFQRCOme+fPrh7025B64lrXPqzfS5U+2+UZGAvc80iikcEegmNEdOgWsJ1/UGshumJCv/vRon+f+jfx1baKJGwvp6zE2s7I1zlfevUBs2vVCtljcQbqLHc2+7foIc8shrUFFjXOlSefiHbkFIE5ZZVZwUhgrNNTQx3yFoK3WpN/ERU/rTWiwAAEPSWPb3wtoia7Kx+9BQy0azDjhG1tvDhWZ6KXLYC5MA4UxCvcJQpH5RDFr4HScguoG6XbHpV8W5HHHORki6559/ZKoZUnIAF3ITfwNDztAFy564Qt8ddAKaeB32WiEIDh3bLTPNO9zCtrN/WjtQ5cpWJJEscPwEst519L/Y4zTWmDzyModpItNoEMCZzfndSp3jZiGHn++0Kgy+qvspOFAaSk0GaWj4RIsDIf++f63p+bB9OTCeBeHGbBxULwpwF7zspo1sByaT58oOG+Ebq24R+y/TzAPeAIgTirioPVZbmXnacoc1IJiIP1nNx8tssbXh2QuK3ViegHgCSXjdKTWczgR1q7sK3ChZL2uVZoXZ+26f5BZrqyzeFE9FXsxvPVIsgglpfpni17YMDhAH/D3wpfYwyZQnb6Wgz0U+rQrtOTciKzAdz6TaF5g7fnp9UqCaONa5XD96PSbE9k+3fxKqO+SwMiwagRYmkpgA/l2aEHYTltObtrMWpp6fb9R31aa/sjmYcO273NLeaqWH6jYGIrCaFK4yv+cEa7U2CjDx/77hCxZ963SqKhuXmQvHXThLsSo/DKLDNo+C86UUBmy5xU1zjmAyUi/H2OAZmlleq01Sf4Jl/aYtR2YKlst6Lsfb9tpj17/NalaeHaA8mnh4xvevlYJ0O6h5+bUEK7iSQpIW9YITUwi6XdoZx8KTrzyZW7EA8sU86CKhDmK0Ljb4Kh7pHrRiHXQOVzPlfJbDw1UOkFOEQYYXh2Gb4IuoR4Y8PQb1m4/sRraMBLXBlYoD/uY6DH5vKnvD0aNBxB0TD1dWU53aAJ2tSi44oTBtVUy0k2X4qAyFB4l295ggeFnkZVKVKV3+EJspQq9M2k+zEJcBUGPUqZm65qRStVDKf6MaQYEUwwfkfdTz7EzKtc508lxknYM/KcLggIy3ZmmyL1fjS1ktTySzRrboqJBhrwBYanIRDkZ3TiQEdC0gMfDBhTWtyTqy7byv6lubzqiaPjHkgiG8XNQ3cpcuNnHgCbLEiXHj7hP6+1TFB9ThZ1gxIEjtyCxpG7Vf6WtqVNK28SyvzSxClF9T0DAHavMurybR/vbTOGRcHmuelWSMBhK5GeiyiXizFepRkDMwjHfYJKFM1SvnRA1sQnYOIqzixIoJQlMRzi+HPK82fiSqHdsKbFHYC0zxKkrtd5vUjw6tL/1txR6gpdZ89K88rl0oJbbVnubnlghK+b7h6ZVAonoDMWvR/l6BrlvQ3g38Z1mP+rcdZSnT7gv3twlk8veOg5uvWWfI4q+lPuDYjFTkGwrt8AqCSOe0QfTdqPZhzj+o4Jv/SY+i4pzMs5DTPsIIpGxqMKeSCAwvLbjdB+V4kaMOm/ktJCaB4hKWfCjXGrKhw43zJ0DAD2fyYVT1s6PgoA7ow6cyK02mVVNYkwTFpltTk3A8CK1wmy4RBRdvGQrsFuLJjuVXVUYGBHWwlHhn4GkmT+Q6a+MQA2E48dCaSXLMSHuvxN8=";
+var SP = ["8c5b", "0c77", "149a"];
+var NQ = 30, PASS = 60;
+var RECKEY = "hj_exam_" + STAGE.id;
+var DRAFTKEY = "hj_exam_draft_" + STAGE.id;
+
+/* ====== helpers ====== */
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+var ARD = "٠١٢٣٤٥٦٧٨٩";
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return ARD[+d]; }); }
+function todayArabic(){
+  try{
+    return new Date().toLocaleDateString("ar-EG", { day:"numeric", month:"long", year:"numeric" });
+  }catch(e){ return ""; }
+}
+function dateOnly(ts){
+  try{
+    return new Date(ts).toLocaleDateString("ar-EG", { day:"numeric", month:"long", year:"numeric" });
+  }catch(e){ return todayArabic(); }
+}
+function stamp(ts){
+  try{
+    var d = new Date(ts);
+    return d.toLocaleDateString("ar-EG", { day:"numeric", month:"long", year:"numeric" }) + " · " +
+           d.toLocaleTimeString("ar-EG", { hour:"2-digit", minute:"2-digit" });
+  }catch(e){ return ""; }
+}
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+
+/* ====== storage (file:// friendly, never throws) ====== */
+var Store = (function(){
+  var ok = true;
+  try{ var k="__hj_t"; localStorage.setItem(k,"1"); localStorage.removeItem(k); }catch(e){ ok=false; }
+  function get(k){ if(!ok) return null; try{ var v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return null; } }
+  function set(k,v){ if(!ok) return false; try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+  function del(k){ if(!ok) return; try{ localStorage.removeItem(k); }catch(e){} }
+  return { ok:ok, get:get, set:set, del:del };
+})();
+
+/* ====== answer key (sealed until submit) ====== */
+var KeyBox = (function(){
+  var open = false;
+  function fnv(str){
+    var h = 2166136261;
+    for(var i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h >>> 0;
+  }
+  function ks(seed, n){
+    var st = seed >>> 0; if(st === 0) st = 1;
+    var out = new Uint8Array(n);
+    for(var i=0;i<n;i++){
+      st ^= (st << 13); st >>>= 0;
+      st ^= (st >>> 17); st >>>= 0;
+      st ^= (st << 5);  st >>>= 0;
+      out[i] = (st >>> 16) & 0xff;
+    }
+    return out;
+  }
+  function u8str(u){
+    if(typeof TextDecoder !== "undefined"){ return new TextDecoder("utf-8").decode(u); }
+    var s = "";
+    for(var i=0;i<u.length;i++){ s += "%" + ("0"+u[i].toString(16)).slice(-2); }
+    try{ return decodeURIComponent(s); }catch(e){ return ""; }
+  }
+  return {
+    unlock: function(){
+      open = true;
+      var raw = atob(KEYBLOB);
+      var n = raw.length;
+      var b = new Uint8Array(n);
+      for(var i=0;i<n;i++){ b[i] = raw.charCodeAt(i); }
+      var nonce = "";
+      for(var j=0;j<4;j++){ nonce += ("0"+b[j].toString(16)).slice(-2); }
+      var seed = fnv(SP[0] + nonce + SP[1] + SP[2]);
+      var stream = ks(seed, n-4);
+      var out = new Uint8Array(n-4);
+      for(var m=4;m<n;m++){ out[m-4] = b[m] ^ stream[m-4]; }
+      return JSON.parse(u8str(out));
+    }
+  };
+})();
+
+/* ====== fill-in-the-blank matching ====== */
+function normAr(s){
+  s = String(s == null ? "" : s);
+  s = s.replace(/[\u064B-\u0652\u0670\u0653-\u0655\u0640]/g, "");
+  s = s.replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ة/g, "ه");
+  s = s.replace(/[٠-٩]/g, function(d){ return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); });
+  s = s.replace(/[^\w\u0600-\u06FF]+/g, " ");
+  return s.replace(/\s+/g, " ").trim();
+}
+function noAl(s){ return s.replace(/^ال/, ""); }
+function lev(a, b){
+  var m = a.length, n = b.length;
+  if(!m) return n; if(!n) return m;
+  var prev = [], cur = [], i, j;
+  for(j=0;j<=n;j++) prev[j] = j;
+  for(i=1;i<=m;i++){
+    cur[0] = i;
+    for(j=1;j<=n;j++){
+      cur[j] = Math.min(prev[j] + 1, cur[j-1] + 1, prev[j-1] + (a.charAt(i-1) === b.charAt(j-1) ? 0 : 1));
+    }
+    for(j=0;j<=n;j++) prev[j] = cur[j];
+  }
+  return prev[n];
+}
+function fillCands(model){
+  var base = String(model == null ? "" : model), list = [];
+  function add(x){ x = String(x == null ? "" : x).trim(); if(x && list.indexOf(x) < 0) list.push(x); }
+  add(base);
+  add(base.replace(/\([^)]*\)/g, " "));
+  var g = base.match(/\([^)]*\)/g) || [];
+  for(var i=0;i<g.length;i++){ add(g[i].replace(/[()]/g, "")); }
+  var seed = list.slice();
+  for(var k=0;k<seed.length;k++){
+    var parts = seed[k].split(/\s+أو\s+|\s+أياً\s+|\s*\/\s*/);
+    for(var p=0;p<parts.length;p++){ add(parts[p]); }
+  }
+  var out = [];
+  for(var z=0;z<list.length;z++){
+    var c = normAr(list[z]);
+    if(c){ out.push(c); out.push(noAl(c)); }
+  }
+  return out;
+}
+function matchFill(got, model){
+  var g = normAr(got);
+  if(!g) return false;
+  var cs = fillCands(model);
+  var g2 = noAl(g);
+  for(var i=0;i<cs.length;i++){
+    var c = cs[i];
+    if(g === c || g2 === c) return true;
+    var L = Math.max(g.length, c.length);
+    if(L >= 4 && lev(g, c) <= (L >= 9 ? 2 : 1)) return true;
+  }
+  return false;
+}
+
+/* ====== state ====== */
+var S = { name:"", order:[], perms:[], ans:[], i:0, started:0, limit:0, endsAt:0, submitted:false, timedOut:false, term:0 };
+
+function termUnits(idx){
+  if(!STAGE.terms || !STAGE.terms.length) return null;
+  var t = STAGE.terms[idx] || STAGE.terms[0];
+  return t && t.units ? t.units : null;
+}
+
+function buildAttempt(limitMin, termIdx){
+  var units = termUnits(termIdx || 0);
+  var pool = [];
+  for(var i=0;i<Q.length;i++){
+    if(units && units.indexOf(Q[i][0]) < 0){ continue; }
+    pool.push(i);
+  }
+  shuffle(pool);
+  var pick = pool.slice(0, Math.min(NQ, pool.length));
+  S.order = pick;
+  S.perms = [];
+  S.ans = [];
+  for(var k=0;k<pick.length;k++){
+    var qi = pick[k], it = Q[qi];
+    S.ans.push(it[1] === "f" ? "" : -1);
+    if(it[1] === "m"){
+      var p = [];
+      for(var o=0;o<it[3].length;o++){ p.push(o); }
+      S.perms.push(shuffle(p));
+    } else {
+      S.perms.push(null);
+    }
+  }
+  S.i = 0;
+  S.submitted = false;
+  S.timedOut = false;
+  S.started = Date.now();
+  S.limit = limitMin || 0;
+  S.term = termIdx || 0;
+  S.endsAt = S.limit ? S.started + S.limit * 60000 : 0;
+  saveDraft();
+}
+function saveDraft(){
+  Store.set(DRAFTKEY, { name:S.name, order:S.order, perms:S.perms, ans:S.ans, i:S.i,
+    started:S.started, limit:S.limit, endsAt:S.endsAt, term:S.term });
+}
+function loadDraft(){
+  var d = Store.get(DRAFTKEY);
+  if(!d || !d.order || !d.order.length) return null;
+  for(var i=0;i<d.order.length;i++){ if(typeof Q[d.order[i]] === "undefined") return null; }
+  return d;
+}
+
+/* ====== countdown ====== */
+var _tick = null;
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+function fmtDur(sec){
+  sec = Math.max(0, Math.round(sec));
+  var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  var t = h ? (h + ":" + pad2(m) + ":" + pad2(s)) : (pad2(m) + ":" + pad2(s));
+  return ar(t);
+}
+function timerEls(){
+  var out = [];
+  var a = $("timerChip"); if(a) out.push(a);
+  var b = $("timerChip2"); if(b) out.push(b);
+  return out;
+}
+function paintTimer(){
+  var els = timerEls();
+  if(!S.endsAt){
+    for(var i=0;i<els.length;i++){ els[i].hidden = true; }
+    return;
+  }
+  var left = Math.max(0, S.endsAt - Date.now());
+  var txt = "⏱ " + fmtDur(Math.ceil(left / 1000));
+  for(var j=0;j<els.length;j++){
+    var el = els[j];
+    el.hidden = false;
+    el.textContent = txt;
+    el.className = "chip timer" + (left <= 60000 ? " danger" : (left <= 300000 ? " warn" : ""));
+  }
+}
+function tickTimer(){
+  paintTimer();
+  if($("home") && !$("home").hidden && typeof syncHome === "function"){ syncHome(); }
+  if(S.endsAt && Date.now() >= S.endsAt){ stopTicker(); autoSubmit(); }
+}
+function startTicker(){
+  stopTicker();
+  paintTimer();
+  if(S.endsAt){ _tick = setInterval(tickTimer, 500); }
+}
+function stopTicker(){ if(_tick){ clearInterval(_tick); _tick = null; } }
+function autoSubmit(){
+  if(S.submitted) return;
+  S.submitted = true;
+  S.timedOut = true;
+  stopTicker();
+  doSubmit(true);
+}
+
+/* ====== screens ====== */
+function show(id){
+  ["home","exam","pre","result"].forEach(function(x){ $(x).hidden = (x !== id); });
+  window.scrollTo(0, 0);
+}
+
+function renderQ(){
+  var it = Q[S.order[S.i]], t = it[1];
+  $("counter").textContent = "السؤال " + ar(S.i + 1) + " من " + ar(S.order.length);
+  $("pbarFill").style.width = Math.round((S.i) / S.order.length * 100) + "%";
+  $("qtype").textContent = t === "t" ? "صواب وخطأ" : (t === "m" ? "اختر الإجابة" : "أكمل");
+  $("qunit").textContent = STAGE.units[it[0]] || "";
+  $("qtext").textContent = it[2];
+
+  var opts = $("opts"), fill = $("fillwrap");
+  opts.innerHTML = "";
+  if(t === "f"){
+    opts.hidden = true;
+    fill.hidden = false;
+    $("fillInput").value = S.ans[S.i] || "";
+  } else {
+    fill.hidden = true;
+    opts.hidden = false;
+    var list = t === "t" ? [["صواب", 1], ["خطأ", 0]] : S.perms[S.i].map(function(oi, k){
+      return [it[3][oi], oi];
+    });
+    var letters = ["أ", "ب", "ج", "د", "هـ"];
+    for(var k=0;k<list.length;k++){
+      (function(label, val, pos){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt" + (S.ans[S.i] === val ? " on" : "");
+        b.innerHTML = '<span class="ltr">' + (t === "t" ? (pos === 0 ? "✓" : "✕") : letters[pos]) + '</span>' +
+                      '<span class="txt">' + esc(label) + '</span>';
+        b.onclick = function(){ S.ans[S.i] = val; saveDraft(); renderQ(); };
+        opts.appendChild(b);
+      })(list[k][0], list[k][1], k);
+    }
+  }
+  $("prevBtn").disabled = (S.i === 0);
+  $("nextBtn").textContent = (S.i === S.order.length - 1) ? "مراجعة وتسليم" : "التالي";
+}
+
+function next(){
+  if(S.i < S.order.length - 1){ S.i++; saveDraft(); renderQ(); }
+  else { saveDraft(); openPre(); }
+}
+function prev(){
+  if(S.i > 0){ S.i--; saveDraft(); renderQ(); }
+}
+
+function answered(i){
+  var it = Q[S.order[i]];
+  if(it[1] === "f") return normAr(S.ans[i]).length > 0;
+  return S.ans[i] !== -1 && S.ans[i] !== null && typeof S.ans[i] !== "undefined";
+}
+
+function openPre(){
+  var blanks = [];
+  for(var i=0;i<S.order.length;i++){ if(!answered(i)) blanks.push(i + 1); }
+  $("preSub").textContent = blanks.length
+    ? ("لم تجب عن " + ar(blanks.length) + " سؤالاً بعد.")
+    : "أجبت عن كل الأسئلة. راجع ثم سلّم.";
+  var g = $("preList");
+  g.innerHTML = "";
+  for(var k=0;k<S.order.length;k++){
+    (function(idx){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "num " + (answered(idx) ? "done" : "blank");
+      b.textContent = ar(idx + 1);
+      b.onclick = function(){ S.i = idx; show("exam"); renderQ(); };
+      g.appendChild(b);
+    })(k);
+  }
+  $("preMsg").innerHTML = blanks.length
+    ? '<div class="warn"><b>تنبيه:</b> الأسئلة <b>' + blanks.map(ar).join(" · ") +
+      '</b> بلا إجابة. اضغط على رقم السؤال للعودة إليه، أو سلّم كما هو وستُحسب ضمن «بلا إجابة».</div>'
+    : '<div class="okline">كل الأسئلة مجابة. اضغط «تسليم الامتحان» لتصحيح ورقة إجابتك.</div>';
+  show("pre");
+}
+
+/* ====== grading ====== */
+function doSubmit(timedOut){
+  if(S.submitted && !timedOut) return;
+  S.submitted = true;
+  stopTicker();
+  var key = KeyBox.unlock();
+  var rows = [], right = 0, wrong = 0, blank = 0;
+  for(var i=0;i<S.order.length;i++){
+    var bi = S.order[i], it = Q[bi], t = it[1];
+    var k = key[bi], ka = k[0], expl = k[1] || "";
+    var row = { n:i + 1, t:t, q:it[2], unit:STAGE.units[it[0]] || "", expl:expl };
+    if(t === "m"){ row.opts = it[3]; }
+    if(!answered(i)){
+      blank++;
+      row.state = "blank";
+      row.mine = "";
+    } else if(t === "t"){
+      var mineT = S.ans[i] ? 1 : 0;
+      row.state = (mineT === (ka ? 1 : 0)) ? "right" : "wrong";
+      row.mine = mineT ? "صواب" : "خطأ";
+    } else if(t === "m"){
+      row.state = (S.ans[i] === ka) ? "right" : "wrong";
+      row.mine = it[3][S.ans[i]];
+    } else {
+      row.state = matchFill(S.ans[i], ka) ? "right" : "wrong";
+      row.mine = String(S.ans[i]).trim();
+    }
+    if(row.state === "right") right++;
+    else if(row.state === "wrong") wrong++;
+    if(t === "t"){ row.key = ka ? "صواب" : "خطأ"; }
+    else if(t === "m"){ row.key = it[3][ka]; }
+    else { row.key = ka; }
+    rows.push(row);
+  }
+  var total = S.order.length;
+  var pct = total ? Math.round(right / total * 100) : 0;
+  var elapsed = S.started ? Math.max(0, Math.round((Date.now() - S.started) / 1000)) : 0;
+  if(S.limit && elapsed > S.limit * 60){ elapsed = S.limit * 60; }
+  var rec = {
+    v:1, name:S.name, ts:Date.now(), total:total, right:right, wrong:wrong, blank:blank,
+    pct:pct, rows:rows, stage:STAGE.name, subject:STAGE.subject,
+    term:(STAGE.terms && STAGE.terms[S.term]) ? STAGE.terms[S.term].name : "",
+    startedAt:S.started || 0, limitMin:S.limit || 0, elapsedSec:elapsed, timedOut:!!timedOut
+  };
+  Store.set(RECKEY, rec);
+  Store.del(DRAFTKEY);
+  S.name = "";
+  renderResult(rec, Store.ok);
+}
+
+/* ====== result + certificate ====== */
+function brandInner(cert){
+  return '<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6.4C16.2 3.6 11 2.6 5 2.6v21.2c6 0 11.2 1 15 3.8 3.8-2.8 9-3.8 15-3.8V2.6c-6 0-11.2 1-15 3.8Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M20 6.4v21.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>' +
+    '<div class="brand-text"><div class="brand-name">دروس حجاج</div>' +
+    '<div class="brand-sub">' + esc(STAGE.subject) + ' · ' + esc(STAGE.name) + '</div></div>' +
+    (cert ? '<div class="brand-rule"></div>' : '');
+}
+
+function certHTML(rec){
+  return '<div class="cert"><div class="cert-inner">' +
+    '<div class="brand brand-cert">' + brandInner(true) + '</div>' +
+    '<div class="cert-title">شهادة تقدير</div>' +
+    '<div class="cert-lead">تُمنح هذه الشهادة إلى</div>' +
+    '<div class="cert-name">' + esc(rec.name || "الطالب") + '</div>' +
+    '<div class="cert-body">لاجتيازه امتحان <b>' + esc(rec.stage) + '</b>' + (rec.term ? ' (' + esc(rec.term) + ')' : '') + ' بنتيجة طيبة.</div>' +
+    '<div class="cert-score"><span>النتيجة</span><b>' + ar(rec.right) + '</b><span>من ' + ar(rec.total) + '</span><span>·</span><b>' + ar(rec.pct) + '%</b></div>' +
+    '<div><div class="cert-scope">' + (rec.term ? esc(rec.term) + ' · ' : '') + 'امتحان شامل من ' + ar(rec.total) + ' سؤالاً عشوائياً</div></div>' +
+    '<div class="cert-date">' + esc(dateOnly(rec.ts)) + '</div>' +
+    '<div class="cert-sign">' +
+      '<div class="cert-sign-name">مع تحياتي أ. حجاج أحمد عبد النبي</div>' +
+      '<div class="cert-sign-role">معلم بالأزهر الشريف وخبير ميكروسوفت</div>' +
+    '</div>' +
+    '<div class="cert-foot">جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي · واتساب <a href="https://wa.me/201004115026">01004115026</a></div>' +
+  '</div></div>';
+}
+
+function rowHTML(r){
+  var cls = r.state === "right" ? "right" : (r.state === "wrong" ? "wrong" : "blank");
+  var badge = r.state === "right" ? '<span class="badge ok">صحيحة</span>'
+            : r.state === "wrong" ? '<span class="badge no">خطأ</span>'
+            : '<span class="badge bl">بلا إجابة</span>';
+  var h = '<div class="qrow ' + cls + '">' +
+    '<div class="head"><span class="n">' + ar(r.n) + '</span><span class="qt">' + esc(r.q) + '</span>' + badge + '</div>';
+  if(r.state === "blank"){
+    h += '<div class="line blankline"><span class="lbl">إجابتك</span><span class="val">لم تُجب عن هذا السؤال</span></div>';
+  } else {
+    h += '<div class="line mine' + (r.state === "wrong" ? " bad" : "") + '"><span class="lbl">إجابتك</span><span class="val">' + esc(r.mine) + '</span></div>';
+  }
+  h += '<div class="line key"><span class="lbl">الإجابة الصحيحة</span><span class="val">' + esc(r.key) + '</span></div>';
+  if(r.expl){
+    h += '<div class="expl"><span class="lbl">' + (r.t === "t" ? "التصويب" : "التعليل") + '</span>' + esc(r.expl) + '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+function timeLineHTML(rec){
+  var el = fmtDur(rec.elapsedSec || 0);
+  var parts = [];
+  if(rec.timedOut){
+    parts.push('الوقت المستغرق: <b>' + el + '</b> من ' + fmtDur((rec.limitMin || 0) * 60));
+  } else if(rec.limitMin){
+    parts.push('الوقت المستغرق: <b>' + el + '</b> من ' + fmtDur(rec.limitMin * 60));
+  } else {
+    parts.push('الوقت المستغرق: <b>' + el + '</b>');
+  }
+  return '<div class="timeline">' + parts.join(' · ') + '</div>';
+}
+
+function waText(rec){
+  var l = [];
+  l.push("نتيجة امتحان " + rec.stage + (rec.term ? " (" + rec.term + ")" : ""));
+  l.push("الطالب: " + (rec.name || "الطالب"));
+  l.push("النسبة: " + ar(rec.pct) + "% (" + ar(rec.right) + " صحيحة، " + ar(rec.wrong) + " خطأ، " + ar(rec.blank) + " بلا إجابة)");
+  l.push("الوقت: " + fmtDur(rec.elapsedSec || 0) + (rec.limitMin ? " من " + fmtDur(rec.limitMin * 60) : ""));
+  l.push(rec.timedOut ? "انتهى وقت الامتحان وسُلّمت الورقة تلقائياً." : "سُلّمت الورقة قبل انتهاء الوقت.");
+  return l.join("\n");
+}
+
+function renderResult(rec, locked){
+  var passed = rec.pct >= PASS;
+  var h = '<div class="brand">' + brandInner(false) + '</div>';
+  if(rec.timedOut){
+    h += '<div class="timebar">انتهى وقت الامتحان، وسُلّمت ورقتك تلقائياً. تُحسب الإجابات التي سجلتها حتى تلك اللحظة، وما لم تُجب عنه يُحسب «بلا إجابة».</div>';
+  }
+  h += '<div class="scorecard">' +
+        '<div class="who">نتيجة <b>' + esc(rec.name || "الطالب") + '</b> في ' + esc(rec.stage) + '</div>' +
+        (rec.term ? '<div class="tchip">' + esc(rec.term) + '</div>' : '') +
+        '<div class="pct">' + ar(rec.pct) + '<small>%</small></div>' +
+        '<div class="who">' + ar(rec.right) + ' من ' + ar(rec.total) + '</div>' +
+        '<div class="tally">' +
+          '<div class="r">صحيحة<b>' + ar(rec.right) + '</b></div>' +
+          '<div class="w">خطأ<b>' + ar(rec.wrong) + '</b></div>' +
+          '<div class="b">بلا إجابة<b>' + ar(rec.blank) + '</b></div>' +
+        '</div>' +
+        timeLineHTML(rec) +
+        '<div class="hint">' + (passed ? "مبروك! نتيجة ناجحة، وشهادتك في الأسفل." : "النجاح من " + ar(PASS) + "٪. راجع الأسئلة بالأسفل ثم عُد إلى مذكرتك.") + '</div>' +
+      '</div>';
+
+  h += '<div class="no-print" style="margin-top:12px"><div class="btnrow" style="margin-top:0">' +
+       '<a class="btn primary" id="waSend" href="https://wa.me/201004115026?text=' + encodeURIComponent(waText(rec)) + '" target="_blank" rel="noopener">ابعت النتيجة للمعلم</a>' +
+       '<button class="btn" id="newAttempt">محاولة جديدة</button>' +
+       '</div></div>';
+
+  h += '<div id="certWrap"' + (passed ? ' class="cert-ok"' : '') + '>';
+  if(passed){
+    h += certHTML(rec);
+  } else {
+    h += '<div class="fail"><h2>لا شهادة هذه المرة</h2>' +
+         '<p>تحتاج ' + ar(PASS) + '٪ للحصول على شهادة التقدير. راجع الأسئلة التي أخطأت فيها بالأسفل، ثم عُد إلى مذكرتك.</p></div>';
+  }
+  h += '</div>';
+
+  if(locked){
+    h += '<div class="locked">سُلم هذا الامتحان على هذا الجهاز في ' + esc(stamp(rec.ts)) +
+         '. المحاولة محفوظة ولا يمكن إعادتها هنا.</div>';
+  }
+
+  h += '<div class="sectionhead"><h2>مراجعة الأسئلة</h2><span>' + ar(rec.total) + ' سؤالاً</span></div>';
+  for(var i=0;i<rec.rows.length;i++){ h += rowHTML(rec.rows[i]); }
+
+  h += '<div class="no-print" style="margin-top:16px">' +
+       (passed ? '<button class="btn primary big" id="printCert">اطبع الشهادة</button>' : '') +
+       '<div class="btnrow"><button class="btn" id="printAll">اطبع النتيجة كاملة</button></div>' +
+       '</div>';
+  h += '<p class="hint">جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي — معلم بالأزهر الشريف وخبير ميكروسوفت<br>واتساب <a href="https://wa.me/201004115026">01004115026</a></p>';
+
+  $("result").innerHTML = h;
+  show("result");
+  stopTicker();
+  var pc = $("printCert");
+  if(pc){ pc.onclick = function(){ printMode("print-cert"); }; }
+  var pa = $("printAll");
+  if(pa){ pa.onclick = function(){ printMode(""); }; }
+  var na = $("newAttempt");
+  if(na){
+    na.onclick = function(){
+      askConfirm("محاولة جديدة",
+        "ستُحذف نتيجة هذه المحاولة من هذا الجهاز نهائياً، ولا يمكن استرجاعها. يبدأ بعدها امتحان جديد بأسئلة واختيارات مختلفة.<br>هل تريد المتابعة؟",
+        "نعم، ابدأ من جديد", resetAttempt);
+    };
+  }
+}
+
+function printMode(cls){
+  var de = document.documentElement;
+  de.classList.remove("print-cert", "print-full");
+  if(cls){ de.classList.add(cls); }
+  setTimeout(function(){ window.print(); }, 30);
+}
+window.addEventListener("afterprint", function(){
+  document.documentElement.classList.remove("print-cert", "print-full");
+});
+
+/* ====== modal ====== */
+var _modalAction = null;
+function askConfirm(title, text, yesLabel, action){
+  $("modalTitle").textContent = title;
+  $("modalText").innerHTML = text;
+  $("modalYes").textContent = yesLabel;
+  _modalAction = action;
+  $("modal").hidden = false;
+}
+
+/* ====== fresh attempt ====== */
+function resetAttempt(){
+  Store.del(RECKEY);
+  Store.del(DRAFTKEY);
+  stopTicker();
+  S = { name:"", order:[], perms:[], ans:[], i:0, started:0, limit:0, endsAt:0, submitted:false, timedOut:false, term:0 };
+  $("result").innerHTML = "";
+  $("result").hidden = true;
+  $("stname").value = "";
+  $("nameErr").hidden = true;
+  $("startBtn").textContent = "ابدأ الامتحان";
+  var radios = document.querySelectorAll('input[name="dur"]');
+  for(var i=0;i<radios.length;i++){ radios[i].checked = (radios[i].value === "0"); }
+  var tr = document.querySelectorAll('input[name="term"]');
+  for(var j=0;j<tr.length;j++){ tr[j].checked = (tr[j].value === "0"); }
+  paintTimer();
+  show("home");
+  syncHome();
+  window.scrollTo(0, 0);
+}
+
+/* the home screen always reflects whether an attempt is already in progress */
+function syncHome(){
+  var has = S.order.length > 0 && !S.submitted;
+  if($("startBtn")){ $("startBtn").hidden = has; }
+  if($("resumePanel")){ $("resumePanel").hidden = !has; }
+  if($("nameCard")){ $("nameCard").hidden = has; }
+  if($("durCard")){ $("durCard").hidden = has; }
+  if($("termCard")){ $("termCard").hidden = has; }
+  if(!has){ return; }
+  var done = 0;
+  for(var i=0;i<S.order.length;i++){ if(answered(i)){ done++; } }
+  var bits = [];
+  bits.push("الطالب: " + (S.name || "—") + ".");
+  bits.push("أجبت عن " + ar(done) + " من " + ar(S.order.length) + " سؤالاً.");
+  if(STAGE.terms && STAGE.terms[S.term]){ bits.push("الترم: " + STAGE.terms[S.term].name + "."); }
+  if(S.endsAt){
+    var left = Math.max(0, S.endsAt - Date.now());
+    bits.push("الوقت المتبقي: " + fmtDur(Math.ceil(left / 1000)) + " من " + fmtDur((S.limit || 0) * 60) + ".");
+  } else {
+    bits.push("بلا وقت محدد.");
+  }
+  $("resumeText").textContent = bits.join(" ");
+}
+
+/* ====== boot ====== */
+function startExam(){
+  if(!S.name){ $("nameErr").hidden = false; $("stname").focus(); return; }
+  var el = document.querySelector('input[name="dur"]:checked');
+  var lim = el ? parseInt(el.value, 10) : 0;
+  if(isNaN(lim)) lim = 0;
+  var te = document.querySelector('input[name="term"]:checked');
+  var tm = te ? parseInt(te.value, 10) : 0;
+  if(isNaN(tm)) tm = 0;
+  buildAttempt(lim, tm);
+  show("exam");
+  renderQ();
+  startTicker();
+}
+
+function boot(){
+  if(!Store.ok){
+    var n = $("storageNote");
+    n.hidden = false;
+    n.innerHTML = "تنبيه: هذا المتصفح لا يسمح بحفظ النتيجة محلياً، لذلك لن يُقفل الامتحان بعد التسليم ولن تُحفظ النتيجة عند إغلاق الصفحة.";
+  }
+  // ?new wipes the stored attempt once, then drops the query so a later reload behaves normally
+  try{
+    if(/[?&]new\b/.test(location.search)){
+      Store.del(RECKEY);
+      Store.del(DRAFTKEY);
+      try{ history.replaceState(null, "", location.pathname); }catch(e){}
+    }
+  }catch(e){}
+  var rec = Store.get(RECKEY);
+  if(rec && rec.rows){
+    renderResult(rec, true);
+    return;
+  }
+  var d = loadDraft();
+  if(d){
+    S.name = d.name || "";
+    S.order = d.order; S.perms = d.perms; S.ans = d.ans;
+    S.i = Math.min(d.i || 0, d.order.length - 1);
+    S.started = d.started || Date.now();
+    S.limit = d.limit || 0;
+    S.endsAt = d.endsAt || 0;
+    S.term = d.term || 0;
+    S.submitted = false;
+    $("stname").value = S.name;
+    // a timed attempt whose clock ran out while the page was closed is submitted as it stands
+    if(S.endsAt && Date.now() >= S.endsAt){ autoSubmit(); return; }
+  }
+  syncHome();
+}
+
+$("startBtn").onclick = function(){
+  S.name = $("stname").value.trim();
+  if(!S.name){ $("nameErr").hidden = false; $("stname").focus(); return; }
+  $("nameErr").hidden = true;
+  if(S.order.length){ saveDraft(); show("exam"); renderQ(); startTicker(); }
+  else { startExam(); }
+};
+$("stname").addEventListener("input", function(){ $("nameErr").hidden = true; });
+$("stname").addEventListener("keydown", function(e){ if(e.key === "Enter"){ $("startBtn").click(); } });
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = prev;
+$("fillInput").addEventListener("input", function(){
+  S.ans[S.i] = this.value; saveDraft();
+});
+$("homeBtn").onclick = function(){ show("home"); paintTimer(); syncHome(); };
+$("backToQ").onclick = function(){ show("exam"); renderQ(); paintTimer(); };
+$("resumeBtn").onclick = function(){ show("exam"); renderQ(); startTicker(); };
+$("newStartBtn").onclick = function(){
+  var pick = (STAGE.terms && STAGE.terms.length) ? "لتختار الترم ووقت الامتحان من جديد" : "لتختار وقت الامتحان من جديد";
+  askConfirm("ابدأ من جديد",
+    "ستُحذف إجابات المحاولة الحالية من هذا الجهاز، وتعود إلى الصفحة الرئيسية " + pick + " ثم تبداً محاولة جديدة بأسئلة مختلفة.<br>هل تريد المتابعة؟",
+    "نعم، ابدأ من جديد", function(){
+      var nm = S.name;
+      Store.del(DRAFTKEY);
+      stopTicker();
+      S = { name:nm, order:[], perms:[], ans:[], i:0, started:0, limit:0, endsAt:0, submitted:false, timedOut:false, term:0 };
+      $("stname").value = nm;
+      $("nameErr").hidden = true;
+      var radios = document.querySelectorAll('input[name="dur"]');
+      for(var i=0;i<radios.length;i++){ radios[i].checked = (radios[i].value === "0"); }
+      var tr = document.querySelectorAll('input[name="term"]');
+      for(var j=0;j<tr.length;j++){ tr[j].checked = (tr[j].value === "0"); }
+      $("startBtn").textContent = "ابدأ الامتحان";
+      paintTimer();
+      show("home");
+      syncHome();
+      window.scrollTo(0, 0);
+    });
+};
+$("submitBtn").onclick = function(){
+  var blanks = 0;
+  for(var i=0;i<S.order.length;i++){ if(!answered(i)) blanks++; }
+  askConfirm("تأكيد التسليم",
+    (blanks
+      ? "لديك <b>" + ar(blanks) + "</b> سؤالاً بلا إجابة، وتُحسب في النتيجة ضمن «بلا إجابة»."
+      : "أجبت عن كل الأسئلة.") +
+    "<br>بعد التسليم تُصحح ورقتك ويُقفل الامتحان على هذا الجهاز، ولا يمكن إعادة المحاولة.",
+    "تأكيد التسليم", function(){ doSubmit(false); });
+};
+$("modalNo").onclick = function(){ $("modal").hidden = true; _modalAction = null; };
+$("modalYes").onclick = function(){
+  $("modal").hidden = true;
+  var a = _modalAction;
+  _modalAction = null;
+  if(a){ a(); }
+};
+boot();
+
+</script>
+</body>
+</html>

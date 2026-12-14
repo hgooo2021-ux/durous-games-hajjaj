@@ -1,0 +1,1128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6d28d9">
+<title>امتحان الصف الثاني الإعدادي | دروس حجاج</title>
+<style>
+:root{
+  --accent:#6d28d9;
+  --accent-dark:#551fb0;
+  --accent-soft:#f1ecfd;
+  --teal:var(--accent);
+  --ink:#1d2b2a;
+  --muted:#6d7f7a;
+  --paper:#fffdf8;
+  --line:#e3e8e3;
+  --ok:#1c7a4a;
+  --okbg:#eaf6ef;
+  --no:#a8283a;
+  --nobg:#fdeef0;
+  --warn:#8a5a12;
+  --warnbg:#fdf4e2;
+  --gold:#d9c07a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:#f3f5f2;
+  color:var(--ink);
+  font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;
+  font-size:16px;line-height:1.7;
+  -webkit-text-size-adjust:100%;
+}
+#app{max-width:760px;margin:0 auto;padding:16px 14px 40px}
+h1,h2,h3,p,ul,ol{margin:0}
+button{font-family:inherit}
+[hidden]{display:none !important}
+
+/* ---------- brand ---------- */
+.brand{display:flex;align-items:center;justify-content:center;gap:11px;margin:4px 0 14px}
+.brand-mark{
+  width:46px;height:46px;flex:0 0 46px;border-radius:13px;
+  background:linear-gradient(150deg,var(--accent),var(--accent-dark));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px rgba(10,40,35,.22);
+}
+.brand-mark svg{width:26px;height:26px;display:block;color:#fffdf8}
+.brand-text{text-align:right;line-height:1.3}
+.brand-name{font-size:19px;font-weight:700;color:var(--accent);letter-spacing:.2px}
+.brand-sub{font-size:11.5px;color:var(--muted);margin-top:1px}
+.brand-rule{height:2px;width:34px;background:var(--gold);border-radius:2px;margin:6px 0 0}
+.brand-cert{flex-direction:column;gap:7px;margin:0 0 10px}
+.brand-cert .brand-text{text-align:center}
+.brand-cert .brand-rule{margin:5px auto 0}
+
+/* ---------- hero ---------- */
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 18px;text-align:center;box-shadow:0 1px 3px rgba(29,43,42,.05)}
+.hero .kicker{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 14px;margin-bottom:10px}
+.hero h1{font-size:24px;line-height:1.55;font-weight:700}
+.hero .sub{font-size:13.5px;color:var(--muted);margin-top:6px}
+.hero.small{padding:18px 16px 16px}
+.hero.small h1{font-size:20px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+.pill{font-size:12px;font-weight:600;color:var(--accent-dark);background:var(--accent-soft);border:1px solid rgba(0,0,0,.05);border-radius:999px;padding:3px 11px}
+
+/* ---------- name + rules ---------- */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 16px;margin-top:12px;box-shadow:0 1px 3px rgba(29,43,42,.05)}
+.namerow label{display:block;font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.namerow input{
+  width:100%;font-family:inherit;font-size:17px;line-height:1.6;padding:13px 14px;
+  border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);
+}
+.namerow input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.rules{list-style:none;padding:0;margin:0}
+.rules li{position:relative;padding-right:26px;font-size:14.5px;color:#33433f;margin:7px 0}
+.rules li::before{content:"";position:absolute;right:6px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.rules b{color:var(--accent-dark)}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-size:15.5px;font-weight:700;color:var(--accent-dark);
+  background:#fff;border:1.5px solid var(--line);border-radius:14px;
+  padding:12px 18px;cursor:pointer;line-height:1.4;
+}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(10,40,35,.16)}
+.btn.big{width:100%;padding:15px 18px;font-size:17px;margin-top:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted);font-weight:600;font-size:14px;padding:8px 6px}
+a.btn{text-decoration:none}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btnrow .btn{flex:1 1 140px}
+.hint{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.7}
+.err{font-size:13px;color:var(--no);font-weight:700;margin-top:8px}
+.foot{
+  margin-top:22px;padding-top:14px;border-top:1px solid var(--line);
+  text-align:center;font-size:12px;color:#8a9a95;line-height:1.9;
+}
+.foot a{color:inherit;text-decoration:none;border-bottom:1px dotted #b9c6c2}
+
+/* ---------- exam ---------- */
+.ptop{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.ptop .spacer{flex:1}
+.quit{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:6px 11px;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.chip{font-size:12.5px;font-weight:700;color:var(--accent-dark);background:var(--accent-soft);border-radius:999px;padding:4px 12px}
+.chip.timer{background:#eef3ee;color:#41524d;border:1px solid #dde6de;font-variant-numeric:tabular-nums;letter-spacing:.4px}
+.chip.timer.warn{background:#fdf1d8;color:#8a5a12;border-color:#efd9ae}
+.chip.timer.danger{background:#fde9ec;color:#a8283a;border-color:#f2c7ce;animation:tpulse 1.1s ease-in-out infinite}
+@keyframes tpulse{50%{opacity:.5}}
+.durcard{padding:14px 14px 12px}
+.durhead{font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.durgroup{display:flex;gap:7px;flex-wrap:wrap}
+.durgroup label{flex:1 1 84px;position:relative;cursor:pointer;display:block}
+.durgroup input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.durgroup span{display:block;text-align:center;font-size:14px;font-weight:700;color:var(--muted);background:#fff;border:1.6px solid var(--line);border-radius:12px;padding:10px 6px;line-height:1.4}
+.durgroup input:checked + span{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-dark)}
+.durgroup input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.durhint{font-size:12px;color:var(--muted);line-height:1.7;margin-top:8px}
+.timebar{background:var(--warnbg);border:1px solid #efd9ae;border-radius:14px;padding:10px 13px;margin-bottom:10px;font-size:14px;font-weight:700;color:#7d4a10;text-align:center;line-height:1.7}
+.timeline{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.9}
+.timeline b{color:var(--ink);font-variant-numeric:tabular-nums}
+.tchip{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent-dark);background:var(--accent-soft);border-radius:999px;padding:2px 12px;margin-top:6px}
+.resumecard{border:1.6px solid var(--accent);background:var(--accent-soft)}
+.resumehead{font-size:16px;font-weight:700;color:var(--accent-dark);margin-bottom:6px}
+.resumetext{font-size:14px;color:#33433f;line-height:1.9}
+.pbar{height:7px;border-radius:999px;background:#e6ebe7;overflow:hidden;margin-bottom:12px}
+.pbar i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .18s ease}
+.qcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 16px 16px;box-shadow:0 1px 3px rgba(29,43,42,.05)}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{font-size:11.5px;font-weight:700;color:var(--accent-dark);background:var(--accent-soft);border-radius:999px;padding:2px 10px}
+.tag.plain{color:var(--muted);background:#f1f4f1}
+.qtext{font-size:19px;line-height:1.85;font-weight:600}
+.opts{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+.opt{
+  display:flex;align-items:flex-start;gap:10px;text-align:right;width:100%;
+  background:#fff;border:1.6px solid var(--line);border-radius:14px;
+  padding:13px 13px;font-size:16.5px;line-height:1.6;color:var(--ink);cursor:pointer;
+}
+.opt .ltr{
+  flex:0 0 26px;height:26px;border-radius:8px;background:#f1f4f1;color:var(--muted);
+  font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+.opt.on{border-color:var(--accent);background:var(--accent-soft)}
+.opt.on .ltr{background:var(--accent);color:#fff}
+.opt .txt{flex:1}
+.fillwrap{margin-top:14px}
+.fillwrap input{
+  width:100%;font-family:inherit;font-size:17px;padding:13px 14px;text-align:center;
+  border:1.6px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);
+}
+.fillwrap input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.fillwrap .flabel{font-size:12.5px;color:var(--muted);text-align:center;margin-bottom:6px}
+.nav{display:flex;gap:9px;margin-top:12px}
+.nav .btn{flex:1}
+
+/* ---------- review grid ---------- */
+.numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:7px;margin-top:12px}
+.num{font-family:inherit;font-size:14px;font-weight:700;padding:9px 0;border-radius:11px;border:1.5px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+.num.done{background:var(--accent-soft);border-color:var(--accent-soft);color:var(--accent-dark)}
+.num.blank{background:#fff;border-color:#e8c9a0;color:var(--warn)}
+.warn{background:var(--warnbg);border:1px solid #efd9ae;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14.5px;color:#6d4a10;line-height:1.8}
+.warn b{color:#8a5a12}
+.okline{background:var(--okbg);border:1px solid #c9e6d4;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14.5px;color:#14603a;line-height:1.8}
+
+/* ---------- result ---------- */
+.scorecard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 16px;text-align:center;box-shadow:0 1px 3px rgba(29,43,42,.05)}
+.scorecard .who{font-size:14px;color:var(--muted)}
+.scorecard .who b{color:var(--ink);font-size:15.5px}
+.pct{font-size:56px;font-weight:700;line-height:1.1;color:var(--accent);margin:6px 0 2px;letter-spacing:-1px}
+.pct small{font-size:24px;font-weight:700}
+.tally{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.tally div{background:#f4f7f4;border:1px solid var(--line);border-radius:13px;padding:7px 13px;font-size:13px;color:var(--muted);font-weight:600}
+.tally div b{display:block;font-size:19px;color:var(--ink);margin-top:1px}
+.tally .r b{color:var(--ok)}
+.tally .w b{color:var(--no)}
+.tally .b b{color:var(--warn)}
+.sectionhead{display:flex;align-items:baseline;gap:8px;margin:20px 2px 4px}
+.sectionhead h2{font-size:17px;font-weight:700}
+.sectionhead span{font-size:12.5px;color:var(--muted)}
+.qrow{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;margin-top:10px}
+.qrow .head{display:flex;align-items:flex-start;gap:8px;margin-bottom:6px}
+.qrow .n{flex:0 0 30px;height:30px;border-radius:9px;background:#f1f4f1;color:var(--muted);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.qrow .qt{flex:1;font-size:15.5px;font-weight:600;line-height:1.75}
+.qrow.right{border-color:#cfe6d8}
+.qrow.wrong{border-color:#f0cfd5}
+.qrow.blank{border-color:#efdcbb}
+.qrow .line{font-size:14.5px;line-height:1.8;margin-top:7px;padding:9px 11px;border-radius:11px;background:#f7f9f7}
+.qrow .line .lbl{font-size:11.5px;font-weight:700;color:var(--muted);display:block;margin-bottom:1px}
+.qrow .line.mine{background:#f7f9f7}
+.qrow .line.mine.bad{background:var(--nobg)}
+.qrow .line.key{background:var(--okbg)}
+.qrow .line.key .val{color:#14603a;font-weight:700}
+.qrow .line.blankline{background:var(--warnbg)}
+.qrow .expl{font-size:13.5px;color:#41524d;background:#fbfaf3;border:1px dashed #e6dcc0;border-radius:11px;padding:9px 11px;margin-top:7px;line-height:1.8}
+.qrow .expl .lbl{font-size:11.5px;font-weight:700;color:#8a6b1f;display:block;margin-bottom:1px}
+.badge{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.badge.no{background:var(--nobg);color:var(--no)}
+.badge.bl{background:var(--warnbg);color:var(--warn)}
+.locked{background:#f1f4f1;border:1px solid var(--line);border-radius:13px;padding:10px 13px;font-size:13px;color:var(--muted);margin-top:12px;line-height:1.75}
+
+/* ---------- certificate ---------- */
+.cert{
+  background:var(--paper);
+  border:2px solid var(--gold);
+  border-radius:18px;
+  padding:5px;
+  box-shadow:0 3px 14px rgba(29,43,42,.08);
+  margin-top:16px;
+}
+.cert-inner{
+  border:1px solid #e6d9ae;
+  border-radius:14px;
+  padding:20px 16px 16px;
+  text-align:center;
+  background:radial-gradient(circle at 50% 0%, #fffdf3 0%, #fffdf8 60%);
+}
+.cert-kicker{
+  display:inline-block;font-size:13px;font-weight:700;color:#8a6b1f;letter-spacing:1px;
+  background:#fbf3d8;border:1px solid #ecdca6;border-radius:999px;padding:3px 14px;margin-bottom:10px;
+}
+.cert-title{font-size:24px;font-weight:700;color:var(--accent);margin-bottom:10px}
+.cert-lead{font-size:14px;color:var(--muted);margin-bottom:4px}
+.cert-name{
+  font-size:26px;font-weight:700;line-height:1.6;margin:2px 0 10px;
+  padding:2px 10px 6px;border-bottom:2px dotted var(--gold);display:inline-block;min-width:60%;
+}
+.cert-body{font-size:15.5px;line-height:1.9;color:#33433f;margin:0 auto 12px;max-width:34em}
+.cert-score{
+  display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:center;
+  background:#f2f7f3;border:1.5px solid #cfe4d6;border-radius:14px;padding:8px 16px;font-size:16px;
+}
+.cert-score b{font-size:22px;color:var(--accent)}
+.cert-scope{font-size:13px;color:#8a6b1f;background:#fbf3d8;border:1px solid #ecdca6;border-radius:999px;display:inline-block;padding:2px 12px;margin-top:10px}
+.cert-date{font-size:13.5px;color:var(--muted);margin-top:10px}
+.cert-sign{margin-top:16px;padding-top:12px;border-top:1px solid #ece3c6}
+.cert-sign-name{font-size:16.5px;font-weight:700;color:#2a3b37}
+.cert-sign-role{font-size:13px;color:var(--muted);margin-top:2px}
+.cert-foot{
+  margin-top:14px;padding-top:10px;border-top:1px solid #ece3c6;
+  font-size:12px;color:#8a9a95;line-height:1.8;
+}
+.cert-foot a{color:inherit;text-decoration:none}
+.fail{background:var(--paper);border:1px solid #f0d9b8;border-radius:18px;padding:18px 16px;margin-top:16px;text-align:center}
+.fail h2{font-size:18px;color:var(--warn);margin-bottom:6px}
+.fail p{font-size:14.5px;color:#5d6b66;line-height:1.9}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(20,32,30,.5);display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
+.modal .box{background:var(--paper);border-radius:18px;padding:20px 18px;max-width:420px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.modal h3{font-size:18px;margin-bottom:8px}
+.modal p{font-size:14.5px;color:#4a5a55;line-height:1.85}
+.modal .btnrow{margin-top:16px}
+.modal .btnrow .btn{flex:1}
+
+@media (max-width:380px){
+  #app{padding:12px 10px 32px}
+  .brand-mark{width:42px;height:42px;flex-basis:42px;border-radius:12px}
+  .brand-name{font-size:17.5px}
+  .hero h1{font-size:21px}
+  .qtext{font-size:17.5px}
+  .opt{font-size:15.5px;padding:12px 11px}
+  .pct{font-size:48px}
+  .cert-name{font-size:23px}
+  .cert-title{font-size:21px}
+}
+/* projector / large screen: bigger reading size, same layout */
+@media (min-width:900px){
+  #app{max-width:820px}
+  .qtext{font-size:23px}
+  .opt{font-size:19px;padding:15px}
+  .hero h1{font-size:28px}
+}
+
+/* ---------- print ---------- */
+@media print{
+  @page{margin:12mm}
+  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #app{max-width:none;padding:0}
+  .no-print,.btn,.hint,.ptop,.pbar,.nav,.modal{display:none !important}
+  .card,.qcard,.qrow,.scorecard,.hero{box-shadow:none}
+  .qrow{break-inside:avoid;page-break-inside:avoid;padding:9px 11px 8px;margin-top:7px;border-radius:10px}
+  .qrow .head{margin-bottom:3px}
+  .qrow .n{flex:0 0 24px;height:24px;font-size:11.5px;border-radius:7px}
+  .qrow .qt{font-size:13.5px;line-height:1.6}
+  .qrow .line{margin-top:4px;padding:4px 8px;font-size:12.5px;line-height:1.6;border-radius:8px}
+  .qrow .line .lbl{display:inline;font-size:11.5px;margin:0 0 0 6px}
+  .qrow .expl{margin-top:4px;padding:4px 8px;font-size:12px;line-height:1.6;border-radius:8px}
+  .qrow .expl .lbl{display:inline;margin:0 0 0 6px}
+  .sectionhead{margin:10px 2px 2px}
+  .badge{font-size:10.5px;padding:1px 7px}
+  .cert{box-shadow:none;page-break-inside:avoid;break-inside:avoid}
+  .cert-inner{padding:26px 22px}
+  .cert-title{font-size:26px}
+  .cert-name{font-size:28px}
+  .locked{border:1px solid #ddd}
+}
+/* print exactly one thing: the certificate */
+html.print-cert #result > *:not(#certWrap.cert-ok){display:none !important}
+html.print-cert #result{padding:0}
+html.print-cert .cert{margin:0;page-break-after:avoid}
+html.print-cert .cert-foot{display:block}
+/* full result print: score + certificate page + review */
+html.print-full #result > *:not(.printable){display:none !important}
+html.print-full #certWrap{page-break-after:always;break-after:page}
+html.print-full .qrow .head{gap:6px}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= HOME ================= -->
+  <section id="home">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6.4C16.2 3.6 11 2.6 5 2.6v21.2c6 0 11.2 1 15 3.8 3.8-2.8 9-3.8 15-3.8V2.6c-6 0-11.2 1-15 3.8Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M20 6.4v21.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+      <div class="brand-text">
+        <div class="brand-name">دروس حجاج</div>
+        <div class="brand-sub">الدراسات الاجتماعية</div>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="kicker">امتحان إلكتروني</div>
+      <h1>الصف الثاني الإعدادي</h1>
+      <p class="sub">الدراسات الاجتماعية · ٤ وحدات دراسية</p>
+      <div class="pills"><span class="pill">٣٠ سؤالاً</span><span class="pill">بلا مؤقت</span><span class="pill">يعمل بدون إنترنت</span></div>
+    </div>
+
+    <div class="card resumecard" id="resumePanel" hidden>
+      <div class="resumehead">لديك محاولة لم تُسلَّم بعد</div>
+      <div class="resumetext" id="resumeText"></div>
+      <div class="btnrow" style="margin-top:12px">
+        <button class="btn primary" id="resumeBtn">متابعة المحاولة</button>
+        <button class="btn" id="newStartBtn">ابدأ من جديد</button>
+      </div>
+    </div>
+
+    <div class="card namerow" id="nameCard">
+      <label for="stname">اسم الطالب</label>
+      <input id="stname" type="text" placeholder="اكتب اسمك كما تريده في شهادة التقدير" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="60">
+      <div class="err" id="nameErr" hidden>اكتب اسمك أولاً لتبدأ الامتحان.</div>
+    </div>
+
+    <div class="card">
+      <ul class="rules">
+        <li><b>٣٠ سؤالاً</b> تُسحب عشوائياً من بنك المرحلة كله (٣٩٩ سؤالاً)، بلا تكرار في المحاولة الواحدة.</li>
+        <li>ترتيب الأسئلة وترتيب الاختيارات يتغير في كل محاولة.</li>
+        <li>لا يوجد وقت محدد افتراضياً؛ وإن اخترت وقتاً يظهر عد تنازلي ويُسلّم الامتحان تلقائياً عند انتهائه.</li>
+        <li>تستطيع الرجوع لأي سؤال وتغيير إجابتك قبل التسليم.</li>
+        <li><b>محاولة واحدة</b> فقط لكل طالب على هذا الجهاز. بعد التسليم يُقفل الامتحان.</li>
+        <li>لا تظهر الإجابة الصحيحة إلا بعد التسليم.</li>
+        <li>عند ٦٠٪ أو أكثر تحصل على شهادة تقدير قابلة للطباعة.</li>
+      </ul>
+    </div>
+
+    
+    <div class="card durcard" id="durCard">
+      <div class="durhead">وقت الامتحان</div>
+      <div class="durgroup" id="durGroup">
+        <label><input type="radio" name="dur" value="0" checked><span>بدون وقت</span></label>
+        <label><input type="radio" name="dur" value="30"><span>٣٠ دقيقة</span></label>
+        <label><input type="radio" name="dur" value="45"><span>٤٥ دقيقة</span></label>
+      </div>
+      <div class="durhint" id="durHint">بدون وقت يعني أن الطالب يأخذ وقته كاملاً. إن اخترت ٣٠ أو ٤٥ دقيقة يبدأ العد التنازلي عند الضغط على «ابدأ الامتحان» ويُسلّم الامتحان تلقائياً عند انتهائه.</div>
+    </div>
+
+    <button class="btn primary big" id="startBtn">ابدأ الامتحان</button>
+    <p class="hint" id="storageNote" hidden></p>
+    <p class="hint">جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي — معلم بالأزهر الشريف وخبير ميكروسوفت<br>واتساب <a href="https://wa.me/201004115026">01004115026</a></p>
+  </section>
+
+  <!-- ================= EXAM ================= -->
+  <section id="exam" hidden>
+    <div class="ptop">
+      <button class="quit" id="homeBtn">→ الرئيسية</button>
+      <span class="spacer"></span>
+      <span class="chip timer" id="timerChip" hidden>٠٠:٠٠</span>
+      <span class="chip" id="counter">السؤال ١ من ٣٠</span>
+    </div>
+    <div class="pbar"><i id="pbarFill"></i></div>
+
+    <div class="qcard">
+      <div class="qmeta"><span class="tag" id="qtype"></span><span class="tag plain" id="qunit"></span></div>
+      <div class="qtext" id="qtext"></div>
+      <div class="opts" id="opts"></div>
+      <div class="fillwrap" id="fillwrap" hidden>
+        <div class="flabel">اكتب الكلمة أو العبارة المطلوبة في الفراغ</div>
+        <input id="fillInput" type="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="إجابتك هنا">
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="btn" id="prevBtn">السابق</button>
+      <button class="btn primary" id="nextBtn">التالي</button>
+    </div>
+    <p class="hint">يمكنك تغيير إجابتك في أي وقت قبل التسليم.</p>
+  </section>
+
+  <!-- ================= PRE-SUBMIT REVIEW ================= -->
+  <section id="pre" hidden>
+    <div class="ptop">
+      <button class="quit" id="backToQ">→ عودة للأسئلة</button>
+      <span class="spacer"></span>
+      <span class="chip timer" id="timerChip2" hidden>٠٠:٠٠</span>
+      <span class="chip" id="preChip">مراجعة</span>
+    </div>
+    <div class="hero small">
+      <h1>مراجعة قبل التسليم</h1>
+      <p class="sub" id="preSub"></p>
+    </div>
+    <div class="numgrid" id="preList"></div>
+    <div id="preMsg"></div>
+    <button class="btn primary big" id="submitBtn">تسليم الامتحان</button>
+    <p class="hint">بعد التسليم لا يمكن إعادة المحاولة على هذا الجهاز.</p>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section id="result" hidden></section>
+
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="box">
+    <h3 id="modalTitle">تأكيد التسليم</h3>
+    <p id="modalText"></p>
+    <div class="btnrow">
+      <button class="btn" id="modalNo">إلغاء</button>
+      <button class="btn primary" id="modalYes">تأكيد التسليم</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ====== injected data ====== */
+var STAGE = {"id":"e2","name":"الصف الثاني الإعدادي","subject":"الدراسات الاجتماعية","units":["الملامح الطبيعية لآسيا وأوروبا","حضارات آسيا القديمة","النظم البيئية","حضارات أوروبا القديمة"]};
+var Q = [[0,"t","تبلغ مساحة قارة آسيا نحو 44.2 مليون كم²، وهي بذلك أكبر قارات العالم مساحة.",null],[0,"t","تُعد قارة أوروبا أكبر قارات العالم من حيث المساحة.",null],[0,"t","يُطلق مصطلح «أوراسيا» على قارتي آسيا وأوروبا ككتلة قارية واحدة.",null],[0,"t","يحد قارة آسيا من جهة الشمال المحيط الهندي.",null],[0,"t","تفصل جبال أورال بين قارة آسيا وقارة أوروبا من جهة الغرب.",null],[0,"t","تقترب قارة آسيا من قارة إفريقيا عند مضيق باب المندب.",null],[0,"t","تقترب قارة آسيا من قارة أمريكا الشمالية عند مضيق البوسفور.",null],[0,"t","تقع معظم قارة آسيا في النصف الشمالي للكرة الأرضية.",null],[0,"t","تمتد قارة أوروبا بأكملها في النصف الشمالي للكرة الأرضية.",null],[0,"t","يحد قارة أوروبا من جهة الغرب المحيط الأطلنطي.",null],[0,"t","تقترب قارة أوروبا من قارة إفريقيا عند مضيق جبل طارق.",null],[0,"t","تُعد قمة إفرست أعلى قمة جبلية في العالم وتقع ضمن سلاسل جبال الألب.",null],[0,"t","يبلغ ارتفاع قمة إفرست 8848 متراً فوق مستوى سطح البحر.",null],[0,"t","تُعرف هضبة التبت باسم «سقف العالم» بسبب شدة ارتفاعها.",null],[0,"t","تقع هضبة الدكن في الجزء الشمالي من شبه الجزيرة العربية.",null],[0,"t","تقع هضبة الميزيتا في دولة إسبانيا بقارة أوروبا.",null],[0,"t","تجري أنهار أوب وينسي ولينا في سهول سيبيريا بشمال آسيا وتتجمد مياهها شتاءً.",null],[0,"t","يُعد نهر اليانجتسي أطول أنهار قارة أوروبا.",null],[0,"t","تجري سهول نهري دجلة والفرات في غرب قارة آسيا وتصب في الخليج العربي.",null],[0,"t","يُعد السهل الأوروبي العظيم أكبر السهول الفيضية في قارة أوروبا.",null],[0,"t","نهر الفولجا هو أطول أنهار أوروبا ويجري في السهل الأوروبي العظيم.",null],[0,"t","تُسمى مجموعة الجزر المتجاورة بـ «الأرخبيل» مثل أرخبيل اليابان وإندونيسيا.",null],[0,"t","تتميز سواحل قارة أوروبا باستقامتها وقلة تعاريجها.",null],[0,"t","تُعد الصين الأولى عالمياً في إنتاج طاقة الرياح والطاقة الشمسية.",null],[0,"t","تنتج قارة آسيا أكثر من ثلثي الإنتاج العالمي من معدن الحديد.",null],[0,"t","تُعد ألمانيا الأولى أوروبياً في إنتاج طاقة الرياح والطاقة الشمسية.",null],[0,"t","يدخل معدن المنجنيز في صناعة بطاريات السيارات الكهربائية والصلب.",null],[0,"t","تُعد دولة إندونيسيا أولى دول قارة آسيا إنتاجاً لمعدن النيكل.",null],[0,"t","يدخل خام البوكسيت بصورة رئيسية في صناعة الألومنيوم.",null],[0,"t","يتركز معظم إنتاج البوكسيت العالمي في المناطق الباردة.",null],[0,"t","يتميز معدن التيتانيوم بخفة وزنه وصلابته العالية ومقاومته للتآكل.",null],[0,"t","تُعد دولة كازاخستان أولى دول قارة آسيا إنتاجاً لخام اليورانيوم.",null],[0,"t","يرتفع إنتاج المعادن الخام في قارة أوروبا عن قارة آسيا.",null],[0,"t","تراجعت نسبة استخدام الفحم عالمياً حتى بلغت نحو ربع الطاقة المستخدمة عام 2023م.",null],[0,"t","تتصدر دولة السعودية دول قارة آسيا والعالم في إنتاج الفحم.",null],[0,"t","يُعد الغاز الطبيعي منافساً قوياً للبترول لرخص ثمنه وسهولة استخراجه وقلة تلويثه للبيئة.",null],[0,"t","تُعد دولة إيران أولى دول قارة آسيا إنتاجاً للغاز الطبيعي.",null],[0,"t","تُعد دولة النرويج أولى دول قارة أوروبا إنتاجاً للغاز الطبيعي.",null],[0,"t","تنتج قارة آسيا نحو نصف الطاقة الكهرومائية في العالم وتتصدرها دولة الصين.",null],[0,"t","تُعرف «المناجم الخضراء» بأنها المناجم التي تستخدم أساليب تعدين حديثة وصديقة للبيئة.",null],[0,"t","أصدر الاتحاد الأوروبي قانون «المواد الخام الحرجة» لضمان استدامة الموارد المعدنية للأجيال القادمة.",null],[0,"t","يمر مدار السرطان بالجزء الشمالي من قارة أوروبا.",null],[0,"t","يجري نهر آمور في سهل منشوريا بشرق قارة آسيا.",null],[0,"t","تقع هضبة فرنسا الوسطى في قارة آسيا.",null],[0,"t","تشغل السلاسل الجبلية والهضاب أكثر من نصف مساحة قارة آسيا.",null],[0,"t","تُعد النمسا أولى الدول الأوروبية إنتاجاً لمعدن الكروم.",null],[0,"t","تستورد الصين كميات ضخمة من الحديد رغم أنها الأولى إنتاجاً له في قارة آسيا.",null],[0,"t","أثرت الحرب الروسية الأوكرانية سلباً على استخراج الحديد والمنجنيز في مناجم أوكرانيا.",null],[0,"t","يُستخدم خام اليورانيوم في صناعة هياكل الطائرات والصواريخ.",null],[0,"t","تأتي قارة أوروبا في المرتبة الأولى بين قارات العالم من حيث طول سواحلها.",null],[0,"m","أكبر قارات العالم من حيث المساحة هي قارة:",["أوروبا","آسيا","أستراليا","إفريقيا"]],[0,"m","تبلغ مساحة قارة أوروبا نحو كم مليون كيلومتر مربع؟",["30","7","44.2","10.5"]],[0,"m","تفصل جبال أورال قارة آسيا عن قارة:",["إفريقيا","أمريكا الشمالية","أوروبا","أستراليا"]],[0,"m","تقترب قارة آسيا من قارة أمريكا الشمالية عند مضيق:",["باب المندب","هرمز","البوسفور","بيرنج"]],[0,"m","أعلى قمة جبلية في العالم هي قمة:",["مون بلان","كينيا","إفرست","البرانس"]],[0,"m","أعلى هضاب العالم وتُعرف بلقب «سقف العالم» هي هضبة:",["الميزيتا","الدكن","التبت","فرنسا الوسطى"]],[0,"m","تقع هضبة الدكن في الجزء الجنوبي من دولة:",["الصين","إسبانيا","الهند","روسيا"]],[0,"m","تجري أنهار أوب وينسي ولينا في سهول:",["دجلة والفرات","سيبيريا","منشوريا","الصين"]],[0,"m","أطول أنهار قارة آسيا والثالث عالمياً هو نهر:",["آمور","السند","الفرات","اليانجتسي"]],[0,"m","أطول أنهار قارة أوروبا هو نهر:",["السين","الراين","الدانوب","الفولجا"]],[0,"m","تقع هضبة الميزيتا في دولة:",["إيطاليا","ألمانيا","إسبانيا","فرنسا"]],[0,"m","من أشهر الأرخبيلات الواقعة في شرق قارة آسيا أرخبيل:",["الميزيتا","البلقان","سريلانكا","اليابان"]],[0,"m","الممر الملاحي الذي تقترب عنده قارة أوروبا من قارة إفريقيا هو مضيق:",["باب المندب","الدردنيل","هرمز","جبل طارق"]],[0,"m","تمتد قارة أوروبا بين دائرتي عرض 36° و 71° شمالاً في المنطقة المناخية:",["القطبية الجنوبية","المدارية الحارة","المعتدلة الشمالية","الاستواية"]],[0,"m","أعلى قمة جبلية في جبال الألب بقارة أوروبا هي قمة:",["التبت","أورال","إفرست","مون بلان"]],[0,"m","تنتج قارة آسيا أكثر من ثلثي الإنتاج العالمي من معدن:",["النحاس","الحديد","الكروم","المنجنيز"]],[0,"m","أولى دول قارة آسيا إنتاجاً لمعادن الحديد والبوكسيت والنحاس والتيتانيوم هي دولة:",["كازاخستان","السعودية","الصين","الهند"]],[0,"m","المعدن الذي يدخل في صناعة بطاريات السيارات الكهربائية والصلب هو:",["اليورانيوم","المنجنيز","الذهب","البوكسيت"]],[0,"m","تُعد دولة إندونيسيا أولى دول قارة آسيا إنتاجاً لمعدن:",["الكروم","الحديد","التيتانيوم","النيكل"]],[0,"m","خام البوكسيت هو الخام الرئيسي لصناعة معدن:",["الألومنيوم","الصلب","النحاس","الحديد"]],[0,"m","المعدن الخفيف والصلب الذي يُستخدم في صناعة هياكل الطائرات والصواريخ هو:",["الكروم","التيتانيوم","اليورانيوم","المنجنيز"]],[0,"m","تُعد دولة كازاخستان الأولى في قارة آسيا في إنتاج معدن:",["الحديد","الكروم","اليورانيوم","النيكل"]],[0,"m","أولى دول قارة أوروبا إنتاجاً لمعدن الكروم هي دولة:",["روسيا","أوكرانيا","فنلندا","النرويج"]],[0,"m","بلغت نسبة إنتاج قارة آسيا من الفحم عالمياً نحو:",["75%","50%","6%","25%"]],[0,"m","الدولة المتصدرة لقارة آسيا والعالم في إنتاج الفحم هي دولة:",["إيران","السعودية","الصين","الهند"]],[0,"m","تصدرت دولة السعودية دول قارة آسيا في إنتاج:",["الفحم","الطاقة الكهرومائية","الغاز الطبيعي","البترول"]],[0,"m","أولى دول قارة آسيا إنتاجاً للغاز الطبيعي هي دولة:",["الصين","كازاخستان","إيران","السعودية"]],[0,"m","أولى دول قارة أوروبا إنتاجاً للغاز الطبيعي هي دولة:",["أوكرانيا","روسيا","ألمانيا","النرويج"]],[0,"m","تنتج قارة آسيا من إنتاج الطاقة الكهرومائية عالمياً نحو:",["الثلث","الربع","الثلثين","النصف"]],[0,"m","احتلت دولة ألمانيا المركز الأول أوروبياً في إنتاج طاقة:",["الرياح والشمسية","الكهرومائية","البترول والحديد","الفحم والغاز"]],[0,"m","أسلوب التعدين الحديث والصديق للبيئة لتقليل التلوث يُعرف بـ:",["المناجم الخضراء","المواد الحرجة","المناجم التنافسية","التعدين السطحي"]],[0,"m","أصدر الاتحاد الأوروبي قانوناً لضمان استدامة الموارد المعدنية سُمي بقانون:",["المناجم الخضراء","المواد الخام الحرجة","التدوير","المناخ"]],[0,"m","تُعرف قارة آسيا بأنها مهد العديد من الحضارات القديمة منها حضارات:",["اليونان والرومان","بلاد الرافدين والصين والهند","الإنكا","المايا والأزتك"]],[0,"m","تجري سهول نهر السند في الجزء .... من قارة آسيا:",["الغربي","الشرقي","الشمالي","الجنوبي"]],[0,"m","يحد قارة أوروبا من جهة الجنوب البحر المتوسط والبحر:",["الأسود","الأطلنطي","الميت","الأحمر"]],[0,"m","يُعد طريق الحرير وطريق التوابل من أشهر الطرق التجارية التاريخية في قارة:",["أستراليا","أوروبا","أمريكا الجنوبية","آسيا"]],[0,"m","تقترب قارة آسيا من قارة أوروبا عند مضيقي:",["جبل طارق وباب المندب","البوسفور والدردنيل","هرمز وملاقا","بيرنج"]],[0,"m","يبلغ متوسط ارتفاع سطح قارة آسيا نحو كم متر فوق مستوى البحر؟",["2500","780","4800","8848"]],[0,"m","يقع ميناء روتردام الشهير على السهول الساحلية لقارة أوروبا في دولة:",["هولندا","ألمانيا","إسبانيا","فرنسا"]],[0,"m","أولى دول قارة أوروبا إنتاجاً للحديد والبترول والفحم والطاقة الكهرومائية هي:",["ألمانيا","روسيا","النرويج","أوكرانيا"]],[0,"m","تبلغ نسبة مساحة قارة آسيا من مساحة اليابس العالمي نحو:",["50%","30%","7%","16%"]],[0,"m","تبلغ نسبة مساحة قارة أوروبا من مساحة اليابس العالمي نحو:",["7%","30%","12%","20%"]],[0,"m","تقع جبال الألب الدينارية في منطقة:",["شبه جزيرة العرب","جبال أورال","هضبة الدكن","شبه جزيرة البلقان"]],[0,"m","يحد قارة آسيا من جهة الشرق المحيط:",["الأطلنطي","الهادي","الهندي","القطبي الشمالي"]],[0,"m","يحد قارة أوروبا من جهة الشمال المحيط:",["الهندي","القطبي الشمالي","الهادي","الأطلنطي"]],[0,"m","يجري نهر آمور بآسيا في سهل:",["منشوريا","الصين","السند","سيبيريا"]],[0,"m","يجري نهرا دجلة والفرات في دولة العراق بآسيا وتصُب مياههما في:",["الخليج العربي","المحيط الهندي","البحر الأحمر","البحر المتوسط"]],[0,"m","من أسباب نفاد بعض الخامات المعدنية في دول غرب أوروبا طول فترة الاستخراج التي بدأت مع:",["الثورة الصناعية","العصر الحجري","اكتشاف النفط","الحرب العالمية الأولى"]],[0,"m","تُعد محطة تكرير البترول في دبي من الأمثلة البارزة على استغلال الطاقة الأحفورية في دولة:",["الكويت","السعودية","قطر","الإمارات"]],[1,"t","ارتبط قيام معظم الحضارات القديمة في قارة آسيا بتوافر المياه العذبة والتربة الخصبة.",null],[1,"t","سُميت حضارات بلاد العراق القديم بحضارات بلاد الرافدين نسبة لنهري النيل والفرات.",null],[1,"t","اتخذ السومريون من مدينة أور عاصمة لهم جنوب بلاد العراق القديم.",null],[1,"t","تأسست أول مملكة موحدة في بلاد العراق القديم على يد الملك حمورابي.",null],[1,"t","اتخذ الأكاديون من مدينة بابل عاصمة لدولتهم في وسط العراق.",null],[1,"t","اتخذ البابليون في الدولة البابلية الأولى من مدينة بابل عاصمة لهم.",null],[1,"t","استقر الآشوريون في شمال بلاد العراق القديم واتخذوا من مدينة آشور عاصمة لهم.",null],[1,"t","أدت سياسة الشدة والعنف التي اتبعها الآشوريون إلى استقرار دولتهم وازدهارها لفترات طويلة.",null],[1,"t","كان نظام الحكم في حضارات بلاد العراق القديم ملكياً وراثياً وعرف نظام 'دولة المدينة'.",null],[1,"t","آمن سكان بلاد العراق القديم بفكرة التوحيد ورفضوا فكرة تعدد المعبودات.",null],[1,"t","تعتبر عشتار من أشهر المعبودات في حضارات بلاد العراق القديم.",null],[1,"t","صدر أول قانون مدون في بلاد العراق القديم في العصر السومري.",null],[1,"t","تكفلت تشريعات حمورابي بحماية حقوق المرأة وتنظيم المعاملات المختلفة.",null],[1,"t","استخدم السومريون الكتابة الهيروغليفية لتدوين الأحداث التاريخية.",null],[1,"t","الزقورة هي هرم مدرج يُبنى عليه معبد من الطوب الطيني في بلاد العراق القديم.",null],[1,"t","نقل المصريون القدماء عن بلاد العراق القديم عبادة المعبودة عشتار ونحت الحيوانات المجنحة.",null],[1,"t","استورد المصريون القدماء أخشاب الأرز من بلاد العراق القديم.",null],[1,"t","كان الفينيقيون أول من استقر على الشريط الساحلي شرق البحر المتوسط.",null],[1,"t","كانت فينيقيا دولة موحدة تحت حكم ملك واحد يسيطر على جميع المدن.",null],[1,"t","تعتبر مدينة قرطاج من أشهر المراكز التجارية التي أسسها الفينيقيون غرب البحر المتوسط.",null],[1,"t","ابتكر الفينيقيون حروفاً أبجدية تتكون من 22 حرفاً تعد من أقدم الأبجديات في التاريخ.",null],[1,"t","استعان الملك المصري نخاو الثاني بالبحارة الفينيقيين للدوران حول قارة إفريقيا.",null],[1,"t","انتهت حضارات بلاد العراق وفينيقيا بالفتح العربي الإسلامي بعد خضوعهما للفرس والروم واليونان.",null],[1,"t","نشأت حضارة معين في منطقة الجوف بأرض اليمن واتخذت من مدينة قرناو عاصمة لها.",null],[1,"t","اتخذت مملكة سبأ من مدينة ريدان عاصمة لها.",null],[1,"t","تعد الملكة بلقيس من أشهر حكام مملكة سبأ وقد ورد ذكرها في القرآن الكريم.",null],[1,"t","اضمحلت مملكة سبأ نتيجة انهيار سد مأرب وتحول طرق التجارة البرية إلى البحر.",null],[1,"t","الحميريون هم أحد فروع السبئيين واتخذوا من مدينة ريدان (ظفار) عاصمة لهم.",null],[1,"t","استخدم اليمنيون القدماء الخط المسند الذي يتكون من 29 حرفاً.",null],[1,"t","حرمت المرأة في اليمن القديم من حق اختيار الزوج أو وراثة العرش.",null],[1,"t","صدّر اليمنيون القدماء لمصر البخور واللبان واستوردوا منها الذهب والكتان.",null],[1,"t","هزم الفرس الملك ذو نواس في اليمن وسيطروا عليها.",null],[1,"t","طلب الأمير سيف بن ذي يزن المساعدة من الروم لتخليص اليمن من الأحباش.",null],[1,"t","نشأت الحضارة الهندية القديمة على طول وادي نهر هوانج هو.",null],[1,"t","انقسم المجتمع في الهند القديمة إلى أربع طبقات كان على رأسها الكهنة والعلماء.",null],[1,"t","البوذية والهندوسية من أبرز العبادات الوضعية التي نشأت في الهند القديمة.",null],[1,"t","برع الهنود القدماء في استخدام الأختام والأوزان الحجرية المكعبة في التجارة.",null],[1,"t","تقع كهوف أجانتا المشهورة بفن النحت في الصين القديمة.",null],[1,"t","قامت الحضارة الصينية القديمة في وادي نهر هوانج هو.",null],[1,"t","تمكنت أسرة تشين من توحيد الدويلات المتنازعة وتأسيس الدولة الصينية.",null],[1,"t","اقتصر دور المرأة في الصين القديمة على المنزل وحرمت من الميراث والمناصب.",null],[1,"t","اخترع العالم الصيني تساي لون الورق في القرن الأول الميلادي.",null],[1,"t","شُيّد سور الصين العظيم لحماية حدود الصين الجنوبية من الأعداء.",null],[1,"t","اشتهرت الصين القديمة بتربية دودة القز وإنتاج الحرير الطبيعي.",null],[1,"t","اخترع الصينيون القدماء البوصلة والبارود وفن الطباعة والورق.",null],[1,"t","ظهر الإسلام في شبه الجزيرة العربية في القرن السابع الميلادي.",null],[1,"t","تعد صحيفة المدينة أول دستور مكتوب ينظم العلاقة بين المسلمين وغيرهم.",null],[1,"t","تم تعريب الدواوين وسك العملة الإسلامية لأول مرة في عهد الخلافة العباسية.",null],[1,"t","نقل العباسيون عاصمة الخلافة الإسلامية إلى دمشق وأنشؤوا بيت الحكمة.",null],[1,"t","ساهمت حركة ترجمة مؤلفات العلماء المسلمين في قيام النهضة الأوروبية الحديثة.",null],[2,"t","تنتشر الغابات المدارية المطيرة في جزر إندونيسيا والفلبين بقارة آسيا بينما تختفي تماماً من قارة أوروبا.",null],[2,"t","تلعب الغابات المدارية المطيرة دوراً مهماً في تقليل الاحتباس الحراري بامتصاص ثاني أكسيد الكربون.",null],[2,"t","تنتشر غابات البحر المتوسط في غرب آسيا وجنوب وجنوب غرب قارة أوروبا.",null],[2,"t","يتسم مناخ الغابات الموسمية في آسيا بسقوط الأمطار الغزيرة في فصل الشتاء والجفاف صيفاً.",null],[2,"t","تُستخدم أخشاب أشجار الساج والخيزران في صناعة السفن بسبب صلابتها.",null],[2,"t","تنفض الغابات النفضية أوراقها في فصلي الربيع والصيف.",null],[2,"t","تُعد أشجار الزان من أهم أشجار الغابات النفضية وتُستخدم في صناعة الأثاث.",null],[2,"t","تتميز الغابات الصنوبرية (المخروطية) بأشجارها دائمة الخضرة ذات الشكل المخروطي والأوراق المدببة الشمعية.",null],[2,"t","تُستخدم أخشاب الصنوبر والشربين في صناعة الورق لليونتها.",null],[2,"t","تزداد خصوبة تربة الغابات الصنوبرية بسبب ارتفاع درجات الحرارة وسرعة تحلل المواد العضوية.",null],[2,"t","يمتد نظام حشائش السافانا الحارة في قارتي آسيا وأوروبا.",null],[2,"t","تعيش الطاووس الهندي والظباء والأبقار في نظام حشائش السافانا بآسيا.",null],[2,"t","يُعد نظام حشائش الإستبس في أوراسيا أكبر نظام إستبس مساحة في العالم.",null],[2,"t","ترتبط حشائش الإستبس بأهمية تاريخية حيث مر بها طريق الحرير التجاري.",null],[2,"t","ينشط الجمل البري ذو السنامين والجاموس البري في نظام التندرا البارد.",null],[2,"t","يمتد نظام حشائش التندرا في أقصى شمال قارتي آسيا وأوروبا وفوق هضبة التبت.",null],[2,"t","تمتلك نباتات التندرا جذوراً عميقة جداً لتصل للمياه الجوفية تحت الجليد.",null],[2,"t","يتواجد نظام الصحاري الحارة في شبه الجزيرة العربية بآسيا بينما يختفي من أوروبا.",null],[2,"t","تقع صحراء جوبي في منغوليا وشمال الصين ضمن نظام الصحاري المعتدلة.",null],[2,"t","ترجع قلة الأمطار في الصحاري المعتدلة بآسيا إلى وقوعها خلف سلاسل جبلية.",null],[2,"t","تخلو الصحاري الباردة تقريباً من السكان والغطاء النباتي بسبب قسوة المناخ والبرودة الشديدة.",null],[2,"t","تتميز أنهار قارة آسيا بأنها أكثر تنوعاً بيولوجياً من أنهار أوروبا لاتساع البيئات المائية الدافئة وتنوع المناخ.",null],[2,"t","يُعد نهر ميكونج في آسيا ثالث أنهار العالم من حيث التنوع البيولوجي.",null],[2,"t","يُعد نهر الفولجا أطول أنهار أوروبا بينما يعتبر نهر الدانوب مركزاً للحفاظ على التنوع البيولوجي في محميته.",null],[2,"t","تُعد بحيرة بيكال في آسيا أعمق بحيرة عذبة في العالم وتُعرف بلؤلؤة سيبيريا.",null],[2,"t","تعتبر بحيرة لادوجا أكبر بحيرة عذبة في قارة أوروبا ومحطة رئيسية للطيور المهاجرة.",null],[2,"t","تُعد قارة أوروبا الأولى عالمياً من حيث مساحة الأراضي الرطبة العذبة.",null],[2,"t","تتميز البحار المفتوحة بأنها أكثر ثراءً في التنوع البيولوجي من البحار شبه المغلقة.",null],[2,"t","يقع خليج البنغال في قارة آسيا ويُعد أكبر خليج في العالم وغني بالثروة السمكية.",null],[2,"t","تنمو الشعاب المرجانية بكثرة في قارة أوروبا نظراً لدفء مياه سواحلها.",null],[2,"t","تُعرف المنطقة الغنية جداً بالشعاب المرجانية على سواحل جنوب وجنوب شرق آسيا باسم 'مثلث المرجان'.",null],[2,"t","يغطي نظام المانجروف نحو نصف مساحته العالمية في قارة آسيا بينما يختفي من أوروبا.",null],[2,"t","تُعرف الأعاصير المدارية المدمرة التي تضرب شرق وجنوب شرق آسيا باسم 'التيفون'.",null],[2,"t","الانهيارات الجليدية هي حركة سريعة للجليد تنحدر بسرعة تزيد عن 300 كم/ساعة في جبال الألب والهيمالايا.",null],[2,"t","أطلقت الصين مبادرة 'شان شوي' وتضمنت 75 مشروعاً لإصلاح النظم البيئية.",null],[2,"t","تتواجد الغابات الموسمية بين دائرتي عرض 5 إلى 35 شمالاً في الهند وجنوب شرق آسيا.",null],[2,"t","تذبل أوراق الغابات الموسمية وتسقط صيفاً بسبب شدة الحرارة.",null],[2,"t","يعيش الدب الأسود الآسيوي في الغابات النفضية ويتعرض لخطر الصيد الجائر.",null],[2,"t","تتراكم المواد العضوية غير المتحللة في تربة إقليم التندرا بسبب شدة البرودة وانخفاض الحرارة.",null],[2,"t","أطلق الاتحاد الأوروبي قانون 'المواد الخام الحرجة' عام 2024 لاستدامة الموارد التعدينية.",null],[2,"t","يعيش طائر الترمجان والذئاب والدببة القطبية في إقليم حشائش السافانا.",null],[2,"t","تتميز نباتات الصحاري المعتدلة بوجود غطاء شمعي فوق أوراقها وجذور طويلة.",null],[2,"t","يُشكل استخراج البترول والغاز في بحر قزوين تهديداً كبيراً للتنوع البيولوجي فيه.",null],[2,"t","تناقصت مساحة بحر آرال بآسيا نتيجة تحويل مياه الأنهار التي تصب فيه للزراعة.",null],[2,"t","تسبب اتجاه الدول لاستزراع الغابات في تسجيل آسيا أعلى زيادة مساحة غابات بين 2000 و2020.",null],[2,"t","تقع المحمية الطبيعية لدلتا نهر الدانوب في قارة آسيا.",null],[2,"t","تتركز الأراضي الرطبة بأوروبا في الشمال بالدول الإسكندنافية ودلتا الدانوب.",null],[2,"t","أطلقت المملكة العربية السعودية مبادرات لإصلاح الأراضي المتدهورة وإعادة الحياة البرية.",null],[2,"t","أطلقت الهند مشروعاً إعادة تأهيل نهر الجانج لتقليل التلوث وحماية التنوع البيولوجي.",null],[2,"t","يُسهم ذوبان الجليد صيفاً بالغابات الصنوبرية في انتشار المستنقعات والبعوض.",null],[3,"t","تقع بلاد اليونان القديمة في جنوب شرق قارة أوروبا وتعد البوابة الشرقية للقارة.",null],[3,"t","ازدهرت حضارة كريت في جزيرة كريت وأقامت علاقات تجارية وثقافية مع مصر في عصري الدولة الوسطى والحديثة.",null],[3,"t","ساد في حضارة إسبرطة نظام تربية عسكري صارم لإعداد جيش قوي دائم الاستعداد للحرب.",null],[3,"t","تميزت حضارة أثينا بنشأة نظام 'الديمقراطية' وااختيار الحكام بالتصويت بدلاً من الوراثة.",null],[3,"t","نجح الملك فيليب الثاني المقدوني في توحيد معظم المدن اليونانية المتنازعة.",null],[3,"t","نجح الإسكندر الأكبر في طرد الفرس ودخول مصر عام 332 قبل الميلاد.",null],[3,"t","أسس الإسكندر الأكبر مدينة الإسكندرية في موقع قرية 'راقودة' لتكون مركزاً لنشر الثقافة اليونانية.",null],[3,"t","قسّم الإسكندر الأكبر إدارة مصر إلى قسمين تحت حكم حاكمين يونانيين وسلّب المصريين أراضيهم.",null],[3,"t","بعد وفاة الإسكندر الأكبر أصبحت مصر من نصيب القائد بطلميوس بن لاجوس فتأسست دولة البطالمة.",null],[3,"t","أكمل الملك بطلميوس الثاني بناء مكتبة الإسكندرية وجلب لها العلماء والكتب من العالم.",null],[3,"t","أجرى الملك بطلميوس الثالث إصلاحاً في التقويم المصري بإضافة يوم كل أربع سنوات لتتوافق مع السنة الشمسية.",null],[3,"t","كانت كليوباترا السابعة آخر ملوك دولة البطالمة وانتهى عصرها بهزيمتها في معركة أكتيوم البحرية عام 31 ق.م.",null],[3,"t","أصبحت اللغة المصرية القديمة هي اللغة الرسمية للإدارة في مصر خلال العصر البطلمي.",null],[3,"t","انددمجت الديانة المصرية واليونانية وظهرت عبادة معبودات مشتركة مثل عبادة 'سيرابيس'.",null],[3,"t","ظهر معبد البارثينون بأثينا كأحد أروع معالم العمارة اليونانية بأعمدته الضخمة.",null],[3,"t","أرسطو وسقراط وأفلاطون من أشهر فلاسفة بلاد اليونان الذين أثروا الفكر العالمي.",null],[3,"t","تُعد روما نقطة التقاء بين أوروبا وشمال إفريقيا والشرق الأدنى على ساحل البحر المتوسط.",null],[3,"t","سيطرت روما على البحر المتوسط بعد هزيمة قرطاج ومقدونيا وسوريا وأخيراً مصر عام 30 ق.م.",null],[3,"t","تحول الحكم في روما من النظام الملكي إلى الجمهور ثم إلى الإمبراطوري على يد أوكتافيوس (أغسطس).",null],[3,"t","حرص الإمبراطور أوكتافيوس على إبقاء مصر تحت سيطرته المباشرة وسك عملة محلية خاصة بها.",null],[3,"t","أعاد الإمبراطور الروماني تراجان حفر قناة سيزوستريس وأطلق عليها اسم قناة تراجان.",null],[3,"t","أرسل الإمبراطور تراجان قمحاً من روما لمصر عند تعرضها لمجاعة نتيجة انخفاض منسوب النيل.",null],[3,"t","تُعرف فترة الإمبراطور دقلديانوس بعصر الشهداء نظراً لاضطهاده الشديد للمسيحيين وحرق كتبهم وهدم كنائسهم.",null],[3,"t","اتخذت الكنيسة القبطية في مصر من عام 284 ميلادية (تولي دقلديانوس) بداية للتقويم القبطي.",null],[3,"t","أصدر الإمبراطور قسطنطين الأول مرسوم ميلان عام 313 م الذي منح الحرية الدينية للمسيحيين.",null],[3,"t","أنشأ الإمبراطور قسطنطين الأول مدينة القسطنطينية عام 330 م وجعلها عاصمة جديدة للإمبراطورية.",null],[3,"t","دخلت المسيحية مصر في منتصف القرن الأول الميلادي على يد القديس مرقس بالأسكندرية.",null],[3,"t","أنشأ القديس مرقس مدرسة الإسكندرية اللاهوتية وأول كنيسة بالإسكندرية.",null],[3,"t","نشأت الرهبنة في مصر في القرن الثالث الميلادي على يد القديس أنطونيوس بالصحراء الشرقية.",null],[3,"t","كُتبت اللغة القبطية بحروف يونانية بالإضافة إلى عدة رموز مستمدة من الخط الديموطيقي.",null],[3,"t","ركّز الفن القبطي الشعبي على تصوير المشاهد الدينية بينما ركز الفن الديني على تصوير الفلاحين ونشاط يومهم.",null],[3,"t","بنى البطالمة معابد في مصر واحترموا الديانة المصرية لكسب تأييد الشعب المصري.",null],[3,"t","اعتمدت أثينا في اقتصادها على الزراعة والصناعة والتجارة لتحقيق التوازن بين الطبقات.",null],[3,"t","زار العلماء اليونانيون مثل فيثاغورس وأفلاطون مصر وتعلموا على يد الكهنة المصريين.",null],[3,"t","كان الأرستقراطيون في أثينا هم كبار ملاك الأراضي الذين احتكروا الحكم قبل قيام الديمقراطية.",null],[3,"t","رُحّب بالإسكندر الأكبر في مصر باعتباره محرراً لهم من الحكم الفارسي الظالم.",null],[3,"t","زار الإسكندر الأكبر معبد الإله آمون بواحة سيوة ليحصل على اعتراف بأنه ابن آمون.",null],[3,"t","أقيمت مكتبة الإسكندرية الحديثة في نفس موقع المكتبة القديمة لإحياء دورها العلمي.",null],[3,"t","اعتمد الرومان على مصر كمصدر رئيسي لتزويد روما بالقمح وتأمين احتياجاتها.",null],[3,"t","دمج الرومان بين الطرازين المصري واليوناني في معبد السرابيوم بالإسكندرية.",null],[3,"t","استوردت مصر في العهد اليوناني الفخار والزيوت والأخشاب وصدرت الذهب والأحجار الكريمة.",null],[3,"t","أتقن اليونانيون النحت وتأثروا بالوقفة المستقيمة للتمثال المصري القديم وتيجان الأعمدة.",null],[3,"t","سُمي البحر المتوسط بـ 'البحيرة الرومانية' بعد سيطرة روما على كل السواحل المحيطة به.",null],[3,"t","تُعد الرهبنة المصرية أصل الرهبنة في العالم ومنها انتشرت إلى أوروبا وباقي الدول.",null],[3,"t","اقتصر التدريس في مدرسة الإسكندرية اللاهوتية على المسيحيين فقط وحُظر على باقي الأديان.",null],[3,"t","استولى الروم على مصر بعد هزيمة كليوباترا ومارك أنطونيو في معركة أكتيوم البحرية 31 ق.م.",null],[3,"t","اتسمت فترة حكم البطالمة بالنظام الملكي الوراثي.",null],[3,"t","شاركت المرأة في أثينا في وضع القوانين والتصويت في الانتخابات الديمقراطية.",null],[3,"t","يُعتبر أبقراط من أشهر علماء اليونان في مجال الطب.",null],[3,"t","أقيمت مدرجات الكولوسيوم الشهيرة في مدينة أثينا باليونان.",null],[1,"m","نشأت أولى الحضارات في جنوب بلاد العراق القديم وعُرفت باسم الحضارة",["البابلية","السومرية","الآشورية","الأكادية"]],[1,"m","تمكن الملك سرجون الأول من توحيد مدن العراق واتخاذ عاصمة جديدة هي",["أكاد","أور","آشور","بابل"]],[1,"m","صدرت تشريعات حمورابي المدونة خلال عصر الدولة",["البابلية الأولى","السومرية","الأكادية","الآشورية"]],[1,"m","اتخذ الآشوريون عاصمة لهم في شمال العراق هي مدينة",["نينوى","آشور","أور","قرناو"]],[1,"m","عُرفت الكتابة في بلاد العراق القديم برموز تشبه رؤوس المسامير باسم الكتابة",["الهيروغليفية","المسمارية","الأبجدية","المسند"]],[1,"m","معبد مدرج مبني من الطوب الطيني في العراق لإقامة الشعائر وتتويج الملك يُسمى",["الكولوسيوم","الهرم","البارثينون","الزقورة"]],[1,"m","تأثر المصريون القدماء بحضارة العراق القديم ونقلوا عنها نحت",["السفن","الأهرامات","الحيوانات المجنحة","المسلات"]],[1,"m","استقر الفينيقيون على الشريط الساحلي لشرق البحر المتوسط في بلاد",["اليمن","الشام","الهند","العراق"]],[1,"m","من أشهر المدن الفينيقية القديمة التي تميزت بصناعة الأصباغ البحرية والسفن",["مأرب","أور","صور وجبيل","أكاد"]],[1,"m","مركز تجاري فينيقي شهير تأسس على ساحل تونس بشمال إفريقيا",["أثينا","ريدان","قرطاج","الجوف"]],[1,"m","ابتكر الفينيقيون أقدم أبجدية في التاريخ تكونت من",["22 حرفاً","20 حرفاً","30 حرفاً","29 حرفاً"]],[1,"m","استورد المصريون القدماء من فينيقيا خشب الأرز لاستخدامه في صناعة",["الزجاج","التوابيت والسفن","الورق","الأصباغ"]],[1,"m","استعان الملك نخاو الثاني بالبحارة الفينيقيين للدوران حول قارة",["أوروبا","أستراليا","إفريقيا","آسيا"]],[1,"m","اتخذت حضارة مَعِين من مدينة ........ عاصمة لها في منطقة الجوف",["قرناو","قنأ","ظفار","مأرب"]],[1,"m","أنشأت مملكة سبأ سداً مائياً شهيراً ساهم في ري المساحات الزراعية هو سد",["تراجان","معاوية","مأرب","الخوانق"]],[1,"m","اتخذ الحميريون من مدينة ........ عاصمة لدولتهم",["مأرب","قرناو","عدن","ريدان (ظفار)"]],[1,"m","عُرفت الكتابة اليمنية القديمة باسم الخط",["الهيروغليفي","المسماري","الإغريقي","المسند"]],[1,"m","يتكون الخط المسند اليمني القديم من",["22 حرفاً","32 حرفاً","28 حرفاً","29 حرفاً"]],[1,"m","من المنتجات الشهيرة التي صدّرتها حضارات اليمن القديم لمصر البخور و",["الورق","اللبان والعطور","أخشاب الأرز","اللبان والحرير"]],[1,"m","تخلص أهل اليمن من حكم الأحباش بفضل مساعدة الأمير سيف بن ذي يزن لـ",["اليونان","البطالمة","الفرس","الروم"]],[1,"m","نشأت الحضارة الهندية القديمة في شمال غرب القارة على طول وادي نهر",["السند","الجانج","هوانج هو","اليانجتسي"]],[1,"m","احتل الخدم والعمال الأدنى في الهرم الاجتماعي بالهند بينما جاء في القمة",["الفلاحون","التجار","التشاركون","الكهنة والعلماء"]],[1,"m","من العبادات الوضعية الشهيرة التي نشأت في الهند القديمة",["المسيحية","اليهودية","البوذية والهندوسية","الصابئة"]],[1,"m","استخدم الهنود القدماء لتحديد أوزان السلع التجارية أوزاناً",["حجرية مكعبة","ذهبية","خشبية مسطحة","معدنية دائرية"]],[1,"m","نشأت الحضارة الصينية القديمة على ضفاف وادي نهر",["هوانج هو","أمور","ميكونج","السند"]],[1,"m","تمكنت أسرة تشين من توحيد الصين تحت سلطة مركزية واحدة بقيادة",["تساي لون","أسرة تشين","سرجون","حمورابي"]],[1,"m","من أشهر الآثار المعمارية الصينية المسجلة على قائمة اليونسكو لحماية الحدود الشمالية",["الكولوسيوم","الزقورة","سور الصين العظيم","البارثينون"]],[1,"m","يرجع الفضل في اختراع الورق في القرن الأول الميلادي للباحث الصيني",["كونفوشيوس","أرسطو","تساي لون","أبقراط"]],[1,"m","الطريق التجاري البري والبخري الشهير الذي ربط الصين بوسط آسيا وأوروبا يُعرف بطريق",["البخور","التوابل","العاج","الحرير"]],[1,"m","ظهر الإسلام في شبه الجزيرة العربية على يد النبي محمد ﷺ في القرن",["السابع الميلادي","الخامس الميلادي","السادس الميلادي","الثامن الميلادي"]],[1,"m","أول دستور مكتوب نظّم العلاقات بين جميع الفئات بالمدينة هو",["لوحة حمورابي","الخط المسند","مرسوم ميلان","صحيفة المدينة"]],[1,"m","أول خلفاء الراشدين الذي قضى على حركة الردة وجمع القرآن هو",["عمر بن الخطاب","علي بن أبي طالب","أبو بكر الصديق","عثمان بن عفان"]],[1,"m","اتخذ الأمويون عاصمة لخلافتهم في مدينة",["دمشق","بغداد","المدينة","الكوفة"]],[1,"m","تم تعريب الدواوين وسك اول عملة إسلامية في عصر الخلافة",["الراشدة","الأموية","الفاطمية","العباسية"]],[1,"m","نقل العباسيون عاصمة الخلافة الإسلامية إلى مدينة",["القاهرة","دمشق","مكة","بغداد"]],[1,"m","أنشأ الخليفة العباسي هارون الرشيد مركزاً علمياً شهيراً للترجمة في بغداد هو",["مدرسة الإسكندرية","بيت الحكمة","الأزهر الشريف","مكتبة ساراجوسا"]],[1,"m","تميزت العمارة الإسلامية باستخدام المآذن والزخارف القائمة على",["صور الملوك","نحت التماثيل","الخط العربي","الفخار اليوناني"]],[1,"m","تحولت قبائل العرب بعد ظهور الإسلام إلى أمة واحدة متماسكة قائمة على",["النظام العسكري الصارم","التمييز القبلي","العدل والشورى والتسامح","الحكم الطبقي"]],[1,"m","سقطت الخلافة العباسية في بغداد على يد",["الرومان","الأحباش","الفرس","المغول"]],[1,"m","المعبودة العراقية القديمة التي انتقلت عبادتها إلى مصر هي",["سيرابيس","بلقيس","إيزيس","عشتار"]],[1,"m","الحرفة الرئيسية لسكان فينيقيا بحكم موقعهم على ساحل البحر المتوسط هي",["الرعي","صيد الغزلان","تعدين اليورانيوم","التجارة والملاحة البحرية"]],[1,"m","كانت مملكة معين تشتهر بالتجارة والزراعة في منطقة",["ريدان","مأرب","الجوف","حضرموت"]],[1,"m","انهيار سد مأرب أدى إلى تدهور النشاط الزراعي في مملكة",["معين","حمير","آشور","سبأ"]],[1,"m","الديانة الوضعية التي قدست نهر السند وروافده واعتبرته مقدساً هي",["اليهودية","الهندوسية","الإسلام","المسيحية"]],[1,"m","برع الصينيون في صناعة الملابس الفاخرة المستخرجة من خيوط دودة القز وهي صناعة",["الكتان","الحرير","القطن","الصوف"]],[1,"m","شيد العباسيون قنوات الري بين نهري دجلة والفرات لخدمة نشاط",["الملاحة","التعدين","التجارة","الزراعة"]],[1,"m","أطلق على المعابد اليمنية القديمة والقصور المزخرفة اسم دور العبادة وتطعيم الأبواب بالذهب والفضة في عهد",["السومريين","الأكاديين","السبئيين والحميريين","الآشوريين"]],[1,"m","اشتهرت مدينة أوغاريت وجبيل وصور بالانتماء للحضارة",["الصينية","اليمنية","العراقية","الفينيقية"]],[1,"m","سقطت مملكة حمير اليمنية القديمة نتيجة الصراعات مع",["الإغريق والرومان","الهنود والصينيين","الفينيقيين","الأحباش والفرس"]],[1,"m","ساهم التجار المسلمون في نشر الإسلام بأخلاقهم المتمثلة في",["فرض القوة","الاحتكار","العنف","الصدق والأمانة والسمحة"]],[2,"m","تنتشر الغابات المدارية المطيرة في آسيا بجزر إندونيسيا والفلبين وتتميز بـ",["تساقط أوراقها شتاءً","امتصاص ثاني أكسيد الكربون وتقليل الاحتباس","أشجار الصنوبر","وجودها في أوروبا"]],[2,"m","يتسم مناخ الغابات الموسمية بـ",["اعتدال الحرارة طوال العام","الشتاء الممطر والصيف الجاف","الثلوج صيفاً","الجفاف شتاءً والأمطار الغزيرة صيفاً"]],[2,"m","من أهم أشجار الغابات الموسمية التي تُستخدم في صناعة السفن لصلابتها",["الصنوبر","الساج والخيزران","الزان","الشربين"]],[2,"m","تنتشر الغابات النفضية في آسيا باليابان وكوريا وإقليم منشوريا وفي أوروبا وتتميز بأشجار",["الساج","المانجروف","الصنوبر","الزان"]],[2,"m","تُستخدم أخشاب أشجار الصنوبر والشربين بالغابات الصنوبرية في صناعة",["الورق لليونتها","الأثاث الفاخر","الأسلحة","السفن"]],[2,"m","يعيش الدب القطبي وتكثر حيوانات الفرو السميك والنباتات المخروطية في نظام",["البحر المتوسط","الغابات الصنوبرية","الغابات الموسمية","الغابات النفضية"]],[2,"m","تنتشر حشائش السافانا الحارة بآسيا في دولتي الهند وباكستان وتضم طيوراً مثل",["الطاووس الهندي","أبو منجل","الترمجان","نقار الخشب"]],[2,"m","يُعتبر نظام حشائش الإستبس المعتدلة في أوراسيا الأكبر مساحة ومر به قديماً طريق",["البخور","الحرير","التوابل","اللبان"]],[2,"m","تنمو الطحالب والحشائش القصيرة ذات الجذور السطحية في فصل الصيف القصير بنظام",["السافانا","التندرا الباردة","الصحاري الحارة","الإستبس"]],[2,"m","يمتد نظام الصحاري الحارة في آسيا بشبه الجزيرة العربية بينما يختفي تماماً من قارة",["أوروبا","أمريكا","أفريقيا","استراليا"]],[2,"m","تقع صحراء جوبي في منغوليا وشمال الصين ضمن نظام الصحاري",["القطبية","المعتدلة","الباردة","الحارة"]],[2,"m","ترجع قلة الأمطار في الصحاري المعتدلة بآسيا إلى",["وقوعها خلف سلاسل جبلية","اقترابها من البحر","الانخفاض الحراري","كثرة الغابات"]],[2,"m","ثالث أنهار العالم من حيث التنوع البيولوجي ويقع في جنوب شرق آسيا هو نهر",["الدانوب","السين","ميكونج","الفولجا"]],[2,"m","أعمق بحيرة عذبة في العالم وتُدرج على قائمة التراث العالمي وتُعرف بلؤلؤة سيبيريا هي بحيرة",["بيكال","آرال","قزوين","لادوجا"]],[2,"m","أكبر بحيرة عذبة في أوروبا ومحطة رئيسية للطيور المهاجرة هي بحيرة",["لادوجا","تنجانيقا","بيكال","فيكتوريا"]],[2,"m","تُعتبر قارة آسيا الأولى عالمياً في مساحة الأراضي الرطبة وتنتشر بشكل واسع في إقليم",["جنوب إسبانيا","اليونان","جبال الألب","منشوريا وشمال سيبيريا"]],[2,"m","أكبر خليج في العالم ويحتوي على ثروة سمكية هائلة وتنوع بيولوجي هو خليج",["عمان","بسكي","عدن","البنغال"]],[2,"m","تُعرف المنطقة الغنية جداً بالشعاب المرجانية على سواحل جنوب وجنوب شرق آسيا باسم",["الحجز الكبير","مثلث المرجان","اللؤلؤ","دلتا الدانوب"]],[2,"m","يختفي نظام أشجار المانجروف ونظام الشعاب المرجانية تماماً من سواحل قارة",["أوروبا","أستراليا","آسيا","أفريقيا"]],[2,"m","الأعاصير المدارية المناخية الشديدة التي تضرب شرق وجنوب شرق آسيا تُعرف باسم",["السيول","الانهيارات","التورنادو","التيفون"]],[2,"m","تنحدر الانهيارات الجليدية بسرعة تزيد عن 300 كم/ساعة في سلاسل جبال",["البرانس","أطلس","الألب والهيمالايا","أورال"]],[2,"m","أطلقت الصين مبادرة بيئية ضخمة تضمنت 75 مشروعاً لإصلاح النظم البيئية تُعرف بمبادرة",["شان شوي","الشرق الأوسط الأخضر","استزراع سيبيريا","الاتفاق الأخضر"]],[2,"m","تعاني بحيرة بحر آرال المالحة وسط آسيا من الجفاف وارتفاع الملوحة بسبب",["الأعاصير","الانهيارات الجليدية","تحويل مياه الأنهار للزراعة","التلوث النفطي"]],[2,"m","تعيش حيوانات ذات فرو سميك كالدب القطبي والرنة وطيور نقار الخشب في نظام الغابات",["المدارية","الصنوبرية","الموسمية","النفضية"]],[2,"m","الأشجار التي تنفض أوراقها شتاءً وخريفاً وتتميز بأخشاب الزان هي أشجار الغابات",["النفضية","الصنوبرية","غابات البحر المتوسط","الاستوائية"]],[2,"m","يعيش طائر الترمجان والذئاب والدببة القطبية في نظام الحشائش",["السافانا","التندرا الباردة","الإستبس","المدارية"]],[2,"m","يُعتبر الجمل البري ذو السنامين والجاموس البري من حيوانات نظام",["الصحاري الحارة","التندرا","الإستبس","السافانا"]],[2,"m","يتركز انتشار أشجار السدر وحشائش الشيح والغزلان في نظام",["الصحاري الحارة","الصحاري الباردة","الصحاري المعتدلة","التندرا"]],[2,"m","يمثل نهر الدانوب في قارة أوروبا المركز الرئيسي للحفاظ على التنوع البيولوجي في محمية",["الألب","دلتا الدانوب","البلقان","سيبيريا"]],[2,"m","تتصف تربة الغابات الموسمية بأنها طينية صالحة للزراعة بفضل الرواسب بينما تتصف تربة التندرا بأنها",["متجمدة معظم العام","شديدة الخصوبة","رملية هشة","حمراء بركانية"]],[2,"m","إحدى المبادرات السعودية الرائدة لحماية البيئة وإصلاح الأراضي وإعادة الحياة البرية هي",["مبادرة الشرق الأوسط الأخضر وإصلاح الأراضي","مبادرة شان شوي","مشروع الدانوب","قانون المواد الحرجة"]],[2,"m","يرجع انبعاث الغازات المسببة ل الاحتباس الحراري عند تدهور البيئة المائية العذبة إلى تدهور",["الأراضي الرطبة","الصحاري الباردة","الشعاب المرجانية","جبال الألب"]],[2,"m","تقع بحيرة بيكال العذبة الأعمق عالمياً في دولة",["الصين","اليابان","روسيا (سيبيريا)","الهند"]],[2,"m","يمتد إقليم الغابات الموسمية في قارة آسيا بين دائرتي عرض",["5 إلى 35 شمالاً","35 إلى 50 شمالاً","55 إلى 70 شمالاً","10 جنوباً إلى 10 شمالاً"]],[2,"m","يمتد إقليم الغابات الصنوبرية المخروطية بين دائرتي عرض",["5 إلى 35 شمالاً","55 إلى 70 شمالاً","35 إلى 50 شمالاً","70 إلى 90 شمالاً"]],[2,"m","تعيش الحيوانات آكلة العشب مثل الظباء والأبقار وطائر الطاووس الهندي في نظام",["السافانا بآسيا","الإستبس","الصحاري الباردة","التندرا"]],[2,"m","تخرج الدوامات الهوائية السريعة من سطح المحيط نحو اليابس مسببة فيضانات وتدميراً بيئياً وتُعرف بـ",["الأعاصير المدارية","الجفاف الصيفي","الانهيارات الجليدية","الزلازل الباطنية"]],[2,"m","يصنف نهر السين في فرنسا ونهر هوانج هو في الصين كأمثلة للأنهار التي عانت من",["التنوع البيولوجي الزائد","التدهور والتلوث والتأثيرات البشرية","الجفاف التام","التجمد الدائم"]],[2,"m","البحر شبه المغلق الذي يتسم بتنوع بيولوجي كبير لكثرة الأنهار الصابة فيه لكنه يعاني من التلوث البلاستيكي هو",["بحر العرب","بحر قزوين","البحر المتوسط","البحر الأسود"]],[2,"m","التغير المناخي وارتفاع حرارة المياه بمقدار 1.5 درجة مئوية يهدد بفقدان وتبييض",["الشعاب المرجانية","حشائش الإستبس","جبال الألب","الغابات النفضية"]],[2,"m","من الدول الأوروبية الرائدة في استزراع الغابات وتحسين الغطاء الشجري",["مصر واليمن","الصين والهند","اليابان وكوريا","فرنسا وإيطاليا ورومانيا"]],[2,"m","تتميز النباتات الصحراوية المعتدلة بطول جذورها لتصل إلى",["المياه الجوفية","الأنهار العذبة","الأمطار الصيفية","الثلوج المتساقطة"]],[2,"m","يُعرف التجمع المتجاور من الجزر في المحيط باسم",["الزقورة","الأرخبيل","الهضبة","السهل"]],[2,"m","تنخفض درجات الحرارة إلى ما دون الصفر المئوي وتسقط الثلوج شتاءً في إقليم الغابات",["البحر المتوسط","النفضية والصنوبرية","المدارية","الموسمية"]],[2,"m","الحشرة التي تنتشر بكثرة صيفاً في الغابات الصنوبرية بسبب المستنقعات الناتجة عن ذوبان الجليد هي",["البعوض","النمل الأبيض","الجراد","دودة القز"]],[2,"m","تقع المحمية الطبيعية الشهيرة لدلتا نهر الدانوب في قارة",["أستراليا","أوروبا","أفريقيا","آسيا"]],[2,"m","تتركز الأراضي الرطبة العذبة في شمال أوروبا في الدول",["الإسكندنافية (السويد والنرويج وفنلندا)","الإيطالية","الإيبيرية","البلقانية"]],[2,"m","تُعرف المواد الخام ذات الأهمية الاقتصادية العالية والمحدودة الوجود والمستخدمة في الطاقة النظيفة باسم",["المعابير البحرية","الصخور الرسوبية","المواد الأحفورية","المواد الخام الحرجة"]],[2,"m","أصلحت دولة الهند بيئة أحد أكبر أنهارها لتقليل التلوث وحماية الحياة المائية وهو نهر",["الجانج","السند","اليانجتسي","ميكونج"]],[2,"m","تُعرف المناجم التي تستخدم أساليب حديثة وصديقة للبيئة لتقليل التلوث باسم",["المناجم المفتوحة","المناجم الخضراء","المناجم الحرجة","المناجم الباطنية"]],[3,"m","تقع بلاد اليونان القديمة في جنوب شرق قارة أوروبا وتُعتبر",["مركز الشرق الأدنى","البوابة الغربية","البوابة الشرقية لأوروبا","عاصمة الرومان"]],[3,"m","أقامت حضارة كريت القديمة علاقات تجارية وثقافية مميزة مع مصر واستوردت منها الذهب و",["أخشاب الأرز","البردي والعاج","الحرير","الأصباغ البحرية"]],[3,"m","تميزت حضارة إسبرطة اليونانية بنظام",["التجارة البحرية الفائقة","الديمقراطية النيابية","الرهبنة","التربية العسكرية الصارمة"]],[3,"m","نشأ نظام الديمقراطية واختيار القادة بالتصويت في مدينة",["أثينا","كريت","إسبرطة","مقدونيا"]],[3,"m","نجح في توحيد المدن اليونانية المتنازعة لأول مرة الملك",["أوكتافيوس","فيليب الثاني المقدوني","بطلميوس الأول","الإسكندر الأكبر"]],[3,"m","دخل الإسكندر الأكبر مصر عام 332 ق.م ورحّب به المصريون لتخليصهم من بطش",["الهكسوس","الأحباش","الفرس","الرومان"]],[3,"m","تأسست مدينة الإسكندرية على يد الإسكندر الأكبر في موقع قرية يُطلق عليها",["طيبة","منف","بلطيم","راقودة"]],[3,"m","آلت حكم مصر بعد تقسيم إمبراطورية الإسكندر الأكبر للقائد",["أنطونيوس","أوكتافيوس","بطلميوس بن لاجوس","سلوقس"]],[3,"m","أكمل بناء مكتبة الإسكندرية وجلب لها العلماء والكتب الملك البطلمي",["بطلميوس الرابع","بطلميوس الثالث","بطلميوس الثاني","بطلميوس الأول"]],[3,"m","أجرى إصلاحاً في التقويم المصري بإضافة يوم كل 4 سنوات لتتفق مع السنة الشمسية الملك",["بطلميوس الأول","بطلميوس الثاني","الإسكندر","بطلميوس الثالث"]],[3,"m","آخر ملوك دولة البطالمة في مصر والتي انتهى حكمها عقب معركة أكتيوم البحرية 31 ق.م هي",["حتشبسوت","كليوباترا السابعة","بلقيس","كليوباترا الأولى"]],[3,"m","أصبحت اللغة الرسمية للإدارة والحكم في مصر خلال عصر البطالمة هي اللغة",["اليونانية","الهيروغليفية","اللاتينية","القبطية"]],[3,"m","المعبود المشترك الذي جمع بين الصفات المصرية واليونانية في العصر البطلمي هو",["آمون","بعل","سيرابيس","عشتار"]],[3,"m","يمثل معبد البارثينون في أثينا أروع مظاهر العمارة اليونانية المخصصة للإلهة",["أثينا","سيرابيس","عشتار","إيزيس"]],[3,"m","من أشهر علماء بلاد اليونان في الطب الذي يُلقب بأب الطب",["أرسطو","أبقراط","فيثاغورس","سقراط"]],[3,"m","أصبحت روما تحكم الإمبراطورية وتسيطر على البحر المتوسط حتى عُرف باسم",["البحيرة الإسلامية","البحيرة الرومانية","بحر التوابل","بحر العرب"]],[3,"m","أول إمبراطور روماني أسس العصر الإمبراطوري ونشر السلام وأمر بعملة خاصة لمصر هو",["أوكتافيوس (أغسطس)","تراجان","قسطنطين","دقلديانوس"]],[3,"m","الإمبراطور الروماني الذي أعاد حفر قناة سيزوستريس وأرسل القمح لمصر أثناء المجاعة هو",["تراجان","أوكتافيوس","دقلديانوس","قسطنطين"]],[3,"m","عُرف عصر الإمبراطور الروماني دقلديانوس في تاريخ مصر باسم عصر",["الشهداء","الرخاء","الديمقراطية","السلام"]],[3,"m","بداية التقويم القبطي في مصر ترجع لعام 284 ميلادية تخليداً لشهداء عصر الإمبراطور",["تراجان","أوكتافيوس","دقلديانوس","قسطنطين"]],[3,"m","أصدر مرسوم ميلان عام 313 م للحرية الدينية ونقل العاصمة للقسطنطينية 330 م الإمبراطور",["تراجان","دقلديانوس","أوكتافيوس","قسطنطين الأول"]],[3,"m","دخلت المسيحية مصر في منتصف القرن الأول الميلادي على يد",["القديس مرقس","القديس أنطونيوس","بطلميوس الثاني","قسطنطين"]],[3,"m","تأسست أول مدرسة لاهوتية دينية وأول كنيسة في مصر بمدينة",["منف","طيبة","الفرما","الإسكندرية"]],[3,"m","نشأت الرهبنة في مصر بالصحراء الشرقية على يد القديس",["باخوم","ميخائيل","مرقس","أنطونيوس"]],[3,"m","كُتبت اللغة القبطية في مصر بالحروف اليونانية الممزوجة برموز من الخط",["المسماري","الهيروغليفي","الديموطيقي","المسند"]],[3,"m","الفن القبطي الذي جسّد صور الفلاحين وقطف العناب والمناظر اليومية هو الفن",["المعماري","الشعبي","الديني","الجنائزي"]],[3,"m","المدرج المعماري الشهير الروماني في إيطاليا والذي يقام به المصارعات والاحتفالات هو",["البارثينون","الكولوسيوم","معبد الوادي","الزقورة"]],[3,"m","المعبد الروماني السكندري الذي دمج بين الطراز المصري واليوناني هو معبد",["مأرب","السرابيوم","الكرنك","البارثينون"]],[3,"m","أطلق على كبار ملاك الأراضي الذين احتكروا السلطة في أثينا اسم",["الفرسان","الأرستقراطيين","الكهنة","الأكاديين"]],[3,"m","زار الإسكندر الأكبر معبد الإله آمون في واحة",["الداخلة","الفرافرة","البحرية","سيوة"]],[3,"m","تم تقسيم إمبراطورية الإسكندر الأكبر بين قواده لعدم وجود",["أموال","جيش","خطط","وريث"]],[3,"m","الحرفة الأساسية التي استوردت روما بسبب تدهورها في إيطاليا القمح من مصر هي",["التعدين","التجارة","الزراعة","الصناعة"]],[3,"m","كانت اللغة الرسمية للدولة الرومانية هي اللغة",["اللاتينية","العبرية","القبطية","اليونانية"]],[3,"m","أسس الإمبراطور قسطنطين عاصمة جديدة للإمبراطورية سميت القسطنطينية في موقع مدينة",["قرطاج","أثينا","روما","إسطنبول حالياً"]],[3,"m","كان الهدف من تأسيس الرهبنة الانعزال في الصحراء للزهد والعبادة والتقرب من الله وتجنب",["الزراعة","متاع الدنيا","التجارة","التعلم"]],[3,"m","من أبرز الفلاسفة اليونانيين معلم الإسكندر الأكبر",["فيثاغورس","افلاطون","أرسطو","سقراط"]],[3,"m","تضمن مرسوم ميلان 313 م منح الحرية الدينية وإلغاء العقوبات عن",["الفرس","اليونانيين","المسيحيين","البطالمة"]],[3,"m","أصبحت مصر ولاية رومانية عقب معركة أكتيوم البحرية عام",["332 ق.م","284 م","30 ق.م","31 ق.م"]],[3,"m","زار الفيلسوف اليوناني فيثاغورس مصر ليتعلم على يد",["الكهنة المصريين","الرومان","البطالمة","الفراعنة الملكين"]],[3,"m","أقيمت مكتبة الإسكندرية الرقمية العالمية بالتعاون بين مكتبة الإسكندرية ومكتبة",["الكونجرس الأمريكي","القسطنطينية","باريس الوطنية","برلين"]],[3,"m","استورد اليونانيون من مصر الذهب و",["الأصباغ البحرية","النيكل","الأحجار الكريمة","أخشاب الأرز"]],[3,"m","كان الحكم في روما في بداية نشأتها حكماً",["إمبراطوري","ديمقراطي","ملكي","جمهوري"]],[3,"m","المعبد الذي دمج الفن الجنائزي الروماني والمصري وزخرفة التوابيت بالرموز الدينية ينتمي للحضارة",["الرومانية","اليونانية","العراقية","الفينيقية"]],[3,"m","أطلق على العصر الذي شهد الثورة العلمية والصناعية الحديثة في أوروبا اسم الحضارة",["الرومانية","الأوروبية الحديثة","اليونانية","البيزنطية"]],[3,"m","النظام السياسي في إسبرطة كان يهدف لتكوين جيش قوي دائم الاستعداد لـ",["التجارة","الزراعة","التعدين","الحرب والقتال"]],[3,"m","اشتهرت صناعة الزجاج الملون والأصباغ البحرية الملكية الأرجوانية في الحضارة",["العراقية","الفينيقية","الصينية","الرومانية"]],[3,"m","نشأت مدرسة الإسكندرية اللاهوتية في بداية الأمر لتعليم",["الطب","الفلسفة","الأطفال المبادئ المسيحية","الهندسة"]],[3,"m","اتخذت الكنيسة في مصر تقويماً خاصاً يبدأ بسنة 284 م يُعرف بالتقويم",["القبطي","الهجري","السبئي","الميلادي"]],[3,"m","تميز الفن القبطي الديني برسم صور الشهداء و",["الملوك الرومان","القديسين والجداريات","الفلاحين وعصر العنب","الأهرامات"]],[3,"m","تقع جزيرة كريت التي شهدت إحدى أقدم الحضارات اليونانية في البحر",["الأحمر","الميت","المتوسط","الأسود"]]];
+var KEYBLOB = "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";
+var SP = ["799e", "431d", "f090"];
+var NQ = 30, PASS = 60;
+var RECKEY = "hj_exam_" + STAGE.id;
+var DRAFTKEY = "hj_exam_draft_" + STAGE.id;
+
+/* ====== helpers ====== */
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+var ARD = "٠١٢٣٤٥٦٧٨٩";
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return ARD[+d]; }); }
+function todayArabic(){
+  try{
+    return new Date().toLocaleDateString("ar-EG", { day:"numeric", month:"long", year:"numeric" });
+  }catch(e){ return ""; }
+}
+function dateOnly(ts){
+  try{
+    return new Date(ts).toLocaleDateString("ar-EG", { day:"numeric", month:"long", year:"numeric" });
+  }catch(e){ return todayArabic(); }
+}
+function stamp(ts){
+  try{
+    var d = new Date(ts);
+    return d.toLocaleDateString("ar-EG", { day:"numeric", month:"long", year:"numeric" }) + " · " +
+           d.toLocaleTimeString("ar-EG", { hour:"2-digit", minute:"2-digit" });
+  }catch(e){ return ""; }
+}
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+
+/* ====== storage (file:// friendly, never throws) ====== */
+var Store = (function(){
+  var ok = true;
+  try{ var k="__hj_t"; localStorage.setItem(k,"1"); localStorage.removeItem(k); }catch(e){ ok=false; }
+  function get(k){ if(!ok) return null; try{ var v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return null; } }
+  function set(k,v){ if(!ok) return false; try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+  function del(k){ if(!ok) return; try{ localStorage.removeItem(k); }catch(e){} }
+  return { ok:ok, get:get, set:set, del:del };
+})();
+
+/* ====== answer key (sealed until submit) ====== */
+var KeyBox = (function(){
+  var open = false;
+  function fnv(str){
+    var h = 2166136261;
+    for(var i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h >>> 0;
+  }
+  function ks(seed, n){
+    var st = seed >>> 0; if(st === 0) st = 1;
+    var out = new Uint8Array(n);
+    for(var i=0;i<n;i++){
+      st ^= (st << 13); st >>>= 0;
+      st ^= (st >>> 17); st >>>= 0;
+      st ^= (st << 5);  st >>>= 0;
+      out[i] = (st >>> 16) & 0xff;
+    }
+    return out;
+  }
+  function u8str(u){
+    if(typeof TextDecoder !== "undefined"){ return new TextDecoder("utf-8").decode(u); }
+    var s = "";
+    for(var i=0;i<u.length;i++){ s += "%" + ("0"+u[i].toString(16)).slice(-2); }
+    try{ return decodeURIComponent(s); }catch(e){ return ""; }
+  }
+  return {
+    unlock: function(){
+      open = true;
+      var raw = atob(KEYBLOB);
+      var n = raw.length;
+      var b = new Uint8Array(n);
+      for(var i=0;i<n;i++){ b[i] = raw.charCodeAt(i); }
+      var nonce = "";
+      for(var j=0;j<4;j++){ nonce += ("0"+b[j].toString(16)).slice(-2); }
+      var seed = fnv(SP[0] + nonce + SP[1] + SP[2]);
+      var stream = ks(seed, n-4);
+      var out = new Uint8Array(n-4);
+      for(var m=4;m<n;m++){ out[m-4] = b[m] ^ stream[m-4]; }
+      return JSON.parse(u8str(out));
+    }
+  };
+})();
+
+/* ====== fill-in-the-blank matching ====== */
+function normAr(s){
+  s = String(s == null ? "" : s);
+  s = s.replace(/[\u064B-\u0652\u0670\u0653-\u0655\u0640]/g, "");
+  s = s.replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ة/g, "ه");
+  s = s.replace(/[٠-٩]/g, function(d){ return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); });
+  s = s.replace(/[^\w\u0600-\u06FF]+/g, " ");
+  return s.replace(/\s+/g, " ").trim();
+}
+function noAl(s){ return s.replace(/^ال/, ""); }
+function lev(a, b){
+  var m = a.length, n = b.length;
+  if(!m) return n; if(!n) return m;
+  var prev = [], cur = [], i, j;
+  for(j=0;j<=n;j++) prev[j] = j;
+  for(i=1;i<=m;i++){
+    cur[0] = i;
+    for(j=1;j<=n;j++){
+      cur[j] = Math.min(prev[j] + 1, cur[j-1] + 1, prev[j-1] + (a.charAt(i-1) === b.charAt(j-1) ? 0 : 1));
+    }
+    for(j=0;j<=n;j++) prev[j] = cur[j];
+  }
+  return prev[n];
+}
+function fillCands(model){
+  var base = String(model == null ? "" : model), list = [];
+  function add(x){ x = String(x == null ? "" : x).trim(); if(x && list.indexOf(x) < 0) list.push(x); }
+  add(base);
+  add(base.replace(/\([^)]*\)/g, " "));
+  var g = base.match(/\([^)]*\)/g) || [];
+  for(var i=0;i<g.length;i++){ add(g[i].replace(/[()]/g, "")); }
+  var seed = list.slice();
+  for(var k=0;k<seed.length;k++){
+    var parts = seed[k].split(/\s+أو\s+|\s+أياً\s+|\s*\/\s*/);
+    for(var p=0;p<parts.length;p++){ add(parts[p]); }
+  }
+  var out = [];
+  for(var z=0;z<list.length;z++){
+    var c = normAr(list[z]);
+    if(c){ out.push(c); out.push(noAl(c)); }
+  }
+  return out;
+}
+function matchFill(got, model){
+  var g = normAr(got);
+  if(!g) return false;
+  var cs = fillCands(model);
+  var g2 = noAl(g);
+  for(var i=0;i<cs.length;i++){
+    var c = cs[i];
+    if(g === c || g2 === c) return true;
+    var L = Math.max(g.length, c.length);
+    if(L >= 4 && lev(g, c) <= (L >= 9 ? 2 : 1)) return true;
+  }
+  return false;
+}
+
+/* ====== state ====== */
+var S = { name:"", order:[], perms:[], ans:[], i:0, started:0, limit:0, endsAt:0, submitted:false, timedOut:false, term:0 };
+
+function termUnits(idx){
+  if(!STAGE.terms || !STAGE.terms.length) return null;
+  var t = STAGE.terms[idx] || STAGE.terms[0];
+  return t && t.units ? t.units : null;
+}
+
+function buildAttempt(limitMin, termIdx){
+  var units = termUnits(termIdx || 0);
+  var pool = [];
+  for(var i=0;i<Q.length;i++){
+    if(units && units.indexOf(Q[i][0]) < 0){ continue; }
+    pool.push(i);
+  }
+  shuffle(pool);
+  var pick = pool.slice(0, Math.min(NQ, pool.length));
+  S.order = pick;
+  S.perms = [];
+  S.ans = [];
+  for(var k=0;k<pick.length;k++){
+    var qi = pick[k], it = Q[qi];
+    S.ans.push(it[1] === "f" ? "" : -1);
+    if(it[1] === "m"){
+      var p = [];
+      for(var o=0;o<it[3].length;o++){ p.push(o); }
+      S.perms.push(shuffle(p));
+    } else {
+      S.perms.push(null);
+    }
+  }
+  S.i = 0;
+  S.submitted = false;
+  S.timedOut = false;
+  S.started = Date.now();
+  S.limit = limitMin || 0;
+  S.term = termIdx || 0;
+  S.endsAt = S.limit ? S.started + S.limit * 60000 : 0;
+  saveDraft();
+}
+function saveDraft(){
+  Store.set(DRAFTKEY, { name:S.name, order:S.order, perms:S.perms, ans:S.ans, i:S.i,
+    started:S.started, limit:S.limit, endsAt:S.endsAt, term:S.term });
+}
+function loadDraft(){
+  var d = Store.get(DRAFTKEY);
+  if(!d || !d.order || !d.order.length) return null;
+  for(var i=0;i<d.order.length;i++){ if(typeof Q[d.order[i]] === "undefined") return null; }
+  return d;
+}
+
+/* ====== countdown ====== */
+var _tick = null;
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+function fmtDur(sec){
+  sec = Math.max(0, Math.round(sec));
+  var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  var t = h ? (h + ":" + pad2(m) + ":" + pad2(s)) : (pad2(m) + ":" + pad2(s));
+  return ar(t);
+}
+function timerEls(){
+  var out = [];
+  var a = $("timerChip"); if(a) out.push(a);
+  var b = $("timerChip2"); if(b) out.push(b);
+  return out;
+}
+function paintTimer(){
+  var els = timerEls();
+  if(!S.endsAt){
+    for(var i=0;i<els.length;i++){ els[i].hidden = true; }
+    return;
+  }
+  var left = Math.max(0, S.endsAt - Date.now());
+  var txt = "⏱ " + fmtDur(Math.ceil(left / 1000));
+  for(var j=0;j<els.length;j++){
+    var el = els[j];
+    el.hidden = false;
+    el.textContent = txt;
+    el.className = "chip timer" + (left <= 60000 ? " danger" : (left <= 300000 ? " warn" : ""));
+  }
+}
+function tickTimer(){
+  paintTimer();
+  if($("home") && !$("home").hidden && typeof syncHome === "function"){ syncHome(); }
+  if(S.endsAt && Date.now() >= S.endsAt){ stopTicker(); autoSubmit(); }
+}
+function startTicker(){
+  stopTicker();
+  paintTimer();
+  if(S.endsAt){ _tick = setInterval(tickTimer, 500); }
+}
+function stopTicker(){ if(_tick){ clearInterval(_tick); _tick = null; } }
+function autoSubmit(){
+  if(S.submitted) return;
+  S.submitted = true;
+  S.timedOut = true;
+  stopTicker();
+  doSubmit(true);
+}
+
+/* ====== screens ====== */
+function show(id){
+  ["home","exam","pre","result"].forEach(function(x){ $(x).hidden = (x !== id); });
+  window.scrollTo(0, 0);
+}
+
+function renderQ(){
+  var it = Q[S.order[S.i]], t = it[1];
+  $("counter").textContent = "السؤال " + ar(S.i + 1) + " من " + ar(S.order.length);
+  $("pbarFill").style.width = Math.round((S.i) / S.order.length * 100) + "%";
+  $("qtype").textContent = t === "t" ? "صواب وخطأ" : (t === "m" ? "اختر الإجابة" : "أكمل");
+  $("qunit").textContent = STAGE.units[it[0]] || "";
+  $("qtext").textContent = it[2];
+
+  var opts = $("opts"), fill = $("fillwrap");
+  opts.innerHTML = "";
+  if(t === "f"){
+    opts.hidden = true;
+    fill.hidden = false;
+    $("fillInput").value = S.ans[S.i] || "";
+  } else {
+    fill.hidden = true;
+    opts.hidden = false;
+    var list = t === "t" ? [["صواب", 1], ["خطأ", 0]] : S.perms[S.i].map(function(oi, k){
+      return [it[3][oi], oi];
+    });
+    var letters = ["أ", "ب", "ج", "د", "هـ"];
+    for(var k=0;k<list.length;k++){
+      (function(label, val, pos){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt" + (S.ans[S.i] === val ? " on" : "");
+        b.innerHTML = '<span class="ltr">' + (t === "t" ? (pos === 0 ? "✓" : "✕") : letters[pos]) + '</span>' +
+                      '<span class="txt">' + esc(label) + '</span>';
+        b.onclick = function(){ S.ans[S.i] = val; saveDraft(); renderQ(); };
+        opts.appendChild(b);
+      })(list[k][0], list[k][1], k);
+    }
+  }
+  $("prevBtn").disabled = (S.i === 0);
+  $("nextBtn").textContent = (S.i === S.order.length - 1) ? "مراجعة وتسليم" : "التالي";
+}
+
+function next(){
+  if(S.i < S.order.length - 1){ S.i++; saveDraft(); renderQ(); }
+  else { saveDraft(); openPre(); }
+}
+function prev(){
+  if(S.i > 0){ S.i--; saveDraft(); renderQ(); }
+}
+
+function answered(i){
+  var it = Q[S.order[i]];
+  if(it[1] === "f") return normAr(S.ans[i]).length > 0;
+  return S.ans[i] !== -1 && S.ans[i] !== null && typeof S.ans[i] !== "undefined";
+}
+
+function openPre(){
+  var blanks = [];
+  for(var i=0;i<S.order.length;i++){ if(!answered(i)) blanks.push(i + 1); }
+  $("preSub").textContent = blanks.length
+    ? ("لم تجب عن " + ar(blanks.length) + " سؤالاً بعد.")
+    : "أجبت عن كل الأسئلة. راجع ثم سلّم.";
+  var g = $("preList");
+  g.innerHTML = "";
+  for(var k=0;k<S.order.length;k++){
+    (function(idx){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "num " + (answered(idx) ? "done" : "blank");
+      b.textContent = ar(idx + 1);
+      b.onclick = function(){ S.i = idx; show("exam"); renderQ(); };
+      g.appendChild(b);
+    })(k);
+  }
+  $("preMsg").innerHTML = blanks.length
+    ? '<div class="warn"><b>تنبيه:</b> الأسئلة <b>' + blanks.map(ar).join(" · ") +
+      '</b> بلا إجابة. اضغط على رقم السؤال للعودة إليه، أو سلّم كما هو وستُحسب ضمن «بلا إجابة».</div>'
+    : '<div class="okline">كل الأسئلة مجابة. اضغط «تسليم الامتحان» لتصحيح ورقة إجابتك.</div>';
+  show("pre");
+}
+
+/* ====== grading ====== */
+function doSubmit(timedOut){
+  if(S.submitted && !timedOut) return;
+  S.submitted = true;
+  stopTicker();
+  var key = KeyBox.unlock();
+  var rows = [], right = 0, wrong = 0, blank = 0;
+  for(var i=0;i<S.order.length;i++){
+    var bi = S.order[i], it = Q[bi], t = it[1];
+    var k = key[bi], ka = k[0], expl = k[1] || "";
+    var row = { n:i + 1, t:t, q:it[2], unit:STAGE.units[it[0]] || "", expl:expl };
+    if(t === "m"){ row.opts = it[3]; }
+    if(!answered(i)){
+      blank++;
+      row.state = "blank";
+      row.mine = "";
+    } else if(t === "t"){
+      var mineT = S.ans[i] ? 1 : 0;
+      row.state = (mineT === (ka ? 1 : 0)) ? "right" : "wrong";
+      row.mine = mineT ? "صواب" : "خطأ";
+    } else if(t === "m"){
+      row.state = (S.ans[i] === ka) ? "right" : "wrong";
+      row.mine = it[3][S.ans[i]];
+    } else {
+      row.state = matchFill(S.ans[i], ka) ? "right" : "wrong";
+      row.mine = String(S.ans[i]).trim();
+    }
+    if(row.state === "right") right++;
+    else if(row.state === "wrong") wrong++;
+    if(t === "t"){ row.key = ka ? "صواب" : "خطأ"; }
+    else if(t === "m"){ row.key = it[3][ka]; }
+    else { row.key = ka; }
+    rows.push(row);
+  }
+  var total = S.order.length;
+  var pct = total ? Math.round(right / total * 100) : 0;
+  var elapsed = S.started ? Math.max(0, Math.round((Date.now() - S.started) / 1000)) : 0;
+  if(S.limit && elapsed > S.limit * 60){ elapsed = S.limit * 60; }
+  var rec = {
+    v:1, name:S.name, ts:Date.now(), total:total, right:right, wrong:wrong, blank:blank,
+    pct:pct, rows:rows, stage:STAGE.name, subject:STAGE.subject,
+    term:(STAGE.terms && STAGE.terms[S.term]) ? STAGE.terms[S.term].name : "",
+    startedAt:S.started || 0, limitMin:S.limit || 0, elapsedSec:elapsed, timedOut:!!timedOut
+  };
+  Store.set(RECKEY, rec);
+  Store.del(DRAFTKEY);
+  S.name = "";
+  renderResult(rec, Store.ok);
+}
+
+/* ====== result + certificate ====== */
+function brandInner(cert){
+  return '<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6.4C16.2 3.6 11 2.6 5 2.6v21.2c6 0 11.2 1 15 3.8 3.8-2.8 9-3.8 15-3.8V2.6c-6 0-11.2 1-15 3.8Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M20 6.4v21.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>' +
+    '<div class="brand-text"><div class="brand-name">دروس حجاج</div>' +
+    '<div class="brand-sub">' + esc(STAGE.subject) + ' · ' + esc(STAGE.name) + '</div></div>' +
+    (cert ? '<div class="brand-rule"></div>' : '');
+}
+
+function certHTML(rec){
+  return '<div class="cert"><div class="cert-inner">' +
+    '<div class="brand brand-cert">' + brandInner(true) + '</div>' +
+    '<div class="cert-title">شهادة تقدير</div>' +
+    '<div class="cert-lead">تُمنح هذه الشهادة إلى</div>' +
+    '<div class="cert-name">' + esc(rec.name || "الطالب") + '</div>' +
+    '<div class="cert-body">لاجتيازه امتحان <b>' + esc(rec.stage) + '</b>' + (rec.term ? ' (' + esc(rec.term) + ')' : '') + ' بنتيجة طيبة.</div>' +
+    '<div class="cert-score"><span>النتيجة</span><b>' + ar(rec.right) + '</b><span>من ' + ar(rec.total) + '</span><span>·</span><b>' + ar(rec.pct) + '%</b></div>' +
+    '<div><div class="cert-scope">' + (rec.term ? esc(rec.term) + ' · ' : '') + 'امتحان شامل من ' + ar(rec.total) + ' سؤالاً عشوائياً</div></div>' +
+    '<div class="cert-date">' + esc(dateOnly(rec.ts)) + '</div>' +
+    '<div class="cert-sign">' +
+      '<div class="cert-sign-name">مع تحياتي أ. حجاج أحمد عبد النبي</div>' +
+      '<div class="cert-sign-role">معلم بالأزهر الشريف وخبير ميكروسوفت</div>' +
+    '</div>' +
+    '<div class="cert-foot">جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي · واتساب <a href="https://wa.me/201004115026">01004115026</a></div>' +
+  '</div></div>';
+}
+
+function rowHTML(r){
+  var cls = r.state === "right" ? "right" : (r.state === "wrong" ? "wrong" : "blank");
+  var badge = r.state === "right" ? '<span class="badge ok">صحيحة</span>'
+            : r.state === "wrong" ? '<span class="badge no">خطأ</span>'
+            : '<span class="badge bl">بلا إجابة</span>';
+  var h = '<div class="qrow ' + cls + '">' +
+    '<div class="head"><span class="n">' + ar(r.n) + '</span><span class="qt">' + esc(r.q) + '</span>' + badge + '</div>';
+  if(r.state === "blank"){
+    h += '<div class="line blankline"><span class="lbl">إجابتك</span><span class="val">لم تُجب عن هذا السؤال</span></div>';
+  } else {
+    h += '<div class="line mine' + (r.state === "wrong" ? " bad" : "") + '"><span class="lbl">إجابتك</span><span class="val">' + esc(r.mine) + '</span></div>';
+  }
+  h += '<div class="line key"><span class="lbl">الإجابة الصحيحة</span><span class="val">' + esc(r.key) + '</span></div>';
+  if(r.expl){
+    h += '<div class="expl"><span class="lbl">' + (r.t === "t" ? "التصويب" : "التعليل") + '</span>' + esc(r.expl) + '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+function timeLineHTML(rec){
+  var el = fmtDur(rec.elapsedSec || 0);
+  var parts = [];
+  if(rec.timedOut){
+    parts.push('الوقت المستغرق: <b>' + el + '</b> من ' + fmtDur((rec.limitMin || 0) * 60));
+  } else if(rec.limitMin){
+    parts.push('الوقت المستغرق: <b>' + el + '</b> من ' + fmtDur(rec.limitMin * 60));
+  } else {
+    parts.push('الوقت المستغرق: <b>' + el + '</b>');
+  }
+  return '<div class="timeline">' + parts.join(' · ') + '</div>';
+}
+
+function waText(rec){
+  var l = [];
+  l.push("نتيجة امتحان " + rec.stage + (rec.term ? " (" + rec.term + ")" : ""));
+  l.push("الطالب: " + (rec.name || "الطالب"));
+  l.push("النسبة: " + ar(rec.pct) + "% (" + ar(rec.right) + " صحيحة، " + ar(rec.wrong) + " خطأ، " + ar(rec.blank) + " بلا إجابة)");
+  l.push("الوقت: " + fmtDur(rec.elapsedSec || 0) + (rec.limitMin ? " من " + fmtDur(rec.limitMin * 60) : ""));
+  l.push(rec.timedOut ? "انتهى وقت الامتحان وسُلّمت الورقة تلقائياً." : "سُلّمت الورقة قبل انتهاء الوقت.");
+  return l.join("\n");
+}
+
+function renderResult(rec, locked){
+  var passed = rec.pct >= PASS;
+  var h = '<div class="brand">' + brandInner(false) + '</div>';
+  if(rec.timedOut){
+    h += '<div class="timebar">انتهى وقت الامتحان، وسُلّمت ورقتك تلقائياً. تُحسب الإجابات التي سجلتها حتى تلك اللحظة، وما لم تُجب عنه يُحسب «بلا إجابة».</div>';
+  }
+  h += '<div class="scorecard">' +
+        '<div class="who">نتيجة <b>' + esc(rec.name || "الطالب") + '</b> في ' + esc(rec.stage) + '</div>' +
+        (rec.term ? '<div class="tchip">' + esc(rec.term) + '</div>' : '') +
+        '<div class="pct">' + ar(rec.pct) + '<small>%</small></div>' +
+        '<div class="who">' + ar(rec.right) + ' من ' + ar(rec.total) + '</div>' +
+        '<div class="tally">' +
+          '<div class="r">صحيحة<b>' + ar(rec.right) + '</b></div>' +
+          '<div class="w">خطأ<b>' + ar(rec.wrong) + '</b></div>' +
+          '<div class="b">بلا إجابة<b>' + ar(rec.blank) + '</b></div>' +
+        '</div>' +
+        timeLineHTML(rec) +
+        '<div class="hint">' + (passed ? "مبروك! نتيجة ناجحة، وشهادتك في الأسفل." : "النجاح من " + ar(PASS) + "٪. راجع الأسئلة بالأسفل ثم عُد إلى مذكرتك.") + '</div>' +
+      '</div>';
+
+  h += '<div class="no-print" style="margin-top:12px"><div class="btnrow" style="margin-top:0">' +
+       '<a class="btn primary" id="waSend" href="https://wa.me/201004115026?text=' + encodeURIComponent(waText(rec)) + '" target="_blank" rel="noopener">ابعت النتيجة للمعلم</a>' +
+       '<button class="btn" id="newAttempt">محاولة جديدة</button>' +
+       '</div></div>';
+
+  h += '<div id="certWrap"' + (passed ? ' class="cert-ok"' : '') + '>';
+  if(passed){
+    h += certHTML(rec);
+  } else {
+    h += '<div class="fail"><h2>لا شهادة هذه المرة</h2>' +
+         '<p>تحتاج ' + ar(PASS) + '٪ للحصول على شهادة التقدير. راجع الأسئلة التي أخطأت فيها بالأسفل، ثم عُد إلى مذكرتك.</p></div>';
+  }
+  h += '</div>';
+
+  if(locked){
+    h += '<div class="locked">سُلم هذا الامتحان على هذا الجهاز في ' + esc(stamp(rec.ts)) +
+         '. المحاولة محفوظة ولا يمكن إعادتها هنا.</div>';
+  }
+
+  h += '<div class="sectionhead"><h2>مراجعة الأسئلة</h2><span>' + ar(rec.total) + ' سؤالاً</span></div>';
+  for(var i=0;i<rec.rows.length;i++){ h += rowHTML(rec.rows[i]); }
+
+  h += '<div class="no-print" style="margin-top:16px">' +
+       (passed ? '<button class="btn primary big" id="printCert">اطبع الشهادة</button>' : '') +
+       '<div class="btnrow"><button class="btn" id="printAll">اطبع النتيجة كاملة</button></div>' +
+       '</div>';
+  h += '<p class="hint">جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي — معلم بالأزهر الشريف وخبير ميكروسوفت<br>واتساب <a href="https://wa.me/201004115026">01004115026</a></p>';
+
+  $("result").innerHTML = h;
+  show("result");
+  stopTicker();
+  var pc = $("printCert");
+  if(pc){ pc.onclick = function(){ printMode("print-cert"); }; }
+  var pa = $("printAll");
+  if(pa){ pa.onclick = function(){ printMode(""); }; }
+  var na = $("newAttempt");
+  if(na){
+    na.onclick = function(){
+      askConfirm("محاولة جديدة",
+        "ستُحذف نتيجة هذه المحاولة من هذا الجهاز نهائياً، ولا يمكن استرجاعها. يبدأ بعدها امتحان جديد بأسئلة واختيارات مختلفة.<br>هل تريد المتابعة؟",
+        "نعم، ابدأ من جديد", resetAttempt);
+    };
+  }
+}
+
+function printMode(cls){
+  var de = document.documentElement;
+  de.classList.remove("print-cert", "print-full");
+  if(cls){ de.classList.add(cls); }
+  setTimeout(function(){ window.print(); }, 30);
+}
+window.addEventListener("afterprint", function(){
+  document.documentElement.classList.remove("print-cert", "print-full");
+});
+
+/* ====== modal ====== */
+var _modalAction = null;
+function askConfirm(title, text, yesLabel, action){
+  $("modalTitle").textContent = title;
+  $("modalText").innerHTML = text;
+  $("modalYes").textContent = yesLabel;
+  _modalAction = action;
+  $("modal").hidden = false;
+}
+
+/* ====== fresh attempt ====== */
+function resetAttempt(){
+  Store.del(RECKEY);
+  Store.del(DRAFTKEY);
+  stopTicker();
+  S = { name:"", order:[], perms:[], ans:[], i:0, started:0, limit:0, endsAt:0, submitted:false, timedOut:false, term:0 };
+  $("result").innerHTML = "";
+  $("result").hidden = true;
+  $("stname").value = "";
+  $("nameErr").hidden = true;
+  $("startBtn").textContent = "ابدأ الامتحان";
+  var radios = document.querySelectorAll('input[name="dur"]');
+  for(var i=0;i<radios.length;i++){ radios[i].checked = (radios[i].value === "0"); }
+  var tr = document.querySelectorAll('input[name="term"]');
+  for(var j=0;j<tr.length;j++){ tr[j].checked = (tr[j].value === "0"); }
+  paintTimer();
+  show("home");
+  syncHome();
+  window.scrollTo(0, 0);
+}
+
+/* the home screen always reflects whether an attempt is already in progress */
+function syncHome(){
+  var has = S.order.length > 0 && !S.submitted;
+  if($("startBtn")){ $("startBtn").hidden = has; }
+  if($("resumePanel")){ $("resumePanel").hidden = !has; }
+  if($("nameCard")){ $("nameCard").hidden = has; }
+  if($("durCard")){ $("durCard").hidden = has; }
+  if($("termCard")){ $("termCard").hidden = has; }
+  if(!has){ return; }
+  var done = 0;
+  for(var i=0;i<S.order.length;i++){ if(answered(i)){ done++; } }
+  var bits = [];
+  bits.push("الطالب: " + (S.name || "—") + ".");
+  bits.push("أجبت عن " + ar(done) + " من " + ar(S.order.length) + " سؤالاً.");
+  if(STAGE.terms && STAGE.terms[S.term]){ bits.push("الترم: " + STAGE.terms[S.term].name + "."); }
+  if(S.endsAt){
+    var left = Math.max(0, S.endsAt - Date.now());
+    bits.push("الوقت المتبقي: " + fmtDur(Math.ceil(left / 1000)) + " من " + fmtDur((S.limit || 0) * 60) + ".");
+  } else {
+    bits.push("بلا وقت محدد.");
+  }
+  $("resumeText").textContent = bits.join(" ");
+}
+
+/* ====== boot ====== */
+function startExam(){
+  if(!S.name){ $("nameErr").hidden = false; $("stname").focus(); return; }
+  var el = document.querySelector('input[name="dur"]:checked');
+  var lim = el ? parseInt(el.value, 10) : 0;
+  if(isNaN(lim)) lim = 0;
+  var te = document.querySelector('input[name="term"]:checked');
+  var tm = te ? parseInt(te.value, 10) : 0;
+  if(isNaN(tm)) tm = 0;
+  buildAttempt(lim, tm);
+  show("exam");
+  renderQ();
+  startTicker();
+}
+
+function boot(){
+  if(!Store.ok){
+    var n = $("storageNote");
+    n.hidden = false;
+    n.innerHTML = "تنبيه: هذا المتصفح لا يسمح بحفظ النتيجة محلياً، لذلك لن يُقفل الامتحان بعد التسليم ولن تُحفظ النتيجة عند إغلاق الصفحة.";
+  }
+  // ?new wipes the stored attempt once, then drops the query so a later reload behaves normally
+  try{
+    if(/[?&]new\b/.test(location.search)){
+      Store.del(RECKEY);
+      Store.del(DRAFTKEY);
+      try{ history.replaceState(null, "", location.pathname); }catch(e){}
+    }
+  }catch(e){}
+  var rec = Store.get(RECKEY);
+  if(rec && rec.rows){
+    renderResult(rec, true);
+    return;
+  }
+  var d = loadDraft();
+  if(d){
+    S.name = d.name || "";
+    S.order = d.order; S.perms = d.perms; S.ans = d.ans;
+    S.i = Math.min(d.i || 0, d.order.length - 1);
+    S.started = d.started || Date.now();
+    S.limit = d.limit || 0;
+    S.endsAt = d.endsAt || 0;
+    S.term = d.term || 0;
+    S.submitted = false;
+    $("stname").value = S.name;
+    // a timed attempt whose clock ran out while the page was closed is submitted as it stands
+    if(S.endsAt && Date.now() >= S.endsAt){ autoSubmit(); return; }
+  }
+  syncHome();
+}
+
+$("startBtn").onclick = function(){
+  S.name = $("stname").value.trim();
+  if(!S.name){ $("nameErr").hidden = false; $("stname").focus(); return; }
+  $("nameErr").hidden = true;
+  if(S.order.length){ saveDraft(); show("exam"); renderQ(); startTicker(); }
+  else { startExam(); }
+};
+$("stname").addEventListener("input", function(){ $("nameErr").hidden = true; });
+$("stname").addEventListener("keydown", function(e){ if(e.key === "Enter"){ $("startBtn").click(); } });
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = prev;
+$("fillInput").addEventListener("input", function(){
+  S.ans[S.i] = this.value; saveDraft();
+});
+$("homeBtn").onclick = function(){ show("home"); paintTimer(); syncHome(); };
+$("backToQ").onclick = function(){ show("exam"); renderQ(); paintTimer(); };
+$("resumeBtn").onclick = function(){ show("exam"); renderQ(); startTicker(); };
+$("newStartBtn").onclick = function(){
+  var pick = (STAGE.terms && STAGE.terms.length) ? "لتختار الترم ووقت الامتحان من جديد" : "لتختار وقت الامتحان من جديد";
+  askConfirm("ابدأ من جديد",
+    "ستُحذف إجابات المحاولة الحالية من هذا الجهاز، وتعود إلى الصفحة الرئيسية " + pick + " ثم تبداً محاولة جديدة بأسئلة مختلفة.<br>هل تريد المتابعة؟",
+    "نعم، ابدأ من جديد", function(){
+      var nm = S.name;
+      Store.del(DRAFTKEY);
+      stopTicker();
+      S = { name:nm, order:[], perms:[], ans:[], i:0, started:0, limit:0, endsAt:0, submitted:false, timedOut:false, term:0 };
+      $("stname").value = nm;
+      $("nameErr").hidden = true;
+      var radios = document.querySelectorAll('input[name="dur"]');
+      for(var i=0;i<radios.length;i++){ radios[i].checked = (radios[i].value === "0"); }
+      var tr = document.querySelectorAll('input[name="term"]');
+      for(var j=0;j<tr.length;j++){ tr[j].checked = (tr[j].value === "0"); }
+      $("startBtn").textContent = "ابدأ الامتحان";
+      paintTimer();
+      show("home");
+      syncHome();
+      window.scrollTo(0, 0);
+    });
+};
+$("submitBtn").onclick = function(){
+  var blanks = 0;
+  for(var i=0;i<S.order.length;i++){ if(!answered(i)) blanks++; }
+  askConfirm("تأكيد التسليم",
+    (blanks
+      ? "لديك <b>" + ar(blanks) + "</b> سؤالاً بلا إجابة، وتُحسب في النتيجة ضمن «بلا إجابة»."
+      : "أجبت عن كل الأسئلة.") +
+    "<br>بعد التسليم تُصحح ورقتك ويُقفل الامتحان على هذا الجهاز، ولا يمكن إعادة المحاولة.",
+    "تأكيد التسليم", function(){ doSubmit(false); });
+};
+$("modalNo").onclick = function(){ $("modal").hidden = true; _modalAction = null; };
+$("modalYes").onclick = function(){
+  $("modal").hidden = true;
+  var a = _modalAction;
+  _modalAction = null;
+  if(a){ a(); }
+};
+boot();
+
+</script>
+</body>
+</html>

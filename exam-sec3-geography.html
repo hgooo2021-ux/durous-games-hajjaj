@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e3a8a">
+<title>امتحان الصف الثالث الثانوي | دروس حجاج</title>
+<style>
+:root{
+  --accent:#1e3a8a;
+  --accent-dark:#162b67;
+  --accent-soft:#e9edf8;
+  --teal:var(--accent);
+  --ink:#1d2b2a;
+  --muted:#6d7f7a;
+  --paper:#fffdf8;
+  --line:#e3e8e3;
+  --ok:#1c7a4a;
+  --okbg:#eaf6ef;
+  --no:#a8283a;
+  --nobg:#fdeef0;
+  --warn:#8a5a12;
+  --warnbg:#fdf4e2;
+  --gold:#d9c07a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:#f3f5f2;
+  color:var(--ink);
+  font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;
+  font-size:16px;line-height:1.7;
+  -webkit-text-size-adjust:100%;
+}
+#app{max-width:760px;margin:0 auto;padding:16px 14px 40px}
+h1,h2,h3,p,ul,ol{margin:0}
+button{font-family:inherit}
+[hidden]{display:none !important}
+
+/* ---------- brand ---------- */
+.brand{display:flex;align-items:center;justify-content:center;gap:11px;margin:4px 0 14px}
+.brand-mark{
+  width:46px;height:46px;flex:0 0 46px;border-radius:13px;
+  background:linear-gradient(150deg,var(--accent),var(--accent-dark));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px rgba(10,40,35,.22);
+}
+.brand-mark svg{width:26px;height:26px;display:block;color:#fffdf8}
+.brand-text{text-align:right;line-height:1.3}
+.brand-name{font-size:19px;font-weight:700;color:var(--accent);letter-spacing:.2px}
+.brand-sub{font-size:11.5px;color:var(--muted);margin-top:1px}
+.brand-rule{height:2px;width:34px;background:var(--gold);border-radius:2px;margin:6px 0 0}
+.brand-cert{flex-direction:column;gap:7px;margin:0 0 10px}
+.brand-cert .brand-text{text-align:center}
+.brand-cert .brand-rule{margin:5px auto 0}
+
+/* ---------- hero ---------- */
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 18px;text-align:center;box-shadow:0 1px 3px rgba(29,43,42,.05)}
+.hero .kicker{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 14px;margin-bottom:10px}
+.hero h1{font-size:24px;line-height:1.55;font-weight:700}
+.hero .sub{font-size:13.5px;color:var(--muted);margin-top:6px}
+.hero.small{padding:18px 16px 16px}
+.hero.small h1{font-size:20px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+.pill{font-size:12px;font-weight:600;color:var(--accent-dark);background:var(--accent-soft);border:1px solid rgba(0,0,0,.05);border-radius:999px;padding:3px 11px}
+
+/* ---------- name + rules ---------- */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 16px;margin-top:12px;box-shadow:0 1px 3px rgba(29,43,42,.05)}
+.namerow label{display:block;font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.namerow input{
+  width:100%;font-family:inherit;font-size:17px;line-height:1.6;padding:13px 14px;
+  border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);
+}
+.namerow input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.rules{list-style:none;padding:0;margin:0}
+.rules li{position:relative;padding-right:26px;font-size:14.5px;color:#33433f;margin:7px 0}
+.rules li::before{content:"";position:absolute;right:6px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.rules b{color:var(--accent-dark)}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-size:15.5px;font-weight:700;color:var(--accent-dark);
+  background:#fff;border:1.5px solid var(--line);border-radius:14px;
+  padding:12px 18px;cursor:pointer;line-height:1.4;
+}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(10,40,35,.16)}
+.btn.big{width:100%;padding:15px 18px;font-size:17px;margin-top:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted);font-weight:600;font-size:14px;padding:8px 6px}
+a.btn{text-decoration:none}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btnrow .btn{flex:1 1 140px}
+.hint{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.7}
+.err{font-size:13px;color:var(--no);font-weight:700;margin-top:8px}
+.foot{
+  margin-top:22px;padding-top:14px;border-top:1px solid var(--line);
+  text-align:center;font-size:12px;color:#8a9a95;line-height:1.9;
+}
+.foot a{color:inherit;text-decoration:none;border-bottom:1px dotted #b9c6c2}
+
+/* ---------- exam ---------- */
+.ptop{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.ptop .spacer{flex:1}
+.quit{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:6px 11px;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.chip{font-size:12.5px;font-weight:700;color:var(--accent-dark);background:var(--accent-soft);border-radius:999px;padding:4px 12px}
+.chip.timer{background:#eef3ee;color:#41524d;border:1px solid #dde6de;font-variant-numeric:tabular-nums;letter-spacing:.4px}
+.chip.timer.warn{background:#fdf1d8;color:#8a5a12;border-color:#efd9ae}
+.chip.timer.danger{background:#fde9ec;color:#a8283a;border-color:#f2c7ce;animation:tpulse 1.1s ease-in-out infinite}
+@keyframes tpulse{50%{opacity:.5}}
+.durcard{padding:14px 14px 12px}
+.durhead{font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.durgroup{display:flex;gap:7px;flex-wrap:wrap}
+.durgroup label{flex:1 1 84px;position:relative;cursor:pointer;display:block}
+.durgroup input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.durgroup span{display:block;text-align:center;font-size:14px;font-weight:700;color:var(--muted);background:#fff;border:1.6px solid var(--line);border-radius:12px;padding:10px 6px;line-height:1.4}
+.durgroup input:checked + span{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-dark)}
+.durgroup input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.durhint{font-size:12px;color:var(--muted);line-height:1.7;margin-top:8px}
+.timebar{background:var(--warnbg);border:1px solid #efd9ae;border-radius:14px;padding:10px 13px;margin-bottom:10px;font-size:14px;font-weight:700;color:#7d4a10;text-align:center;line-height:1.7}
+.timeline{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.9}
+.timeline b{color:var(--ink);font-variant-numeric:tabular-nums}
+.tchip{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent-dark);background:var(--accent-soft);border-radius:999px;padding:2px 12px;margin-top:6px}
+.resumecard{border:1.6px solid var(--accent);background:var(--accent-soft)}
+.resumehead{font-size:16px;font-weight:700;color:var(--accent-dark);margin-bottom:6px}
+.resumetext{font-size:14px;color:#33433f;line-height:1.9}
+.pbar{height:7px;border-radius:999px;background:#e6ebe7;overflow:hidden;margin-bottom:12px}
+.pbar i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .18s ease}
+.qcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 16px 16px;box-shadow:0 1px 3px rgba(29,43,42,.05)}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{font-size:11.5px;font-weight:700;color:var(--accent-dark);background:var(--accent-soft);border-radius:999px;padding:2px 10px}
+.tag.plain{color:var(--muted);background:#f1f4f1}
+.qtext{font-size:19px;line-height:1.85;font-weight:600}
+.opts{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+.opt{
+  display:flex;align-items:flex-start;gap:10px;text-align:right;width:100%;
+  background:#fff;border:1.6px solid var(--line);border-radius:14px;
+  padding:13px 13px;font-size:16.5px;line-height:1.6;color:var(--ink);cursor:pointer;
+}
+.opt .ltr{
+  flex:0 0 26px;height:26px;border-radius:8px;background:#f1f4f1;color:var(--muted);
+  font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+.opt.on{border-color:var(--accent);background:var(--accent-soft)}
+.opt.on .ltr{background:var(--accent);color:#fff}
+.opt .txt{flex:1}
+.fillwrap{margin-top:14px}
+.fillwrap input{
+  width:100%;font-family:inherit;font-size:17px;padding:13px 14px;text-align:center;
+  border:1.6px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);
+}
+.fillwrap input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.fillwrap .flabel{font-size:12.5px;color:var(--muted);text-align:center;margin-bottom:6px}
+.nav{display:flex;gap:9px;margin-top:12px}
+.nav .btn{flex:1}
+
+/* ---------- review grid ---------- */
+.numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:7px;margin-top:12px}
+.num{font-family:inherit;font-size:14px;font-weight:700;padding:9px 0;border-radius:11px;border:1.5px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+.num.done{background:var(--accent-soft);border-color:var(--accent-soft);color:var(--accent-dark)}
+.num.blank{background:#fff;border-color:#e8c9a0;color:var(--warn)}
+.warn{background:var(--warnbg);border:1px solid #efd9ae;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14.5px;color:#6d4a10;line-height:1.8}
+.warn b{color:#8a5a12}
+.okline{background:var(--okbg);border:1px solid #c9e6d4;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14.5px;color:#14603a;line-height:1.8}
+
+/* ---------- result ---------- */
+.scorecard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 16px;text-align:center;box-shadow:0 1px 3px rgba(29,43,42,.05)}
+.scorecard .who{font-size:14px;color:var(--muted)}
+.scorecard .who b{color:var(--ink);font-size:15.5px}
+.pct{font-size:56px;font-weight:700;line-height:1.1;color:var(--accent);margin:6px 0 2px;letter-spacing:-1px}
+.pct small{font-size:24px;font-weight:700}
+.tally{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.tally div{background:#f4f7f4;border:1px solid var(--line);border-radius:13px;padding:7px 13px;font-size:13px;color:var(--muted);font-weight:600}
+.tally div b{display:block;font-size:19px;color:var(--ink);margin-top:1px}
+.tally .r b{color:var(--ok)}
+.tally .w b{color:var(--no)}
+.tally .b b{color:var(--warn)}
+.sectionhead{display:flex;align-items:baseline;gap:8px;margin:20px 2px 4px}
+.sectionhead h2{font-size:17px;font-weight:700}
+.sectionhead span{font-size:12.5px;color:var(--muted)}
+.qrow{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;margin-top:10px}
+.qrow .head{display:flex;align-items:flex-start;gap:8px;margin-bottom:6px}
+.qrow .n{flex:0 0 30px;height:30px;border-radius:9px;background:#f1f4f1;color:var(--muted);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.qrow .qt{flex:1;font-size:15.5px;font-weight:600;line-height:1.75}
+.qrow.right{border-color:#cfe6d8}
+.qrow.wrong{border-color:#f0cfd5}
+.qrow.blank{border-color:#efdcbb}
+.qrow .line{font-size:14.5px;line-height:1.8;margin-top:7px;padding:9px 11px;border-radius:11px;background:#f7f9f7}
+.qrow .line .lbl{font-size:11.5px;font-weight:700;color:var(--muted);display:block;margin-bottom:1px}
+.qrow .line.mine{background:#f7f9f7}
+.qrow .line.mine.bad{background:var(--nobg)}
+.qrow .line.key{background:var(--okbg)}
+.qrow .line.key .val{color:#14603a;font-weight:700}
+.qrow .line.blankline{background:var(--warnbg)}
+.qrow .expl{font-size:13.5px;color:#41524d;background:#fbfaf3;border:1px dashed #e6dcc0;border-radius:11px;padding:9px 11px;margin-top:7px;line-height:1.8}
+.qrow .expl .lbl{font-size:11.5px;font-weight:700;color:#8a6b1f;display:block;margin-bottom:1px}
+.badge{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.badge.no{background:var(--nobg);color:var(--no)}
+.badge.bl{background:var(--warnbg);color:var(--warn)}
+.locked{background:#f1f4f1;border:1px solid var(--line);border-radius:13px;padding:10px 13px;font-size:13px;color:var(--muted);margin-top:12px;line-height:1.75}
+
+/* ---------- certificate ---------- */
+.cert{
+  background:var(--paper);
+  border:2px solid var(--gold);
+  border-radius:18px;
+  padding:5px;
+  box-shadow:0 3px 14px rgba(29,43,42,.08);
+  margin-top:16px;
+}
+.cert-inner{
+  border:1px solid #e6d9ae;
+  border-radius:14px;
+  padding:20px 16px 16px;
+  text-align:center;
+  background:radial-gradient(circle at 50% 0%, #fffdf3 0%, #fffdf8 60%);
+}
+.cert-kicker{
+  display:inline-block;font-size:13px;font-weight:700;color:#8a6b1f;letter-spacing:1px;
+  background:#fbf3d8;border:1px solid #ecdca6;border-radius:999px;padding:3px 14px;margin-bottom:10px;
+}
+.cert-title{font-size:24px;font-weight:700;color:var(--accent);margin-bottom:10px}
+.cert-lead{font-size:14px;color:var(--muted);margin-bottom:4px}
+.cert-name{
+  font-size:26px;font-weight:700;line-height:1.6;margin:2px 0 10px;
+  padding:2px 10px 6px;border-bottom:2px dotted var(--gold);display:inline-block;min-width:60%;
+}
+.cert-body{font-size:15.5px;line-height:1.9;color:#33433f;margin:0 auto 12px;max-width:34em}
+.cert-score{
+  display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:center;
+  background:#f2f7f3;border:1.5px solid #cfe4d6;border-radius:14px;padding:8px 16px;font-size:16px;
+}
+.cert-score b{font-size:22px;color:var(--accent)}
+.cert-scope{font-size:13px;color:#8a6b1f;background:#fbf3d8;border:1px solid #ecdca6;border-radius:999px;display:inline-block;padding:2px 12px;margin-top:10px}
+.cert-date{font-size:13.5px;color:var(--muted);margin-top:10px}
+.cert-sign{margin-top:16px;padding-top:12px;border-top:1px solid #ece3c6}
+.cert-sign-name{font-size:16.5px;font-weight:700;color:#2a3b37}
+.cert-sign-role{font-size:13px;color:var(--muted);margin-top:2px}
+.cert-foot{
+  margin-top:14px;padding-top:10px;border-top:1px solid #ece3c6;
+  font-size:12px;color:#8a9a95;line-height:1.8;
+}
+.cert-foot a{color:inherit;text-decoration:none}
+.fail{background:var(--paper);border:1px solid #f0d9b8;border-radius:18px;padding:18px 16px;margin-top:16px;text-align:center}
+.fail h2{font-size:18px;color:var(--warn);margin-bottom:6px}
+.fail p{font-size:14.5px;color:#5d6b66;line-height:1.9}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(20,32,30,.5);display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
+.modal .box{background:var(--paper);border-radius:18px;padding:20px 18px;max-width:420px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.modal h3{font-size:18px;margin-bottom:8px}
+.modal p{font-size:14.5px;color:#4a5a55;line-height:1.85}
+.modal .btnrow{margin-top:16px}
+.modal .btnrow .btn{flex:1}
+
+@media (max-width:380px){
+  #app{padding:12px 10px 32px}
+  .brand-mark{width:42px;height:42px;flex-basis:42px;border-radius:12px}
+  .brand-name{font-size:17.5px}
+  .hero h1{font-size:21px}
+  .qtext{font-size:17.5px}
+  .opt{font-size:15.5px;padding:12px 11px}
+  .pct{font-size:48px}
+  .cert-name{font-size:23px}
+  .cert-title{font-size:21px}
+}
+/* projector / large screen: bigger reading size, same layout */
+@media (min-width:900px){
+  #app{max-width:820px}
+  .qtext{font-size:23px}
+  .opt{font-size:19px;padding:15px}
+  .hero h1{font-size:28px}
+}
+
+/* ---------- print ---------- */
+@media print{
+  @page{margin:12mm}
+  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #app{max-width:none;padding:0}
+  .no-print,.btn,.hint,.ptop,.pbar,.nav,.modal{display:none !important}
+  .card,.qcard,.qrow,.scorecard,.hero{box-shadow:none}
+  .qrow{break-inside:avoid;page-break-inside:avoid;padding:9px 11px 8px;margin-top:7px;border-radius:10px}
+  .qrow .head{margin-bottom:3px}
+  .qrow .n{flex:0 0 24px;height:24px;font-size:11.5px;border-radius:7px}
+  .qrow .qt{font-size:13.5px;line-height:1.6}
+  .qrow .line{margin-top:4px;padding:4px 8px;font-size:12.5px;line-height:1.6;border-radius:8px}
+  .qrow .line .lbl{display:inline;font-size:11.5px;margin:0 0 0 6px}
+  .qrow .expl{margin-top:4px;padding:4px 8px;font-size:12px;line-height:1.6;border-radius:8px}
+  .qrow .expl .lbl{display:inline;margin:0 0 0 6px}
+  .sectionhead{margin:10px 2px 2px}
+  .badge{font-size:10.5px;padding:1px 7px}
+  .cert{box-shadow:none;page-break-inside:avoid;break-inside:avoid}
+  .cert-inner{padding:26px 22px}
+  .cert-title{font-size:26px}
+  .cert-name{font-size:28px}
+  .locked{border:1px solid #ddd}
+}
+/* print exactly one thing: the certificate */
+html.print-cert #result > *:not(#certWrap.cert-ok){display:none !important}
+html.print-cert #result{padding:0}
+html.print-cert .cert{margin:0;page-break-after:avoid}
+html.print-cert .cert-foot{display:block}
+/* full result print: score + certificate page + review */
+html.print-full #result > *:not(.printable){display:none !important}
+html.print-full #certWrap{page-break-after:always;break-after:page}
+html.print-full .qrow .head{gap:6px}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= HOME ================= -->
+  <section id="home">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6.4C16.2 3.6 11 2.6 5 2.6v21.2c6 0 11.2 1 15 3.8 3.8-2.8 9-3.8 15-3.8V2.6c-6 0-11.2 1-15 3.8Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M20 6.4v21.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+      <div class="brand-text">
+        <div class="brand-name">دروس حجاج</div>
+        <div class="brand-sub">الجغرافيا</div>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="kicker">امتحان إلكتروني</div>
+      <h1>الصف الثالث الثانوي</h1>
+      <p class="sub">الجغرافيا · ٤ وحدات دراسية</p>
+      <div class="pills"><span class="pill">٣٠ سؤالاً</span><span class="pill">بلا مؤقت</span><span class="pill">يعمل بدون إنترنت</span></div>
+    </div>
+
+    <div class="card resumecard" id="resumePanel" hidden>
+      <div class="resumehead">لديك محاولة لم تُسلَّم بعد</div>
+      <div class="resumetext" id="resumeText"></div>
+      <div class="btnrow" style="margin-top:12px">
+        <button class="btn primary" id="resumeBtn">متابعة المحاولة</button>
+        <button class="btn" id="newStartBtn">ابدأ من جديد</button>
+      </div>
+    </div>
+
+    <div class="card namerow" id="nameCard">
+      <label for="stname">اسم الطالب</label>
+      <input id="stname" type="text" placeholder="اكتب اسمك كما تريده في شهادة التقدير" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="60">
+      <div class="err" id="nameErr" hidden>اكتب اسمك أولاً لتبدأ الامتحان.</div>
+    </div>
+
+    <div class="card">
+      <ul class="rules">
+        <li><b>٣٠ سؤالاً</b> تُسحب عشوائياً من وحدات الترم الذي تختاره (من ٦٠٠ سؤالاً في البنك)، بلا تكرار في المحاولة الواحدة.</li>
+        <li>ترتيب الأسئلة وترتيب الاختيارات يتغير في كل محاولة.</li>
+        <li>لا يوجد وقت محدد افتراضياً؛ وإن اخترت وقتاً يظهر عد تنازلي ويُسلّم الامتحان تلقائياً عند انتهائه.</li>
+        <li>تستطيع الرجوع لأي سؤال وتغيير إجابتك قبل التسليم.</li>
+        <li><b>محاولة واحدة</b> فقط لكل طالب على هذا الجهاز. بعد التسليم يُقفل الامتحان.</li>
+        <li>لا تظهر الإجابة الصحيحة إلا بعد التسليم.</li>
+        <li>عند ٦٠٪ أو أكثر تحصل على شهادة تقدير قابلة للطباعة.</li>
+      </ul>
+    </div>
+
+    <div class="card durcard" id="termCard">
+      <div class="durhead">الترم الدراسي</div>
+      <div class="durgroup" id="termGroup">
+        <label><input type="radio" name="term" value="1"><span>الترم الأول</span></label>
+        <label><input type="radio" name="term" value="2"><span>الترم الثاني</span></label>
+        <label><input type="radio" name="term" value="0" checked><span>العام كله</span></label>
+      </div>
+      <div class="durhint">الترم الأول: الوحدتان الأولى والثانية. الترم الثاني: الوحدتان الثالثة والرابعة. العام كله: الوحدات الأربع.</div>
+    </div>
+    <div class="card durcard" id="durCard">
+      <div class="durhead">وقت الامتحان</div>
+      <div class="durgroup" id="durGroup">
+        <label><input type="radio" name="dur" value="0" checked><span>بدون وقت</span></label>
+        <label><input type="radio" name="dur" value="30"><span>٣٠ دقيقة</span></label>
+        <label><input type="radio" name="dur" value="45"><span>٤٥ دقيقة</span></label>
+      </div>
+      <div class="durhint" id="durHint">بدون وقت يعني أن الطالب يأخذ وقته كاملاً. إن اخترت ٣٠ أو ٤٥ دقيقة يبدأ العد التنازلي عند الضغط على «ابدأ الامتحان» ويُسلّم الامتحان تلقائياً عند انتهائه.</div>
+    </div>
+
+    <button class="btn primary big" id="startBtn">ابدأ الامتحان</button>
+    <p class="hint" id="storageNote" hidden></p>
+    <p class="hint">جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي — معلم بالأزهر الشريف وخبير ميكروسوفت<br>واتساب <a href="https://wa.me/201004115026">01004115026</a></p>
+  </section>
+
+  <!-- ================= EXAM ================= -->
+  <section id="exam" hidden>
+    <div class="ptop">
+      <button class="quit" id="homeBtn">→ الرئيسية</button>
+      <span class="spacer"></span>
+      <span class="chip timer" id="timerChip" hidden>٠٠:٠٠</span>
+      <span class="chip" id="counter">السؤال ١ من ٣٠</span>
+    </div>
+    <div class="pbar"><i id="pbarFill"></i></div>
+
+    <div class="qcard">
+      <div class="qmeta"><span class="tag" id="qtype"></span><span class="tag plain" id="qunit"></span></div>
+      <div class="qtext" id="qtext"></div>
+      <div class="opts" id="opts"></div>
+      <div class="fillwrap" id="fillwrap" hidden>
+        <div class="flabel">اكتب الكلمة أو العبارة المطلوبة في الفراغ</div>
+        <input id="fillInput" type="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="إجابتك هنا">
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="btn" id="prevBtn">السابق</button>
+      <button class="btn primary" id="nextBtn">التالي</button>
+    </div>
+    <p class="hint">يمكنك تغيير إجابتك في أي وقت قبل التسليم.</p>
+  </section>
+
+  <!-- ================= PRE-SUBMIT REVIEW ================= -->
+  <section id="pre" hidden>
+    <div class="ptop">
+      <button class="quit" id="backToQ">→ عودة للأسئلة</button>
+      <span class="spacer"></span>
+      <span class="chip timer" id="timerChip2" hidden>٠٠:٠٠</span>
+      <span class="chip" id="preChip">مراجعة</span>
+    </div>
+    <div class="hero small">
+      <h1>مراجعة قبل التسليم</h1>
+      <p class="sub" id="preSub"></p>
+    </div>
+    <div class="numgrid" id="preList"></div>
+    <div id="preMsg"></div>
+    <button class="btn primary big" id="submitBtn">تسليم الامتحان</button>
+    <p class="hint">بعد التسليم لا يمكن إعادة المحاولة على هذا الجهاز.</p>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section id="result" hidden></section>
+
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="box">
+    <h3 id="modalTitle">تأكيد التسليم</h3>
+    <p id="modalText"></p>
+    <div class="btnrow">
+      <button class="btn" id="modalNo">إلغاء</button>
+      <button class="btn primary" id="modalYes">تأكيد التسليم</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ====== injected data ====== */
+var STAGE = {"id":"s3","name":"الصف الثالث الثانوي","subject":"الجغرافيا","units":["الوحدة الأولى: الدولة في الجغرافيا السياسية","الوحدة الثانية: المشكلات السياسية","الوحدة الثالثة: التكتلات الاقتصادية والأحلاف العسكرية","الوحدة الرابعة: العلاقات الدولية والنظام العالمي الجديد"],"terms":[{"name":"العام كله","units":[0,1,2,3]},{"name":"الترم الأول","units":[0,1]},{"name":"الترم الثاني","units":[2,3]}]};
+var Q = [[0,"t","تتطلب الأمة وجود سلطة حاكمة ورقعة أرض محددة بحدود سياسية رسمية.",null],[0,"t","تعد فرنسا النموذج المثالي للدولة الوحدوية المركزية.",null],[0,"t","تتميز الدولة الفيدرالية بوجود دستور واحد وسلطة مركزية تحكم كل الأمور السيادية والمالية والدفاعية.",null],[0,"t","الدولة الكونفدرالية تمنح حق الانفصال لأي دولة عضو في أي وقت تشاء.",null],[0,"t","تعد سويسرا مثالاً للدولة التي تحولت من اتحاد فيدرالي إلى اتحاد كونفدرالي.",null],[0,"t","اختيرت مدينة القاهرة عاصمة لمصر بناءً على معيار سهولة الوصول والربط البحري.",null],[0,"t","اختيرت مدينة أنقرة عاصمة لتركيا بدلاً من إستانبول لتحقيق عامل الحماية والدفاع.",null],[0,"t","تعد مكة المكرمة في المملكة العربية السعودية من مناطق قلب الدولة ذات الأهمية الاقتصادية.",null],[0,"t","يعد موقع الدولة بالنسبة لدوائر العرض أكثر أهمية من موقعها بالنسبة لخطوط الطول لتحديد المناخ.",null],[0,"t","تشرف دولة شيلي وسوريا على المسطحات المائية بواجهة بحرية واحدة.",null],[0,"t","تعد قارة إفريقيا أكثر قارات العالم احتواءً على الدول الحبيسة.",null],[0,"t","الدول المندمجة ذات البروز مثل أفغانستان والكونغو الديمقراطية يسهل عليها السيطرة الإدارية الكاملة على البروز.",null],[0,"t","تعد دولة ليسوتو مثالاً للدولة الجيبية المحتواة بالكامل داخل دولة جنوب إفريقيا.",null],[0,"t","تساعد المساحة الكبيرة للدولة على تبني نظرية الدفاع بالعمق وقت الحروب.",null],[0,"t","المساحة الصغيرة للدولة تجعلها أكثر قدرة على تحمل الكوارث الطبيعية كالزلازل.",null],[0,"t","الشكل الشريط الطولي من الشمال للجنوب يساهم في تنوع المناخ والإنتاج في الدولة.",null],[0,"t","المناخ المعتدل يزيد من فاعلية الأنشطة البشرية وقوة الدولة كما في دول حوض البحر المتوسط.",null],[0,"t","تسهم الغابات في دعم القوة العسكرية للدولة من خلال توفير مناطق لجوء واحتماء أثناء الحروب.",null],[0,"t","تعتمد دولة أستراليا والأرجنتين على الحشائش كمرتكز اقتصادي لإنتاج اللحوم والأصواف.",null],[0,"t","يعتبر الحجم السكاني الكبير للدولة عنصراً إيجابياً دائماً ولا يسبب أي مشكلات أمنية.",null],[0,"t","تؤدي هجرة العقول الماهرة من الدول النامية إلى زيادة تقدمها التكنولوجي.",null],[0,"t","تتميز جميع الدول العربية بتعدد اللغات الرسمية وتنوع الأقليات اللغوية بها.",null],[0,"t","يتحقق التقدم الصناعي في العالم الحديث حيث تتوفر المواد الخام فقط دون حاجة للتكنولوجيا.",null],[0,"t","تعد الصناعات الهندسية والاستراتيجية كصناعة الطائرات والصواريخ ركيزة القوة العسكرية للدولة.",null],[0,"t","تعد شبكة النقل والمواصلات المتطورة بمثابة الشريان الرئيسي لترابط الدولة واستثمار مواردها.",null],[0,"t","الجوانب غير المادية ككفاءة المقاتل وإخلاصه لا تؤثر في تقييم القوة العسكرية للدولة.",null],[0,"t","النظام السياسي في صورته الاجتماعية يشمل الهيئات التشريعية والتنفيذية والقضائية.",null],[0,"t","يقوم النظام الرئاسي على الفصل التام بين السلطات الثلاث وتولى الرئيس السلطة التنفيذية.",null],[0,"t","في النظام البرلماني يكون رئيس الوزراء هو الذي يتولى مسؤولية الحكم ويُنتخب من الشعب.",null],[0,"t","تعتبر دولة فرنسا نموذجاً مثاليًا للنظام شبه الرئاسي.",null],[0,"t","تعد جغرافية الانتخابات فرعاً حديثاً نشأ على يد العالم الفرنسي أندريه سيجفريد.",null],[0,"t","يمكن لأي دولة فيدرالية أن تتحول إلى اتحاد كونفدرالي بقرار إداري بسيط.",null],[0,"t","العاصمة المستحدثة هي المدينة التي تقرر الحكومة نقلها من مكانها لسبب اقتصادي أو سياسي.",null],[0,"t","إقليم البحيرات الخمس العظمى يمثل منطقة قلب دولة ذات أهمية سياسية فقط.",null],[0,"t","تعد دولة إيطاليا نموذجاً للدولة المجزأة برياً وبحرياً.",null],[0,"t","تؤدي كثرة الدول المجاورة دائماً إلى زيادة التماسك والسلام بين الدول.",null],[0,"t","تستطيع الدول ذات المساحة الصغيرة التوسع في التنمية وتطوير جميع أجزائها بسهولة.",null],[0,"t","تعد سويسرا دولة حبيسة تقع في قارة أوروبا وتتعدد بها اللغات الرسمية.",null],[0,"t","النظام الانتخابي يضع قواعد التنافس الشريف دون تفرقة بين المواطنين بسبب المنشأ.",null],[0,"t","تتميز الدولة المركزية بالتركيز السكاني وتلاحم الأراضي وقلة العوائق الطبيعية.",null],[0,"t","تعد روسيا الاتحادية أكبر دول العالم مساحة وتتجاوز مساحتها 17 مليون كم².",null],[0,"t","الدولة الجيبية تكون مستقلة تماماً في قرارها السياسي ولا تتأثر بالدولة المطوقة لها.",null],[0,"t","يساعد التنوع المناخي في الولايات المتحدة على تحقيق الاكتفاء الذاتي والتكامل بين أقاليمها.",null],[0,"t","تعتمد الدول التي تعاني نقصاً في الأيدي العاملة الوطنية على استقبال العمالة الوافدة.",null],[0,"t","تؤدي مشاركة المرأة المرتفعة في العملية الإنتاجية إلى تقليل معدلات الإعالة في الدولة.",null],[0,"t","الإنتاج الزراعي وخاصة الحبوب الاستراتيجية كالقمح يعتبر ركيزة أساسية للأمن القومي.",null],[0,"t","المواقع الاستراتيجية هي التي تشرف على مضايق أو ممرات ملاحية هامة كقناة السويس.",null],[0,"t","تعد السهول من العوامل الطبيعية التي تسهل الامتزاج الثقافي والتواصل بين السكان.",null],[0,"t","مبدأ الفصل بين السلطات يعني تركز جميع السلطات في يد رئيس الدولة فقط.",null],[0,"t","تعتبر سنغافورة وهولندا من الأمثلة على الدول ذات المساحة الصغيرة والطابع السهلي.",null],[0,"m","تعد فرنسا النموذج المثالي للدولة:",["الوحدوية المركزية","الكونفدرالية","الفيدرالية","الشريطية"]],[0,"m","العالم الذي وضع مصطلح (الجيوبولتيك) لأول مرة عام 1899م هو:",["رودلف كيلين","ابن خلدون","راتزل","أرسطو"]],[0,"m","العاصمة التي تم نقلها لتوفر لها الحماية والدفاع والعمق الجغرافي هي:",["أنقرة","مدريد","طوكيو","نواكشوط"]],[0,"m","تعد مكة المكرمة منطقة قلب دولة ذات أهمية:",["اقتصادية","سياسية","سكانية","دينية وثقافية"]],[0,"m","من الدول التي تشرف على المسطحات المائية بواجهة بحرية واحدة:",["مصر","السعودية","شيلي","المغرب"]],[0,"m","القارة التي تضم أكبر عدد من الدول الحبيسة في العالم هي:",["آسيا","أوروبا","أمريكا الجنوبية","إفريقيا"]],[0,"m","تعد دولة أفغانستان نموذجاً للدولة ذات الشكل:",["المندمج","المجزأ","الشريطي","المندمج ذو البروز"]],[0,"m","الدولة التي تقع بالكامل داخل دولة أخرى وتتبعها في سياستها هي الدولة:",["المركزي","الفيدرالية","الحبيسة","الجيبية المحتواة"]],[0,"m","تتميز الدول كبيرة المساحة بقدرتها على تبني نظرية:",["الانسحاب التكتيكي","الهجوم الخاطف","الدفاع بالعمق","الحياد الدائم"]],[0,"m","أي من الدول التالية تعد مثالاً للدولة ذات الشكل المستطيل الطولي:",["مغوليا","فرنسا","تركيا","إيطاليا"]],[0,"m","يؤثر الموقع بالنسبة لدوائر العرض بشكل رئيسي في تحديد:",["طول الحدود","عدد السكان","الملامح العامة للمناخ","التوقيت الزمني"]],[0,"m","تعتمد دولة أستراليا في اقتصادها على المراعي الطبيعية بفضل وفرة:",["الغابات","الحشائش","السهول الفيضية","الصحاري"]],[0,"m","من الدول التي لديها فائض في الإنتاج الزراعي للحبوب الغذائية:",["مصر","ألمانيا","اليابان","كندا"]],[0,"m","تعتبر الصناعة الركيزة الأساسية لقوة الدولة لأنها توفر:",["الآلات المعدات الحربية","الأيدي العاملة","الموارد المائية","المواد الخام"]],[0,"m","نظام الحكم الذي يكون فيه رئيس الوزراء هو المسؤول الفعلي عن الحكم هو النظام:",["البرلماني","الرئاسي","الملكي المطلق","شبه الرئاسي"]],[0,"m","تعد فرنسا نموذجاً مثالياً لنظام الحكم:",["شبه الرئاسي","الرئاسي","السلطوي","البرلماني"]],[0,"m","فرع الجغرافيا الذي يدرس التباين المكاني في سلوك الناخبين هو:",["الجيوبولتيك","جغرافيا السكان","الجغرافيا الاقتصادية","جغرافيا الانتخابات"]],[0,"m","العالم الذي اعتبر الدولة كائناً حياً تنطبق عليه قوانين الميلاد والنمو والوفاة هو:",["أرسطو","ابن خلدون","راتزل","كيلين"]],[0,"m","أول من كتب في الجغرافيا السياسية وقسّم عناصر الدولة المثالية إلى 5 عناصر هو:",["ابن خلدون","إفلاطون","راتزل","أرسطو"]],[0,"m","الدولة التي تتكون من وحدات إدارية لها استقلال ذاتي عدا الشؤون الدفاعية والمالية هي:",["الكونفدرالية","الفيدرالية","المركزية","الوحدوية"]],[0,"m","اختيرت مدينة مدريد عاصمة لإسبانيا بناءً على معيار:",["العامل التاريخي","الحماية والدفاع","السيادة القومية","سهولة الوصول"]],[0,"m","العاصمة التي تم نقلها لتصبح عاصمة مستحدثة ساحلية في اليابان هي:",["كيوتو","طوكيو","أوساكا","ناجاساكي"]],[0,"m","منطقة القاهرة الكبرى في مصر تمثل منطقة قلب دولة ذات أهمية:",["دينية","سياسية","اقتصادية","سكانية"]],[0,"m","تشرف دولة مصر والمملكة العربية السعودية على المسطحات المائية بـ:",["ثلاث واجهات","واجهة واحدة","واجهتين بحريتين","أربع واجهات"]],[0,"m","تتميز الدول السهلية بعدة مميزات منها:",["صعوبة الحركة","الامتزاج الثقافي بين السكان","تعزيز روح الانفصال","وفرة الثروات المعدنية الجبلية"]],[0,"m","يؤدي تنوع المناخ في الدولة إلى:",["ضعف تماسكها","قلة الأنشطة البشرية","زيادة التبعية للخارج","الاقتراب من الاكتفاء الذاتي والتكامل"]],[0,"m","تُعرف الصناعات كالحديد والصلب وتكرير البترول بالصناعات:",["الاستراتيجية الحربية","الاستهلاكية","الخفيفة","تقليدية"]],[0,"m","تعتبر شبكة النقل الجيدة داخل الدولة من عوامل القوة:",["البشرية والتنظيمية","المورفولوجية","الطبيعية","الفلكية"]],[0,"m","تُعرف المؤسسات التي تدير النظام السياسي في صورته المؤسسية بالسلطات:",["التشريعية والتنفيذية والقضائية","الأحادية","المدنية فقط","العسكرية فقط"]],[0,"m","من خصائص النظام الانتخابي أنه يتميز بـ:",["التمييز حسب الثروة","تعيين النواب دائماً","فرض الفائز بالقوة","المساواة وعدم التمييز بين الناخبين"]],[0,"m","العملية الأولى في مراحل النظام الانتخابي هي:",["تحديد الفائزين","تقسيم الدولة إلى دوائر انتخابية","فرز الأصوات","ترشيح الانتخابات"]],[0,"m","من الدول التي تعاني من مشكلة الأقليات اللغوية الممنوعة من استخدام لغتها:",["فرنسا","إيطاليا (الأقلية النمساوية)","مصر","سويسرا"]],[0,"m","تعد دولة الصين من الدول الوحدوية التي تخرج عن النمط المثالي بسبب:",["ضخامة مساحتها","شكلها الجيبي","تعدد لغاتها","صغر مساحتها"]],[0,"m","تعد دولة اليابان من الدول الوحدوية التي تخرج عن النمط المثالي بسبب:",["كبر مساحتها","عدم وجود عاصمة","قلة سكانها","شكلها المجزأ الجزيئي"]],[0,"m","تسمى الدولة التي تحيط بها دولة واحدة من جميع الجهات بـ:",["الدولة الجيبية","الدولة الفيدرالية","الدولة الحبيسة","الدولة المندمجة"]],[0,"m","الموقع الاستراتيجي الذي يتحكم في الملاحة بين البحر الأحمر والبحر المتوسط هو:",["قناة السويس","مضيق هرمز","مضيق باب المندب","مضيق جبل طارق"]],[0,"m","تتميز الدولة ذات المساحة الكبيرة بـ:",["قلة التكاليف الإدارية","عدم حاجتها لجيش ضخم","تنوع التركيب الجيولوجي والموارد","سهولة السيطرة عليها"]],[0,"m","من الآثار السلبية للهجرة بالنسبة للدول المستقبلة (كأوروبا والخليج):",["انخفاض الأجور","نقص الأيدي العاملة","عدم التجانس السكاني والثقافي","زيادة البطالة"]],[0,"m","تؤثر التركيبة العمرية التي يرتفع فيها نسبة الأطفال لكبار السن في زيادة معدل:",["الإعالة","الهجرة للخارج","التصنيع","الإنتاجية"]],[0,"m","السلطة التي تقع على عاتقها مسؤولية التشريع وسن القوانين في الدولة هي:",["السلطة التشريعية (البرلمان)","الأجهزة الأمنية","السلطة القضائية","السلطة التنفيذية"]],[0,"m","تختلف الأمة عن الدولة في أن الأمة:",["لا تتطلب سلطة حاكمة وتعتمد على الروابط الثقافية","تتطلب حكومة وسيادة","تضم سكان عابرين","لها حدود سياسية رسمية"]],[0,"m","من العواصم التاريخية القديمة التي احتفظت بأهميتها لقرون طويلة:",["طوكيو","أبوجا","أنقرة","القاهرة ورومـا"]],[0,"m","المجال الجديد في الجغرافيا السياسية الذي يهتم بدراسة الصراع بين القوى الكبرى هو:",["العلاقات الدولية القديمة","دراسة الوحدات السياسية","التحليل السياسي للقوة","النظام العالمي"]],[0,"m","النظام السياسي الذي تتجمع فيه السلطة التشريعية والتنفيذية في يد البرلمان ورئيس الوزراء هو:",["النظام المطلق","النظام البرلماني","النظام الرئاسي","النظام الفيدرالي"]],[0,"m","تعد الولايات المتحدة الأمريكية نموذجاً مثالياً للنظام السياسي:",["البرلماني","الكونفدرالي","الرئاسي","شبه الرئاسي"]],[0,"m","تستفيد الدولة من نظم المعلومات الجغرافية (GIS) في الجغرافيا السياسية في:",["رسم الصور الفضائية فقط","توفير بيانات رقمية دقيقة لاتخاذ القرارات السياسية والعسكرية","تقليل عدد السكان","إلغاء الحدود السياسية"]],[0,"m","تعد المرتفعات والجبال مرتكقاً قوياً للدولة من الناحية العسكرية لأنها تشكل:",["مناطق سهلة الاختراق","مراكز تكتل سكاني كثيف","مناطق سهلة الزراعة","مواقع استراتيجية للمراقبة والدفاع"]],[0,"m","المناخ المتطرف شديد البرودة كما في شمال روسيا وكندا يؤدي إلى:",["تنوع الإنتاج الزراعي","زيادة الكثافة السكانية","الحد من فاعلية الأنشطة البشرية واستقرار السكان","زيادة الأنشطة الاقتصادية"]],[0,"m","تعتبر القوة التنظيمية للدولة مقياساً لـ:",["قدرة الحكومة على بسط نفوذها وتقديم الخدمات بصفاء وكفاءة","طول الشواطئ البحري","مساحة الجبال بها","عدد الجيوش الأجنبية"]],[0,"m","من المقومات البشرية التي تمنح الدولة وزناً سياسياً وثقلاً عالمياً:",["الاعتماد المالي على القروض","ارتفاع نسبة الأمية","القدرة التكنولوجية والبحث العلمي","استيراد الأغذية"]],[0,"f","تُعرف ........ بأنها رقعة أرضية يقطنها شعب دائم وتخضع لسلطة ذات سيادة.",null],[0,"f","تتميز الدولة ........ بوجود سلطة مركزية واحدة تسيطر على كافة المقاطعات والأقاليم.",null],[0,"f","يُسمى المركز الرئيسي الذي تُدار منه شؤون الدولة وتتركز فيه السلطات الثلاث بـ ........",null],[0,"f","تُعد مدينة ........ عاصمة مستحدثة لليابان بعد نقلها من كيوتو الداخلية.",null],[0,"f","تُمثل منطقة البحيرات الخمس العظمى بين أمريكا وكندا منطقة قلب دولة ذات أهمية ........",null],[0,"f","يحدد موقع الدولة بالنسبة لـ ........ الملامح العامة للمناخ والأنشطة البشرية.",null],[0,"f","تُسمى الدول التي لا تطل على أي مسطحات مائية مفتوحة بالدول ........",null],[0,"f","تُعد قارة ........ أكبر قارات العالم احتواءً على الدول الحبيسة.",null],[0,"f","تتميز الدول ذات الشكل ........ بأن مسافتها من المركز إلى أطرافها متساوية تقريباً.",null],[0,"f","تُعد دولة ........ مثالاً للدولة الجيبية المحتواة بالكامل داخل جنوب إفريقيا.",null],[0,"f","تستطيع الدول ذات المساحة الكبيرة تبني نظرية ........ وقت الحروب.",null],[0,"f","يساعد التنوع المناخي في الدولة على تحقيق ........ والتكامل الاقتصادي بين أقاليمها.",null],[0,"f","تُشكل ........ ركيزة حربية ومصدراً للأخشاب والمطاط لصناعة إطارات السيارات والطائرات.",null],[0,"f","تعتمد أستراليا والأرجنتين على ميزتها في وفرة ........ لإنتاج اللحوم والأصواف.",null],[0,"f","تؤدي زيادة نسبة كبار السن والأطفال في الدولة إلى ارتفاع معدل ........",null],[0,"f","ترتبط القوة الصناعية في العصر الحديث بالتطور التكنولوجي بوجود ........ والمهارات.",null],[0,"f","تعتبر الحبوب الاستراتيجية مثل القمح والأرز من المقومات الأساسية لـ ........ القومي.",null],[0,"f","في النظام البرلماني يتولى رئيس ........ مسؤولية الحكم وهو منتخب من الشعب.",null],[0,"f","تعتبر دولة ........ النموذج المثالي لنظام الحكم شبه الرئاسي.",null],[0,"f","مؤسس فرع جغرافية الانتخابات هو العالم الفرنسي ........",null],[0,"f","تُصنف سويسرا بأنها دولة اتحادي من النوع ........ في الوقت الحاضر.",null],[0,"f","نقلت تركيا عاصمتها إلى مدينة أنقرة لتحقيق معيار ........ والدفاع.",null],[0,"f","تعتبر مكة المكرمة منطقة قلب دولة ذات أهمية ........ وثقافية.",null],[0,"f","تُشرف مصر على المسطحات المائية بـ ........ بحريتين هما البحر المتوسط والأحمر.",null],[0,"f","يساعد الشكل الشريط الطولي الممتد من الشمال للجنوب على تنوع ........ في الدولة.",null],[0,"f","تُعتبر دولة ........ من الأمثلة على الدولة الوحدوية المجزأة بحرياً.",null],[0,"f","تعتبر المرتفعات والجبال حائط صد دفاعي ومواقع استراتيجية للمراقبة و........",null],[0,"f","من الآثار الإيجابية للسهول تسهيل أداء الأنشطة البشرية والامتزاج ........ بين السكان.",null],[0,"f","يُطلق على المراتب والإدارات الحكومية وقدرتها على توفير الخدمات اسم القوة ........",null],[0,"f","يقوم النظام الرئاسي على مبدأ ........ التام بين السلطات الثلاث.",null],[0,"f","أول خطوات العملية الانتخابية هي تقسيم الدولة إلى ........ انتخابية.",null],[0,"f","ألف العالم أرسطو كتاب ........ والذي ناقش فيه عناصر الدولة المثالية.",null],[0,"f","وضع العالم عبد الرحمن ابن خلدون الإطار العام لدورة حياة الدولة في كتاب مقدمة ........",null],[0,"f","تعتبر دولة ........ من الأمثلة على الدول الفيدرالية في قارة أمريكا الشمالية.",null],[0,"f","اختيرت الخرطوم عاصمة للسودان بناءً على معيار سهولة الوصول على نهر ........",null],[0,"f","تُعتبر سنغافورة وهولندا من الدول ذات المساحة ........",null],[0,"f","تشرف مصر على موقع استراتيجية عالمي يربط الشرق بالغرب وهو ........",null],[0,"f","تعد دولة شيلي نموذجاً للدولة ذات الشكل المستطيل ........",null],[0,"f","تسبب الهجرة غير الشرعية مشكلات أمنية واجتماعية وتخل بالتوازن ........",null],[0,"f","تُعتبر التكنولوجيا والبحث العلمي أخطر الجوانب البشرية تأثراً في السلوك ........ للدولة.",null],[0,"f","يتكون النظام السياسي في صورته المؤسسية من ثلاث سلطات هي التشريعية والتنفيذية و........",null],[0,"f","تُعتبر المملكة المتحدة بريطانيا من النماذج المثالية لنظام الحكم ........",null],[0,"f","العالم السويدي الذي وضع مفهوم الجيوبولتيك هو رودلف ........",null],[0,"f","تُعتبر دولة ........ أكبر دول العالم مساحة وتتعدى 17 مليون كم².",null],[0,"f","تتميز التخوم قديماً بأنها مناطق ذات مساحة وجغرافية وليست مجرد ........ خطية.",null],[0,"f","تُسمى العاصمة التي احتفظت بأهميتها التاريخية لقرون طويلة بالعاصمة ........",null],[0,"f","الموقع المداري الحار شديد الجفاف يؤدي إلى تقليل فاعلية الأنشطة ........",null],[0,"f","تُشكل الصناعات الاستراتيجية الحربية حجر الزاوية لبناء القوة ........ للدولة.",null],[0,"f","تُعتبر الصين دولة وحدوية رغم ضخامة ........ ورقعتها الأقليمية.",null],[0,"f","تُعتبر المخابرات الحربية وكفاءة المقاتل من الجوانب غير ........ للقوة العسكرية.",null],[1,"t","الحدود السياسية ظاهرة طبيعية تلقائية لا دخل للإنسان في رسمها.",null],[1,"t","تتميز التخوم بأنها ظاهرة قانونية شرعية تحددها المعاهدات السياسية.",null],[1,"t","تسقط نظرية الحد الآمن بسبب تطور وسائل الحرب والأسلحة العابرة للحدود والعوائق.",null],[1,"t","تستعين الدول بالصور الجوية والمرئيات الفضائية في المرحلة الثانية (التحديد) من تخطيط الحدود.",null],[1,"t","يعد خط تقسيم المياه أفضل أنواع الحدود الجبلية لكونه واضحاً ويفصل بين مجاري المياه.",null],[1,"t","نهر الريوجراند حد سياسي ثابت لم يتغير مجراه إطلاقاً بين أمريكا والمكسيك.",null],[1,"t","تسير الحدود في نهر الراين بين فرنسا وألمانيا مع خط العمق الملاحي.",null],[1,"t","تعد المياه الإقليمية نطاقاً بحرياً تمارس عليه الدولة سيادتها المطلقة والكاملة.",null],[1,"t","مياه أعالي البحار (المياه الدولية) هي ملك للدول القوية فقط ولا يحق لأحد استخدامها.",null],[1,"t","تزيد أهمية الرصيف القاري للدولة الساحلية عند اكتشاف حقول البترول والغاز الطبيعي به.",null],[1,"t","تم رسم حدود وسط أوروبا بعد الحرب العالمية الأولى على أساس اللغوي (الأنثروبولوجي).",null],[1,"t","تم تقسيم الحدود بين الهند وباكستان على أساس الدين (الإسلامي والهندوسي).",null],[1,"t","انهار الاتحاد السوفيتي وتفكك إلى 15 دولة مستقلة في أواخر القرن العشرين (1991م).",null],[1,"t","تعد مدينتا سبتة ومليلة مدينتان مغربيتان تحتلهما إسبانيا منذ القرن الخامس عشر.",null],[1,"t","أيدت منظمة الأمم المتحدة موقف المغرب بشكل كامل وأصدرت قراراً بإجبار إسبانيا على الانسحاب من سبتة ومليلة.",null],[1,"t","نزاع كشمير بدأ عام 1947م بعد تقسيم شبه القارة الهندية على أساس ديني.",null],[1,"t","تعد معاهدة الإيكواس (ECOWAS) اتفاقية لتنظيم حركة الرعاة بين 16 دولة في غرب إفريقيا.",null],[1,"t","أدى اكتشاف البترول والغاز في الرصيف القاري بين تونس وليبيا إلى نزاع قضائي انتهى لصالح تونس.",null],[1,"t","يساهم الفحم بنسبة 50% من التجارة الدولية للطاقة في العالم.",null],[1,"t","أزمة الطاقة العالمية في المقام الأول هي أزمة بترول وغاز طبيعي.",null],[1,"t","استخدمت الدول العربية سلاح النفط في حرب أكتوبر 1973م لتحقيق أهداف سياسية واقتصادية.",null],[1,"t","الأقليات اللغوية هي أكثر أنواع الأقليات انتشاراً على خريطة العالم السياسية.",null],[1,"t","تسمح دولة إيطاليا للأقلية النمساوية باستخدام لغتها الوطنية في كل المعاملات والتعليم.",null],[1,"t","عانت الأغلبية السوداء في جنوب إفريقيا من تفرقة عنصرية مارستها الأقلية البيضاء.",null],[1,"t","تزداد خطورة الأقلية وتأثيرها على استقرار الدولة إذا كانت متمركزة على أطراف الدولة الحدودية.",null],[1,"t","تعتبر هجرة أهالي النوبة في مصر عند بناء السد العالي نموذجاً للهجرة القسرية لدوافع قومية.",null],[1,"t","تؤدي الهجرة غير الشرعية إلى تهديد التوازن الديموغرافي والأمني للدول المستقبلة.",null],[1,"t","البنك الدولي للإنشاء والتعمير هو منظمة تهدف إلى تمويل الاستثمارات لأغراض إنتاجية.",null],[1,"t","تظهر مشكلات المياه الملاحية والتعدينية في المضايق البحرية ضيقة المساحة كـ مضيق هرمز وباب المندب.",null],[1,"t","أدى تغير المناخ والجفاف في إقليم السافانا بغرب إفريقيا في السبعينيات إلى نفوق الملايين من الماشية وهجرة الرعاة.",null],[1,"t","يمكن تغيير مسار الحد السياسي عدة مئات من الأمتار في مرحلة التحديد لتفادي تقسيم قرية أو مزرعة.",null],[1,"t","نهر بوج يسير خط الحدود فيه مع أحد ضفتيه مما يجعل مجرى النهر بالكامل داخل دولة واحدة.",null],[1,"t","تعتبر مياه البحيرات الساحلية المتصلة بالبحر جزءاً من المياه الداخلية للدولة.",null],[1,"t","يمتد الرصيف القاري حتى عمق 100 قامة بحرية تحت سطح البحر.",null],[1,"t","تم رسم حدود فلكية بحتة تتبع خطوط الطول ودوائر العرض في قارتي إفريقيا وأمريكا الشمالية.",null],[1,"t","تأسست المنظمة الدولية للأغذية والزراعة (الفاو FAO) لرفع مستوى التغذية وتطوير الريف.",null],[1,"t","تهدف منظمة الأمم المتحدة للتنمية الصناعية (اليونيدو UNIDO) لرفع التنمية الصناعية بالدول النامية.",null],[1,"t","يحدث التهجير القسري أحياناً بسبب الصراعات المسلحة والحروب الأهلية كما في فلسطين والصومال.",null],[1,"t","تسعى الشركات متعددة الجنسيات إلى إضعاف السيادة الوطنية للدول النامية وتوجيه سياستها.",null],[1,"t","من وظائف الحدود السياسية الحماية الاقتصادية بتحديد الجمارك وفحص المنتجات المستوردة.",null],[1,"t","تعتبر قناة السويس مياهاً إقليمية دولية لا تملك مصر السيادة الكاملة عليها.",null],[1,"t","يمتد الحد السياسي الفلكي بين مصر والسودان على طول دائرة عرض 22° شمالاً.",null],[1,"t","يمتد الحد السياسي بين مصر وليبيا مع خط طول 25° شرقاً باستثناء الجزء الشمالي منه.",null],[1,"t","تقع مشكلة كشمير بين ثلاث دول هي الهند وبوليفيا والمكسيك.",null],[1,"t","المياه التكميلية (الملاصقة) هي جزء من المياه الإقليمية وتخضع لسيادة مطلقة دون شرط.",null],[1,"t","الحدود الهندسية تكون في شكل خطوط مستقيمة أو أقواس أو أبعاد متساوية.",null],[1,"t","تعاني الدول المستقبلة للهجرة غير الشرعية من انتشار أمراض وأوبئة وافدة لعدم الفحص الطبي.",null],[1,"t","يطلق اسم الأنهار المحلية على الأنهار التي تجري من منبعها لمصبها داخل أراضي دولة واحدة.",null],[1,"t","حكمت محكمة العدل الدولية بحق مصر الكامل في استعادة منطقة طابا عام 1988م عبر التحكيم.",null],[1,"t","الأقليات القومية ظهرت بوضوح عقب تفكك الاتحاد السوفيتي ويوغوسلافيا في أواخر القرن العشرين.",null],[1,"m","الظاهرة الجغرافية ذات المساحة والقوانين غير الشرعية والتي كانت تفصل بين الدول قديماً هي:",["الرصيف القاري","الدولة الوحدوية","التخوم","الحدود السياسية"]],[1,"m","تستعين الدول بالمرئيات الفضائية والصور الجوية في تخطيط الحدود بدءاً من المرحلة:",["الرابعة (إدارة الحد)","الأولى (التعريف)","الثانية (التحديد)","الثالثة (التعيين)"]],[1,"m","سقطت نظرية (الحد الآمن) في العصر الحديث بسبب:",["تزايد السكان","عقد المعاهدات","تطور وسائل الحرب وعابرات القارات","إنشاء المنظمات"]],[1,"m","أفضل أنواع الحدود الجبلية قوة وثباتاً هي التي تسير مع خط:",["المنحدرات الجانبية","أقدام الجبال","الأودية","تقسيم المياه"]],[1,"m","الحد النهري الذي يتفق مع خط العمق الملاحي يوجد بين فرنسا وألمانيا في نهر:",["الريوجراند","الراين","الدانوب","السين"]],[1,"m","انتقلت تبعية منطقة (بانكو) من الولايات المتحدة إلى المكسيك نتيجة تغير مجرى نهر:",["الميسيسيبي","الراين","الريوجراند","الكونغو"]],[1,"m","المياه التي تقع فوق يابس الدولة وتتصل بالبحر كالبحيرات الساحلية تُعرف بالمياه:",["المحايدة","التكميلية","الإقليمية","الداخلية"]],[1,"m","النطاق البحر الممتد لمسافة 12 ميلاً بحرياً وتسيطر عليه الدولة سيادة مطلقة هو المياه:",["أعالي البحار","الداخلية","المحايدة","الإقليمية"]],[1,"m","النطاق البحري الذي تجري فيه الدول الكبرى تجاربها النووية والصاروخية هو المياه:",["التكميلية","الإقليمية","أعالي البحار","المحايدة"]],[1,"m","يمتد الرصيف القاري للدولة تحت سطح البحر حتى عمق:",["100 قامة","200 قامة","50 قامة","500 قامة"]],[1,"m","تم رسم الحدود السياسية في وسط أوروبا بعد الحرب العالمية الأولى على أساس:",["عسكري","لغوي (حضاري)","ديني","جغرافي"]],[1,"m","تم تقسيم الحدود بين الهند وباكستان عام 1947م على أساس:",["الجبال","الأنهار","اللغة","الدين"]],[1,"m","يسير الحد السياسي الفلكي بين مصر والسودان على طول دائرة عرض:",["30° شمالاً","25° شرقاً","22° شمالاً","15° شمالاً"]],[1,"m","يسير الحد السياسي الهندسي بين مصر وليبيا على طول خط طول:",["30° شرقاً","35° شرقاً","22° شرقاً","25° شرقاً"]],[1,"m","تعد مدينتا سبتة ومليلة موقعاً لنزاع حدودي بين المغرب ودولة:",["بريطانيا","إيطاليا","فرنسا","إسبانيا"]],[1,"m","يقع النزاع المستمر حول إقليم كشمير بين دولتي:",["الهند وباكستان","إيران والعراق","الهند والصين","باكستان وأفغانستان"]],[1,"m","تأسست منظمة الإيكواس (ECOWAS) لتنظيم حركة الرعاة وتضم 16 دولة في قارة:",["إفريقيا (غرب إفريقيا)","أوروبا","آسيا","أمريكا الجنوبية"]],[1,"m","أدى اكتشاف البترول والغاز في الرصيف القاري إلى نزاع مائي انتهى بحكم محكمة العدل بين:",["مصر وليبيا","تونس وليبيا","المغرب وإسبانيا","السعودية واليمن"]],[1,"m","يعد الفحم محدودة الأهمية في التجارة الدولية للطاقة لأنه:",["صعب النقل","تستهلكه الدول المنتجة له بنسبة كبيرة","ملوث للبيئة فقط","قليل الاستخراج"]],[1,"m","استخدمت الدول العربية سلاح النفط في الضغط السياسي والعسكري خلال حرب:",["1967م","1956م","أكتوبر 1973م","1948م"]],[1,"m","الأقليات اللغوية الممنوعة من استخدام لغتها الوطنية توجد في دولة إيطاليا وتسمى الأقلية:",["الألبانية","الصربية","النمساوية","الكردية"]],[1,"m","من الأقليات القومية التي ظهرت نتيجة تفكك الاتحاد السوفيتي الأقلية الروسية في دولة:",["إيطاليا","كازاخستان وأوكرانيا","فرنسا","إسبانيا"]],[1,"m","عانت الأغلبية السوداء من الاضطهاد والتفرقة العنصرية على يد الأقلية البيضاء في دولة:",["أستراليا","كندا","الولايات المتحدة","جنوب إفريقيا"]],[1,"m","تعد هجرة أهالي النوبة لبناء السد العالي نموذجاً للهجرة:",["العقلية","غير الشرعية","الشرعية الاختيارية","القسرية الإجبارية لدوافع قومية"]],[1,"m","تسبب الهجرة غير الشرعية مشكلات صحية للدول المستقبلة بسبب:",["نقص المستشفيات","زيادة الأطباء","ارتفاع أسعار الدواء","تسلل أمراض وأوبئة وافدة دون فحص طبي"]],[1,"m","المنظمة التابعة للأمم المتحدة ومقرها روما وتختص بالزراعة والتغذية هي:",["اليونيدو UNIDO","اليونيسيف UNICEF","اليونسكو UNESCO","الفاو FAO"]],[1,"m","المنظمة المتخصصة في التنمية الصناعية بالدول النامية ومقرها فيينا هي:",["الفاو","اليونيدو UNIDO","صندوق النقد الدولي","البنك الدولي"]],[1,"m","النهر المحلي الذي يجري بالكامل داخل أراضي دولة فرنسا دون أي جزء دولي هو نهر:",["الراين","الدانوب","السين","الريوجراند"]],[1,"m","المرحلة التي يتم فيها وضع الأسلاك الشائكة وبناء الأسوار وأعمدة البناء على الحد هي:",["إدارة الحد","التعريف والتخطيط","التعيين","التحديد"]],[1,"m","المرحلة التي يتم فيها الاتفاق على منافذ العبور ونقاط التفتيش الحراسة والجمارك هي:",["الثانية","الثالثة","الأولى","الرابعة (إدارة الحد)"]],[1,"m","تقسم البحيرات العظمى بين أمريكا وكندا وفقاً لـ خط المنتصف باستثناء بحيرة وتقع بالكامل داخل أمريكا وهي بحيرة:",["سوبيريور","ميشيجان","إنتاريو","إيري"]],[1,"m","المنطقة البحرية التي تمارس عليها الدولة سلطات جمركية وتفتيش أمني لحماية سلامتها هي المياه:",["الداخلية","التكميلية (الملاصقة)","الإقليمية","أعالي البحار"]],[1,"m","تتميز الحدود الجبلية بأنها ظواهر دائمة ومرئية ووعرة وقليلة السكان ومثالها جبال البرانس بين:",["الهند والصين","شيلي والأرجنتين","فرنسا وإسبانيا","مصر والسودان"]],[1,"m","تسمى النزاعات المائية التي تقع بين دول متجاورة تشرف على مضيق بحري بنزاعات المياه:",["القارية","المشتركة في المضايق الضيقة","المحلية","الداخلية"]],[1,"m","تأثرت الخريطة السياسية في أواخر القرن العشرين بظهور العولمة والشركات الكبرى التي هددت:",["السيادة الوطنية للدول","الحدود الطبيعية","عدد السكان","المناخ العالمي"]],[1,"m","تعد الهجرة القسرية الناتجة عن الكوارث الطبيعية كالزلزال والفيضانات هجرة:",["إجبارية غير سياسية","اقتصادية","غير شرعية","اختيارية"]],[1,"m","المؤسسة النقدية الدولية التي تشرف على النظام النقدي العالمي وتوازن المدفوعات هي:",["صندوق النقد الدولي","الفاو","البنك الدولي","اليونيدو"]],[1,"m","يطلق على الحد السياسي الذي يتبع خطوط الطول ودوائر العرض اسم الحد:",["الجغرافي","الفلكي البحت","النيبي","الحضاري"]],[1,"m","المنطقة الحدودية التي شهدت نزاعاً مسدداً بين إيطاليا وتونس وحسمته محكمة العدل هي المنحرف البحري بالـ:",["الرصيف القاري","الأنهار","المياه الداخلية","الجبال"]],[1,"m","من الآثار الناجمة عن التفرقة العنصرية والهجرة غير الشرعية تدمير النسيج الاجتماعي والـ:",["التوازن الديموغرافي والوفاق القومي","التضاريس","المناخ","التركيب اللغوي"]],[1,"m","الحدود السياسية التي ترسم لفصل بين ديانات مختلفة كما في القارة الهندية تسمى حدوداً:",["طبيعية","فلكية","هندسية","أنثروبولوجية حضارية (دينية)"]],[1,"m","من عيوب الحدود النهرية أنها ظواهر غير ثابتة وتغير مجاريها بسبب عمليات:",["التعرية والنحت والترسيب","الزلزال والبراكين","الكتل الجبلية","الضغط الجوي"]],[1,"m","تشمل المياه الداخلية للدولة كل المسطحات المائية المتصلة بالبحر وتقع فوق يابس الدولة مثل:",["البحيرات الساحلية ومصبات الأنهار","المياه المحايدة","أعالي البحار","الرصيف القاري البعيد"]],[1,"m","النزاع الدولي الصامت على مادة اليورانيوم يتركز في الحصول عليه من دول قارة:",["أستراليا","أوروبا","أمريكا الشمالية","إفريقيا النامية"]],[1,"m","تعد مشكلة سبتة ومليلة من المشكلات الحدودية الناتجة عن خلفية:",["التغير المناخي","الزيادة السكانية","الاستعمار الأوروبي","السباق النووي"]],[1,"m","من المؤسسات الدولية المعنية بالتعاون الاقتصادي وتطوير التجارة الدولية مركز:",["حلف الناتو","التجارة الدولي (ITC)","الفاو","اليونسكو"]],[1,"m","يتم استخدام الأسلاك الشائكة والمكعبات الخرسانية لتثبيت مسار الحد في مرحلة:",["إدارة الحد","التعيين","التحديد","التعريف"]],[1,"m","الأقليات الناتجة عن حركة السكان وهجرتهم عبر القارات وتحدث في أمريكا تسمى أقليات:",["عرقية (سود وبيض)","دينية","قومية","لغوية"]],[1,"m","الأسلوب القانوني الملزم الذي يستند إلى حكم قضائي لا يجوز نقضه لحل النزاعات هو:",["الوساطة","المفاوضات","المساعي الحميدة","التحكيم الدولي"]],[1,"m","ترتب على حروب الفارين واللاجئين ظهور مشكلات اجتماعية خطيرة تؤثر على الاستقرار الـ:",["السياسي والأمني للدول","التضاريسي","المناخي","الفلكي"]],[1,"f","تُعرف ........ بأنها خطوط رقمية تمتد على الأرض لتحديد السيادة الإقليمية للدولة.",null],[1,"f","كانت ........ قديماً تُمثل مناطق جغرافية انتقالية ذات مساحة وغير معمرة كالغابات والجبال.",null],[1,"f","تستعين الدول بالخرائط التفصيلية والمرئيات الفضائية في مرحلة ........ لتخطيط الحد.",null],[1,"f","سقطت نظرية الحد الآمن نتيجة للتطور التكنولوجي في وسائل ........ عابرة القارات.",null],[1,"f","يُعد خط ........ أفضل أنواع الحدود الجبلية لكونه يمتد على قمم الجبال ويقسم المجاري المائية.",null],[1,"f","غير نهر ........ مجراه أدى لنقل تبعية منطقة بانكو من أمريكا إلى المكسيك.",null],[1,"f","يتفق الحد السياسي النهري بين فرنسا وألمانيا في نهر الراين مع خط العمق ........",null],[1,"f","تُمثل المياه ........ النطاق البحري الممتد لمسافة 12 ميلاً وتفرض الدولة عليه سيادتها الكاملة.",null],[1,"f","تُعتبر مياه أعالي البحار أو المياه ........ مشاعاً للبشرية ولا تملك أي دولة سيادة عليها.",null],[1,"f","يمتد الرصيف القاري للدولة حتى عمق ........ قامة تحت سطح البحر.",null],[1,"f","تم رسم حدود دول وسط أوروبا بعد الحرب العالمية الأولى على أساس حماية الأقليات ........",null],[1,"f","قسمت الحدود بين الهند وباكستان على أساس أنثروبولوجي يعتمد على ........",null],[1,"f","تفكك الاتحاد السوفيتي في أواخر القرن العشرين إلى ........ دولة مستقلة.",null],[1,"f","تحتل إسبانيا مدينتي ........ ومليلة المغربيتين منذ القرن الخامس عشر الميلادي.",null],[1,"f","بدأ النزاع على إقليم كشمير عام 1947م عقب تقسيم شبه القارة الهندية بين الهند و........",null],[1,"f","تضم منظمة الإيكواس (ECOWAS) حوالي 16 دولة لتنظيم حركة الرعاة في غرب قارة ........",null],[1,"f","حسمت محكمة العدل الدولية النزاع البحري على الرصيف القاري لصالح دولة ........ ضد ليبيا.",null],[1,"f","يساهم الفحم بنسبة ........% فقط في التجارة الدولية للطاقة لأنظمه يستهلك محلياً.",null],[1,"f","استخدمت الدول العربية سلاح ........ كضغط سياسي واقتصادي حاسم في حرب أكتوبر 1973م.",null],[1,"f","تُعد الأقليات ........ أقل أنواع الأقليات انتشاراً على خريطة العالم السياسية.",null],[1,"f","منعت دولة إيطاليا الأقلية ........ من استخدام لغتها الوطنية وألزمتها باللغة الإيطالية.",null],[1,"f","نال السود في دولة جنوب إفريقيا حقوقهم السياسية الكاملة بعد إلغاء التفرقة العنصرية عام ........م.",null],[1,"f","تُعتبر هجرة أهالي النوبة لبناء السد العالي في مصر مثالاً للهجرة القسرية لدوافع ........",null],[1,"f","تُسبب الهجرة غير الشرعية تهديداً للتوازن السكاني والنسيج ........ في الدول المستقبلة.",null],[1,"f","يقع المقر الرئيسي لمنظمة الأغذية والزراعة (الفاو FAO) في مدينة ........ بإيطاليا.",null],[1,"f","تُختص منظمة اليونيدو (UNIDO) بدعم وتطوير التنمية ........ في الدول النامية ومقرها فيينا.",null],[1,"f","يُعتبر نهر السين في فرنسا من الأنهار ........ لأنه يجري بالكامل داخل أراضي الدولة.",null],[1,"f","تُسمى المرحلة الثالثة من مراحل رسم الحد السياسي بمرحلة ........ على الطبيعة.",null],[1,"f","تُسمى المرحلة الرابعة والأخيرة من مراحل تخطيط الحدود بمرحلة ........ الحد.",null],[1,"f","تقع بحيرة ميشيجان بالكامل داخل أراضي دولة ........ الأمريكية.",null],[1,"f","تُسمى المياه الملاصقة للمياه الإقليمية والتي تُمارس فيها سلطات الجمرك والرقابة بالمياه ........",null],[1,"f","تفصل جبال البرانس كحد سياسي طبيعي بين دولتي فرنسا و........",null],[1,"f","تُهدد الشركات متعددة الجنسيات السيادة ........ للدول النامية عبر فرض العولمة.",null],[1,"f","تستند أحكام ........ الدولي إلى هيئة قضائية محايدة وتكون أحكامها إلزامية للطرفين المتنازعين.",null],[1,"f","استعادت مصر منطقة ........ عام 1988م بفضل حكم محكمة العدل الدولية بالتحكيم.",null],[1,"f","يمتد الحد السياسي الفلكي بين مصر والسودان على طول دائرة عرض ........ شمالاً.",null],[1,"f","يمتد الحد السياسي الهندسي بين مصر وليبيا على طول خط طول ........ شرقاً.",null],[1,"f","تُشكل الأقليات القومية خطراً على استقرار الدول إذا كانت متمركزة على ........ الحدودية.",null],[1,"f","يدور صراع خفي في العصر الحديث للحصول على مادة ........ المستخدمة في التكنولوجيا النووية.",null],[1,"f","تُعتبر المياه ........ كل الأجزاء المائية الواقعة فوق يابس الدولة والمتصلة بالبحر.",null],[1,"f","من الوظائف الأساسية للحدود السياسية توفير الحماية و........ للدولة.",null],[1,"f","تُسمى الحدود التي ترسم وفقاً لأبعاد متساوية أو خطوط هندسية بالحدود ........",null],[1,"f","تتميز الحدود الجبلية بأنها ظواهر دائمة ومرئية وعرة وقليلة ........",null],[1,"f","أدى الجفاف في إقليم السافانا بغرب إفريقيا إلى نشوب نزاعات مسلحة بين الرعاة و........",null],[1,"f","تُشكل منظمة صندوق النقد الدولي مؤسسة نقدية تفرض توجيهات على السياسة ........ للدول.",null],[1,"f","تظهر مشكلة سبتة ومليلة في شمال قارة ........ على الساحل المتوسطي.",null],[1,"f","تُسمى الهجرة التي تتم دون اتباع الطرق القانونية والمعابر الرسمية بالهجرة غير ........",null],[1,"f","تساعد الحدود السياسية على الحماية الاقتصادية بمنع تسريب السلع و........ المفروضة عليها.",null],[1,"f","تُمثل الأقليات القومية القوميات المنفصلة عقب انحلال الاتحاد السوفيتي ودولة ........ سابقاً.",null],[1,"f","الهدف الأساسي من معاهدة الإيكواس هو تنظيم حركة ........ بين دول غرب إفريقيا.",null],[2,"t","التكتلات الاقتصادية ظاهرة حديثة ترجع في أصلها لمنتصف القرن العشرين بعد الحرب العالمية الثانية.",null],[2,"t","رفع الحواجز الجمركية وغير الجمركية هو المرحلة الأولى من مراحل تكوين التكتل الاقتصادي.",null],[2,"t","الاتحاد الجمركي يعني تحرير تدفق العمالة ورأس المال بين دول التكتل الاقتصادي.",null],[2,"t","تعد مرحلة الاندماج الاقتصادي الكامل المرحلة الأخيرة والحاسمة في مراحل التكامل الاقتصادي.",null],[2,"t","يعتبر الاتصال الأرضي مقوماً جغرافياً أساسياً لقيام وتكامل التكتلات الاقتصادية كالاتحاد الأوروبي ومجلس التعاون الخليجي.",null],[2,"t","يشترط لنجاح التكتل الاقتصادي وجود التماثل والتشابه الكامل في الموارد الطبيعية بين الدول الأعضاء.",null],[2,"t","تعتبر القوة العسكرية شرطاً أساسياً وجوبياً لبدء قيام أي تكتل اقتصادي بين الدول.",null],[2,"t","يساعد الحجم السكاني المناسب في دول التكتل على ضمان وجود سوق واسعة وتوفر أيدي عاملة ماهرة.",null],[2,"t","تتحول السوق الأوروبية المشتركة إلى (الاتحاد الأوروبي) بموجب توقيع معاهدة ماسترخت عام 1991م.",null],[2,"t","وضعت شروط كوبنهاجن للانضمام للاتحاد الأوروبي عام 1992م بسبب الفروق الشاسعة في المستوى بين دول أوروبا.",null],[2,"t","تعد دولة ألمانيا أكثر دول الاتحاد الأوروبي سكاناً حيث يتجاوز سكانها 80 مليون نسمة.",null],[2,"t","يوجد في الاتحاد الأوروبي لغة رسمية واحدة فقط مسجلة هي اللغة الإنجليزية.",null],[2,"t","المجلس الأوروبي هو الجهاز التشريعي الذي يختص بإصدار القوانين داخل الاتحاد الأوروبي.",null],[2,"t","تعتبر المفوضية الأوروبية الجهاز التنفيذي للاتحاد الأوروبي وتتولى الإشراف على الميزانية والمفاوضات الدولية.",null],[2,"t","أُعلن عن تأسيس (مجلس التعاون لدول الخليج العربي) في مدينة أبو ظبي بالإمارات عام 1981م.",null],[2,"t","يقع مقر الأمانة العامة لمجلس التعاون الخليجي في مدينة مسقط بسلطنة عمان.",null],[2,"t","أنشأت دول مجلس التعاون الخليجي قوة عسكرية مشتركة عُرفت باسم (قوات درع الجزيرة).",null],[2,"t","سوق الكوميسا (COMESA) هي سوق مشتركة تجمع دول شرق وجنوب قارة إفريقيا.",null],[2,"t","انضمت مصر لاتفاقية الكوميسا عام 1998م وتستفيد منها في تصدير السلع والخبرات الهندسية والمقاولات.",null],[2,"t","تستضيف مصر المقر الرئيسي لـ (وكالة الاستثمار الإقليمية) التابعة لتجمع الكوميسا.",null],[2,"t","الأحلاف العسكرية ظاهرة حديثة جداً ظهرت فقط عقب اندلاع الحرب الباردة في القرن العشرين.",null],[2,"t","الهدف الأساسي لإقامة الأحلاف العسكرية الدفاعية هو ردع الأعداء وحماية الأمن القومي للدول الأعضاء.",null],[2,"t","تساعد الأحلاف العسكرية على زيادة قوة الدول الأعضاء وتوفير نفقات التسلح المنفرد.",null],[2,"t","تأسس حلف شمال الأطلسي (الناتو NATO) بموجب ميثاق واشنطن عام 1949م ومقره بروكسل.",null],[2,"t","تأسس حلف وارسو عام 1955م بموجب ميثاق بولندا لمواجهة انضمام ألمانيا الغربية لحلف الناتو.",null],[2,"t","انسحبت دولة ألبانيا من حلف وارسو عام 1968م احتجاجاً على الغزو السوفيتي لتشيكوسلوفاكيا.",null],[2,"t","تسببت سياسة جورباتشوف الاقتصادية (البروسترويكا) في انهيار البناء الاقتصادي وتفكك حلف وارسو والاتحاد السوفيتي.",null],[2,"t","تغيرت استراتيجية حلف الناتو عقب عام 1991م نحو التوسع شرقاً وربط أمنه بالدول المنفصلة عن وارسو.",null],[2,"t","تكتل منطقة التجارة الحرة لأمريكا الشمالية يُعرف اختصاراً باسم (النافتا NAFTA).",null],[2,"t","تضم منظمة منتدى التعاون الاقتصادي (أبيك APEC) دولاً تطل على المحيط الهادي من آسيا والأمريكتين.",null],[2,"t","البنية الأساسية من وسائل نقل ومواصلات وطاقة تُشكل الشريان الرئيسي لنجاح أي تكتل اقتصادي.",null],[2,"t","المجلس الأعلى لمجلس التعاون الخليجي يمثل الجهاز التنفيذي ويتكون من وزراء الخارجية.",null],[2,"t","تعتبر الرسوم الجمركية الموحدة تجاه العالم الخارجي سمة أساسية لمرحلة الاتحاد الجمركي.",null],[2,"t","يتكون حلف الناتو حالياً من جميع دول العالم بما فيها روسيا والصين.",null],[2,"t","يقوم حلف الناتو بأدوار إنسانية كإغاثة المتضررين من الزلازل في باكستان وإعصار كاترينا بأمريكا.",null],[2,"t","انضمت ألمانيا الشرقية والغربية معاً إلى حلف الناتو عند تأسيسه عام 1949م.",null],[2,"t","تسمح مرحلة السوق المشتركة بحرية انتقال العمالة ورؤوس الأموال بين دول التكتل الاقتصادي.",null],[2,"t","من أهداف التكتلات الاقتصادية الحصول على مزايا الإنتاج الكبير وتخفيف أثر الصدمات الخارجية.",null],[2,"t","يقع مقر سكرتارية تجمع الكوميسا في مدينة لوساكا عاصمة دولة زامبيا.",null],[2,"t","يتميز مجلس التعاون الخليجي بالتجانس الثقافي والديني واللغوي والجغرافي بين دوله الست.",null],[2,"t","سياسة الانفتاح السياسي والشفافية التي أعلنها جورباتشوف عُرفت باسم (الجلاسنوست).",null],[2,"t","كان حصار الاتحاد السوفيتي لبرلين عام 1948م السبب المباشر لتأسيس حلف وارسو.",null],[2,"t","البرلمان الأوروبي يُنتخب مباشرة من شعوب الدول الأعضاء كل 5 سنوات.",null],[2,"t","تعتبر مالطة أكبر دولة من حيث المساحة والسكان داخل الاتحاد الأوروبي.",null],[2,"t","ساعدت قوات درع الجزيرة في حفظ الأمن والاستقرار في دولة البحرين عام 2011م.",null],[2,"t","تستفيد مصر من عضوية الكوميسا في الحصول على خامات كالنحاس والجلود واللحوم بإعفاء جمركي.",null],[2,"t","تغطي شروط كوبنهاجن الجانب العسكري وتلزم الدول المنضمة بإنشاء جيش مشترك.",null],[2,"t","أدى السباق نحو التسلح بين حلف الناتو ووارسو إلى استنزاف الموارد الاقتصادية لـ القوتين ووفشلهما.",null],[2,"t","تعتبر الوحدة الاقتصادية هي المرحلة السابقة مباشرة للاندماج الاقتصادي الكامل.",null],[2,"t","تجمع الأحلاف العسكرية بين دول ذات أهداف عسكرية مشتركة لحماية أمنها القومي.",null],[2,"m","المرحلة الأولى من مراحل تكوين التكتل الاقتصادي هي:",["رفع الحواجز الجمركية","الاتحاد الجمركي","الوحدة الاقتصادية","السوق المشتركة"]],[2,"m","توحيد التعريفة الجمركية على السلع المستوردة من دول خارج التكتل يسمى:",["الاتحاد الجمركي","الاندماج الكامل","رفع الحواجز","السوق المشتركة"]],[2,"m","تسمح حرية تدفق العمالة ورؤوس الأموال بين دول التكتل في مرحلة:",["رفع الحواجز","الوحدة الاقتصادية","السوق المشتركة","الاتحاد الجمركي"]],[2,"m","المرحلة التي يتم فيها توحيد السياسات المالية والنقدية وإصدار عملة موحدة هي:",["السوق المشتركة","الاندماج الكامل","الوحدة الاقتصادية","رفع الحواجز"]],[2,"m","يعد الاتصال الأرضي مقوماً جغرافياً رئيساً لنجاح تكتل:",["النافتا والكوميسا فقط","الأبيك APEC","الاتحاد الأوروبي ومجلس التعاون","المنظمات الحبيسة"]],[2,"m","الشرط الذي تتطلبه التكتلات لضمان وجود سوق واسعة وأيدي عاملة هو الحجم السكاني:",["الضخم جداً بدون موارد","المناسب","القزمي","المنخفض"]],[2,"m","يقوم التكامل الاقتصادي الناجح على شرط أساسي في الموارد الطبيعية وهو:",["استيرادها من الخارج","التشابه المطلق","الندرة الكاملة","التنوع لسد النقص"]],[2,"m","تأسس الاتحاد الأوروبي بموجب توقيع معاهدة (ماسترخت) عام 1991م في دولة:",["هولندا","فرنسا","إيطاليا","ألمانيا"]],[2,"m","تضمنت شروط (كوبنهاجن) عام 1992م ثلاثة جوانب رئيسية ليس من بينها الجانب:",["الاقتصادي","العسكري","التشريعي","السياسي"]],[2,"m","تعد دولة ........ أكثر دول الاتحاد الأوروبي سكاناً (أكثر من 80 مليون نسمة):",["إيطاليا","ألمانيا","فرنسا","المملكة المتحدة"]],[2,"m","أقل دول الاتحاد الأوروبي سكاناً (أقل من نصف مليون نسمة) هي دولة:",["قبرص","مالطة","بلجيكا","سويسرا"]],[2,"m","يصل عدد اللغات الرسمية المعتمدة في الاتحاد الأوروبي إلى:",["5 لغات","23 لغة","10 لغات","لغة واحدة"]],[2,"m","الهيئة التي تعتبر قمة أجهزة الاتحاد الأوروبي وتحدد اتجاه السياسة العامة هي:",["البرلمان الأوروبي","المفوضية الأوروبية","المجلس الأوروبي","مجلس الاتحاد"]],[2,"m","الجهاز التنفيذي للاتحاد الأوروبي والمشرف على الميزانية والتمثيل الدولي هو:",["مجلس الاتحاد","البرلمان الأوروبي","المجلس الأوروبي","المفوضية الأوروبية"]],[2,"m","أُعلن عن قيام مجلس التعاون لدول الخليج العربي عام 1981م في مدينة:",["الدوحة","أبو ظبي","الرياض","الكويت"]],[2,"m","يقع مقر الأمانة العامة الدائمة لمجلس التعاون الخليجي في مدينة:",["الكويت","مسقط","الرياض","أبو ظبي"]],[2,"m","يبلغ عدد دول مجلس التعاون الخليجي العربي:",["10 دول","6 دول","12 دولة","4 دول"]],[2,"m","السلطة العليا لمجلس التعاون الخليجي والتي تتكون من ملوك ورؤساء الدول هي:",["الأمانة العامة","المجلس الوزاري","المجلس الأعلى","درع الجزيرة"]],[2,"m","الجهاز التنفيذي لمجلس التعاون الخليجي يتكون من وزراء الخارجية ويسمى:",["المجلس الوزاري","المجلس الأعلى","لجنة الدفاع","الأمانة العامة"]],[2,"m","قوة العسكرية المشتركة التي أنشأتها دول الخليج العربي لحماية أمنها تسمى:",["قوات درع الجزيرة","حلف الناتو","الجيش العربي","قوات حلف وارسو"]],[2,"m","الكوميسا (COMESA) هي تكتل اقتصادي يضم دول منطقة شرق وجنوب قارة:",["أمريكا الجنوبية","إفريقيا","آسيا","أوروبا"]],[2,"m","انضمت دولة مصر لاتفاقية الكوميسا للاستفادة من أسواقها عام:",["2011م","1998م","2005م","1981م"]],[2,"m","يقع مقر سكرتارية تجمع الكوميسا الإقليمي في مدينة لوساكا عاصمة دولة:",["زامبيا","أوغندا","مصر","كينيا"]],[2,"m","تستضيف مصر المقر الرئيسي لأحد أجهزة الكوميسا وهو وكالة الاستثمار:",["الزراعية","الإقليمية (RIA)","النقدية","العسكرية"]],[2,"m","تعتبر الأحلاف العسكرية من الظواهر السياسية:",["الحديثة في القرن 21","المؤقتة لشهر واحد","القديمة جداً عبر التاريخ","المستحدثة عام 2020"]],[2,"m","تأسس حلف شمال الأطلسي (الناتو NATO) بموجب توقيع ميثاق واشنطن عام:",["1955م","1945م","1949م","1991م"]],[2,"m","يقع المقر الرئيسي الحالي لإدارة عمليات حلف شمال الأطلسي (الناتو) في مدينة:",["لندن","بروكسل (بلجيكا)","باريس","واشنطن"]],[2,"m","تأسس حلف وارسو لمواجهة تهديدات حلف الناتو عام 1955م في دولة:",["ألمانيا الشرقية","المجر","روسيا","بولندا"]],[2,"m","الدولة التي انسحبت من حلف وارسو عام 1968م رداً على غزو تشيكوسلوفاكيا هي:",["رومانيا","الصين","بلغاريا","ألبانيا"]],[2,"m","الرئيس السوفيتي الذي أعلن سياسة (البروسترويكا والجلاسنوست) والتي أدت لسقوط الاتحاد هي:",["ستالين","خروتشوف","بوتين","جورباتشوف"]],[2,"m","تكتل منطقة التجارة الحرة لأمريكا الشمالية يرمز له باختصار:",["APEC","COMESA","NAFTA (النافتا)","EU"]],[2,"m","تكتل اقتصادي منتدى التعاون تطل دوله على المحيط الهادي هو تكتل:",["الكوميسا","النافتا","الأبيك (APEC)","مجلس الخليج"]],[2,"m","الشرط التشريعي ضمن شروط كوبنهاجن يتطلب من الدولة الراغبة بالانضمام:",["تطوير أسلحتها","تغيير لغتها","تعديل قوانينها وتدابيرها لتوافق قوانين الاتحاد","زيادة سكانها"]],[2,"m","الجهاز في الاتحاد الأوروبي الذي يتكون من البرلمان ومجلس الاتحاد يختص بـ:",["قيادة الجيش المشترك","إصدار التشريعات والقوانين","إدارة البنوك","التمثيل الرياضي"]],[2,"m","العملة الموحدة الشائعة بين معظم دول الاتحاد الأوروبي هي:",["الدولار","الين","الجنيه الإسترليني","اليورو (Euro)"]],[2,"m","من الأهداف العسكرية للأحلاف تسوية النزاعات بين الدول الأعضاء بطرق:",["عشوائية","سلمية ودبلوماسية","مسلحة","تدميرية"]],[2,"m","أدى التنافس والتسلح بين حلف الناتو وحلف وارسو إلى إضعاف هيئة:",["السوق الأوروبية","الأمم المتحدة","حركة عدم الانحياز","منظمة الفاو"]],[2,"m","تدخل حلف الناتو عسكرياً لحفظ السلام وحماية المدنيين عام 1995م في إقليم:",["أفغانستان","البوسنة والهرسك","العراق","فيتنام"]],[2,"m","تعتبر الوحدة الاقتصادية هي المرحلة التي يتم فيها توحيد السياسات المالية و:",["النقدية وإصدار العملة","التضاريسية","الجغرافية","الفلكية"]],[2,"m","يتميز مجلس التعاون الخليجي بروابط مشتركة تعزز تكتله منها المورفولوجيا و:",["اختلاف التاريخ","الجبال العالية","الاتصال الجغرافي واللغة والدين","تعدد الأديان"]],[2,"m","يقع مقر وكالة الاستثمار الإقليمية لتجمع الكوميسا في دولة:",["زامبيا","كينيا","مصر (القاهرة)","السودان"]],[2,"m","تستفيد مصر من الكوميسا في زيادة حجم التبادل التجاري وتصدير المنتجات كـ:",["البترول الخام فقط","مواد البناء والأدوية والكرتون","الفحم الحجري","الأسلحة النووية"]],[2,"m","الحلف العسكري الذي تم حله رسمياً عام 1991م عقب تفكك الاتحاد السوفيتي هو:",["حلف الأطلسي","حلف الناتو","حلف وارسو","حلف بغداد"]],[2,"m","أولى مراحل التكامل في الكوميسا بدأت بالتجارة التفصيلية ثم منطقة التجارة الحرة ثم:",["إلغاء الحدود","السوق المشتركة","الاندماج الكامل","الاتحاد الجمركي"]],[2,"m","الشفافية والانفتاح السياسي التي أعلنها جورباتشوف لتطوير النظام السوفيتي تسمى:",["الجيوبولتيك","الجلاسنوست","البروسترويكا","العولمة"]],[2,"m","من الدول التي تعهدت بدعم حلف وارسو دون توقيع الميثاق رسمياً دولة:",["أمريكا","الصين","فرنسا","بريطانيا"]],[2,"m","تأثرت هيئة الأمم المتحدة بسباق التسلح بين الحلفين الغربي والشرقي مما أدى لـ:",["شلل فاعليتها في حفظ السلام في بعض الأزمات","انضمام كل الدول","إلغاء الفيتو","زيادة قوتها"]],[2,"m","التكتل الاقتصادي الذي يشمل كلاً من الولايات المتحدة وكندا والمكسيك هو:",["الأبيك","الكوميسا","الاتحاد الأوروبي","النافتا (NAFTA)"]],[2,"m","تؤدي التكتلات الاقتصادية إلى زيادة قدرة الدول على مواجهة الصدمات:",["الخارجية وقت الأزمات","الزلزالية","التضاريسية","الداخلية فقط"]],[2,"m","من القواعد الهامة لنجاح الأحلاف العسكرية توفر الانسجام والتنسيق بين القيادات والـ:",["الخطط العسكرية والتجهيزات التسليحية","المناخ","المساحة المساوية","اللغات فقط"]],[2,"f","تُعرف ........ بأنها درجة من درجات الاندماج الاقتصادي المتكامل بين مجموعة من الدول المتجاورة.",null],[2,"f","تُسمى المرحلة الأولى من مراحل التكتل الاقتصادي بـ رفع الحواجز ........ وغير الجمركية.",null],[2,"f","يتم تحديد تعريفي موحدة على السلع المستوردة من خارج التكتل في مرحلة الاتحاد ........",null],[2,"f","تتيح مرحلة ........ المشتركة حرية تدفق رؤوس الأموال والعمالة بين الدول الأعضاء.",null],[2,"f","يتم توحيد السياسات النقدية والمالية وإصدار عملة موحدة في مرحلة الوحدة ........",null],[2,"f","يُعتبر الاتصال ........ المقوم الجغرافي الأساسي لنجاح تكتل الاتحاد الأوروبي ومجلس الخليج.",null],[2,"f","يعتمد التكتل الاقتصادي الناجح على المقوم الاقتصادي القائم على شرط ........ في الموارد.",null],[2,"f","تُمثل وسائل النقل والمواصلات ووسائل الطاقة البنية ........ وشريان التكتل الاقتصادي.",null],[2,"f","تحول سوق أوروبا المشتركة إلى الاتحاد الأوروبي بموجب توقيع معاهدة ........ عام 1991م.",null],[2,"f","وضعت شروط ........ عام 1992م للانضمام للاتحاد الأوروبي وتضمنت جوانب تشريعية واقتصادية وسياسية.",null],[2,"f","تُعتبر دولة ........ أكثر دول الاتحاد الأوروبي سكاناً حيث يتعدى سكانها 80 مليون نسمة.",null],[2,"f","تعتبر دولة ........ أصغر دول الاتحاد الأوروبي مساحة وسكاناً.",null],[2,"f","يوجد بالاتحاد الأوروبي حوالي ........ لغة رسمية مسجلة ومحافظ عليها.",null],[2,"f","يُمثل المجلس ........ قمة أجهزة الاتحاد الأوروبي ويحدد اتجاه السياسة العامة.",null],[2,"f","تتولى المفوضية الأوروبية دور الجهاز ........ للاتحاد الأوروبي والإشراف على الميزانية.",null],[2,"f","أُعلن عن تأسيس مجلس التعاون لدول الخليج العربي عام 1981م في مدينة ........ الإماراتية.",null],[2,"f","يقع المقر الرئيسي للأمانة العامة الدائمة لمجلس التعاون الخليجي في مدينة ........ بالسعودية.",null],[2,"f","يبلغ عدد دول مجلس التعاون الخليجي العربي ........ دول عربية مطلة على الخليج.",null],[2,"f","تُسمى السلطة العليا لمجلس التعاون الخليجي والتي تتكون من ملوك ورؤساء الدول بـ المجلس ........",null],[2,"f","أنشأت دول الخليج العربي قوة عسكرية مشتركة لحماية أمنها تُعرف باسم قوات درع ........",null],[2,"f","سوق الكوميسا (COMESA) هي تكتل اقتصادي يضم 21 دولة في شرق وجنوب قارة ........",null],[2,"f","انضمت مصر لاتفاقية الكوميسا للاستفادة من أسواقها في عام ........م.",null],[2,"f","يقع مقر سكرتارية تجمع الكوميسا الإقليمي في مدينة ........ عاصمة زامبيا.",null],[2,"f","تستضيف مصر المقر الرئيسي لـ وكالة ........ الإقليمية التابعة لتجمع الكوميسا.",null],[2,"f","تُعرف الأحلاف ........ بأنها اتفاق رسمي تتعهد بموجبه مجموعة دول بالتعاون العسكري الدفاعي.",null],[2,"f","الهدف الرئيسي للأحلاف العسكرية الدفاعية هو ردع ........ وحماية الأمن القومي.",null],[2,"f","تأسس حلف شمال الأطلسي (الناتو) بموجب ميثاق واشنطن عام ........م.",null],[2,"f","يقع مقر إدارة عمليات حلف الناتو حالياً في مدينة ........ عاصمة بلجيكا.",null],[2,"f","تأسس حلف وارسو عام 1955م رداً على انضمام دولة ألمانيا ........ لحلف الناتو.",null],[2,"f","انسحبت دولة ........ من حلف وارسو عام 1968م احتجاجاً على اجتياح تشيكوسلوفاكيا.",null],[2,"f","تسببت سياسة الرئيس السوفيتي ........ الاقتصادية والسياسية في سقوط الاتحاد وتفكك حلف وارسو.",null],[2,"f","يُرمز لتكتل منطقة التجارة الحرة لأمريكا الشمالية باختصار كلمة ........",null],[2,"f","يضم منتدى الأبيك (APEC) مجموعة دول اقتصادية تطل على المحيط ........",null],[2,"f","تتألف النافتا من ثلاث دول رئيسية هي الولايات المتحدة وشركاؤها كندا و........",null],[2,"f","من أهداف الأحلاف العسكرية تسوية النزاعات البينية بين الدول الأعضاء بطرق ........",null],[2,"f","ساعد التنافس الشديد وسباق التسلح بين الناتو ووارسو في إضعاف دور هيئة ........ الدولية.",null],[2,"f","شارك حلف الناتو في عمليات إنسانية كتقديم الإغاثة لمتضرري زلزال دولة ........ عام 2006م.",null],[2,"f","يُمثل البرلمان الأوروبي السلطة ........ بالاشتراك مع مجلس الاتحاد لإصدار القوانين.",null],[2,"f","تُسمى المرحلة الأخيرة من مراحل التكتل الاقتصادي بمرحلة الاندماج الاقتصادي ........",null],[2,"f","يتميز مجلس التعاون الخليجي بروابط ثنائية وثقافية تجمع بين اللغة العربية والدين ........",null],[2,"f","يقع مقر وكالة الاستثمار الإقليمية لتجمع الكوميسا في مدينة ........ بمصر.",null],[2,"f","أطلق الرئيس السوفيتي جورباتشوف خطة إعادة البناء الاقتصادي وتدعى ........",null],[2,"f","أعلن جورباتشوف عن خطة الانفتاح والشفافية السياسية وتدعى ........",null],[2,"f","انحل حلف وارسو وتفكك رسمياً في عام ........م نتيجة تحلل الجمهوريات من التزاماتها.",null],[2,"f","تستهدف الكوميسا زيادة التعاون التنموي وتطبيق التجارة الحرة وإلغاء ........ الجمركية.",null],[2,"f","تُشكل القوة العسكرية درعاً حامياً يستند عليه التكتل الاقتصادي لردع ........",null],[2,"f","تتألف السلطة العليا لمجلس التعاون الخليجي من المجلس ........ واللجان التابعة له.",null],[2,"f","العملية النقدية الموحدة الشائعة بين غالبية دول الاتحاد الأوروبي هي عملة ........",null],[2,"f","من الشروط السياسية لشروط كوبنهاجن تطبيق مبادئ الديمقراطية وحقوق ........",null],[2,"f","ساعدت قوات درع الجزيرة في حفظ الاستقرار بالبحرين بناءً على اتفاقية الدفاع ........",null],[3,"t","تُعرف العلاقات الدولية بأنها مجموعة التفاعلات بين وحدات سياسية مختلفة كالدول والمنظمات والتكتلات.",null],[3,"t","عقد الملك المصري رمسيس الثاني أقدم معاهدة سلام مسجلة في التاريخ مع ملك الحيثيين عام 1278 ق.م.",null],[3,"t","اقتصرت العلاقات الدولية قديماً في عهدي الفرس والروم على العلاقات الاقتصادية والتجارية السلمية فقط.",null],[3,"t","نقلت الثورة الصناعية العلاقات الدولية من مجرد علاقات جوار إقليمي ضيق إلى آفاق عالمية أوسع.",null],[3,"t","تتأثر العلاقات الدولية بالموقع الجغرافي للدولة، فالدول المركزية كمصر تختلف في علاقاتها عن الدول الهامشية كـ نيوزيلندا.",null],[3,"t","دخلت دولة الصين بصفتها عضواً دائم العضوية بمجلس الأمن الدولي بعد الحرب العالمية الثانية بفضل قوتها الاقتصادية الفائقة آنذاك.",null],[3,"t","تعتبر روسيا الاتحادية الوريث الشرعي والأكبر للاتحاد السوفيتي وتلعب دوراً مؤثراً في الأحداث الدولية كـ أزمة أوكرانيا وسوريا.",null],[3,"t","الحرب هي حالة صراع مسلح بين دولتين أو أكثر ينشب نتيجة تعارض المصالح الوطنية وتعد حالة قانونية معترفاً بها.",null],[3,"t","نجحت منظمة عصبة الأمم التي تأسست بعد الحرب العالمية الأولى في منع اندلاع الحرب العالمية الثانية وحفظ السلام.",null],[3,"t","من أسباب فشل عصبة الأمم عدم انضمام الولايات المتحدة والاتحاد السوفيتي وانسحاب اليابان وألمانيا وافتقارها لقوة عسكرية.",null],[3,"t","تأسست هيئة الأمم المتحدة بموجب ميثاق سان فرانسيسكو عام 1945م ويقع مقرها الدائم في مدينة نيويورك.",null],[3,"t","تتمتع خمس دول كبرى بحق الفيتو (الاعتراض) في مجلس الأمن وهي: أمريكا، روسيا، بريطانيا، فرنسا، والصين.",null],[3,"t","تتسم جميع قرارات هيئة الأمم المتحدة بالحيادية التامة دون تأثر بهيمنة الدول الكبرى في القضايا الدولية.",null],[3,"t","التحكيم الدولي هو أسلوب قانوني ملزم الصدور بحكم قضائي لا يجوز نقضه لحل النزاعات الحدودية.",null],[3,"t","المساعي الحميدة تعني قيام دولة صديقة محايدة بالتوسط بين دولتين متنازعتين لتقريب وجهات النظر.",null],[3,"t","أول من طرح فكرة إقامة (نظام عالمي جديد) هو الرئيس الأمريكي ويلسون خلال الحرب العالمية الأولى.",null],[3,"t","شاع مصطلح النظام العالمي الجديد وتداول بكثرة إبان أزمة الخليج عام 1990م في خطاب جورج بوش الأب.",null],[3,"t","أعلن الرئيس السوفيتي جورباتشوف عن خطته لنهاية الحرب الباردة والقائمة على توازن القوى بدلاً من توازن المصالح.",null],[3,"t","أدى سقوط الاتحاد السوفيتي عام 1991م إلى سقوط عنصر التوازن الدولي وانفراد الولايات المتحدة بزعامة العالم.",null],[3,"t","من خصائص النظام العالمي الجديد تقلص دور السيادة الوطنية للدول وتدويل المشاكل والقضايا الإقليمية.",null],[3,"t","يدور صراع خفي في ظل النظام العالمي الجديد للسيطرة على خامات اليورانيوم المتوفرة في الدول النامية بإفريقيا.",null],[3,"t","تضاءل دور حركة عدم الانحياز في العلاقات الدولية عقب سقوط المعسكر الشرقي وانتهاء الحرب الباردة.",null],[3,"t","أدى النظام العالمي الجديد إلى اختراق الأمن الثقافي العربي من خلال فرض قيم العولمة السلبية والثقافة الغربية.",null],[3,"t","انتشار الحروب الأهلية والعنف المسلح في دول كـ الصومال والكونغو يعد من سمات النظام العالمي الجديد في بعض الأقاليم.",null],[3,"t","البنك الدولي للإنشاء والتعمير وصندوق النقد الدولي هما مؤسستان ماليتان تهدفان لفرض العولمة وتحرير التجارة.",null],[3,"t","تُعرف العولمة الاجتماعية بأنها تذويب الفوارق القومية والثقافية وفرض نمط ثقافي سلبي تمليه الدول القوية.",null],[3,"t","من أساليب الحل السلمي للنزاعات الدولية التوفيق وهو إحالة النزاع إلى لجنة محايدة تقدم تقريراً غير ملزم للطرفين.",null],[3,"t","تعد المساحة العملاقة لدولة روسيا الاتحادية وسكان الصين من العوامل الديموغرافية والمورفولوجية المؤثرة في العلاقات الدولية.",null],[3,"t","منظمة الأمم المتحدة للتنمية الصناعية (اليونيدو) تهتم بدعم المشاريع التكنولوجية والصناعية في الدول النامية.",null],[3,"t","يعتمد النظام العالمي الجديد على فلسفة الرأسمالية وآليات سوق تحرير التجارة وحرية انسياب الأموال.",null],[3,"t","الوساطة تعني وجود طرف ثالث بين دولتين متصارعتين يقدم حلاً توافقياً للنزاع بينهما.",null],[3,"t","حق الفيتو يمنح الدول الخمس دائمة العضوية إمكانية إبطال أي قرار في مجلس الأمن حتى لو وافقت عليه بقية الدول.",null],[3,"t","من الآثار الإيجابية لهيئة الأمم المتحدة مساندة حركات التحرر الوطني في الجزائر وتونس ومساعدة اللاجئين.",null],[3,"t","سقوط الاتحاد السوفيتي يعتبر درس قاسي للدول النامية يعكس خطورة العجز عن تطوير نظم الإنتاج الاقتصادي.",null],[3,"t","أصبحت الصين حالياً القوة الاقتصادية الثانية في العالم وتتسابق القوى الكبرى لإقامة علاقات متينة معها.",null],[3,"t","تتأثر العلاقات الدولية وقت الحرب بالتشريعات القانونية كإعلان جنيف لحماية الأسرى والمدنيين.",null],[3,"t","عقدت عصبة الأمم مؤتمر سان فرانسيسكو عام 1945م لتعديل ميثاقها الداخلي.",null],[3,"t","من متغيرات النظام العالمي الجديد اتجاه دول أوروبا لاستكمال وحدتها السياسية والاقتصادية بالاتحاد الأوروبي.",null],[3,"t","أدى النظام العالمي الجديد إلى تحول المساعدات والقروض الغربية نحو دول شرق أوروبا على حساب الدول النامية.",null],[3,"t","تأثرت العلاقات الدولية بين الفرس والروم بوقوع معارك حاسمة في أرض مصر والشام.",null],[3,"t","من خصائص النظام العالمي الجديد الثورة المعلوماتية والتكنولوجية والتي جعلت العالم قرية كونية واحدة.",null],[3,"t","تعد كوريا وسنغافورة والبرازيل من القوى الاقتصادية الناشئة التي تفرض حضورها في النظام الدولي.",null],[3,"t","يعني الأمن المائي إشباع الاحتياجات المائية حسناً وكماً مع ضمان استمرارها للأجيال القادمة.",null],[3,"t","تعتبر العلاقات الدولية في العصر الحديث علاقات متشعبة تضم بعثات دبلوماسية وسياسية وعسكرية وثقافية.",null],[3,"t","قامت منظمة الفاو (FAO) التابعة للأمم المتحدة بتقديم مشروعات لتطوير الريف ومواجهة المجاعات.",null],[3,"t","تأسست هيئة الأمم المتحدة في مدينة واشنطن بموجب معاهدة السلام الداخلي.",null],[3,"t","يساعد التداول السلمي للسلطة والتعددية السياسية على دعم مكانة الدولة في العلاقات الدولية.",null],[3,"t","تسببت الشركات متعددة الجنسيات في زيادة حدة الصراعات على الموارد الخام في دول العالم الثالث.",null],[3,"t","من الأهداف المعلنة للنظام العالمي الجديد نشر الديمقراطية واحترام حقوق الإنسان وحفظ السلام.",null],[3,"t","يختص التحكيم الدولي بإصدار توصيات شفهية غير ملزمة للدول المتنازعة.",null],[3,"m","مجموعة التفاعلات بين الوحدات السياسية كالدول والمنظمات والتكتلات تُعرف بـ:",["التخوم","النظام الانتخابي","العلاقات الدولية","الجيوبولتيك"]],[3,"m","أقدم معاهدة سلام مسجلة في التاريخ عقدها الملك رمسيس الثاني عام 1278 ق.م مع ملك:",["الحيثيين","الروم","الهكسوس","الفرس"]],[3,"m","نقلت العلاقات الدولية من مجرد علاقات جوار إقليمي إلى آفاق عالمية أوسع هي:",["الحرب الباردة","ظهور حركة عدم الانحياز","الكشوف الجغرافية","الثورة الصناعية"]],[3,"m","دخلت دولة الصين بصفتها عضواً دائم العضوية بمجلس الأمن بعد الحرب العالمية الثانية بفضل:",["قوتها العسكرية النووية","وزنها الاقتصادي","موقعها الهامشي","حجم سكانها الضخم"]],[3,"m","تعد روسيا الاتحادية الوريث الأكبر للاتحاد السوفيتي وتلعب دوراً مؤثراً في الأحداث الدولية بفضل:",["قلة مواردها","نظامها الكونفدرالي","موقعها الحبيس","مساحتها وترسانتها العسكرية ومقعد الفيتو"]],[3,"m","فشلت منظمة (عصبة الأمم) وانحلت رسمياً نتيجة اندلاع:",["الحرب الباردة","الحرب العالمية الأولى","الحرب العالمية الثانية (1939م)","أزمة الخليج"]],[3,"m","تأسست هيئة الأمم المتحدة عام 1945م بموجب ميثاق تم توقيعه في مدينة:",["سان فرانسيسكو","نيويورك","واشنطن","جنيف"]],[3,"m","يقع المقر الدائم لمنظمة هيئة الأمم المتحدة في مدينة:",["نيويورك","لندن","واشنطن","باريس"]],[3,"m","الدول التي تملك حق الفيتو (الاعتراض الدائم) بمجلس الأمن يصل عددها إلى:",["15 دولة","10 دول","3 دول","5 دول"]],[3,"m","الأسلوب القانوني الملزم الصدور بحكم قضائي لا يجوز نقضه لحل النزاعات هو:",["الوساطة","التحكيم الدولي","التوفيق","المفاوضات"]],[3,"m","أول من طرح فكرة إقامة (نظام عالمي جديد) خلال الحرب العالمية الأولى هو الرئيس الأمريكي:",["ويلسون","جورج بوش الأب","كلينتون","روزفلت"]],[3,"m","شاع مصطلح النظام العالمي الجديد وتداول بكثرة في الخطاب السياسي إبان أزمة:",["حرب فيتنام","أزمة كشمير","أزمة الخليج (1990م)","الحرب العالمية الثانية"]],[3,"m","أعلن الرئيس السوفيتي جورباتشوف نهاية الحرب الباردة بإحلال مبدأ توازن المصالح بدلاً من توازن:",["المساحة","القوة","التكنولوجيا","السكان"]],[3,"m","ترتب على تفكك الاتحاد السوفيتي عام 1991م سقوط عنصر:",["الأمم المتحدة","التوازن الدولي وانفراد أمريكا بالقمة","التجارة الدولية","الأحلاف العسكرية كلياً"]],[3,"m","من خصائص النظام العالمي الجديد التي تسببت في إضعاف حرية القرار الداخلي للدول النامية:",["تقلص دور السيادة الوطنية","اتساع المساحة","ارتفاع الحرارة","زيادة التضاريس"]],[3,"m","يدور صراع خفي في ظل النظام العالمي الجديد للسيطرة على خامات معدن:",["الفحم","الحديد","النحاس","اليورانيوم"]],[3,"m","تضاءل دور حركة عدم الانحياز على مسرح العلاقات الدولية عقب سقوط:",["الأمم المتحدة","المعسكر الشرقي والاتحاد السوفيتي","الاتحاد الأوروبي","تجمع الكوميسا"]],[3,"m","العملية التي تهدف لإحلال قيم وثقافات الدول القوية وطمس الهوية الوطنية للدول النامية هي العولمة:",["الفلكية","المناخية","الاجتماعية والثقافية","الاقتصادية"]],[3,"m","أسلوب حل النزاعات الذي يعتمد على وجود طرف ثالث يطرح حلاً توافقياً للطرفين يسمى:",["المفاوضات","الوساطة","التحكيم","التوفيق"]],[3,"m","من أدوار الأمم المتحدة الإيجابية مساندة حركات التحرر الوطني واستقلال دول مثل:",["فرنسا","أمريكا","بريطانيا","الجزائر وتونس"]],[3,"m","المنظمة العالمية المختصة بالتعاون في مجالات التغذية والزراعة ومقرها روما هي:",["اليونيدو UNIDO","اليونيسيف","اليونسكو","الفاو FAO"]],[3,"m","المنظمة المختصة بالتنمية الصناعية في الدول النامية ومقرها فيينا هي:",["صندوق النقد","الفاو","اليونيدو UNIDO","البنك الدولي"]],[3,"m","المؤسسة النقدية الدولية التي تشرف على تنظيم المعاملات النقدية وتوازن المدفوعات هي:",["البنك الدولي","الفاو","مركز التجارة","صندوق النقد الدولي"]],[3,"m","أصبحت دولة الصين القوة الاقتصادية الثانية في العالم بفضل تزايد وزنها:",["التضاريسي","العسكري النووي فقط","الاقتصادي والصناعي والتكنولوجي","الديني"]],[3,"m","من القوى الاقتصادية الناشئة في قارة آسيا التي تفرض حضورها في النظام الدولي:",["إسبانيا","مالطة","تونس","كوريا وسنغافورة"]],[3,"m","من المؤسسات الدولية التي تهدف لتقديم قروض للاستثمارات الإنتاجية بالدول النامية البنك:",["المركزي الأوروبي","الدولي للإنشاء والتعمير","الأهلي","الإسلامي"]],[3,"m","المنظمة الدولية التي سبقت الأمم المتحدة وفشلت باندلاع الحرب العالمية الثانية هي:",["عصبة الدول العربية","عصبة الأمم","منظمة الوحدة الإفريقية","حلف الناتو"]],[3,"m","تأثرت العلاقات الدولية بالثورة المعلوماتية حيث أصبح تدفق المعلومات يتم بـ:",["انعزالية شاملة","بطء شديد","انعدام التكنولوجيا","سرعة فائقة وجعل العالم قرية كونية"]],[3,"m","أدى النظام العالمي الجديد إلى زيادة التدخلات العسكرية والحروب الأهلية في دول مثل:",["سويسرا","الصومال والكونغو","اليابان","ألمانيا"]],[3,"m","يُطلق على المساعدات المالية التي وجهتها دول الغرب لدول شرق أوروبا اسم تحول:",["الديون","التجارة","المساعدات والاستثمارات على حساب الدول النامية","الأقليات"]],[3,"m","أسلوب حل النزاعات الذي يعتمد على إحالة النزاع للجنة تقصي حقائق تقدم تقريراً غير ملزم هو:",["التوفيق","الوساطة","التحكيم","المفاوضات"]],[3,"m","أقدم معاهدة سلام في التاريخ بين رمسيس الثاني وملك الحيثيين هدفت لتنظيم:",["الحدود الفلكية","استيراد النفط","مبادئ الحرب والسلام والتحالف","رسوم الجمارك"]],[3,"m","من العوامل المورفولوجية المؤثرة في العلاقات الدولية لدولة روسيا الاتحادية:",["قلة سكانها","موقعها الهامشي","مساحتها الشاسعة وتنوع مواردها","صغر رقعتها"]],[3,"m","تتأثر العلاقات الدولية بين الدول في العصر الحديث بوفرة الموارد الاستراتيجية كـ:",["الفحم الخفيف","الأحجار العادية","البترول والغاز واليورانيوم","الرمال"]],[3,"m","مبدأ حق تقرير المصير للشعوب أعلنه الرئيس الأمريكي ويلسون ضمن مبادئه الـ:",["50 مبدأً","14 مبدأً","10 مبادئ","20 مبدأً"]],[3,"m","سياسة إعادة البناء الاقتصادي التي أطلقها الرئيس السوفيتي جورباتشوف تدعى:",["الجلاسنوست","الديمقراطية","البروسترويكا","العولمة"]],[3,"m","سياسة الشفافية والانفتاح السياسي التي رافقت البروسترويكا تدعى:",["الجيوبولتيك","البروسترويكا","الجلاسنوست","الكونفدرالية"]],[3,"m","تعتبر العلاقات بين الدول قديماً مجرد علاقات جوار إقليمي بينما في العصر الحديث أصبحت علاقات:",["معدومة","مقتصرة على الحروب","عالمية تشمل قارات العالم وتتسم بالتشعب","مقتصرة على الأنهار"]],[3,"m","من الآثار السلبية للنظام العالمي الجديد على الدول النامية:",["زيادة التنمية","إلغاء الحروب","اختراق الأمن الثقافي وفرض قيم العولمة السلبية","تحقيق الاكتفاء الذاتي"]],[3,"m","تعد دولة مصر من الدول ذات الموقع الجغرافي الذي يمنحها قوة في العلاقات الدولية بفضل موقعها:",["الحبيس","الهامشي","المركزي وتوسطها لقارات العالم القديم","القطبي"]],[3,"m","الدول التي لا تملك حق الفيتو بمجلس الأمن هي الدول ذات العضوية:",["النووية","الأوروبية فقط","الدائمة","غير الدائمة وتنتخب كل سنتين"]],[3,"m","استعادت مصر منطقة طابا عبر أسلوب التسوية السلمية المتمثل في:",["الوساطة الإقليمية","المفاوضات فقط","التحكيم الدولي بحكم محكمة العدل","الحرب العسكرية فقط"]],[3,"m","تسعى الدول المتقدمة في النظام العالمي الجديد لاحتكار ثلاثية القوة المتمثلة في:",["الزراعة فقط","الجبال والسهول","المال والسلاح والتكنولوجيا الحديثة","السكان والمساحة"]],[3,"m","منظمات التعاون الدولي الاقتصادي كـ الفاو واليونيدو تهدف لتطوير مجالات:",["إلغاء الحدود","التغذية والزراعة والصناعة بالدول النامية","التسلح النووي","تغير المناخ فقط"]],[3,"m","من الآثار الناجمة عن ثورة الاتصالات والتكنولوجيا تدفق البيانات عبر الحدود و:",["زيادة التكاليف","إلغاء الإنترنت","انعزال الشعوب","تقليل المسافات وسرعة متابعة الأحداث لحظياً"]],[3,"m","تعتبر قضية الأمن الغذائي والمائي من القضايا الرئيسية في مجال النظام الدولي الجديد لأنها تمس:",["الشكل المستطيل","التوقيت الزمني","استقرار الشعوب والأمن القومي للدول","خطوط الطول"]],[3,"m","السلطة المطلقة التي تتمتع بها الدول الخمس الكبرى في مجلس الأمن لرفض القرارات تسمى حق:",["الفيتو (Veto)","الاندماج","التحكيم","السيادة"]],[3,"m","من أسباب ضعف موقف الدول النامية في النظام الجديد تراكم الديون وتدهور البناء:",["التضاريسي","الفلكي","الاقتصادي والتكنولوجي والاعتماد على التصدير الخام","الجغرافي"]],[3,"m","مفهوم القرية الكونية يعبر عن تقارب العالم واندماجه بفضل تطور وسائل:",["الاتصالات وتكنولوجيا المعلومات","الزراعة التقليدية","السفن القديمة","المناخ"]],[3,"m","تُمثل العلاقات بين الدول في حالة السلم تبادل البعثات الدبلوماسية وعقد المعاهدات وتطوير الـ:",["التسلح النووي","الحروب الأهلية","النزاعات الحدودية","التعاون والتجارة والمصالح المشتركة"]],[3,"f","تُعرف ........ بأنها مجموعة التفاعلات بين وحدات سياسية تشمل الدول والمنظمات والتكتلات.",null],[3,"f","عقد الملك المصري رمسيس الثاني أقدم معاهدة سلام مسجلة في التاريخ مع ملك ........ عام 1278 ق.م.",null],[3,"f","نقلت ........ العلاقات الدولية من مجرد جوار إقليمي ضيق إلى آفاق عالمية أوسع وشاملة.",null],[3,"f","تتأثر العلاقات الدولية بالموقع الجغرافي للدولة، فالدول ذات الموقع ........ كمصر تختلف عن الهامشية.",null],[3,"f","دخلت دولة الصين مجلس الأمن كعضو دائم عقب الحرب العالمية الثانية بسبب وزنها الديموغرافي وحجم ........",null],[3,"f","تعتبر دولة ........ الوريث الأكبر والأبرز للاتحاد السوفيتي السابق وتتمتع بحق الفيتو.",null],[3,"f","تُعرف ........ بأنها حالة صراع مسلح بين دولتين أو أكثر تنشب نتيجة تعارض المصالح الوطنية.",null],[3,"f","فشلت منظمة ........ وانحلت رسمياً نتيجة اندلاع الحرب العالمية الثانية عام 1939م.",null],[3,"f","تأسست هيئة الأمم المتحدة بموجب ميثاق تم توقيعه في مدينة ........ عام 1945م.",null],[3,"f","يقع المقر الرئيسي الدائم لمنظمة هيئة الأمم المتحدة في مدينة ........ الأمريكية.",null],[3,"f","يُمنح حق الاعتراض الدائم (الفيتو) في مجلس الأمن لـ ........ دول كبرى دائمة العضوية.",null],[3,"f","يُعتبر أسلوب ........ الدولي أسلوباً قانونياً يصدر أحكاماً قضائية إلزامية لا يجوز نقضها.",null],[3,"f","استعادت مصر منطقة طابا عام 1988م بفضل حكم محكمة العدل الدولية بالـ ........ الدولي.",null],[3,"f","طرح الرئيس الأمريكي ........ مبادئه الـ 14 والتي تضمنت إقامة نظام عالمي جديد وحق تقرير المصير.",null],[3,"f","شاع مصطلح النظام العالمي الجديد وتداول بكثرة إبان أزمة ........ عام 1990م في خطاب بوش الأب.",null],[3,"f","أعلن الرئيس السوفيتي جورباتشوف نهاية الحرب الباردة بإحلال مبدأ توازن ........ بدلاً من توازن القوة.",null],[3,"f","ترتب على تفكك الاتحاد السوفيتي سقوط عنصر التوازن الدولي وانفراد ........ بزعامة العالم.",null],[3,"f","من خصائص النظام العالمي الجديد تقلص دور السيادة ........ للدول النامية وتداخل القضايا.",null],[3,"f","يدور صراع خفي في النظام العالمي الجديد للسيطرة على خامات معدن ........ المتوفر بإفريقيا.",null],[3,"f","تضاءل دور حركة عدم ........ عقب سقوط المعسكر الشرقي وانتهاء الحرب الباردة.",null],[3,"f","تُسبب العولمة الاجتماعية اختراق الأمن ........ العربي وطمس الهوية الثقافية الوطنية.",null],[3,"f","أدى النظام العالمي الجديد لانتشار الحروب الأهلية والنزاعات المسلحة في دول كـ الصومال و........",null],[3,"f","تُختص منظمة الأغذية والزراعة (الفاو FAO) بتطوير الزراعة والتغذية ومقرها مدينة ........",null],[3,"f","تُعنى منظمة اليونيدو (UNIDO) بتطوير التنمية الصناعية بالدول النامية ومقرها مدينة ........",null],[3,"f","تُمثل الوساطة وجود طرف ........ يقدم حلاً توافقياً مقبولاً بين الدول المتنازعة.",null],[3,"f","يُشرف صندوق النقد الدولي والبنك الدولي على تطبيق السياسات المالية والـ ........ العالمية.",null],[3,"f","تُعد دولة ........ القوة الاقتصادية الثانية في العالم في الوقت الحاضر بفضل نموها الصناعي.",null],[3,"f","تُسمى خطة إعادة البناء الاقتصادي التي أطلقها جورباتشوف بـ ........",null],[3,"f","تُسمى خطة الانفتاح والشفافية السياسية التي أطلقها جورباتشوف بـ ........",null],[3,"f","جعلت الثورة المعلوماتية وتكنولوجيا الاتصالات العالم يبدو كـ ........ كونية واحدة.",null],[3,"f","تُعرف عملية تغيير الأنماط والنظم الاقتصادية والاجتماعية التي تفرضها الدول القوية بـ ........",null],[3,"f","تُعتبر قضية الأمن ........ والغذائي من القضايا الجوهرية للحفاظ على استقرار العالم.",null],[3,"f","تُسمى اللجنة المحايدة التي تقصى الحقائق وتقدم تقريراً غير ملزم للطرفين بأسلوب ........",null],[3,"f","تُشكل البعثات ........ التمثيل الرسمي للدول لدى بعضها البعض في حالة السلم.",null],[3,"f","تأثرت العلاقات الدولية تاريخياً بالصراعات المسلحة بين امبراطوريتي الفرس و........ في الشام.",null],[3,"f","تحتكر الدول المتقدمة ثلاثية القوة المتمثلة في المال والسلاح و........ الحديثة.",null],[3,"f","ساندت هيئة الأمم المتحدة حركات التحرر الوطني واستقلال الدول في قارتي إفريقيا و........",null],[3,"f","تُمارس الدول الكبرى ضغوطاً اقتصادية وسياسية لتسهيل عمل الشركات متعددة ........",null],[3,"f","تُسمى المساعي التي تبذلها دولة صديقة محايدة لتقريب وجهات النظر بالمساعي ........",null],[3,"f","انفردت ........ بزعامة العالم وقيادة النظام العالمي الجديد بعد انهيار السوفيت.",null],[3,"f","يضم مجلس الأمن 15 عضواً منهم 5 دائمون و........ أعضاء غير دائمين ينتخبون دورياً.",null],[3,"f","من المؤسسات التابعة للأمم المتحدة والمعنية بتطوير التجارة مركز التجارة ........ (ITC).",null],[3,"f","تُساعد ثورة المعلومات على المتابعة اللحظية للتغيرات التي تطرأ على خريطة العالم ........",null],[3,"f","يستهدف النظام العالمي الجديد تجميع دول أوروبا في إطار الاندماج والاقتصاد عبر الاتحاد ........",null],[3,"f","تُمثل قضية الصراع على الطاقة والبترول محركاً رئيساً للعلاقات والـ ........ الدولية.",null],[3,"f","تُعتبر اتفاقيات حقوق الإنسان وحماية حقوق الأقليات من ركائز القانون ........ المعاصر.",null],[3,"f","تُسهم المنظمات الدولية غير الحكومية كـ الصليب الأحمر في تقديم الخدمات ........ وقت الحروب.",null],[3,"f","ترتب على تفكك دولة يوغوسلافيا السابقة ظهور 5 دول جديدة منها البوسنة و........",null],[3,"f","تُشكل الديمقراطية وحرية الاختيار والتداول السلمي للسلطة مقومات القوة ........ للدولة.",null],[3,"f","أدى الاعتماد المتبادل بين الدول وتداخل المصالح لزيادة تشعب ونمو العلاقات ........",null]];
+var KEYBLOB = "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";
+var SP = ["af04", "cc43", "ece6"];
+var NQ = 30, PASS = 60;
+var RECKEY = "hj_exam_" + STAGE.id;
+var DRAFTKEY = "hj_exam_draft_" + STAGE.id;
+
+/* ====== helpers ====== */
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+var ARD = "٠١٢٣٤٥٦٧٨٩";
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return ARD[+d]; }); }
+function todayArabic(){
+  try{
+    return new Date().toLocaleDateString("ar-EG", { day:"numeric", month:"long", year:"numeric" });
+  }catch(e){ return ""; }
+}
+function dateOnly(ts){
+  try{
+    return new Date(ts).toLocaleDateString("ar-EG", { day:"numeric", month:"long", year:"numeric" });
+  }catch(e){ return todayArabic(); }
+}
+function stamp(ts){
+  try{
+    var d = new Date(ts);
+    return d.toLocaleDateString("ar-EG", { day:"numeric", month:"long", year:"numeric" }) + " · " +
+           d.toLocaleTimeString("ar-EG", { hour:"2-digit", minute:"2-digit" });
+  }catch(e){ return ""; }
+}
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+
+/* ====== storage (file:// friendly, never throws) ====== */
+var Store = (function(){
+  var ok = true;
+  try{ var k="__hj_t"; localStorage.setItem(k,"1"); localStorage.removeItem(k); }catch(e){ ok=false; }
+  function get(k){ if(!ok) return null; try{ var v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return null; } }
+  function set(k,v){ if(!ok) return false; try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+  function del(k){ if(!ok) return; try{ localStorage.removeItem(k); }catch(e){} }
+  return { ok:ok, get:get, set:set, del:del };
+})();
+
+/* ====== answer key (sealed until submit) ====== */
+var KeyBox = (function(){
+  var open = false;
+  function fnv(str){
+    var h = 2166136261;
+    for(var i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h >>> 0;
+  }
+  function ks(seed, n){
+    var st = seed >>> 0; if(st === 0) st = 1;
+    var out = new Uint8Array(n);
+    for(var i=0;i<n;i++){
+      st ^= (st << 13); st >>>= 0;
+      st ^= (st >>> 17); st >>>= 0;
+      st ^= (st << 5);  st >>>= 0;
+      out[i] = (st >>> 16) & 0xff;
+    }
+    return out;
+  }
+  function u8str(u){
+    if(typeof TextDecoder !== "undefined"){ return new TextDecoder("utf-8").decode(u); }
+    var s = "";
+    for(var i=0;i<u.length;i++){ s += "%" + ("0"+u[i].toString(16)).slice(-2); }
+    try{ return decodeURIComponent(s); }catch(e){ return ""; }
+  }
+  return {
+    unlock: function(){
+      open = true;
+      var raw = atob(KEYBLOB);
+      var n = raw.length;
+      var b = new Uint8Array(n);
+      for(var i=0;i<n;i++){ b[i] = raw.charCodeAt(i); }
+      var nonce = "";
+      for(var j=0;j<4;j++){ nonce += ("0"+b[j].toString(16)).slice(-2); }
+      var seed = fnv(SP[0] + nonce + SP[1] + SP[2]);
+      var stream = ks(seed, n-4);
+      var out = new Uint8Array(n-4);
+      for(var m=4;m<n;m++){ out[m-4] = b[m] ^ stream[m-4]; }
+      return JSON.parse(u8str(out));
+    }
+  };
+})();
+
+/* ====== fill-in-the-blank matching ====== */
+function normAr(s){
+  s = String(s == null ? "" : s);
+  s = s.replace(/[\u064B-\u0652\u0670\u0653-\u0655\u0640]/g, "");
+  s = s.replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ة/g, "ه");
+  s = s.replace(/[٠-٩]/g, function(d){ return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); });
+  s = s.replace(/[^\w\u0600-\u06FF]+/g, " ");
+  return s.replace(/\s+/g, " ").trim();
+}
+function noAl(s){ return s.replace(/^ال/, ""); }
+function lev(a, b){
+  var m = a.length, n = b.length;
+  if(!m) return n; if(!n) return m;
+  var prev = [], cur = [], i, j;
+  for(j=0;j<=n;j++) prev[j] = j;
+  for(i=1;i<=m;i++){
+    cur[0] = i;
+    for(j=1;j<=n;j++){
+      cur[j] = Math.min(prev[j] + 1, cur[j-1] + 1, prev[j-1] + (a.charAt(i-1) === b.charAt(j-1) ? 0 : 1));
+    }
+    for(j=0;j<=n;j++) prev[j] = cur[j];
+  }
+  return prev[n];
+}
+function fillCands(model){
+  var base = String(model == null ? "" : model), list = [];
+  function add(x){ x = String(x == null ? "" : x).trim(); if(x && list.indexOf(x) < 0) list.push(x); }
+  add(base);
+  add(base.replace(/\([^)]*\)/g, " "));
+  var g = base.match(/\([^)]*\)/g) || [];
+  for(var i=0;i<g.length;i++){ add(g[i].replace(/[()]/g, "")); }
+  var seed = list.slice();
+  for(var k=0;k<seed.length;k++){
+    var parts = seed[k].split(/\s+أو\s+|\s+أياً\s+|\s*\/\s*/);
+    for(var p=0;p<parts.length;p++){ add(parts[p]); }
+  }
+  var out = [];
+  for(var z=0;z<list.length;z++){
+    var c = normAr(list[z]);
+    if(c){ out.push(c); out.push(noAl(c)); }
+  }
+  return out;
+}
+function matchFill(got, model){
+  var g = normAr(got);
+  if(!g) return false;
+  var cs = fillCands(model);
+  var g2 = noAl(g);
+  for(var i=0;i<cs.length;i++){
+    var c = cs[i];
+    if(g === c || g2 === c) return true;
+    var L = Math.max(g.length, c.length);
+    if(L >= 4 && lev(g, c) <= (L >= 9 ? 2 : 1)) return true;
+  }
+  return false;
+}
+
+/* ====== state ====== */
+var S = { name:"", order:[], perms:[], ans:[], i:0, started:0, limit:0, endsAt:0, submitted:false, timedOut:false, term:0 };
+
+function termUnits(idx){
+  if(!STAGE.terms || !STAGE.terms.length) return null;
+  var t = STAGE.terms[idx] || STAGE.terms[0];
+  return t && t.units ? t.units : null;
+}
+
+function buildAttempt(limitMin, termIdx){
+  var units = termUnits(termIdx || 0);
+  var pool = [];
+  for(var i=0;i<Q.length;i++){
+    if(units && units.indexOf(Q[i][0]) < 0){ continue; }
+    pool.push(i);
+  }
+  shuffle(pool);
+  var pick = pool.slice(0, Math.min(NQ, pool.length));
+  S.order = pick;
+  S.perms = [];
+  S.ans = [];
+  for(var k=0;k<pick.length;k++){
+    var qi = pick[k], it = Q[qi];
+    S.ans.push(it[1] === "f" ? "" : -1);
+    if(it[1] === "m"){
+      var p = [];
+      for(var o=0;o<it[3].length;o++){ p.push(o); }
+      S.perms.push(shuffle(p));
+    } else {
+      S.perms.push(null);
+    }
+  }
+  S.i = 0;
+  S.submitted = false;
+  S.timedOut = false;
+  S.started = Date.now();
+  S.limit = limitMin || 0;
+  S.term = termIdx || 0;
+  S.endsAt = S.limit ? S.started + S.limit * 60000 : 0;
+  saveDraft();
+}
+function saveDraft(){
+  Store.set(DRAFTKEY, { name:S.name, order:S.order, perms:S.perms, ans:S.ans, i:S.i,
+    started:S.started, limit:S.limit, endsAt:S.endsAt, term:S.term });
+}
+function loadDraft(){
+  var d = Store.get(DRAFTKEY);
+  if(!d || !d.order || !d.order.length) return null;
+  for(var i=0;i<d.order.length;i++){ if(typeof Q[d.order[i]] === "undefined") return null; }
+  return d;
+}
+
+/* ====== countdown ====== */
+var _tick = null;
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+function fmtDur(sec){
+  sec = Math.max(0, Math.round(sec));
+  var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  var t = h ? (h + ":" + pad2(m) + ":" + pad2(s)) : (pad2(m) + ":" + pad2(s));
+  return ar(t);
+}
+function timerEls(){
+  var out = [];
+  var a = $("timerChip"); if(a) out.push(a);
+  var b = $("timerChip2"); if(b) out.push(b);
+  return out;
+}
+function paintTimer(){
+  var els = timerEls();
+  if(!S.endsAt){
+    for(var i=0;i<els.length;i++){ els[i].hidden = true; }
+    return;
+  }
+  var left = Math.max(0, S.endsAt - Date.now());
+  var txt = "⏱ " + fmtDur(Math.ceil(left / 1000));
+  for(var j=0;j<els.length;j++){
+    var el = els[j];
+    el.hidden = false;
+    el.textContent = txt;
+    el.className = "chip timer" + (left <= 60000 ? " danger" : (left <= 300000 ? " warn" : ""));
+  }
+}
+function tickTimer(){
+  paintTimer();
+  if($("home") && !$("home").hidden && typeof syncHome === "function"){ syncHome(); }
+  if(S.endsAt && Date.now() >= S.endsAt){ stopTicker(); autoSubmit(); }
+}
+function startTicker(){
+  stopTicker();
+  paintTimer();
+  if(S.endsAt){ _tick = setInterval(tickTimer, 500); }
+}
+function stopTicker(){ if(_tick){ clearInterval(_tick); _tick = null; } }
+function autoSubmit(){
+  if(S.submitted) return;
+  S.submitted = true;
+  S.timedOut = true;
+  stopTicker();
+  doSubmit(true);
+}
+
+/* ====== screens ====== */
+function show(id){
+  ["home","exam","pre","result"].forEach(function(x){ $(x).hidden = (x !== id); });
+  window.scrollTo(0, 0);
+}
+
+function renderQ(){
+  var it = Q[S.order[S.i]], t = it[1];
+  $("counter").textContent = "السؤال " + ar(S.i + 1) + " من " + ar(S.order.length);
+  $("pbarFill").style.width = Math.round((S.i) / S.order.length * 100) + "%";
+  $("qtype").textContent = t === "t" ? "صواب وخطأ" : (t === "m" ? "اختر الإجابة" : "أكمل");
+  $("qunit").textContent = STAGE.units[it[0]] || "";
+  $("qtext").textContent = it[2];
+
+  var opts = $("opts"), fill = $("fillwrap");
+  opts.innerHTML = "";
+  if(t === "f"){
+    opts.hidden = true;
+    fill.hidden = false;
+    $("fillInput").value = S.ans[S.i] || "";
+  } else {
+    fill.hidden = true;
+    opts.hidden = false;
+    var list = t === "t" ? [["صواب", 1], ["خطأ", 0]] : S.perms[S.i].map(function(oi, k){
+      return [it[3][oi], oi];
+    });
+    var letters = ["أ", "ب", "ج", "د", "هـ"];
+    for(var k=0;k<list.length;k++){
+      (function(label, val, pos){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt" + (S.ans[S.i] === val ? " on" : "");
+        b.innerHTML = '<span class="ltr">' + (t === "t" ? (pos === 0 ? "✓" : "✕") : letters[pos]) + '</span>' +
+                      '<span class="txt">' + esc(label) + '</span>';
+        b.onclick = function(){ S.ans[S.i] = val; saveDraft(); renderQ(); };
+        opts.appendChild(b);
+      })(list[k][0], list[k][1], k);
+    }
+  }
+  $("prevBtn").disabled = (S.i === 0);
+  $("nextBtn").textContent = (S.i === S.order.length - 1) ? "مراجعة وتسليم" : "التالي";
+}
+
+function next(){
+  if(S.i < S.order.length - 1){ S.i++; saveDraft(); renderQ(); }
+  else { saveDraft(); openPre(); }
+}
+function prev(){
+  if(S.i > 0){ S.i--; saveDraft(); renderQ(); }
+}
+
+function answered(i){
+  var it = Q[S.order[i]];
+  if(it[1] === "f") return normAr(S.ans[i]).length > 0;
+  return S.ans[i] !== -1 && S.ans[i] !== null && typeof S.ans[i] !== "undefined";
+}
+
+function openPre(){
+  var blanks = [];
+  for(var i=0;i<S.order.length;i++){ if(!answered(i)) blanks.push(i + 1); }
+  $("preSub").textContent = blanks.length
+    ? ("لم تجب عن " + ar(blanks.length) + " سؤالاً بعد.")
+    : "أجبت عن كل الأسئلة. راجع ثم سلّم.";
+  var g = $("preList");
+  g.innerHTML = "";
+  for(var k=0;k<S.order.length;k++){
+    (function(idx){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "num " + (answered(idx) ? "done" : "blank");
+      b.textContent = ar(idx + 1);
+      b.onclick = function(){ S.i = idx; show("exam"); renderQ(); };
+      g.appendChild(b);
+    })(k);
+  }
+  $("preMsg").innerHTML = blanks.length
+    ? '<div class="warn"><b>تنبيه:</b> الأسئلة <b>' + blanks.map(ar).join(" · ") +
+      '</b> بلا إجابة. اضغط على رقم السؤال للعودة إليه، أو سلّم كما هو وستُحسب ضمن «بلا إجابة».</div>'
+    : '<div class="okline">كل الأسئلة مجابة. اضغط «تسليم الامتحان» لتصحيح ورقة إجابتك.</div>';
+  show("pre");
+}
+
+/* ====== grading ====== */
+function doSubmit(timedOut){
+  if(S.submitted && !timedOut) return;
+  S.submitted = true;
+  stopTicker();
+  var key = KeyBox.unlock();
+  var rows = [], right = 0, wrong = 0, blank = 0;
+  for(var i=0;i<S.order.length;i++){
+    var bi = S.order[i], it = Q[bi], t = it[1];
+    var k = key[bi], ka = k[0], expl = k[1] || "";
+    var row = { n:i + 1, t:t, q:it[2], unit:STAGE.units[it[0]] || "", expl:expl };
+    if(t === "m"){ row.opts = it[3]; }
+    if(!answered(i)){
+      blank++;
+      row.state = "blank";
+      row.mine = "";
+    } else if(t === "t"){
+      var mineT = S.ans[i] ? 1 : 0;
+      row.state = (mineT === (ka ? 1 : 0)) ? "right" : "wrong";
+      row.mine = mineT ? "صواب" : "خطأ";
+    } else if(t === "m"){
+      row.state = (S.ans[i] === ka) ? "right" : "wrong";
+      row.mine = it[3][S.ans[i]];
+    } else {
+      row.state = matchFill(S.ans[i], ka) ? "right" : "wrong";
+      row.mine = String(S.ans[i]).trim();
+    }
+    if(row.state === "right") right++;
+    else if(row.state === "wrong") wrong++;
+    if(t === "t"){ row.key = ka ? "صواب" : "خطأ"; }
+    else if(t === "m"){ row.key = it[3][ka]; }
+    else { row.key = ka; }
+    rows.push(row);
+  }
+  var total = S.order.length;
+  var pct = total ? Math.round(right / total * 100) : 0;
+  var elapsed = S.started ? Math.max(0, Math.round((Date.now() - S.started) / 1000)) : 0;
+  if(S.limit && elapsed > S.limit * 60){ elapsed = S.limit * 60; }
+  var rec = {
+    v:1, name:S.name, ts:Date.now(), total:total, right:right, wrong:wrong, blank:blank,
+    pct:pct, rows:rows, stage:STAGE.name, subject:STAGE.subject,
+    term:(STAGE.terms && STAGE.terms[S.term]) ? STAGE.terms[S.term].name : "",
+    startedAt:S.started || 0, limitMin:S.limit || 0, elapsedSec:elapsed, timedOut:!!timedOut
+  };
+  Store.set(RECKEY, rec);
+  Store.del(DRAFTKEY);
+  S.name = "";
+  renderResult(rec, Store.ok);
+}
+
+/* ====== result + certificate ====== */
+function brandInner(cert){
+  return '<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6.4C16.2 3.6 11 2.6 5 2.6v21.2c6 0 11.2 1 15 3.8 3.8-2.8 9-3.8 15-3.8V2.6c-6 0-11.2 1-15 3.8Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M20 6.4v21.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>' +
+    '<div class="brand-text"><div class="brand-name">دروس حجاج</div>' +
+    '<div class="brand-sub">' + esc(STAGE.subject) + ' · ' + esc(STAGE.name) + '</div></div>' +
+    (cert ? '<div class="brand-rule"></div>' : '');
+}
+
+function certHTML(rec){
+  return '<div class="cert"><div class="cert-inner">' +
+    '<div class="brand brand-cert">' + brandInner(true) + '</div>' +
+    '<div class="cert-title">شهادة تقدير</div>' +
+    '<div class="cert-lead">تُمنح هذه الشهادة إلى</div>' +
+    '<div class="cert-name">' + esc(rec.name || "الطالب") + '</div>' +
+    '<div class="cert-body">لاجتيازه امتحان <b>' + esc(rec.stage) + '</b>' + (rec.term ? ' (' + esc(rec.term) + ')' : '') + ' بنتيجة طيبة.</div>' +
+    '<div class="cert-score"><span>النتيجة</span><b>' + ar(rec.right) + '</b><span>من ' + ar(rec.total) + '</span><span>·</span><b>' + ar(rec.pct) + '%</b></div>' +
+    '<div><div class="cert-scope">' + (rec.term ? esc(rec.term) + ' · ' : '') + 'امتحان شامل من ' + ar(rec.total) + ' سؤالاً عشوائياً</div></div>' +
+    '<div class="cert-date">' + esc(dateOnly(rec.ts)) + '</div>' +
+    '<div class="cert-sign">' +
+      '<div class="cert-sign-name">مع تحياتي أ. حجاج أحمد عبد النبي</div>' +
+      '<div class="cert-sign-role">معلم بالأزهر الشريف وخبير ميكروسوفت</div>' +
+    '</div>' +
+    '<div class="cert-foot">جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي · واتساب <a href="https://wa.me/201004115026">01004115026</a></div>' +
+  '</div></div>';
+}
+
+function rowHTML(r){
+  var cls = r.state === "right" ? "right" : (r.state === "wrong" ? "wrong" : "blank");
+  var badge = r.state === "right" ? '<span class="badge ok">صحيحة</span>'
+            : r.state === "wrong" ? '<span class="badge no">خطأ</span>'
+            : '<span class="badge bl">بلا إجابة</span>';
+  var h = '<div class="qrow ' + cls + '">' +
+    '<div class="head"><span class="n">' + ar(r.n) + '</span><span class="qt">' + esc(r.q) + '</span>' + badge + '</div>';
+  if(r.state === "blank"){
+    h += '<div class="line blankline"><span class="lbl">إجابتك</span><span class="val">لم تُجب عن هذا السؤال</span></div>';
+  } else {
+    h += '<div class="line mine' + (r.state === "wrong" ? " bad" : "") + '"><span class="lbl">إجابتك</span><span class="val">' + esc(r.mine) + '</span></div>';
+  }
+  h += '<div class="line key"><span class="lbl">الإجابة الصحيحة</span><span class="val">' + esc(r.key) + '</span></div>';
+  if(r.expl){
+    h += '<div class="expl"><span class="lbl">' + (r.t === "t" ? "التصويب" : "التعليل") + '</span>' + esc(r.expl) + '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+function timeLineHTML(rec){
+  var el = fmtDur(rec.elapsedSec || 0);
+  var parts = [];
+  if(rec.timedOut){
+    parts.push('الوقت المستغرق: <b>' + el + '</b> من ' + fmtDur((rec.limitMin || 0) * 60));
+  } else if(rec.limitMin){
+    parts.push('الوقت المستغرق: <b>' + el + '</b> من ' + fmtDur(rec.limitMin * 60));
+  } else {
+    parts.push('الوقت المستغرق: <b>' + el + '</b>');
+  }
+  return '<div class="timeline">' + parts.join(' · ') + '</div>';
+}
+
+function waText(rec){
+  var l = [];
+  l.push("نتيجة امتحان " + rec.stage + (rec.term ? " (" + rec.term + ")" : ""));
+  l.push("الطالب: " + (rec.name || "الطالب"));
+  l.push("النسبة: " + ar(rec.pct) + "% (" + ar(rec.right) + " صحيحة، " + ar(rec.wrong) + " خطأ، " + ar(rec.blank) + " بلا إجابة)");
+  l.push("الوقت: " + fmtDur(rec.elapsedSec || 0) + (rec.limitMin ? " من " + fmtDur(rec.limitMin * 60) : ""));
+  l.push(rec.timedOut ? "انتهى وقت الامتحان وسُلّمت الورقة تلقائياً." : "سُلّمت الورقة قبل انتهاء الوقت.");
+  return l.join("\n");
+}
+
+function renderResult(rec, locked){
+  var passed = rec.pct >= PASS;
+  var h = '<div class="brand">' + brandInner(false) + '</div>';
+  if(rec.timedOut){
+    h += '<div class="timebar">انتهى وقت الامتحان، وسُلّمت ورقتك تلقائياً. تُحسب الإجابات التي سجلتها حتى تلك اللحظة، وما لم تُجب عنه يُحسب «بلا إجابة».</div>';
+  }
+  h += '<div class="scorecard">' +
+        '<div class="who">نتيجة <b>' + esc(rec.name || "الطالب") + '</b> في ' + esc(rec.stage) + '</div>' +
+        (rec.term ? '<div class="tchip">' + esc(rec.term) + '</div>' : '') +
+        '<div class="pct">' + ar(rec.pct) + '<small>%</small></div>' +
+        '<div class="who">' + ar(rec.right) + ' من ' + ar(rec.total) + '</div>' +
+        '<div class="tally">' +
+          '<div class="r">صحيحة<b>' + ar(rec.right) + '</b></div>' +
+          '<div class="w">خطأ<b>' + ar(rec.wrong) + '</b></div>' +
+          '<div class="b">بلا إجابة<b>' + ar(rec.blank) + '</b></div>' +
+        '</div>' +
+        timeLineHTML(rec) +
+        '<div class="hint">' + (passed ? "مبروك! نتيجة ناجحة، وشهادتك في الأسفل." : "النجاح من " + ar(PASS) + "٪. راجع الأسئلة بالأسفل ثم عُد إلى مذكرتك.") + '</div>' +
+      '</div>';
+
+  h += '<div class="no-print" style="margin-top:12px"><div class="btnrow" style="margin-top:0">' +
+       '<a class="btn primary" id="waSend" href="https://wa.me/201004115026?text=' + encodeURIComponent(waText(rec)) + '" target="_blank" rel="noopener">ابعت النتيجة للمعلم</a>' +
+       '<button class="btn" id="newAttempt">محاولة جديدة</button>' +
+       '</div></div>';
+
+  h += '<div id="certWrap"' + (passed ? ' class="cert-ok"' : '') + '>';
+  if(passed){
+    h += certHTML(rec);
+  } else {
+    h += '<div class="fail"><h2>لا شهادة هذه المرة</h2>' +
+         '<p>تحتاج ' + ar(PASS) + '٪ للحصول على شهادة التقدير. راجع الأسئلة التي أخطأت فيها بالأسفل، ثم عُد إلى مذكرتك.</p></div>';
+  }
+  h += '</div>';
+
+  if(locked){
+    h += '<div class="locked">سُلم هذا الامتحان على هذا الجهاز في ' + esc(stamp(rec.ts)) +
+         '. المحاولة محفوظة ولا يمكن إعادتها هنا.</div>';
+  }
+
+  h += '<div class="sectionhead"><h2>مراجعة الأسئلة</h2><span>' + ar(rec.total) + ' سؤالاً</span></div>';
+  for(var i=0;i<rec.rows.length;i++){ h += rowHTML(rec.rows[i]); }
+
+  h += '<div class="no-print" style="margin-top:16px">' +
+       (passed ? '<button class="btn primary big" id="printCert">اطبع الشهادة</button>' : '') +
+       '<div class="btnrow"><button class="btn" id="printAll">اطبع النتيجة كاملة</button></div>' +
+       '</div>';
+  h += '<p class="hint">جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي — معلم بالأزهر الشريف وخبير ميكروسوفت<br>واتساب <a href="https://wa.me/201004115026">01004115026</a></p>';
+
+  $("result").innerHTML = h;
+  show("result");
+  stopTicker();
+  var pc = $("printCert");
+  if(pc){ pc.onclick = function(){ printMode("print-cert"); }; }
+  var pa = $("printAll");
+  if(pa){ pa.onclick = function(){ printMode(""); }; }
+  var na = $("newAttempt");
+  if(na){
+    na.onclick = function(){
+      askConfirm("محاولة جديدة",
+        "ستُحذف نتيجة هذه المحاولة من هذا الجهاز نهائياً، ولا يمكن استرجاعها. يبدأ بعدها امتحان جديد بأسئلة واختيارات مختلفة.<br>هل تريد المتابعة؟",
+        "نعم، ابدأ من جديد", resetAttempt);
+    };
+  }
+}
+
+function printMode(cls){
+  var de = document.documentElement;
+  de.classList.remove("print-cert", "print-full");
+  if(cls){ de.classList.add(cls); }
+  setTimeout(function(){ window.print(); }, 30);
+}
+window.addEventListener("afterprint", function(){
+  document.documentElement.classList.remove("print-cert", "print-full");
+});
+
+/* ====== modal ====== */
+var _modalAction = null;
+function askConfirm(title, text, yesLabel, action){
+  $("modalTitle").textContent = title;
+  $("modalText").innerHTML = text;
+  $("modalYes").textContent = yesLabel;
+  _modalAction = action;
+  $("modal").hidden = false;
+}
+
+/* ====== fresh attempt ====== */
+function resetAttempt(){
+  Store.del(RECKEY);
+  Store.del(DRAFTKEY);
+  stopTicker();
+  S = { name:"", order:[], perms:[], ans:[], i:0, started:0, limit:0, endsAt:0, submitted:false, timedOut:false, term:0 };
+  $("result").innerHTML = "";
+  $("result").hidden = true;
+  $("stname").value = "";
+  $("nameErr").hidden = true;
+  $("startBtn").textContent = "ابدأ الامتحان";
+  var radios = document.querySelectorAll('input[name="dur"]');
+  for(var i=0;i<radios.length;i++){ radios[i].checked = (radios[i].value === "0"); }
+  var tr = document.querySelectorAll('input[name="term"]');
+  for(var j=0;j<tr.length;j++){ tr[j].checked = (tr[j].value === "0"); }
+  paintTimer();
+  show("home");
+  syncHome();
+  window.scrollTo(0, 0);
+}
+
+/* the home screen always reflects whether an attempt is already in progress */
+function syncHome(){
+  var has = S.order.length > 0 && !S.submitted;
+  if($("startBtn")){ $("startBtn").hidden = has; }
+  if($("resumePanel")){ $("resumePanel").hidden = !has; }
+  if($("nameCard")){ $("nameCard").hidden = has; }
+  if($("durCard")){ $("durCard").hidden = has; }
+  if($("termCard")){ $("termCard").hidden = has; }
+  if(!has){ return; }
+  var done = 0;
+  for(var i=0;i<S.order.length;i++){ if(answered(i)){ done++; } }
+  var bits = [];
+  bits.push("الطالب: " + (S.name || "—") + ".");
+  bits.push("أجبت عن " + ar(done) + " من " + ar(S.order.length) + " سؤالاً.");
+  if(STAGE.terms && STAGE.terms[S.term]){ bits.push("الترم: " + STAGE.terms[S.term].name + "."); }
+  if(S.endsAt){
+    var left = Math.max(0, S.endsAt - Date.now());
+    bits.push("الوقت المتبقي: " + fmtDur(Math.ceil(left / 1000)) + " من " + fmtDur((S.limit || 0) * 60) + ".");
+  } else {
+    bits.push("بلا وقت محدد.");
+  }
+  $("resumeText").textContent = bits.join(" ");
+}
+
+/* ====== boot ====== */
+function startExam(){
+  if(!S.name){ $("nameErr").hidden = false; $("stname").focus(); return; }
+  var el = document.querySelector('input[name="dur"]:checked');
+  var lim = el ? parseInt(el.value, 10) : 0;
+  if(isNaN(lim)) lim = 0;
+  var te = document.querySelector('input[name="term"]:checked');
+  var tm = te ? parseInt(te.value, 10) : 0;
+  if(isNaN(tm)) tm = 0;
+  buildAttempt(lim, tm);
+  show("exam");
+  renderQ();
+  startTicker();
+}
+
+function boot(){
+  if(!Store.ok){
+    var n = $("storageNote");
+    n.hidden = false;
+    n.innerHTML = "تنبيه: هذا المتصفح لا يسمح بحفظ النتيجة محلياً، لذلك لن يُقفل الامتحان بعد التسليم ولن تُحفظ النتيجة عند إغلاق الصفحة.";
+  }
+  // ?new wipes the stored attempt once, then drops the query so a later reload behaves normally
+  try{
+    if(/[?&]new\b/.test(location.search)){
+      Store.del(RECKEY);
+      Store.del(DRAFTKEY);
+      try{ history.replaceState(null, "", location.pathname); }catch(e){}
+    }
+  }catch(e){}
+  var rec = Store.get(RECKEY);
+  if(rec && rec.rows){
+    renderResult(rec, true);
+    return;
+  }
+  var d = loadDraft();
+  if(d){
+    S.name = d.name || "";
+    S.order = d.order; S.perms = d.perms; S.ans = d.ans;
+    S.i = Math.min(d.i || 0, d.order.length - 1);
+    S.started = d.started || Date.now();
+    S.limit = d.limit || 0;
+    S.endsAt = d.endsAt || 0;
+    S.term = d.term || 0;
+    S.submitted = false;
+    $("stname").value = S.name;
+    // a timed attempt whose clock ran out while the page was closed is submitted as it stands
+    if(S.endsAt && Date.now() >= S.endsAt){ autoSubmit(); return; }
+  }
+  syncHome();
+}
+
+$("startBtn").onclick = function(){
+  S.name = $("stname").value.trim();
+  if(!S.name){ $("nameErr").hidden = false; $("stname").focus(); return; }
+  $("nameErr").hidden = true;
+  if(S.order.length){ saveDraft(); show("exam"); renderQ(); startTicker(); }
+  else { startExam(); }
+};
+$("stname").addEventListener("input", function(){ $("nameErr").hidden = true; });
+$("stname").addEventListener("keydown", function(e){ if(e.key === "Enter"){ $("startBtn").click(); } });
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = prev;
+$("fillInput").addEventListener("input", function(){
+  S.ans[S.i] = this.value; saveDraft();
+});
+$("homeBtn").onclick = function(){ show("home"); paintTimer(); syncHome(); };
+$("backToQ").onclick = function(){ show("exam"); renderQ(); paintTimer(); };
+$("resumeBtn").onclick = function(){ show("exam"); renderQ(); startTicker(); };
+$("newStartBtn").onclick = function(){
+  var pick = (STAGE.terms && STAGE.terms.length) ? "لتختار الترم ووقت الامتحان من جديد" : "لتختار وقت الامتحان من جديد";
+  askConfirm("ابدأ من جديد",
+    "ستُحذف إجابات المحاولة الحالية من هذا الجهاز، وتعود إلى الصفحة الرئيسية " + pick + " ثم تبداً محاولة جديدة بأسئلة مختلفة.<br>هل تريد المتابعة؟",
+    "نعم، ابدأ من جديد", function(){
+      var nm = S.name;
+      Store.del(DRAFTKEY);
+      stopTicker();
+      S = { name:nm, order:[], perms:[], ans:[], i:0, started:0, limit:0, endsAt:0, submitted:false, timedOut:false, term:0 };
+      $("stname").value = nm;
+      $("nameErr").hidden = true;
+      var radios = document.querySelectorAll('input[name="dur"]');
+      for(var i=0;i<radios.length;i++){ radios[i].checked = (radios[i].value === "0"); }
+      var tr = document.querySelectorAll('input[name="term"]');
+      for(var j=0;j<tr.length;j++){ tr[j].checked = (tr[j].value === "0"); }
+      $("startBtn").textContent = "ابدأ الامتحان";
+      paintTimer();
+      show("home");
+      syncHome();
+      window.scrollTo(0, 0);
+    });
+};
+$("submitBtn").onclick = function(){
+  var blanks = 0;
+  for(var i=0;i<S.order.length;i++){ if(!answered(i)) blanks++; }
+  askConfirm("تأكيد التسليم",
+    (blanks
+      ? "لديك <b>" + ar(blanks) + "</b> سؤالاً بلا إجابة، وتُحسب في النتيجة ضمن «بلا إجابة»."
+      : "أجبت عن كل الأسئلة.") +
+    "<br>بعد التسليم تُصحح ورقتك ويُقفل الامتحان على هذا الجهاز، ولا يمكن إعادة المحاولة.",
+    "تأكيد التسليم", function(){ doSubmit(false); });
+};
+$("modalNo").onclick = function(){ $("modal").hidden = true; _modalAction = null; };
+$("modalYes").onclick = function(){
+  $("modal").hidden = true;
+  var a = _modalAction;
+  _modalAction = null;
+  if(a){ a(); }
+};
+boot();
+
+</script>
+</body>
+</html>

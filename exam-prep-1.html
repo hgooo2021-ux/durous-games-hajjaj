@@ -1,0 +1,1128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8b2e3c">
+<title>امتحان الصف الأول الإعدادي | دروس حجاج</title>
+<style>
+:root{
+  --accent:#8b2e3c;
+  --accent-dark:#6d222e;
+  --accent-soft:#f9ecee;
+  --teal:var(--accent);
+  --ink:#1d2b2a;
+  --muted:#6d7f7a;
+  --paper:#fffdf8;
+  --line:#e3e8e3;
+  --ok:#1c7a4a;
+  --okbg:#eaf6ef;
+  --no:#a8283a;
+  --nobg:#fdeef0;
+  --warn:#8a5a12;
+  --warnbg:#fdf4e2;
+  --gold:#d9c07a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:#f3f5f2;
+  color:var(--ink);
+  font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;
+  font-size:16px;line-height:1.7;
+  -webkit-text-size-adjust:100%;
+}
+#app{max-width:760px;margin:0 auto;padding:16px 14px 40px}
+h1,h2,h3,p,ul,ol{margin:0}
+button{font-family:inherit}
+[hidden]{display:none !important}
+
+/* ---------- brand ---------- */
+.brand{display:flex;align-items:center;justify-content:center;gap:11px;margin:4px 0 14px}
+.brand-mark{
+  width:46px;height:46px;flex:0 0 46px;border-radius:13px;
+  background:linear-gradient(150deg,var(--accent),var(--accent-dark));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px rgba(10,40,35,.22);
+}
+.brand-mark svg{width:26px;height:26px;display:block;color:#fffdf8}
+.brand-text{text-align:right;line-height:1.3}
+.brand-name{font-size:19px;font-weight:700;color:var(--accent);letter-spacing:.2px}
+.brand-sub{font-size:11.5px;color:var(--muted);margin-top:1px}
+.brand-rule{height:2px;width:34px;background:var(--gold);border-radius:2px;margin:6px 0 0}
+.brand-cert{flex-direction:column;gap:7px;margin:0 0 10px}
+.brand-cert .brand-text{text-align:center}
+.brand-cert .brand-rule{margin:5px auto 0}
+
+/* ---------- hero ---------- */
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 18px;text-align:center;box-shadow:0 1px 3px rgba(29,43,42,.05)}
+.hero .kicker{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 14px;margin-bottom:10px}
+.hero h1{font-size:24px;line-height:1.55;font-weight:700}
+.hero .sub{font-size:13.5px;color:var(--muted);margin-top:6px}
+.hero.small{padding:18px 16px 16px}
+.hero.small h1{font-size:20px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+.pill{font-size:12px;font-weight:600;color:var(--accent-dark);background:var(--accent-soft);border:1px solid rgba(0,0,0,.05);border-radius:999px;padding:3px 11px}
+
+/* ---------- name + rules ---------- */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 16px;margin-top:12px;box-shadow:0 1px 3px rgba(29,43,42,.05)}
+.namerow label{display:block;font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.namerow input{
+  width:100%;font-family:inherit;font-size:17px;line-height:1.6;padding:13px 14px;
+  border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);
+}
+.namerow input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.rules{list-style:none;padding:0;margin:0}
+.rules li{position:relative;padding-right:26px;font-size:14.5px;color:#33433f;margin:7px 0}
+.rules li::before{content:"";position:absolute;right:6px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.rules b{color:var(--accent-dark)}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-size:15.5px;font-weight:700;color:var(--accent-dark);
+  background:#fff;border:1.5px solid var(--line);border-radius:14px;
+  padding:12px 18px;cursor:pointer;line-height:1.4;
+}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(10,40,35,.16)}
+.btn.big{width:100%;padding:15px 18px;font-size:17px;margin-top:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted);font-weight:600;font-size:14px;padding:8px 6px}
+a.btn{text-decoration:none}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btnrow .btn{flex:1 1 140px}
+.hint{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.7}
+.err{font-size:13px;color:var(--no);font-weight:700;margin-top:8px}
+.foot{
+  margin-top:22px;padding-top:14px;border-top:1px solid var(--line);
+  text-align:center;font-size:12px;color:#8a9a95;line-height:1.9;
+}
+.foot a{color:inherit;text-decoration:none;border-bottom:1px dotted #b9c6c2}
+
+/* ---------- exam ---------- */
+.ptop{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.ptop .spacer{flex:1}
+.quit{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:6px 11px;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.chip{font-size:12.5px;font-weight:700;color:var(--accent-dark);background:var(--accent-soft);border-radius:999px;padding:4px 12px}
+.chip.timer{background:#eef3ee;color:#41524d;border:1px solid #dde6de;font-variant-numeric:tabular-nums;letter-spacing:.4px}
+.chip.timer.warn{background:#fdf1d8;color:#8a5a12;border-color:#efd9ae}
+.chip.timer.danger{background:#fde9ec;color:#a8283a;border-color:#f2c7ce;animation:tpulse 1.1s ease-in-out infinite}
+@keyframes tpulse{50%{opacity:.5}}
+.durcard{padding:14px 14px 12px}
+.durhead{font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.durgroup{display:flex;gap:7px;flex-wrap:wrap}
+.durgroup label{flex:1 1 84px;position:relative;cursor:pointer;display:block}
+.durgroup input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.durgroup span{display:block;text-align:center;font-size:14px;font-weight:700;color:var(--muted);background:#fff;border:1.6px solid var(--line);border-radius:12px;padding:10px 6px;line-height:1.4}
+.durgroup input:checked + span{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-dark)}
+.durgroup input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.durhint{font-size:12px;color:var(--muted);line-height:1.7;margin-top:8px}
+.timebar{background:var(--warnbg);border:1px solid #efd9ae;border-radius:14px;padding:10px 13px;margin-bottom:10px;font-size:14px;font-weight:700;color:#7d4a10;text-align:center;line-height:1.7}
+.timeline{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.9}
+.timeline b{color:var(--ink);font-variant-numeric:tabular-nums}
+.tchip{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent-dark);background:var(--accent-soft);border-radius:999px;padding:2px 12px;margin-top:6px}
+.resumecard{border:1.6px solid var(--accent);background:var(--accent-soft)}
+.resumehead{font-size:16px;font-weight:700;color:var(--accent-dark);margin-bottom:6px}
+.resumetext{font-size:14px;color:#33433f;line-height:1.9}
+.pbar{height:7px;border-radius:999px;background:#e6ebe7;overflow:hidden;margin-bottom:12px}
+.pbar i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .18s ease}
+.qcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 16px 16px;box-shadow:0 1px 3px rgba(29,43,42,.05)}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{font-size:11.5px;font-weight:700;color:var(--accent-dark);background:var(--accent-soft);border-radius:999px;padding:2px 10px}
+.tag.plain{color:var(--muted);background:#f1f4f1}
+.qtext{font-size:19px;line-height:1.85;font-weight:600}
+.opts{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+.opt{
+  display:flex;align-items:flex-start;gap:10px;text-align:right;width:100%;
+  background:#fff;border:1.6px solid var(--line);border-radius:14px;
+  padding:13px 13px;font-size:16.5px;line-height:1.6;color:var(--ink);cursor:pointer;
+}
+.opt .ltr{
+  flex:0 0 26px;height:26px;border-radius:8px;background:#f1f4f1;color:var(--muted);
+  font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+.opt.on{border-color:var(--accent);background:var(--accent-soft)}
+.opt.on .ltr{background:var(--accent);color:#fff}
+.opt .txt{flex:1}
+.fillwrap{margin-top:14px}
+.fillwrap input{
+  width:100%;font-family:inherit;font-size:17px;padding:13px 14px;text-align:center;
+  border:1.6px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);
+}
+.fillwrap input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.fillwrap .flabel{font-size:12.5px;color:var(--muted);text-align:center;margin-bottom:6px}
+.nav{display:flex;gap:9px;margin-top:12px}
+.nav .btn{flex:1}
+
+/* ---------- review grid ---------- */
+.numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:7px;margin-top:12px}
+.num{font-family:inherit;font-size:14px;font-weight:700;padding:9px 0;border-radius:11px;border:1.5px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+.num.done{background:var(--accent-soft);border-color:var(--accent-soft);color:var(--accent-dark)}
+.num.blank{background:#fff;border-color:#e8c9a0;color:var(--warn)}
+.warn{background:var(--warnbg);border:1px solid #efd9ae;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14.5px;color:#6d4a10;line-height:1.8}
+.warn b{color:#8a5a12}
+.okline{background:var(--okbg);border:1px solid #c9e6d4;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14.5px;color:#14603a;line-height:1.8}
+
+/* ---------- result ---------- */
+.scorecard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 16px;text-align:center;box-shadow:0 1px 3px rgba(29,43,42,.05)}
+.scorecard .who{font-size:14px;color:var(--muted)}
+.scorecard .who b{color:var(--ink);font-size:15.5px}
+.pct{font-size:56px;font-weight:700;line-height:1.1;color:var(--accent);margin:6px 0 2px;letter-spacing:-1px}
+.pct small{font-size:24px;font-weight:700}
+.tally{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.tally div{background:#f4f7f4;border:1px solid var(--line);border-radius:13px;padding:7px 13px;font-size:13px;color:var(--muted);font-weight:600}
+.tally div b{display:block;font-size:19px;color:var(--ink);margin-top:1px}
+.tally .r b{color:var(--ok)}
+.tally .w b{color:var(--no)}
+.tally .b b{color:var(--warn)}
+.sectionhead{display:flex;align-items:baseline;gap:8px;margin:20px 2px 4px}
+.sectionhead h2{font-size:17px;font-weight:700}
+.sectionhead span{font-size:12.5px;color:var(--muted)}
+.qrow{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;margin-top:10px}
+.qrow .head{display:flex;align-items:flex-start;gap:8px;margin-bottom:6px}
+.qrow .n{flex:0 0 30px;height:30px;border-radius:9px;background:#f1f4f1;color:var(--muted);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.qrow .qt{flex:1;font-size:15.5px;font-weight:600;line-height:1.75}
+.qrow.right{border-color:#cfe6d8}
+.qrow.wrong{border-color:#f0cfd5}
+.qrow.blank{border-color:#efdcbb}
+.qrow .line{font-size:14.5px;line-height:1.8;margin-top:7px;padding:9px 11px;border-radius:11px;background:#f7f9f7}
+.qrow .line .lbl{font-size:11.5px;font-weight:700;color:var(--muted);display:block;margin-bottom:1px}
+.qrow .line.mine{background:#f7f9f7}
+.qrow .line.mine.bad{background:var(--nobg)}
+.qrow .line.key{background:var(--okbg)}
+.qrow .line.key .val{color:#14603a;font-weight:700}
+.qrow .line.blankline{background:var(--warnbg)}
+.qrow .expl{font-size:13.5px;color:#41524d;background:#fbfaf3;border:1px dashed #e6dcc0;border-radius:11px;padding:9px 11px;margin-top:7px;line-height:1.8}
+.qrow .expl .lbl{font-size:11.5px;font-weight:700;color:#8a6b1f;display:block;margin-bottom:1px}
+.badge{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.badge.no{background:var(--nobg);color:var(--no)}
+.badge.bl{background:var(--warnbg);color:var(--warn)}
+.locked{background:#f1f4f1;border:1px solid var(--line);border-radius:13px;padding:10px 13px;font-size:13px;color:var(--muted);margin-top:12px;line-height:1.75}
+
+/* ---------- certificate ---------- */
+.cert{
+  background:var(--paper);
+  border:2px solid var(--gold);
+  border-radius:18px;
+  padding:5px;
+  box-shadow:0 3px 14px rgba(29,43,42,.08);
+  margin-top:16px;
+}
+.cert-inner{
+  border:1px solid #e6d9ae;
+  border-radius:14px;
+  padding:20px 16px 16px;
+  text-align:center;
+  background:radial-gradient(circle at 50% 0%, #fffdf3 0%, #fffdf8 60%);
+}
+.cert-kicker{
+  display:inline-block;font-size:13px;font-weight:700;color:#8a6b1f;letter-spacing:1px;
+  background:#fbf3d8;border:1px solid #ecdca6;border-radius:999px;padding:3px 14px;margin-bottom:10px;
+}
+.cert-title{font-size:24px;font-weight:700;color:var(--accent);margin-bottom:10px}
+.cert-lead{font-size:14px;color:var(--muted);margin-bottom:4px}
+.cert-name{
+  font-size:26px;font-weight:700;line-height:1.6;margin:2px 0 10px;
+  padding:2px 10px 6px;border-bottom:2px dotted var(--gold);display:inline-block;min-width:60%;
+}
+.cert-body{font-size:15.5px;line-height:1.9;color:#33433f;margin:0 auto 12px;max-width:34em}
+.cert-score{
+  display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:center;
+  background:#f2f7f3;border:1.5px solid #cfe4d6;border-radius:14px;padding:8px 16px;font-size:16px;
+}
+.cert-score b{font-size:22px;color:var(--accent)}
+.cert-scope{font-size:13px;color:#8a6b1f;background:#fbf3d8;border:1px solid #ecdca6;border-radius:999px;display:inline-block;padding:2px 12px;margin-top:10px}
+.cert-date{font-size:13.5px;color:var(--muted);margin-top:10px}
+.cert-sign{margin-top:16px;padding-top:12px;border-top:1px solid #ece3c6}
+.cert-sign-name{font-size:16.5px;font-weight:700;color:#2a3b37}
+.cert-sign-role{font-size:13px;color:var(--muted);margin-top:2px}
+.cert-foot{
+  margin-top:14px;padding-top:10px;border-top:1px solid #ece3c6;
+  font-size:12px;color:#8a9a95;line-height:1.8;
+}
+.cert-foot a{color:inherit;text-decoration:none}
+.fail{background:var(--paper);border:1px solid #f0d9b8;border-radius:18px;padding:18px 16px;margin-top:16px;text-align:center}
+.fail h2{font-size:18px;color:var(--warn);margin-bottom:6px}
+.fail p{font-size:14.5px;color:#5d6b66;line-height:1.9}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(20,32,30,.5);display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
+.modal .box{background:var(--paper);border-radius:18px;padding:20px 18px;max-width:420px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.modal h3{font-size:18px;margin-bottom:8px}
+.modal p{font-size:14.5px;color:#4a5a55;line-height:1.85}
+.modal .btnrow{margin-top:16px}
+.modal .btnrow .btn{flex:1}
+
+@media (max-width:380px){
+  #app{padding:12px 10px 32px}
+  .brand-mark{width:42px;height:42px;flex-basis:42px;border-radius:12px}
+  .brand-name{font-size:17.5px}
+  .hero h1{font-size:21px}
+  .qtext{font-size:17.5px}
+  .opt{font-size:15.5px;padding:12px 11px}
+  .pct{font-size:48px}
+  .cert-name{font-size:23px}
+  .cert-title{font-size:21px}
+}
+/* projector / large screen: bigger reading size, same layout */
+@media (min-width:900px){
+  #app{max-width:820px}
+  .qtext{font-size:23px}
+  .opt{font-size:19px;padding:15px}
+  .hero h1{font-size:28px}
+}
+
+/* ---------- print ---------- */
+@media print{
+  @page{margin:12mm}
+  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #app{max-width:none;padding:0}
+  .no-print,.btn,.hint,.ptop,.pbar,.nav,.modal{display:none !important}
+  .card,.qcard,.qrow,.scorecard,.hero{box-shadow:none}
+  .qrow{break-inside:avoid;page-break-inside:avoid;padding:9px 11px 8px;margin-top:7px;border-radius:10px}
+  .qrow .head{margin-bottom:3px}
+  .qrow .n{flex:0 0 24px;height:24px;font-size:11.5px;border-radius:7px}
+  .qrow .qt{font-size:13.5px;line-height:1.6}
+  .qrow .line{margin-top:4px;padding:4px 8px;font-size:12.5px;line-height:1.6;border-radius:8px}
+  .qrow .line .lbl{display:inline;font-size:11.5px;margin:0 0 0 6px}
+  .qrow .expl{margin-top:4px;padding:4px 8px;font-size:12px;line-height:1.6;border-radius:8px}
+  .qrow .expl .lbl{display:inline;margin:0 0 0 6px}
+  .sectionhead{margin:10px 2px 2px}
+  .badge{font-size:10.5px;padding:1px 7px}
+  .cert{box-shadow:none;page-break-inside:avoid;break-inside:avoid}
+  .cert-inner{padding:26px 22px}
+  .cert-title{font-size:26px}
+  .cert-name{font-size:28px}
+  .locked{border:1px solid #ddd}
+}
+/* print exactly one thing: the certificate */
+html.print-cert #result > *:not(#certWrap.cert-ok){display:none !important}
+html.print-cert #result{padding:0}
+html.print-cert .cert{margin:0;page-break-after:avoid}
+html.print-cert .cert-foot{display:block}
+/* full result print: score + certificate page + review */
+html.print-full #result > *:not(.printable){display:none !important}
+html.print-full #certWrap{page-break-after:always;break-after:page}
+html.print-full .qrow .head{gap:6px}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= HOME ================= -->
+  <section id="home">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6.4C16.2 3.6 11 2.6 5 2.6v21.2c6 0 11.2 1 15 3.8 3.8-2.8 9-3.8 15-3.8V2.6c-6 0-11.2 1-15 3.8Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M20 6.4v21.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+      <div class="brand-text">
+        <div class="brand-name">دروس حجاج</div>
+        <div class="brand-sub">الدراسات الاجتماعية</div>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="kicker">امتحان إلكتروني</div>
+      <h1>الصف الأول الإعدادي</h1>
+      <p class="sub">الدراسات الاجتماعية · ٤ وحدات دراسية</p>
+      <div class="pills"><span class="pill">٣٠ سؤالاً</span><span class="pill">بلا مؤقت</span><span class="pill">يعمل بدون إنترنت</span></div>
+    </div>
+
+    <div class="card resumecard" id="resumePanel" hidden>
+      <div class="resumehead">لديك محاولة لم تُسلَّم بعد</div>
+      <div class="resumetext" id="resumeText"></div>
+      <div class="btnrow" style="margin-top:12px">
+        <button class="btn primary" id="resumeBtn">متابعة المحاولة</button>
+        <button class="btn" id="newStartBtn">ابدأ من جديد</button>
+      </div>
+    </div>
+
+    <div class="card namerow" id="nameCard">
+      <label for="stname">اسم الطالب</label>
+      <input id="stname" type="text" placeholder="اكتب اسمك كما تريده في شهادة التقدير" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="60">
+      <div class="err" id="nameErr" hidden>اكتب اسمك أولاً لتبدأ الامتحان.</div>
+    </div>
+
+    <div class="card">
+      <ul class="rules">
+        <li><b>٣٠ سؤالاً</b> تُسحب عشوائياً من بنك المرحلة كله (٤٠٠ سؤالاً)، بلا تكرار في المحاولة الواحدة.</li>
+        <li>ترتيب الأسئلة وترتيب الاختيارات يتغير في كل محاولة.</li>
+        <li>لا يوجد وقت محدد افتراضياً؛ وإن اخترت وقتاً يظهر عد تنازلي ويُسلّم الامتحان تلقائياً عند انتهائه.</li>
+        <li>تستطيع الرجوع لأي سؤال وتغيير إجابتك قبل التسليم.</li>
+        <li><b>محاولة واحدة</b> فقط لكل طالب على هذا الجهاز. بعد التسليم يُقفل الامتحان.</li>
+        <li>لا تظهر الإجابة الصحيحة إلا بعد التسليم.</li>
+        <li>عند ٦٠٪ أو أكثر تحصل على شهادة تقدير قابلة للطباعة.</li>
+      </ul>
+    </div>
+
+    
+    <div class="card durcard" id="durCard">
+      <div class="durhead">وقت الامتحان</div>
+      <div class="durgroup" id="durGroup">
+        <label><input type="radio" name="dur" value="0" checked><span>بدون وقت</span></label>
+        <label><input type="radio" name="dur" value="30"><span>٣٠ دقيقة</span></label>
+        <label><input type="radio" name="dur" value="45"><span>٤٥ دقيقة</span></label>
+      </div>
+      <div class="durhint" id="durHint">بدون وقت يعني أن الطالب يأخذ وقته كاملاً. إن اخترت ٣٠ أو ٤٥ دقيقة يبدأ العد التنازلي عند الضغط على «ابدأ الامتحان» ويُسلّم الامتحان تلقائياً عند انتهائه.</div>
+    </div>
+
+    <button class="btn primary big" id="startBtn">ابدأ الامتحان</button>
+    <p class="hint" id="storageNote" hidden></p>
+    <p class="hint">جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي — معلم بالأزهر الشريف وخبير ميكروسوفت<br>واتساب <a href="https://wa.me/201004115026">01004115026</a></p>
+  </section>
+
+  <!-- ================= EXAM ================= -->
+  <section id="exam" hidden>
+    <div class="ptop">
+      <button class="quit" id="homeBtn">→ الرئيسية</button>
+      <span class="spacer"></span>
+      <span class="chip timer" id="timerChip" hidden>٠٠:٠٠</span>
+      <span class="chip" id="counter">السؤال ١ من ٣٠</span>
+    </div>
+    <div class="pbar"><i id="pbarFill"></i></div>
+
+    <div class="qcard">
+      <div class="qmeta"><span class="tag" id="qtype"></span><span class="tag plain" id="qunit"></span></div>
+      <div class="qtext" id="qtext"></div>
+      <div class="opts" id="opts"></div>
+      <div class="fillwrap" id="fillwrap" hidden>
+        <div class="flabel">اكتب الكلمة أو العبارة المطلوبة في الفراغ</div>
+        <input id="fillInput" type="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="إجابتك هنا">
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="btn" id="prevBtn">السابق</button>
+      <button class="btn primary" id="nextBtn">التالي</button>
+    </div>
+    <p class="hint">يمكنك تغيير إجابتك في أي وقت قبل التسليم.</p>
+  </section>
+
+  <!-- ================= PRE-SUBMIT REVIEW ================= -->
+  <section id="pre" hidden>
+    <div class="ptop">
+      <button class="quit" id="backToQ">→ عودة للأسئلة</button>
+      <span class="spacer"></span>
+      <span class="chip timer" id="timerChip2" hidden>٠٠:٠٠</span>
+      <span class="chip" id="preChip">مراجعة</span>
+    </div>
+    <div class="hero small">
+      <h1>مراجعة قبل التسليم</h1>
+      <p class="sub" id="preSub"></p>
+    </div>
+    <div class="numgrid" id="preList"></div>
+    <div id="preMsg"></div>
+    <button class="btn primary big" id="submitBtn">تسليم الامتحان</button>
+    <p class="hint">بعد التسليم لا يمكن إعادة المحاولة على هذا الجهاز.</p>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section id="result" hidden></section>
+
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="box">
+    <h3 id="modalTitle">تأكيد التسليم</h3>
+    <p id="modalText"></p>
+    <div class="btnrow">
+      <button class="btn" id="modalNo">إلغاء</button>
+      <button class="btn primary" id="modalYes">تأكيد التسليم</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ====== injected data ====== */
+var STAGE = {"id":"e1","name":"الصف الأول الإعدادي","subject":"الدراسات الاجتماعية","units":["الملامح الطبيعية لإفريقيا","الحضارة المصرية القديمة وإفريقيا","النظم البيئية في إفريقيا","علاقة مصر بإفريقيا في العصور الوسطى"]};
+var Q = [[0,"t","تعد قارة إفريقيا ثاني أكبر قارات العالم مساحة بعد قارة آسيا.",null],[0,"t","يحد قارة إفريقيا من جهة الغرب المحيط الهندي.",null],[0,"t","تقترب قارة إفريقيا من قارة أوروبا عند مضيق جبل طارق.",null],[0,"t","تضم قارة إفريقيا 54 دولة مختلفة في المساحة.",null],[0,"t","تعد مصر أكبر دول قارة إفريقيا من حيث المساحة.",null],[0,"t","تقع معظم مساحة قارة إفريقيا في النصف الجنوبي للكرة الأرضية.",null],[0,"t","قام الرحالة المصري حرخوف بأربع رحلات استكشافية إلى جنوب مصر في عصر الدولة القديمة.",null],[0,"t","أرسل الملك نخاو الثاني بعثة فينيقية للدوران حول إفريقيا استغرقت ثلاث سنوات.",null],[0,"t","نجح الرحالة ابن بطوطة في اختراق الصحراء الكبرى حتى وصل إلى دولة مالي.",null],[0,"t","أول أوروبي أبحر حول الطرف الجنوبي لإفريقيا (رأس الرجاء الصالح) هو بارتولوميو دياس.",null],[0,"t","يعد جون سبيك أول من أطلق اسم منبع النيل على بحيرة فيكتوريا.",null],[0,"t","تتصل قارة إفريقيا بقارة آسيا عن طريق شبه جزيرة سيناء.",null],[0,"t","تعد هضبة الحبشة (الإثيوبية) أعلى هضاب قارة إفريقيا.",null],[0,"t","يقع جبل العوينات على الحدود بين مصر وليبيا والسودان فوق هضبة شمال إفريقيا.",null],[0,"t","تعد هضبة البحيرات الاستوائية المنبع الموسمي لمياه نهر النيل.",null],[0,"t","يقطع الأخدود الإفريقي العظيم الجزء الشرقي من الهضبة الجنوبية بإفريقيا.",null],[0,"t","تعد جبال أطلس من الجبال الانكسارية في شمال غرب إفريقيا.",null],[0,"t","يعد جبل توبقال بالمغرب أعلى قمة جبلية في سلسلة جبال أطلس.",null],[0,"t","تعد جبال البحر الأحمر جبالاً انكسارية تمتد في مصر والسودان وإريتريا.",null],[0,"t","يعد جبل كلمنجارو أعلى قمة جبلية في قارة إفريقيا وتغطي قمة الجليد.",null],[0,"t","تنحدر هضبة البحيرات الاستوائية من الشمال إلى الجنوب.",null],[0,"t","تتسع السهول الساحلية للبحر المتوسط في بلاد المغرب العربي.",null],[0,"t","تعد جزيرة مدغشقر أكبر جزر قارة إفريقيا وتقع في المحيط الأطلنطي.",null],[0,"t","تشغل مساحة حوض نهر النيل نحو 10% من مساحة قارة إفريقيا.",null],[0,"t","تأسس تجمع دول حوض النيل (الأندوجو) عام 1983م بمبادرة من مصر.",null],[0,"t","تتميز المنابع الدائمة لنهر النيل بسقوط الأمطار الصيفية فقط.",null],[0,"t","تعد بحيرة فيكتوريا ثاني أكبر البحيرات الطبيعية العذبة في العالم.",null],[0,"t","يمد النيل الأزرق ونهر عطبرة نهر النيل بالمياه في فصل الصيف.",null],[0,"t","قامت مصر بتمويل وإنشاء خزان سنار على النيل الأزرق لصالح السودان.",null],[0,"t","شيدت مصر سد أوين في أوغندا لتوليد الطاقة الكهربائية.",null],[0,"t","نصت اتفاقية عام 1929م على عدم قيام أي دولة بمشروعات على النيل دون موافقة مصر.",null],[0,"t","وقعت مصر وإثيوبيا والسودان اتفاقية إعلان المبادئ في عام 2015م.",null],[0,"t","نشأت حضارة كوش القديمة في شمال دولة السودان حول نهر النيل.",null],[0,"t","تأثر الكوشيون بالحضارة المصرية القديمة في بناء الأهرامات وعبادة الإله آمون.",null],[0,"t","نشأت حضارة أكسوم القديمة في شمال إفريقيا بدولة تونس.",null],[0,"t","اعتمدت حضارة قرطاج في نشأتها أساساً على الزراعة في حوض نهر النيل.",null],[0,"t","يرجع الفضل للفينيقيين في تأسيس مدينة قرطاج على البحر المتوسط.",null],[0,"t","تقع مصر في الركن الشمالي الشرقي لقارة إفريقيا.",null],[0,"t","يحد قارة إفريقيا من الشمال البحر الأحمر.",null],[0,"t","يمر خط جرينتش (خط الطول الرئيسي) بالجزء الغربي من قارة إفريقيا.",null],[0,"t","يصنع نهر كاجيرا المنبع الرئيسي المتجه لبحيرة فيكتوريا.",null],[0,"t","تحيط السهول الفيضية بأنهار النيجر والكونغو والنيل وتتميز بخصوبة تربتها.",null],[0,"t","تتميز سهول البحر الأحمر بالاتساع الكبير وغناها بالزراعة المطرية.",null],[0,"t","تعد جبال دراكنزبرج من السلاسل الجبلية في جنوب قارة إفريقيا.",null],[0,"t","يقصد بالاقتصاد الأزرق الاستثمار المستدام للموارد المائية والبحرية.",null],[0,"t","تضم هضبة شمال إفريقيا واحة سيوة بمصر وواحة الجوف بليبيا.",null],[0,"t","شهدت بحيرة فيكتوريا انخفاضاً شديداً في البخر مما زاد وصول مياهها لمصر.",null],[0,"t","استخدم البرتغاليون طريق رأس الرجاء الصالح للوصول إلى الهند في القرن 15م.",null],[0,"t","تولى الرئيس عبد الفتاح السيسي رئاسة الاتحاد الإفريقي عام 2019م.",null],[0,"t","تضم قارة إفريقيا 70 دائرة عرض وتمر بها 3 دوائر رئيسية.",null],[0,"m","تعد قارة إفريقيا ثاني أكبر قارات العالم مساحة وتبلغ مساحتها حوالي …… مليون كم2.",["24.2","17.8","44.5","30.4"]],[0,"m","يفصل قارة إفريقيا عن قارة أوروبا من جهة الشمال ……",["البحر الأحمر","المحيط الهندي","البحر المتوسط","المحيط الأطلنطي"]],[0,"m","تقترب قارة إفريقيا من قارة آسيا عند مضيق ……",["باب المندب","هرمز","موزمبيق","جبل طارق"]],[0,"m","تعد دولة …… أكبر دول قارة إفريقيا مساحة.",["السودان","نيجيريا","مصر","الجزائر"]],[0,"m","قام الرحالة المصري …… بأربع رحلات إلى الجنوب في عصر الدولة القديمة.",["المسعودي","حرخوف","ابن بطوطة","أحمس"]],[0,"m","أرسل الملك …… بعثة من الفينيقيين للدوران حول قارة إفريقيا.",["تحتمس الثالث","رمسيس الثاني","نخاو الثاني","سنفرو"]],[0,"m","الرحالة العربي الذي اخترق الصحراء الكبرى ووصل إلى مدينة مالي هو ……",["ابن بطوطة","الإدريسي","المسعودي","ابن خلدون"]],[0,"m","أول مستكشف أوروبي أبحر حول رأس الرجاء الصالح هو ……",["بارتولوميو دياس","ماجلان","جون سبيك","فاسكو دي جاما"]],[0,"m","تعد هضبة …… أعلى هضاب قارة إفريقيا وتربتها بركانية خصبة.",["الهضبة الجنوبية","شمال إفريقيا","الحبشة (إثيوبيا)","البحيرات الاستوائية"]],[0,"m","يعد جبل …… أعلى قمة جبلية في قارة إفريقيا وتغطي قمة الجليد.",["توبقال","شايب البنات","كلمنجارو","كينيا"]],[0,"m","تمتد جبال أطلس في شمال غرب إفريقيا وتحصر بينها هضبة ……",["العوينات","الحبشة","دكن","الشطوط"]],[0,"m","أعلى قمة جبلية في جبال البحر الأحمر بمصر هي جبل ……",["موسى","كاترين","العوينات","شايب البنات"]],[0,"m","تقع بحيرة فيكتوريا ضمن هضبة …… وتعد المصدر الرئيسي لمياه النيل الاستوائي.",["الشطوط","الصحراء الكبرى","البحيرات الاستوائية","الحبشة"]],[0,"m","تتصل قارة إفريقيا بقارة آسيا برياً عن طريق ……",["مضيق باب المندب","شبه جزيرة سيناء","قناة السويس","مضيق جبل طارق"]],[0,"m","أكبر جزر قارة إفريقيا مساحة وتقع في المحيط الهندي هي جزيرة ……",["مدغشقر","سقاطرة","الرأس الأخضر","القمر"]],[0,"m","يطلق على التجمع الاقتصادي والمائي لدول حوض النيل الذي تأسس عام 1983 اسم ……",["الكوميسا","النيباد","الأندوجو","الإيكواس"]],[0,"m","معنى كلمة «الأندوجو» باللغة السواحلية هو ……",["التعاون","الإخاء","التنمية","السلام"]],[0,"m","تنبع معظم مياه النيل الموسمية من هضبة …… في فصل الصيف.",["الحبشة","البحيرات الاستوائية","العوينات","الشطوط"]],[0,"m","يعد نهر …… المصدر الرئيسي والمنبع الأول لمياه بحيرة فيكتوريا.",["السوباط","عطبرة","كاجيرا","النيل الأزرق"]],[0,"m","شيدت مصر سد أواين في دولة …… لتوليد الطاقة الكهربائية.",["كينيا","تنزانيا","السودان","أوغندا"]],[0,"m","أنشأت مصر خزان …… على النيل الأزرق لصالح دولة السودان.",["التاجي","أسوان","جبل الأولياء","سنار"]],[0,"m","قامت حضارة كوش القديمة في شمال دولة …… وتمركزت في بدايتها بمدينة نبتة.",["ليبيا","تونس","السودان","إثيوبيا"]],[0,"m","تعد أهرامات مروي الأثرية من أبرز مخلفات حضارة …… القديمة.",["كوش","الفينيقية","قرطاج","أكسوم"]],[0,"m","نشأت حضارة أكسوم القديمة في شرق إفريقيا بدولتي ……",["إثيوبيا وإريتريا","تونس والجزائر","كينيا وتنزانيا","مصر والسودان"]],[0,"m","أسس الفينيقيون مدينة …… على الساحل الشمالي لإفريقيا لتأمين تجارتهم.",["طيبة","مروي","أكسوم","قرطاج"]],[0,"m","تقع واحة سيوة في مصر فوق هضبة ……",["شمال إفريقيا","البحيرات الاستوائية","الحبشة","الجنوبية"]],[0,"m","يحد قارة إفريقيا من جهة الشرق البحر الأحمر و ……",["خليج غينيا","المحيط الهندي","المحيط الأطلنطي","البحر المتوسط"]],[0,"m","المستكشف البريطاني الذي وصل إلى بحيرة فيكتوريا وسماها منبع النيل هو ……",["جون سبيك","هنري الملاح","فاسكو دي جاما","دياس"]],[0,"m","استكشف محمد علي باشا منابع النيل الأبيض عام ……م.",["1869","1839","1914","1798"]],[0,"m","تضيق السهول الساحلية للبحر المتوسط في بلاد المغرب العربي بسبب اقتراب جبال ……",["أطلس","البحر الأحمر","الكاب","كلمنجارو"]],[0,"m","يفصل جزيرة مدغشقر عن الساحل الشرقي لإفريقيا مضيق ……",["موزمبيق","هرمز","باب المندب","جبل طارق"]],[0,"m","تتميز هضبة الحبشة بخصوبة تربتها بفضل الطفوح ……",["الجيرية","البركانية","الرملية","الرسوبية"]],[0,"m","من الأنهار التي تمد نهر النيل بالمياه من المنابع الموسمية نهر ……",["كاجيرا","النيل الأزرق","الكونغو","الزامبيزي"]],[0,"m","وقعت مصر وإثيوبيا والسودان اتفاقية إعلان المبادئ الخاصة بنهر النيل عام ……م.",["1929","1959","2020","2015"]],[0,"m","اشتهرت حضارة أكسوم بتصدير الذهب و العاج و ……",["البردي والكتان","الأقمشة والسجاد","الخشب والحديد","العطور والتوابل"]],[0,"m","أول بناء حجري ضخم في التاريخ هو هرم زوسر المدرج الذي بناه الوزير ……",["سمير","حرخوف","إنيني","إيمحوتب"]],[0,"m","تمتد قارة إفريقيا بين دائرتي عرض 37°30' شمالاً و …… جنوباً.",["17°","51°","34°30'","23°50'"]],[0,"m","يمر مدار …… بجنوب قارة إفريقيا.",["الجدي","القطب الشمالي","السرطان","الاستواء"]],[0,"m","يوجد جبل العوينات على الحدود المثلثة بين مصر وليبيا و ……",["تشاد","السودان","النيجر","الجزائر"]],[0,"m","من الجبال البركانية في وسط قارة إفريقيا جبل ……",["شايب البنات","الكاب","كينيا","أطلس"]],[0,"m","تصب مياه نهر النيل في نهايته شمالاً في ……",["البحر الأحمر","المحيط الأطلنطي","البحر المتوسط","المحيط الهندي"]],[0,"m","تشمل المستنقعات الكثيفة في النيل الاستوائي إهدار كميات مائية بسبب ارتفاع نسبة ……",["البخر","الأمطار","التكثف","الجليد"]],[0,"m","تولى محمد علي باشا وابنه وخلفاؤه اهتماماً بكشف منابع النيل لتأمين الأمن …… لمصر.",["العسكري فقط","التجاري الداخلي","السياحي","المائي والقومي"]],[0,"m","تمتاز سهول المحيط الأطلنطي غرب إفريقيا بكونها ……",["صحراوية قاحلة","ضيقة جداً","واسعة وغنية بالحقول الزراعية","جبلية صخرية"]],[0,"m","عبدت مملكة كوش بعض الآلهة المصرية القديمة مثل الإله ……",["آتون","بعل","مورو","آمون"]],[0,"m","قامت حضارة قرطاج بموقع استراتيجي منتصف طريق التجارة بالبحر المتوسط بين مدن ……",["مصر والنوبة","كوش وأكسوم","الهند واليمن","الشام وإسبانيا"]],[0,"m","يرجع تقسيم إفريقيا إلى 54 دولة إلى تصارع الدول …… لنهب ثرواتها.",["الإسلامية","الإفريقية","الآسيوية","الاستعمارية"]],[0,"m","يحد قارة إفريقيا من الشمال البحر المتوسط ومن الغرب المحيط ……",["القطبي","الهندي","الهادي","الأطلنطي"]],[0,"m","نهر يصب في بحيرة فيكتوريا من جهة الغرب يعد المصدر الأول لمياهها هو ……",["النيل الأبيض","عطبرة","السوباط","كاجيرا"]],[0,"m","الاستثمار المستدام للموارد البحرية والمائية يسمى بالاقتصاد ……",["الأخضر","الدائري","الرقمي","الأزرق"]],[1,"t","يضم العصر العتيق الأسرتين الأولى والثانية وشهد توحيد الملك نعرمر لمصر.",null],[1,"t","اتخذ الملك نعرمر مدينة طيبة عاصمة لمصر في العصر العتيق.",null],[1,"t","أطلق المؤرخون على عصر الدولة القديمة اسم عصر بناة الأهرام.",null],[1,"t","يعد هرم الملك زوسر المدرج بسقارة أول بناء حجري ضخم في التاريخ.",null],[1,"t","صمم الوزير إيمحوتب الهرم الأكبر للملك خوفو.",null],[1,"t","أرسل الملك سنفرو أسطولاً بحرياً مكوناً من 40 سفينة لإحضار خشب الأرز من فينيقيا.",null],[1,"t","لقب الملك سنفرو بالملك المحسن المحبوب بسبب عدله وازدهار البلاد في عهده.",null],[1,"t","أطلق الكهنة على تمثال شيخ البلد هذا الاسم بسبب تشابهه مع شيخ بلدتهم، واسمه الأصلي كاعبر.",null],[1,"t","يعد تمثال الكاتب المصري الجالس من التماثيل التي تعكس مكانة الكاتب المرموقة.",null],[1,"t","الملك أوسركاف هو مؤسس الأسرة الرابعة وشيد الأهرامات الكاملة بالجيزة.",null],[1,"t","الملك أوناس هو أول من كتب نصوص الأهرام (متون الأهرام) داخل حجرة الدفن.",null],[1,"t","سادت الفوضى وتدهورت البلاد في أواخر عهد الملك بيبي الثاني بالأسرة السادسة.",null],[1,"t","انتشرت بعض المعبودات المصرية مثل الصقر (حورس) في أوغندا خلال عصر الدولة القديمة.",null],[1,"t","أرسل الملك بيبي الثاني رسالة شكر للرحالة حرخوف بعد رحلته الرابعة لجنوب مصر.",null],[1,"t","نجح حكام مدينة طيبة في تأسيس الأسرة الحادية عشرة وإعادة توحيد البلاد في الدولة الوسطى.",null],[1,"t","يعد الملك منتوحتب الثاني مؤسس الأسرة الحادية عشرة وقضى على نفوذ حكام الأقاليم.",null],[1,"t","نقل الملك أمنمحات الأول عاصمة البلاد من طيبة إلى مدينة إثيت تاوي (اللشت بالجيزة).",null],[1,"t","أقيمت سلسلة حصون على الحدود الغربية للدلتا في عهد أمنمحات الأول للحماية من الغارات الليبية.",null],[1,"t","شيد الملك سنوسرت الثالث حصني سمنة وقمنة عند الجندل الثاني لتأمين الحدود الجنوبية.",null],[1,"t","أمر الملك سنوسرت الثالث بحفر قناة سيزوستريس لتربط البحر الأحمر بالبحر المتوسط عن طريق النيل.",null],[1,"t","أنشأ الملك أمنمحات الثالث سد اللاهون عند مدخل بحيرة موريس (قارون) للحماية من المجاعة.",null],[1,"t","أقام الملك أمنمحات الثالث مقياساً للنيل عند الجندل الأول بالقاهرة.",null],[1,"t","تعد الملكة سبك نفرو أول حاكمة سميت على اسم الإله سبك وهي آخر حكام الأسرة 12.",null],[1,"t","جاء الهكسوس من وسط آسيا واتخذوا من مدينة أواريس عاصمة لهم بشرق الدلتا.",null],[1,"t","حارب الملك سقنن رع الثاني الهكسوس واستشهد في المعركة وشجعته زوجته إياح حتب.",null],[1,"t","قاد الملك كامس حملة مفاجئة على بلاد كوش لقطع الإمدادات عن الهكسوس.",null],[1,"t","تمكن الملك أحمس الأول من طرد الهكسوس ومطاردتهم حتى فلسطين وتأسيس الدولة الحديثة.",null],[1,"t","لعبت الملكة إياح حتب دوراً عسكرياً وقيادياً شجعت فيه أبناءها كامس وأحمس.",null],[1,"t","يطلق على عصر الدولة الحديثة عصر المجد الحربي وبناة الإمبراطورية.",null],[1,"t","اتخذ الملك أحمس الأول من مدينة أواريس عاصمة لمصر في الدولة الحديثة.",null],[1,"t","جعل الملك تحتمس الأول المنطقة من نبتة إلى شمال إدفو وحدة إدارية يحكمها الابن الملكي لكوش.",null],[1,"t","اختار المهندس إنيني منطقة وادي الملوك لدفن الملك تحتمس الأول بأمان.",null],[1,"t","أرسلت الملكة حتشبسوت بعثة تجارية شهيرة إلى بلاد بونت (الصومال حالياً).",null],[1,"t","قاد الملك تحتمس الثالث 16 حملة عسكرية في آسيا وانتصر في معركة مجدو على أمراء قادش.",null],[1,"t","حرص تحتمس الثالث على تربية أبناء أمراء آسيا في مصر لضمان ولائهم.",null],[1,"t","دعت الثورة الدينية للملك إخناتون (أمنحتب الرابع) إلى عبادة الإله آمون.",null],[1,"t","أعاد الملك توت عنخ آمون عاصمة البلاد إلى طيبة وأعاد لعبادة آمون مكانتها.",null],[1,"t","ترجع شهرة الملك توت عنخ آمون العالمية إلى اكتشاف مقبرته كاملة بكنوزها عام 1922م.",null],[1,"t","خاض الملك رمسيس الثاني معركة قادش ضد الحيثيين وأبرم معهم أول معاهدة سلام.",null],[1,"t","أمر الملك رمسيس الثاني بنحت معبدين في أبو سمبل أحدهما له والآخر لزوجته نفرتاري.",null],[1,"t","يعد الملك رمسيس الثالث المؤسس الحقيقي للأسرة العشرين وتصدى لشعوب البحر المتوسط.",null],[1,"t","ساد العصر المتأخر حالة من القوة والازدهار العسكري في كافة أنحاء مصر.",null],[1,"t","أقام المصريون القدماء محطات تجارية جنوباً على طول النيل لتبادل السلع مع كوش.",null],[1,"t","ارتدى نبلاء مملكة كوش ملابس مشابهة للنخبة المصرية تأثراً بالحضارة المصرية.",null],[1,"t","كانت مقبرة الملك خوفو تتكون من ست مصاطب مدرجة فوق بعضها.",null],[1,"t","شيد الملك أوسركاف معابد الشمس المكشوفة في منطقة أبي صير بالجيزة.",null],[1,"t","أطلق اسم عصر الرخاء الاقتصادي على عصر الدولة القديمة.",null],[1,"t","حفر الملك سنوسرت الثالث قناة سيزوستريس لربط النيل بالبحر الأحمر.",null],[1,"t","تولت الملكة حتشبسوت الحكم وتميز عهدها بالسلام والازدهار التجاري والمعماري.",null],[1,"t","انتهى حكم الهكسوس لمصر بعد هزيمتهم على يد أمراء طيبة بقيادة الملك أحمس الأول.",null],[1,"m","بدأ العصر العتيق بتوحيد مملكتي الشمال والجنوب على يد الملك …… وتأسيس عاصمة من-نفر.",["نعرمر (مينا)","أحمس","سنفرو","زوسر"]],[1,"m","أول بناء حجري ضخم في التاريخ هو هرم الملك …… المدرج بسقارة.",["خوفو","زوسر","خفرع","منكاورع"]],[1,"m","الوزير والمهندس الذي شيد هرم زوسر المدرج هو ……",["إنيني","كاعبر","إيمحوتب","حرخوف"]],[1,"m","لقب الملك …… بالملك المحسن المحبوب وأرسل 40 سفينة لجلب خشب الأرز من فينيقيا.",["أوسركاف","خوفو","أوناس","سنفرو"]],[1,"m","تمثال شيخ البلد يعود للنبيل …… ويظهر دقة فن النحت في الدولة القديمة.",["أحمس","كاعبر","إيمحوتب","إنيني"]],[1,"m","المؤسس الحقيقي للأسرة الخامسة والذي كان كبيراً لكهنة الإله رع هو الملك ……",["زوسر","بيبي الثاني","أوسركاف","أوناس"]],[1,"m","أول ملك كتب نصوص الأهرام الدينية الهيروغليفية على جدران مقبرته هو الملك ……",["أوسركاف","أوناس","خوفو","خفرع"]],[1,"m","سادت الفوضى وانتهى عصر الدولة القديمة في أواخر عهد الملك ……",["زوسر","بيبي الثاني","سنفرو","خفرع"]],[1,"m","نجح حكام مدينة …… في إعادة توحيد البلاد وتأسيس الأسرة 11 في الدولة الوسطى.",["طيبة","منف","أواريس","أهناسيا"]],[1,"m","الملك الذي نقل عاصمة البلاد من طيبة إلى إثيت تاوي (اللشت) هو ……",["سنوسرت الثالث","أمنمحات الثالث","أمنمحات الأول","منتوحتب الثاني"]],[1,"m","شيد الملك سنوسرت الثالث حصني …… وقمنة عند الجندل الثاني لحماية الحدود الجنوبية.",["بوهين","طرة","سمنة","أواريس"]],[1,"m","أمر الملك سنوسرت الثالث بحفر قناة …… لربط البحر الأحمر بالبحر المتوسط عن طريق النيل.",["سيزوستريس","أمير المؤمنين","السويس","سمنة"]],[1,"m","أقام الملك أمنمحات الثالث سد …… عند مدخل بحيرة موريس لتخزين مياه الفيضان.",["أسوان","العالي","سنار","اللاهون"]],[1,"m","أول حاكمة مصرية يتم تسميتها على اسم الإله سبك هي الملكة ……",["نفرتاري","سبك نفرو","حتشبسوت","إياح حتب"]],[1,"m","اتخذ الهكسوس من مدينة …… عاصمة لهم بشرق الدلتا.",["طيبة","منف","إثيت تاوي","أواريس"]],[1,"m","قتلت قوات الهكسوس الملك …… في ساحة المعركة وواصل ابناه الكفاح من بعده.",["سنوسرت","سقنن رع الثاني","كامس","أحمس"]],[1,"m","البطل الذي طرد الهكسوس نهائياً من مصر وملاحقتهم حتى فلسطين هو الملك ……",["تحتمس الثالث","رمسيس الثاني","أحمس الأول","كامس"]],[1,"m","والدة الملكين كامس وأحمس التي لعبت دوراً كبيراً في التحرير هي الملكة ……",["سبك نفرو","نفرتيتي","حتشبسوت","إياح حتب"]],[1,"m","جعل الملك تحتمس الأول حاكم المنطقة من نبتة إلى إدفو يلقب بـ ……",["الابن الملكي لكوش","مشرف المحاجر","حاكم الإقليم","كاهن آمون"]],[1,"m","المهندس الذي اختار منطقة وادي الملوك لدفن تحتمس الأول هو ……",["كاعبر","إيمحوتب","إنيني","حرخوف"]],[1,"m","أرسلت الملكة حتشبسوت بعثة تجارية مكونة من سفن إلى بلاد …… لجلب البخور والعاج.",["بونت","فينيقيا","النوبة","قرطاج"]],[1,"m","قاد الملك تحتمس الثالث 16 حملة انتصر في أشهرها بمعركة ……",["سبيطلة","حطين","مجدو","قادش"]],[1,"m","قاد الملك تحتمس الثالث جيشه في معركة مجدو ضد تحالف أمراء الشام بقيادة أمير ……",["فينيقيا","بابل","قادش","أواريس"]],[1,"m","دعت ثورة الملك إخناتون الدينية إلى عبادة إله واحد هو الإله ……",["آمون","أوزوريس","آتون","رع"]],[1,"m","اكتشفت مقبرة الملك توت عنخ آمون كاملة في وادي الملوك عام ……م.",["1922","2000","1952","1822"]],[1,"m","قاد الملك رمسيس الثاني معركة …… ضد الحيثيين وأبرم بعدها أول معاهدة سلام.",["مجدو","حطين","العريش","قادش"]],[1,"m","أنشأ الملك رمسيس الثاني معبداً خاصاً لزوجته الملكة …… في أبو سمبل.",["إياح حتب","حتشبسوت","تي","نفرتاري"]],[1,"m","المؤسس الحقيقي للأسرة العشرين الذي تصدى لشعوب البحر المتوسط هو الملك ……",["أحمس","رمسيس الثاني","رمسيس الثالث","سيتي الأول"]],[1,"m","نقشت نصوص الأهرام بالخط …… على جدران الأهرامات.",["الديموطيقي","الهيروغليفي","الهيراطيقي","القبطي"]],[1,"m","أقام الملك أمنمحات الثالث مقياساً للنيل عند الجندل …… لمراقبة منسوب المياه.",["الثالث","الرابع","الأول","الثاني"]],[1,"m","اتخذ الملك أحمس الأول من مدينة …… عاصمة لمصر في بداية الدولة الحديثة.",["أواريس","طيبة","منف","أون"]],[1,"m","أطلق المؤرخون على عصر الدولة الوسطى اسم عصر ……",["بناة الأهرام","المجد الحربي","الرخاء الاقتصادي","الاضمحلال"]],[1,"m","أطلق على الملك سنفرو لقب الملك المحسن ……",["العظيم","المحبوب","الشجاع","المظفر"]],[1,"m","بنى الملك خفرع الهرم الأوسط وأمر بنحت تمثال ……",["رمسيس","شيخ البلد","أبو الهول","الكاتب"]],[1,"m","استخرج الملك أمنمحات الثالث المعادن والأحجار وأرسل 24 بعثة إلى شبه جزيرة ……",["سيناء","فينيقيا","بونت","النوبة"]],[1,"m","جاءت قبائل الهكسوس الغازية إلى مصر قادمة من وسط قارة ……",["إفريقيا","آسيا","أستراليا","أوروبا"]],[1,"m","استشهد الملك كامس أثناء معاركه ضد الهكسوس بعد أن طردهم من مصر ……",["العليا","سيناء","السفلى","الوسطى"]],[1,"m","غير الملك توت عنخ آتون اسمه إلى توت عنخ آمون ونقل العاصمة من أخت أتون إلى ……",["طيبة","أواريس","صان الحجر","منف"]],[1,"m","امتدت الإمبراطورية المصرية في عهد تحتمس الثالث جنوباً حتى ما وراء الجندل ……",["الأول","الرابع","الثاني","السادس"]],[1,"m","تم نحت تمثال أبو الهول بجسم أسد ليدل على القوة ورأس إنسان ليدل على ……",["التسامح","الثراء","العقل والحكمة","السرعة"]],[1,"m","شيد الملك أوسركاف مسلات ضخمة ومعابد مكشوفة للإله رع في منطقة ……",["سقارة","الأقصر","الجيزة","أبي صير"]],[1,"m","سُمي عصر الدولة الحديثة بعصر المجد الحربي وعصر بناة ……",["الأهرام","الحصون","القنوات","الإمبراطورية"]],[1,"m","خاض الملك رمسيس الثاني حرباً ضد الحيثيين استمرت 15 عاماً وانتهت بـ ……",["تدمير بابل","هزيمة مصر","إبرام أول معاهدة سلام","احتلال الشام"]],[1,"m","انتشرت عبادة الإله المصري …… في بعض أنحاء إفريقيا كأوغندا في الدولة القديمة.",["بتاح","الصقر (حورس)","آتون","سوبك"]],[1,"m","تم اكتشاف التحنيط في بعض جثث ملوك وأمراء دولة …… تأثراً بالتحنيط المصري.",["مالي","غانا","الكونغو","تونس"]],[1,"m","كانت تجارة مصر مع كوش بالدولة الوسطى تتضمن تبادل العاج والعطور وزيت ……",["الزيتون والنخيل","الصويا","الذرة","السمسم"]],[1,"m","أقام المصريون القدماء مراكز ومحطات تجارية لتخزين السلع جنوباً على طول نهر ……",["النيجر","الكونغو","النيل","الزامبيزي"]],[1,"m","تم نقل الخشب الجيد (الأرز) لمصر في عهد سنفرو وخوفو قادماً من بلاد ……",["فينيقيا","النوبة","بونت","كوش"]],[1,"m","استطاع الملك منتوحتب الثاني الانتصار على ملوك مدينة …… بالوجه البحري.",["طيبة","منف","أهناسيا","أواريس"]],[1,"m","يمثل وادي الملوك في الأقصر الموقع الذي اختاره ملوك الدولة …… لدفنهم بدلاً من الأهرامات.",["الوسطى","القديمة","العتيقة","الحديثة"]],[2,"t","يمثل النظام البيئي منطقة جغرافية متكاملة تضم مكونات حية وغير حية تتفاعل فيما بينها.",null],[2,"t","يعد الغلاف الحيوي لكوكب الأرض أكبر النظم البيئية على إطلاقها.",null],[2,"t","التوازن البيئي هو حالة من الاختلال والاضطراب المستمر في عناصر الطبيعة.",null],[2,"t","تمتد الغابات المدارية المطيرة (الاستوائية) بشكل رئيسي بين دائرتي عرض 10° شمالاً و 10° جنوباً.",null],[2,"t","يتميز نظام الغابات المدارية المطيرة بارتفاع المدى الحراري السنوي.",null],[2,"t","تشمل أشجار الغابات المدارية المطيرة الماهوجني والأبنوس والمطاط والكاكاو.",null],[2,"t","تتميز الغابات المدارية المطيرة بكثرة الحيوانات الضخمة آكلة العشب كالفيلة.",null],[2,"t","تتسم تربة الغابات المدارية المطيرة باللون الأحمر لغناها بأكسيد الحديد.",null],[2,"t","تمتص غابات حوض نهر الكونغو انبعاثات كربونية أكبر من تلك الصادرة من قارة إفريقيا بأكملها.",null],[2,"t","يمتد نظام غابات البحر المتوسط بين دائرتي عرض 30° و 45° شمالاً وجنوباً.",null],[2,"t","يتميز مناخ غابات البحر المتوسط بأنه حار ممطر صيفاً دافئ جاف شتاءً.",null],[2,"t","أشجار غابات البحر المتوسط دائمة الخضرة وأوراقها صغيرة مغطاة بطبقة شمعية.",null],[2,"t","تشمل أشجار غابات البحر المتوسط الأرز والصنوبر والبلوط الفليني.",null],[2,"t","بلغت خسارة إفريقيا لمساحات الغابات المحترقة أكثر من ثلثي المساحة المحترقة بالعالم.",null],[2,"t","يقع نظام حشائش السافانا في منطقة انتقالية بين الغابات المدارية المطيرة والصحاري الحارة.",null],[2,"t","تمتد حشائش السافانا بين دائرتي عرض 10° و 18° شمال وجنوب دائرة الاستواء.",null],[2,"t","تسقط الأمطار في نظام حشائش السافانا في فصل الشتاء.",null],[2,"t","تنمو السافانا الغنية (البستانية) بالقرب من نظام الصحاري الحارة.",null],[2,"t","يطلق على نظام حشائش السافانا حديقة حيوان طبيعية لكثرة آكلات العشب وآكلات اللحوم.",null],[2,"t","تنمو حشائش السنط في السافانا الغنية وتعد مصدر للحصول على الصمغ.",null],[2,"t","تمتد حشائش الإستبس (المعتدلة) في جنوب إفريقيا بإقليم الفلد بين عرض 24° و 32° جنوباً.",null],[2,"t","تستغل حشائش الإستبس كمراعٍ طبيعية للأغنام والماشية.",null],[2,"t","تشغل الصحاري نحو ثلث مساحة اليابس على كوكب الأرض.",null],[2,"t","تقع الصحاري الحارة في إفريقيا بين دائرتي عرض 18° و 30° شمالاً وجنوباً.",null],[2,"t","تتميز الصحاري الحارة بانخفاض المدى الحراري اليومي والسنوي.",null],[2,"t","تستطيع النباتات الصحراوية كالصبار والأكاسيا التكيف مع الجفاف بجذور طويلة أو سيقان مخزنة للماء.",null],[2,"t","يعيش الغزال المصري في النظم الصحراوية ويتغذى على أشجار السيال (الأكاسيا).",null],[2,"t","طائر الحباري من الطيور المهددة بالانقراض في الصحراء الكبرى.",null],[2,"t","تعد النظم البيئية المائية المورد الأول للأكسجين والغذاء والبروتين السمكي.",null],[2,"t","تشمل النظم البيئية للمياه العذبة الأنهار والبحيرات العذبة والمستنقعات.",null],[2,"t","حوض نهر الكونغو هو ثاني أغنى أحواض الأنهار في التنوع البيولوجي بعد نهر الأمازون.",null],[2,"t","شهدت بحيرة فيكتوريا أكبر انقراض جماعي للفقاريات في العصر الحديث بسبب التلوث وإدخال أنواع غريبة.",null],[2,"t","تعد مستنقعات السد في جنوب السودان من النظم البرمائية للأراضي الرطبة العذبة.",null],[2,"t","تنمو أشجار المانجروف في الشواطئ البحرية الضحلة المحمية في المناطق المدارية.",null],[2,"t","تأتي قارة إفريقيا في المرتبة الأولى عالمياً في مساحة نبات المانجروف.",null],[2,"t","أعلنت جميع مناطق المانجروف في مصر (نبق وعلبة وحماطة) محميات طبيعية.",null],[2,"t","تقع معظم الشعاب المرجانية في مصر على سواحل البحر المتوسط.",null],[2,"t","توفر الشعاب المرجانية المأوى والحماية لأكثر من 25% من الكائنات البحرية.",null],[2,"t","تقع محمية الزرانيق والبردويل بشمال سيناء ضمن نظم الأراضي الرطبة المالحة.",null],[2,"t","أطلقت الأمم المتحدة مبادرة الشبكات الشمسية الصغيرة لتوليد الكهرباء الخضراء بإفريقيا.",null],[2,"t","تأسس الصندوق الإفريقي لتغير المناخ عام 2014م لمساعدة الدول الإفريقية.",null],[2,"t","أسست وانجاري ماثاي الكينية حركة الحزام الأخضر وزرعت أكثر من 30 مليون شجرة.",null],[2,"t","حازت وانجاري ماثاي الكينية على جائزة نوبل للسلام لجهودها في حماية البيئة.",null],[2,"t","الغابات المطيرة الاستوائية هي بيئة فقيرة جداً في الكائنات الحية.",null],[2,"t","تربة غابات البحر المتوسط تربة صالحة للزراعة وتتنوع ألوانها بين الأحمر والبني والأسود.",null],[2,"t","السافانا الفقيرة هي حشائش قصيرة تقع بالقرب من نطاق الصحاري الحارة.",null],[2,"t","يرجع السبب الرئيسي لنمو الجليد فوق قمة كلمنجارو إلى الارتفاع الشديد عن سطح البحر.",null],[2,"t","تمثل الأراضي الرطبة العذبة مصداً يقلل من انبعاثات ثاني أكسيد الكربون والاحتباس الحراري.",null],[2,"t","بحيرة المنزلة والبردويل بمصر هي بحيرات عذبة تنمو بها أسماك النيل.",null],[2,"t","تهدف رؤية مصر 2030 إلى التوسع في إنتاج الطاقة النظيفة وإنشاء المدن الخضراء الذكية.",null],[2,"m","يمتد نظام الغابات المدارية المطيرة في إفريقيا أساساً بين دائرتي عرض ……",["18°ش - 30°ش","10°ش - 10°ج","30°ش - 45°ش","24°ج - 32°ج"]],[2,"m","تتسم الغابات المدارية المطيرة بـ …… المدى الحراري السنوي.",["تطرف","ارتفاع","تذبذب","انخفاض"]],[2,"m","من الأشجار الصلبة ذات القيمة الاقتصادية العالية في الغابات الاستوائية شجر ……",["الزيتون","الأرز","الصنوبر","الماهوجني والأبنوس"]],[2,"m","تتسم تربة الغابات الاستوائية باللون …… لغناها بأكسيد الحديد.",["الأسود","الأبيض","الأصفر","الأحمر"]],[2,"m","يمتد نظام غابات البحر المتوسط في المناطق الواقعة بين دائرتي عرض ……",["30° - 45°","18° - 30°","10° - 10°","0° - 10°"]],[2,"m","يتسم مناخ غابات البحر المتوسط بأنه حار جاف صيفاً و ……",["دافئ ممطر شتاءً","بارد ممطر شتاءً","جاف طوال العام","شديد البرودة صيفاً"]],[2,"m","تتميز أوراق أشجار غابات البحر المتوسط بكونها مغطاة بطبقة …… لتقليل النتح.",["قطنية","جيرية","شمعية","شوكية"]],[2,"m","تمتد حشائش السافانا الحارة في النطاق الانتقالي بين دائرتي عرض ……",["18° - 30°","10° - 18° شمالاً وجنوباً","30° - 45°","0° - 5°"]],[2,"m","يطلق على نظام حشائش السافانا اسم حديقة …… الطبيعية.",["البحار","النبات","الحيوان","الطيور"]],[2,"m","تسقط الأمطار في نظام حشائش السافانا في فصل ……",["الربيع","الصيف","الشتاء","الخريف"]],[2,"m","السافانا التي تتخللها أشجار كثيفة وتنمو بالقرب من الغابات الاستوائية هي السافانا ……",["الغنية (البستانية)","الفقيرة","الصحراوية","المكشوفة"]],[2,"m","يستخرج الصمغ العربي من أشجار …… التي تنمو في السافانا.",["السنط","الأبنوس","المطاط","البلوط"]],[2,"m","تنمو حشائش الإستبس المعتدلة جنوب إفريقيا في إقليم ……",["الكاب","الصحراء الكبرى","الفلد","كالاهاري"]],[2,"m","تشغل الصحاري الحارة النطاق الفلكي الواقع بين دائرتي عرض ……",["0° - 10°","18° - 30°","10° - 18°","30° - 45°"]],[2,"m","يتسم مناخ الصحاري الحارة بـ …… المدى الحراري اليومي والسنوي.",["انعدام","ارتفاع وتطرف","ثبات","انخفاض"]],[2,"m","من الحيوانات المتكيفة في الصحاري المصرية والتي تتغذى على الأكاسيا غزال ……",["المها","المصري","البري","الريم"]],[2,"m","طائر صحراوي مهدد بالانقراض في الصحراء الكبرى هو طائر ……",["الحباري","صقر الجديان","النورس","الهدهد"]],[2,"m","يأتي حوض نهر …… في المرتبة الثانية عالمياً من حيث التنوع البيولوجي المائي بعد الأمازون.",["النيجر","الكونغو","النيل","الزامبيزي"]],[2,"m","حدث أكبر انقراض جماعي للفقاريات في العصر الحديث في بحيرة ……",["ناصر","فيكتوريا","تشاد","تانا"]],[2,"m","تقع مستنقعات «السد» الشهيرة كواحدة من الأراضي الرطبة في دولة ……",["نيجيريا","جنوب السودان","مصر","كينيا"]],[2,"m","تنمو نباتات المانجروف الساحلية في المناطق البحرية الضحلة بالدول المدارية وتأتي إفريقيا في المرتبة …… عالمياً.",["الرابعة","الثانية","الأولى","الثالثة"]],[2,"m","أعلنت منطقة المانجروف في محمية …… بمصر محميات طبيعية.",["سيوة","رأس محمد فقط","البردويل","نبق وعلبة وحماطة"]],[2,"m","تنتشر الشعاب المرجانية بمصر في مياه البحر ……",["الميت","الأحمر","المتوسط","الأسود"]],[2,"m","تقع محمية حوض آركين للتراث العالمي للأراضي الرطبة في دولة ……",["المغرب","مصر","تونس","موريتانيا"]],[2,"m","مؤسسة حركة الحزام الأخضر الكينية والحاصلة على جائزة نوبل هي الناشطة ……",["سيسيليا","وانجاري ماثاي","مريم","أمينة"]],[2,"m","المحمية الشهيرة للشعاب المرجانية في جنوب سيناء والمصنفة تراثاً عالمياً هي محمية ……",["نبق","اشتوم الجميل","رأس محمد","علبة"]],[2,"m","تمتص غابات الكونغو كميات ضخمة من غاز …… مما ينقي الغلاف الجوي.",["النيتروجين","ثاني أكسيد الكربون","الأكسجين","الهيدروجين"]],[2,"m","تتميز أشجار غابات البحر المتوسط بكونها دائمة ……",["الجفاف","التساقط","التزهر","الخضرة"]],[2,"m","تنمو حشائش السافانا الفقيرة بالقرب من نطاق ……",["الصحاري الحارة","البحار","الإستبس","الغابات"]],[2,"m","تسقط الأمطار على نظام غابات البحر المتوسط في فصل ……",["الخريف","الربيع","الشتاء","الصيف"]],[2,"m","تتميز تربة نظام حشائش السافانا بلونها …… وغناها بالمواد العضوية.",["الأبيض","الأصفر","الأسود","الأحمر"]],[2,"m","يمتد إقليم حشائش الإستبس بين نطاق غابات البحر المتوسط ونطاق ……",["البحيرات","السافانا الغنية","الغابات الاستوائية","الصحاري الحارة"]],[2,"m","تعد الصحراء …… أكبر صحراء حارة في العالم مساحة.",["العربية","ناميبيا","كلهاري","الكبرى"]],[2,"m","تعيش في غابات البحر المتوسط حيوانات مثل ……",["الغزلان والأسود","الفيلة والزراف","الأغنام والماعز والثعالب","النمور والتماسيح"]],[2,"m","تنمو بالقرب من الأنهار في نطاق الإستبس أشجار بينما تنمو في المناطق الأقل مطراً ……",["الصبار","النخيل","المانجروف","الحشائش والأعشاب"]],[2,"m","تتميز أشجار السيال والصبار بقبول الجفاف من خلال امتداد جذورها أو خزن الماء في ……",["ثمارها","أوراقها","أزهارها","سيقانها وجذورها"]],[2,"m","تسمى الأراضي المشبعة بالمياه بصورة دائمة أو موسمية باسم الأراضي ……",["الرطبة","الجبلية","الصحراوية","المرتفعة"]],[2,"m","تقع بحيرة البردويل والزرانيق للأراضي الرطبة المالحة في محافظة ……",["شمال سيناء","كفر الشيخ","البحر الأحمر","مطروح"]],[2,"m","أسست دول إفريقيا الصندوق الإفريقي لتغير المناخ عام ……م.",["2020","2014","2022","2000"]],[2,"m","مبادرة إفريقيا لاستعادة المناظر الطبيعية للغابات تهدف لاستعادة 260 مليون فدان بحلول عام ……م.",["2025","2030","2050","2063"]],[2,"m","زرعت حركة الحزام الأخضر في إفريقيا أكثر من …… مليون شجرة.",["10","5","30","100"]],[2,"m","تنمو أشجار الأرز والصنوبر والبلوط الفليني في نظام ……",["الغابات الاستوائية","السافانا","غابات البحر المتوسط","المانجروف"]],[2,"m","تعيش في الغابات الاستوائية حيوانات تسلقية وقارضة مثل ……",["الماشية والجمال","القردة والأفاعي","الغزلان والخيول","الأغنام والماعز"]],[2,"m","يرجع انخفاض المدى الحراري في الغابات الاستوائية إلى ثبات درجات الحرارة وغزارة ……",["الجفاف","الرياح","الثلوج","الأمطار طوال العام"]],[2,"m","يمتد نظام الصحاري الحارة جنوب قارة إفريقيا في صحراء …… وصحراء ناميبيا.",["النوبة","كلهاري","العوينات","الشطوط"]],[2,"m","صقر الجديان الإفريقي هو أحد الطيور التي تعيش في نظام حشائش ……",["الصحراوية","الاستوائية","الإستبس","السافانا"]],[2,"m","تعتبر الشعاب المرجانية بيئة مثالية لسياحة الغوص والاستجمام في مدينة …… بمصر.",["الغردقة ودهب","بورسعيد","الإسكندرية","مطروح"]],[2,"m","تقع بحيرة تشاد العذبة في قارة إفريقيا ضمن النظم البحيرية في نطاق ……",["الغابات الاستوائية","السافانا والصحراء","البحر المتوسط","الكاب"]],[2,"m","تتصف تربة الغابات الاستوائية بأنها فقيرة في الأملاح القابلة للذوبان رغم كثرة النباتات بسبب غزارة ……",["الرياح","التلوث","الجفاف","الأمطار والحرارة"]],[2,"m","تهدف وثيقة أجندة إفريقيا 2063 («إفريقيا التي نريدها») إلى تحقيق التنمية …… والاصلاح البيئي.",["التجارية","المؤقتة","السريعة","المستدامة"]],[3,"t","وصل المسلمون الأوائل إلى إفريقيا لأول مرة أثناء الهجرة إلى بلاد الحبشة.",null],[3,"t","تعد شبه جزيرة سيناء المعبر المائي الوحيد بين شبه الجزيرة العربية وإفريقيا.",null],[3,"t","لعب التجار المسلمون دوراً بارزاً في نشر الإسلام بأخلاقهم وصدقهم وأمانتهم.",null],[3,"t","تحولت مدينة كانو في نيجيريا ومدينة تمبكتو في مالي إلى مراكز ثقافية إسلامية.",null],[3,"t","تم فتح مصر على يد القائد عمرو بن العاص في عهد الخليفة عمر بن الخطاب.",null],[3,"t","حاصر عمرو بن العاص مدينة طرابلس لمدة شهر حتى انحسرت المياه عن شواطئها.",null],[3,"t","نجح القائد عبد الله بن أبي السرح في فتح مدينة سبيطلة بتونس بعد هزيمة الروم.",null],[3,"t","أصبحت اللغة العربية اللغة الرسمية في دول إفريقية مثل الصومال وموريتانيا.",null],[3,"t","جامع سنكوري بمدينة تمبكتو في مالي كان منارة علمية لتدريس العلوم الإسلامية.",null],[3,"t","خصص الأزهر الشريف رواق الجبرتية لطلاب شمال إفريقيا والمغرب العربي.",null],[3,"t","كانت الكنيسة الحبشية تابعة للكنيسة المصرية ويتم تعيين مطران مصري لها.",null],[3,"t","ساعد المماليك حكام بلاد الحبشة في تنظيم الإدارة وجباية الأموال وتطوير الجيش.",null],[3,"t","عد مرور فريضة الحج عبر مصر من أهم عوامل قيام العلاقات الثقافية مع إفريقيا.",null],[3,"t","كانت مصر الوسيط الاقتصادي الوحيد لنقل سلع الشرق إلى قارة إفريقيا.",null],[3,"t","فر العديد من بني أمية إلى السودان بعد قيام الدولة العباسية ونشروا الإسلام هناك.",null],[3,"t","تأسست مملكة غانة ومملكة مالي كإحدى الممالك الإسلامية العظيمة في غرب إفريقيا.",null],[3,"t","استخدم المسلمون طريق البحر الأحمر وحفروا خليج أمير المؤمنين لنقل التجارة والمؤن.",null],[3,"t","رفض سكان شمال إفريقيا الفتح الإسلامي وقاوموه بسبب العدل والحرية.",null],[3,"t","كفل الفتح الإسلامي حرية العقيدة والعبادة لأصحاب الديانات الأخرى دون إكراه.",null],[3,"t","أحدث الإسلام ذوباناً عرقياً بين العرب والأفارقة من خلال الزواج والمصاهرة.",null],[3,"t","خصص الأزهر الشريف الإقامة والرواتب والخدمات بالمجان للطلاب الوافدين.",null],[3,"t","تولى عمرو بن العاص فتح إقليم برقة غرب مصر لتأمين الحدود المصرية.",null],[3,"t","استمرت هجرات العرب المسلمين لإفريقيا بحثاً عن المعادن والأحجار الكريمة.",null],[3,"t","أرسل الخليفة الأموي عبد الملك بن مروان البنائين للساحل الشرقي لإفريقيا.",null],[3,"t","أتاح الإسلام للمرأة حرية اختيار الزوج وحق الحضانة والميراث ونظم الأسرة.",null],[3,"t","نشأ جامع الأزهر الشريف بالقاهرة وأصبح المركز الفكري والتنويري للإسلام في العالم.",null],[3,"t","استوردت مصر من إفريقيا العاج وريش النعام والصمغ والجلود في العصور الوسطى.",null],[3,"t","منح مطارنة مصر بالحبشة مكانة رفيعة تلي مكانة الملك في البلاط الحبشي.",null],[3,"t","عرفت إفريقيا الإسلام لأول مرة عندما هاجر الصحابة إلى بلاد الحبشة.",null],[3,"t","تعد مدينة الفسطاط أول عاصمة إسلامية بنيت في إفريقيا على يد عمرو بن العاص.",null],[3,"t","اتخذت القاهرة مركزاً للسلطة السياسية والدينية في عصر المماليك والخلافة العباسية.",null],[3,"t","سادت عادات الغش والربا بين التجار المسلمين في الموانئ الإفريقية.",null],[3,"t","أنشئ رواق المغاربة بالأزهر الشريف خصيصاً لطلاب الحبشة وإثيوبيا.",null],[3,"t","اشتهرت المنسوجات والسجاد والأواني المصرية بالجودة والدقة العالية لدى إفريقيا.",null],[3,"t","تم فتح مدينة طرابلس دون حصار نظرًا لعدم وجود أسوار لها.",null],[3,"t","سبيطلة هي المدينة التي دارت فيها المعركة بين عبد الله بن أبي السرح والروم.",null],[3,"t","ارتبط انتشار الإسلام بين سكان إفريقيا بانتشار تعلم اللغة العربية.",null],[3,"t","تولى المماليك حماية الحرمين الشريفين وطرق الحج في العصور الوسطى.",null],[3,"t","كانت التجارة بين مصر وإفريقيا تعبر عبر الصحراء الكبرى بواسطة القوافل.",null],[3,"t","عثر على أوانٍ وفخار وعملات مصرية تاريخية في مناطق بالساحل الغربي لإفريقيا.",null],[3,"t","تعد دولة نيجيريا من الدول الإفريقية التي ظهرت بها مراكز تجارية إسلامية.",null],[3,"t","استعان ملوك الحبشة بالمماليك المصريين لتطوير نظم جباية الأموال والدواوين.",null],[3,"t","منع الإسلام المرأة الإفريقية من حق الملكية أو الميراث.",null],[3,"t","قاد موسى بن نصير وعقبة بن نافع الفتوحات الإسلامية في بلاد المغرب العربي.",null],[3,"t","أرسلت القبائل الإفريقية أبناءها إلى معاهد العلم بمصر لتلقي العلوم الشرعية.",null],[3,"t","أعيد حفر قناة خليج أمير المؤمنين في عهد الخليفة عمر بن الخطاب.",null],[3,"t","تعتبر مدينة تمبكتو في مالي حاضرة العلم والثقافة الإسلامية بغرب إفريقيا.",null],[3,"t","تميز الفتح الإسلامي لشمال إفريقيا بالقتل والتدمير وإجبار السكان على الإسلام.",null],[3,"t","كانت القاهرة في القرنين 14 و 15 الميلاديين محط أنظار علماء العالم الإسلامي وابن خلدون.",null],[3,"t","تمتلك مصر تاريخاً زاخراً من العلاقات الحضارية والثقافية مع دول قارة إفريقيا.",null],[3,"m","عرفت إفريقيا الإسلام لأول مرة عندما أشار النبي (ص) على أصحابه بالهجرة إلى ……",["مصر","بلاد الحبشة","تونس","مالي"]],[3,"m","المعبر البري الوحيد الذي يربط شبه الجزيرة العربية بالقارة الإفريقية هو ……",["جبل طارق","مضيق باب المندب","قناة السويس","شبه جزيرة سيناء"]],[3,"m","قناة مائية أعيد حفرها بمصر في العهد الإسلامي لربط الفسطاط بالبحر الأحمر هي خليج ……",["الإسماعيلية","السويس","أمير المؤمنين","سيزوستريس"]],[3,"m","تحولت مدينة …… في نيجيريا ومدينة تمبكتو في مالي إلى مراكز تجارية وثقافية إسلامية.",["نبتة","أكسوم","كانو","قرطاج"]],[3,"m","تم فتح مصر ونشر الإسلام بها على يد القائد المسلم …… في عهد عمر بن الخطاب.",["عقبة بن نافع","عمرو بن العاص","عبد الله بن أبي السرح","موسى بن نصير"]],[3,"m","حاصر عمرو بن العاص مدينة …… لمدة شهر واقتحمها بعد انحسار الماء عن شواطئها.",["الإسكندرية","برقة","سبيطلة","طرابلس"]],[3,"m","انتصر القائد عبد الله بن أبي السرح على الروم وفتح مدينة سبيطلة في دولة …… حالياً.",["ليبيا","المغرب","تونس","الجزائر"]],[3,"m","أصبحت اللغة العربية هي اللغة الرسمية في دول إفريقية مثل …… وموريتانيا.",["الصومال","نيجيريا","غانا","كينيا"]],[3,"m","جامع علمي شهير في مدينة تمبكتو بدولة مالي ألقيت فيه علوم الشريعة والفلك هو جامع ……",["سنكوري","الزيتونة","القرويين","الأزهر"]],[3,"m","خصص الأزهر الشريف رواق …… لطلاب بلاد الحبشة وسواحل البحر الأحمر.",["الجبرتية","الشاميين","الأتراك","المغاربة"]],[3,"m","خصص الأزهر الشريف رواق المغاربة للطلاب الوافدين من ……",["اليمن","شمال إفريقيا وبلاد المغرب","الحبشة","السنغال"]],[3,"m","كانت الكنيسة الحبشية تابعة للكنيسة المصرية في الإسكندرية ويقوم البطريرك بتعيين …… مصري لها.",["ملك","حاكم","مطران","سفير"]],[3,"m","استعان ملوك بلاد الحبشة ببعض جنود …… لتطوير فنون الحرب والرمي وتصنيع السلاح.",["الأيوبيين","الفاطميين","الروم","المماليك"]],[3,"m","كان مرور موكب الحجاج الإفريقيين عبر مصر لبلاد الحرمين سبباً في تعزيز العلاقات ……",["الزراعية","العسكرية","الثقافية والدينية","البحرية"]],[3,"m","كانت مصر الوسيط الوحيد ونقلت لإفريقيا المصنوعات النحاسية والحديدية و ……",["الزجاجية والسجاد","النفط والغاز","الشاي والقهوة","البخور فقط"]],[3,"m","فر العديد من بني أمية إلى دولة …… عقب قيام الخلافة العباسية ونشروا الإسلام هناك.",["السودان","تونس","نيجيريا","الصومال"]],[3,"m","من الممالك الإسلامية العظيمة التي قامت في غرب إفريقيا مملكة غانة ومملكة ……",["أكسوم","قرطاج","كوش","مالي"]],[3,"m","أول مدينة إسلامية بنيت في إفريقيا وتأسست كعاصمة لمصر الإسلامية هي ……",["القاهرة","العسكر","الفسطاط","القيروان"]],[3,"m","أرسل الخليفة الأموي …… البنائين والمهندسين لبناء المدن بالساحل الشرقي لإفريقيا.",["عمر بن عبد العزيز","معاوية بن أبي سفيان","عبد الملك بن مروان","الوليد بن عبد الملك"]],[3,"m","تم فتح إقليم …… أولاً بشرق ليبيا على يد عمرو بن العاص لتأمين مصر.",["سبيطلة","طرابلس","برقة","فاس"]],[3,"m","تولى الأزهر الشريف تقديم الإقامة الرواتب وخدمات التغذية بالمجان للطلاب الوافدين في النواحي المسمى بـ ……",["الكتاتيب","الدواوين","الأروقة","الخانات"]],[3,"m","استوردت مصر من إفريقيا في العصور الوسطى سلعاً مثل الصمغ والعاج و ……",["الزجاج","ريش النعام والجلود","الكتب والمخطوطات","الأواني النحاسية"]],[3,"m","تمتعت مصر بمكانة ممتازة في العصور الوسطى لتوليتها حماية الحرمين الشريفين وتمركز الخلافة في ……",["أسوان","القاهرة","دمياط","الإسكندرية"]],[3,"m","تميز التجار المسلمون في إفريقيا بالسماحة والصدق ورفض التعامل بـ ……",["الربا والغش","الأمانة","الذهب","المقايضة"]],[3,"m","وصف المؤرخ والرحالة …… مدينة القاهرة بأنها حاضرة الدنيا وبستان العلم.",["ابن خلدون","ابن بطوطة","الإدريسي","المسعودي"]],[3,"m","من المعابر المائية التي وصل عبرها العرب والتجار المسلمون لإفريقيا المحيط الهندي ومضيق ……",["موزمبيق","هرمز","باب المندب","جبل طارق"]],[3,"m","تم فتح مدينة سبيطلة في عهد الخليفة الراشدي الثالث ……",["عمر بن الخطاب","أبي بكر الصديق","علي بن أبي طالب","عثمان بن عفان"]],[3,"m","كان للذوبان العرقي بين العرب والأفارقة نتيجة المصاهرة دور في تكوين جيل يعتز بأصله العربي و ……",["الأوروبي","الإفريقي","الآسيوي","الهندوسي"]],[3,"m","منح الإسلام المرأة الإفريقية حرية اختيار الزوج وحق الحضانة و ……",["الحرمان التجاري","الخدمة الإجبارية","الميراث","التفرقة"]],[3,"m","قاد القائد المسلم …… الفتوحات الإسلامية واستكمل فتح بلاد المغرب العربي.",["عقبة بن نافع وموسى بن نصير","كاعبر","حرخوف","طارق بن زياد فقط"]],[3,"m","تعد مدينة الأقصر الحالية هي مدينة …… القديمة المسجلة بالتراث العالمي.",["نبتة","أواريس","منف","طيبة"]],[3,"m","أرسل عبد الله بن أبي السرح حملات استطلاعية قبل فتح سبيطلة لمعرفة قوة قيادات ……",["البيزنطيين في آسيا","الروم","الفرس","الهكسوس"]],[3,"m","أولى المحطات التي وصل إليها الإسلام خارج شبه الجزيرة العربية هي ……",["مصر","السودان","بلاد الحبشة","تونس"]],[3,"m","ارتبط انتشار الإسلام في إفريقيا بالمعاملة الحسنة والدعوة المعتمدة على الأسلوب ……",["العسكري","القسري","السلمي والإقناع","التجاري فقط"]],[3,"m","من المؤسسات العلمية المصرية التي خرجت علماء وقادة فكر لدول إفريقيا ……",["مجمع العلم","مدرسة الإسكندرية اليونانية","الأزهر الشريف","دار الحكمة"]],[3,"m","تطل القوافل التجارية المتجهة من مصر لغرب إفريقيا وجنوبها عبر طريق ……",["الصحراء الكبرى","النيل الاستوائي","المحيط الهادي","البحر المتوسط"]],[3,"m","ساعد المماليك حكام بلاد الحبشة في تنظيم الإدارة وإنشاء ديوان خاص بـ ……",["القضاء الشرعي","الزراعة","جباية الأموال","الأسطول"]],[3,"m","ساعد انتشار الإسلام على تحول النظم الاجتماعية بالقبائل إلى نظام …… المستقرة.",["الإقليمية المفككة","الإقطاعية","الإمبراطورية","الدولة"]],[3,"m","أقام التجار المسلمون المساجد واختاروا الطلاب المتميزين لإرسالهم للدراسة في ……",["مصر وشمال إفريقيا","الصين","أوروبا","الهند"]],[3,"m","ساعد حفر قناة خليج أمير المؤمنين على ربط الفسطاط بـ …… لتسهيل التجارة والنقل.",["النيل الأزرق","بحيرة تشاد","البحر المتوسط","البحر الأحمر"]],[3,"m","تقع مدينة تمبكتو العلمية الشهيرة في دولة …… الحالية.",["مالي","السودان","السنغال","نيجيريا"]],[3,"m","تأسس الفتح الإسلامي لمصر عام …… هجرية / 641 م.",["10","35","50","21"]],[3,"m","استشهد العديد من الصحابة وواصل الفاتحون نشر الإسلام حتى وصلوا شواطئ المحيط …… غرباً.",["الأطلنطي","المتجمد","الهادي","الهندي"]],[3,"m","كانت العلاقات بين مصر وإفريقيا بالدولة المملوكية تتسم بالازدهار في الحركة ……",["الاستعمارية","الفتنية فقط","العلمية والأدبية","الجاهلية"]],[3,"m","تم بناء الكنائس واستقرار المطارنة المصريين بالحبشة لحفظ الحقوق والتسامح بين ……",["الوثنيين فقط","الرومان","اليونانيين","المسلمين والمسيحيين"]],[3,"m","أقيمت العلاقات السياسية بين مصر وحكام إفريقيا لمنحهم التأييد والشرعية من السلطة في ……",["بغداد","مكة","دمشق","القاهرة"]],[3,"m","تعتبر مدينة كانو التجارية مركزاً إسلامياً وثقافياً في دولة ……",["نيجيريا","مالي","الكاميرون","غانا"]],[3,"m","حرم الإسلام الشرب للخمور والتفرقة العنصرية ودعا إلى العمل …… الاجتماعي.",["الخيري التعاوني","الفردي","التجاري القسري","العسكري"]],[3,"m","أول قائد مسلم دخل إقليم برقة وفتح طرابلس هو القائد ……",["عبد الله بن أبي السرح","عمرو بن العاص","عقبة بن نافع","طارق بن زياد"]],[3,"m","تؤكد الحقائق التاريخية أن دور مصر في القارة الإفريقية كان دائماً دوراً …… ورائداً.",["عزلياً","هامشياً","حضارياً وتنموياً","استعمارياً"]]];
+var KEYBLOB = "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";
+var SP = ["67ef", "aecd", "e045"];
+var NQ = 30, PASS = 60;
+var RECKEY = "hj_exam_" + STAGE.id;
+var DRAFTKEY = "hj_exam_draft_" + STAGE.id;
+
+/* ====== helpers ====== */
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+var ARD = "٠١٢٣٤٥٦٧٨٩";
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return ARD[+d]; }); }
+function todayArabic(){
+  try{
+    return new Date().toLocaleDateString("ar-EG", { day:"numeric", month:"long", year:"numeric" });
+  }catch(e){ return ""; }
+}
+function dateOnly(ts){
+  try{
+    return new Date(ts).toLocaleDateString("ar-EG", { day:"numeric", month:"long", year:"numeric" });
+  }catch(e){ return todayArabic(); }
+}
+function stamp(ts){
+  try{
+    var d = new Date(ts);
+    return d.toLocaleDateString("ar-EG", { day:"numeric", month:"long", year:"numeric" }) + " · " +
+           d.toLocaleTimeString("ar-EG", { hour:"2-digit", minute:"2-digit" });
+  }catch(e){ return ""; }
+}
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+
+/* ====== storage (file:// friendly, never throws) ====== */
+var Store = (function(){
+  var ok = true;
+  try{ var k="__hj_t"; localStorage.setItem(k,"1"); localStorage.removeItem(k); }catch(e){ ok=false; }
+  function get(k){ if(!ok) return null; try{ var v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return null; } }
+  function set(k,v){ if(!ok) return false; try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+  function del(k){ if(!ok) return; try{ localStorage.removeItem(k); }catch(e){} }
+  return { ok:ok, get:get, set:set, del:del };
+})();
+
+/* ====== answer key (sealed until submit) ====== */
+var KeyBox = (function(){
+  var open = false;
+  function fnv(str){
+    var h = 2166136261;
+    for(var i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h >>> 0;
+  }
+  function ks(seed, n){
+    var st = seed >>> 0; if(st === 0) st = 1;
+    var out = new Uint8Array(n);
+    for(var i=0;i<n;i++){
+      st ^= (st << 13); st >>>= 0;
+      st ^= (st >>> 17); st >>>= 0;
+      st ^= (st << 5);  st >>>= 0;
+      out[i] = (st >>> 16) & 0xff;
+    }
+    return out;
+  }
+  function u8str(u){
+    if(typeof TextDecoder !== "undefined"){ return new TextDecoder("utf-8").decode(u); }
+    var s = "";
+    for(var i=0;i<u.length;i++){ s += "%" + ("0"+u[i].toString(16)).slice(-2); }
+    try{ return decodeURIComponent(s); }catch(e){ return ""; }
+  }
+  return {
+    unlock: function(){
+      open = true;
+      var raw = atob(KEYBLOB);
+      var n = raw.length;
+      var b = new Uint8Array(n);
+      for(var i=0;i<n;i++){ b[i] = raw.charCodeAt(i); }
+      var nonce = "";
+      for(var j=0;j<4;j++){ nonce += ("0"+b[j].toString(16)).slice(-2); }
+      var seed = fnv(SP[0] + nonce + SP[1] + SP[2]);
+      var stream = ks(seed, n-4);
+      var out = new Uint8Array(n-4);
+      for(var m=4;m<n;m++){ out[m-4] = b[m] ^ stream[m-4]; }
+      return JSON.parse(u8str(out));
+    }
+  };
+})();
+
+/* ====== fill-in-the-blank matching ====== */
+function normAr(s){
+  s = String(s == null ? "" : s);
+  s = s.replace(/[\u064B-\u0652\u0670\u0653-\u0655\u0640]/g, "");
+  s = s.replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ة/g, "ه");
+  s = s.replace(/[٠-٩]/g, function(d){ return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); });
+  s = s.replace(/[^\w\u0600-\u06FF]+/g, " ");
+  return s.replace(/\s+/g, " ").trim();
+}
+function noAl(s){ return s.replace(/^ال/, ""); }
+function lev(a, b){
+  var m = a.length, n = b.length;
+  if(!m) return n; if(!n) return m;
+  var prev = [], cur = [], i, j;
+  for(j=0;j<=n;j++) prev[j] = j;
+  for(i=1;i<=m;i++){
+    cur[0] = i;
+    for(j=1;j<=n;j++){
+      cur[j] = Math.min(prev[j] + 1, cur[j-1] + 1, prev[j-1] + (a.charAt(i-1) === b.charAt(j-1) ? 0 : 1));
+    }
+    for(j=0;j<=n;j++) prev[j] = cur[j];
+  }
+  return prev[n];
+}
+function fillCands(model){
+  var base = String(model == null ? "" : model), list = [];
+  function add(x){ x = String(x == null ? "" : x).trim(); if(x && list.indexOf(x) < 0) list.push(x); }
+  add(base);
+  add(base.replace(/\([^)]*\)/g, " "));
+  var g = base.match(/\([^)]*\)/g) || [];
+  for(var i=0;i<g.length;i++){ add(g[i].replace(/[()]/g, "")); }
+  var seed = list.slice();
+  for(var k=0;k<seed.length;k++){
+    var parts = seed[k].split(/\s+أو\s+|\s+أياً\s+|\s*\/\s*/);
+    for(var p=0;p<parts.length;p++){ add(parts[p]); }
+  }
+  var out = [];
+  for(var z=0;z<list.length;z++){
+    var c = normAr(list[z]);
+    if(c){ out.push(c); out.push(noAl(c)); }
+  }
+  return out;
+}
+function matchFill(got, model){
+  var g = normAr(got);
+  if(!g) return false;
+  var cs = fillCands(model);
+  var g2 = noAl(g);
+  for(var i=0;i<cs.length;i++){
+    var c = cs[i];
+    if(g === c || g2 === c) return true;
+    var L = Math.max(g.length, c.length);
+    if(L >= 4 && lev(g, c) <= (L >= 9 ? 2 : 1)) return true;
+  }
+  return false;
+}
+
+/* ====== state ====== */
+var S = { name:"", order:[], perms:[], ans:[], i:0, started:0, limit:0, endsAt:0, submitted:false, timedOut:false, term:0 };
+
+function termUnits(idx){
+  if(!STAGE.terms || !STAGE.terms.length) return null;
+  var t = STAGE.terms[idx] || STAGE.terms[0];
+  return t && t.units ? t.units : null;
+}
+
+function buildAttempt(limitMin, termIdx){
+  var units = termUnits(termIdx || 0);
+  var pool = [];
+  for(var i=0;i<Q.length;i++){
+    if(units && units.indexOf(Q[i][0]) < 0){ continue; }
+    pool.push(i);
+  }
+  shuffle(pool);
+  var pick = pool.slice(0, Math.min(NQ, pool.length));
+  S.order = pick;
+  S.perms = [];
+  S.ans = [];
+  for(var k=0;k<pick.length;k++){
+    var qi = pick[k], it = Q[qi];
+    S.ans.push(it[1] === "f" ? "" : -1);
+    if(it[1] === "m"){
+      var p = [];
+      for(var o=0;o<it[3].length;o++){ p.push(o); }
+      S.perms.push(shuffle(p));
+    } else {
+      S.perms.push(null);
+    }
+  }
+  S.i = 0;
+  S.submitted = false;
+  S.timedOut = false;
+  S.started = Date.now();
+  S.limit = limitMin || 0;
+  S.term = termIdx || 0;
+  S.endsAt = S.limit ? S.started + S.limit * 60000 : 0;
+  saveDraft();
+}
+function saveDraft(){
+  Store.set(DRAFTKEY, { name:S.name, order:S.order, perms:S.perms, ans:S.ans, i:S.i,
+    started:S.started, limit:S.limit, endsAt:S.endsAt, term:S.term });
+}
+function loadDraft(){
+  var d = Store.get(DRAFTKEY);
+  if(!d || !d.order || !d.order.length) return null;
+  for(var i=0;i<d.order.length;i++){ if(typeof Q[d.order[i]] === "undefined") return null; }
+  return d;
+}
+
+/* ====== countdown ====== */
+var _tick = null;
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+function fmtDur(sec){
+  sec = Math.max(0, Math.round(sec));
+  var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  var t = h ? (h + ":" + pad2(m) + ":" + pad2(s)) : (pad2(m) + ":" + pad2(s));
+  return ar(t);
+}
+function timerEls(){
+  var out = [];
+  var a = $("timerChip"); if(a) out.push(a);
+  var b = $("timerChip2"); if(b) out.push(b);
+  return out;
+}
+function paintTimer(){
+  var els = timerEls();
+  if(!S.endsAt){
+    for(var i=0;i<els.length;i++){ els[i].hidden = true; }
+    return;
+  }
+  var left = Math.max(0, S.endsAt - Date.now());
+  var txt = "⏱ " + fmtDur(Math.ceil(left / 1000));
+  for(var j=0;j<els.length;j++){
+    var el = els[j];
+    el.hidden = false;
+    el.textContent = txt;
+    el.className = "chip timer" + (left <= 60000 ? " danger" : (left <= 300000 ? " warn" : ""));
+  }
+}
+function tickTimer(){
+  paintTimer();
+  if($("home") && !$("home").hidden && typeof syncHome === "function"){ syncHome(); }
+  if(S.endsAt && Date.now() >= S.endsAt){ stopTicker(); autoSubmit(); }
+}
+function startTicker(){
+  stopTicker();
+  paintTimer();
+  if(S.endsAt){ _tick = setInterval(tickTimer, 500); }
+}
+function stopTicker(){ if(_tick){ clearInterval(_tick); _tick = null; } }
+function autoSubmit(){
+  if(S.submitted) return;
+  S.submitted = true;
+  S.timedOut = true;
+  stopTicker();
+  doSubmit(true);
+}
+
+/* ====== screens ====== */
+function show(id){
+  ["home","exam","pre","result"].forEach(function(x){ $(x).hidden = (x !== id); });
+  window.scrollTo(0, 0);
+}
+
+function renderQ(){
+  var it = Q[S.order[S.i]], t = it[1];
+  $("counter").textContent = "السؤال " + ar(S.i + 1) + " من " + ar(S.order.length);
+  $("pbarFill").style.width = Math.round((S.i) / S.order.length * 100) + "%";
+  $("qtype").textContent = t === "t" ? "صواب وخطأ" : (t === "m" ? "اختر الإجابة" : "أكمل");
+  $("qunit").textContent = STAGE.units[it[0]] || "";
+  $("qtext").textContent = it[2];
+
+  var opts = $("opts"), fill = $("fillwrap");
+  opts.innerHTML = "";
+  if(t === "f"){
+    opts.hidden = true;
+    fill.hidden = false;
+    $("fillInput").value = S.ans[S.i] || "";
+  } else {
+    fill.hidden = true;
+    opts.hidden = false;
+    var list = t === "t" ? [["صواب", 1], ["خطأ", 0]] : S.perms[S.i].map(function(oi, k){
+      return [it[3][oi], oi];
+    });
+    var letters = ["أ", "ب", "ج", "د", "هـ"];
+    for(var k=0;k<list.length;k++){
+      (function(label, val, pos){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt" + (S.ans[S.i] === val ? " on" : "");
+        b.innerHTML = '<span class="ltr">' + (t === "t" ? (pos === 0 ? "✓" : "✕") : letters[pos]) + '</span>' +
+                      '<span class="txt">' + esc(label) + '</span>';
+        b.onclick = function(){ S.ans[S.i] = val; saveDraft(); renderQ(); };
+        opts.appendChild(b);
+      })(list[k][0], list[k][1], k);
+    }
+  }
+  $("prevBtn").disabled = (S.i === 0);
+  $("nextBtn").textContent = (S.i === S.order.length - 1) ? "مراجعة وتسليم" : "التالي";
+}
+
+function next(){
+  if(S.i < S.order.length - 1){ S.i++; saveDraft(); renderQ(); }
+  else { saveDraft(); openPre(); }
+}
+function prev(){
+  if(S.i > 0){ S.i--; saveDraft(); renderQ(); }
+}
+
+function answered(i){
+  var it = Q[S.order[i]];
+  if(it[1] === "f") return normAr(S.ans[i]).length > 0;
+  return S.ans[i] !== -1 && S.ans[i] !== null && typeof S.ans[i] !== "undefined";
+}
+
+function openPre(){
+  var blanks = [];
+  for(var i=0;i<S.order.length;i++){ if(!answered(i)) blanks.push(i + 1); }
+  $("preSub").textContent = blanks.length
+    ? ("لم تجب عن " + ar(blanks.length) + " سؤالاً بعد.")
+    : "أجبت عن كل الأسئلة. راجع ثم سلّم.";
+  var g = $("preList");
+  g.innerHTML = "";
+  for(var k=0;k<S.order.length;k++){
+    (function(idx){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "num " + (answered(idx) ? "done" : "blank");
+      b.textContent = ar(idx + 1);
+      b.onclick = function(){ S.i = idx; show("exam"); renderQ(); };
+      g.appendChild(b);
+    })(k);
+  }
+  $("preMsg").innerHTML = blanks.length
+    ? '<div class="warn"><b>تنبيه:</b> الأسئلة <b>' + blanks.map(ar).join(" · ") +
+      '</b> بلا إجابة. اضغط على رقم السؤال للعودة إليه، أو سلّم كما هو وستُحسب ضمن «بلا إجابة».</div>'
+    : '<div class="okline">كل الأسئلة مجابة. اضغط «تسليم الامتحان» لتصحيح ورقة إجابتك.</div>';
+  show("pre");
+}
+
+/* ====== grading ====== */
+function doSubmit(timedOut){
+  if(S.submitted && !timedOut) return;
+  S.submitted = true;
+  stopTicker();
+  var key = KeyBox.unlock();
+  var rows = [], right = 0, wrong = 0, blank = 0;
+  for(var i=0;i<S.order.length;i++){
+    var bi = S.order[i], it = Q[bi], t = it[1];
+    var k = key[bi], ka = k[0], expl = k[1] || "";
+    var row = { n:i + 1, t:t, q:it[2], unit:STAGE.units[it[0]] || "", expl:expl };
+    if(t === "m"){ row.opts = it[3]; }
+    if(!answered(i)){
+      blank++;
+      row.state = "blank";
+      row.mine = "";
+    } else if(t === "t"){
+      var mineT = S.ans[i] ? 1 : 0;
+      row.state = (mineT === (ka ? 1 : 0)) ? "right" : "wrong";
+      row.mine = mineT ? "صواب" : "خطأ";
+    } else if(t === "m"){
+      row.state = (S.ans[i] === ka) ? "right" : "wrong";
+      row.mine = it[3][S.ans[i]];
+    } else {
+      row.state = matchFill(S.ans[i], ka) ? "right" : "wrong";
+      row.mine = String(S.ans[i]).trim();
+    }
+    if(row.state === "right") right++;
+    else if(row.state === "wrong") wrong++;
+    if(t === "t"){ row.key = ka ? "صواب" : "خطأ"; }
+    else if(t === "m"){ row.key = it[3][ka]; }
+    else { row.key = ka; }
+    rows.push(row);
+  }
+  var total = S.order.length;
+  var pct = total ? Math.round(right / total * 100) : 0;
+  var elapsed = S.started ? Math.max(0, Math.round((Date.now() - S.started) / 1000)) : 0;
+  if(S.limit && elapsed > S.limit * 60){ elapsed = S.limit * 60; }
+  var rec = {
+    v:1, name:S.name, ts:Date.now(), total:total, right:right, wrong:wrong, blank:blank,
+    pct:pct, rows:rows, stage:STAGE.name, subject:STAGE.subject,
+    term:(STAGE.terms && STAGE.terms[S.term]) ? STAGE.terms[S.term].name : "",
+    startedAt:S.started || 0, limitMin:S.limit || 0, elapsedSec:elapsed, timedOut:!!timedOut
+  };
+  Store.set(RECKEY, rec);
+  Store.del(DRAFTKEY);
+  S.name = "";
+  renderResult(rec, Store.ok);
+}
+
+/* ====== result + certificate ====== */
+function brandInner(cert){
+  return '<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6.4C16.2 3.6 11 2.6 5 2.6v21.2c6 0 11.2 1 15 3.8 3.8-2.8 9-3.8 15-3.8V2.6c-6 0-11.2 1-15 3.8Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M20 6.4v21.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>' +
+    '<div class="brand-text"><div class="brand-name">دروس حجاج</div>' +
+    '<div class="brand-sub">' + esc(STAGE.subject) + ' · ' + esc(STAGE.name) + '</div></div>' +
+    (cert ? '<div class="brand-rule"></div>' : '');
+}
+
+function certHTML(rec){
+  return '<div class="cert"><div class="cert-inner">' +
+    '<div class="brand brand-cert">' + brandInner(true) + '</div>' +
+    '<div class="cert-title">شهادة تقدير</div>' +
+    '<div class="cert-lead">تُمنح هذه الشهادة إلى</div>' +
+    '<div class="cert-name">' + esc(rec.name || "الطالب") + '</div>' +
+    '<div class="cert-body">لاجتيازه امتحان <b>' + esc(rec.stage) + '</b>' + (rec.term ? ' (' + esc(rec.term) + ')' : '') + ' بنتيجة طيبة.</div>' +
+    '<div class="cert-score"><span>النتيجة</span><b>' + ar(rec.right) + '</b><span>من ' + ar(rec.total) + '</span><span>·</span><b>' + ar(rec.pct) + '%</b></div>' +
+    '<div><div class="cert-scope">' + (rec.term ? esc(rec.term) + ' · ' : '') + 'امتحان شامل من ' + ar(rec.total) + ' سؤالاً عشوائياً</div></div>' +
+    '<div class="cert-date">' + esc(dateOnly(rec.ts)) + '</div>' +
+    '<div class="cert-sign">' +
+      '<div class="cert-sign-name">مع تحياتي أ. حجاج أحمد عبد النبي</div>' +
+      '<div class="cert-sign-role">معلم بالأزهر الشريف وخبير ميكروسوفت</div>' +
+    '</div>' +
+    '<div class="cert-foot">جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي · واتساب <a href="https://wa.me/201004115026">01004115026</a></div>' +
+  '</div></div>';
+}
+
+function rowHTML(r){
+  var cls = r.state === "right" ? "right" : (r.state === "wrong" ? "wrong" : "blank");
+  var badge = r.state === "right" ? '<span class="badge ok">صحيحة</span>'
+            : r.state === "wrong" ? '<span class="badge no">خطأ</span>'
+            : '<span class="badge bl">بلا إجابة</span>';
+  var h = '<div class="qrow ' + cls + '">' +
+    '<div class="head"><span class="n">' + ar(r.n) + '</span><span class="qt">' + esc(r.q) + '</span>' + badge + '</div>';
+  if(r.state === "blank"){
+    h += '<div class="line blankline"><span class="lbl">إجابتك</span><span class="val">لم تُجب عن هذا السؤال</span></div>';
+  } else {
+    h += '<div class="line mine' + (r.state === "wrong" ? " bad" : "") + '"><span class="lbl">إجابتك</span><span class="val">' + esc(r.mine) + '</span></div>';
+  }
+  h += '<div class="line key"><span class="lbl">الإجابة الصحيحة</span><span class="val">' + esc(r.key) + '</span></div>';
+  if(r.expl){
+    h += '<div class="expl"><span class="lbl">' + (r.t === "t" ? "التصويب" : "التعليل") + '</span>' + esc(r.expl) + '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+function timeLineHTML(rec){
+  var el = fmtDur(rec.elapsedSec || 0);
+  var parts = [];
+  if(rec.timedOut){
+    parts.push('الوقت المستغرق: <b>' + el + '</b> من ' + fmtDur((rec.limitMin || 0) * 60));
+  } else if(rec.limitMin){
+    parts.push('الوقت المستغرق: <b>' + el + '</b> من ' + fmtDur(rec.limitMin * 60));
+  } else {
+    parts.push('الوقت المستغرق: <b>' + el + '</b>');
+  }
+  return '<div class="timeline">' + parts.join(' · ') + '</div>';
+}
+
+function waText(rec){
+  var l = [];
+  l.push("نتيجة امتحان " + rec.stage + (rec.term ? " (" + rec.term + ")" : ""));
+  l.push("الطالب: " + (rec.name || "الطالب"));
+  l.push("النسبة: " + ar(rec.pct) + "% (" + ar(rec.right) + " صحيحة، " + ar(rec.wrong) + " خطأ، " + ar(rec.blank) + " بلا إجابة)");
+  l.push("الوقت: " + fmtDur(rec.elapsedSec || 0) + (rec.limitMin ? " من " + fmtDur(rec.limitMin * 60) : ""));
+  l.push(rec.timedOut ? "انتهى وقت الامتحان وسُلّمت الورقة تلقائياً." : "سُلّمت الورقة قبل انتهاء الوقت.");
+  return l.join("\n");
+}
+
+function renderResult(rec, locked){
+  var passed = rec.pct >= PASS;
+  var h = '<div class="brand">' + brandInner(false) + '</div>';
+  if(rec.timedOut){
+    h += '<div class="timebar">انتهى وقت الامتحان، وسُلّمت ورقتك تلقائياً. تُحسب الإجابات التي سجلتها حتى تلك اللحظة، وما لم تُجب عنه يُحسب «بلا إجابة».</div>';
+  }
+  h += '<div class="scorecard">' +
+        '<div class="who">نتيجة <b>' + esc(rec.name || "الطالب") + '</b> في ' + esc(rec.stage) + '</div>' +
+        (rec.term ? '<div class="tchip">' + esc(rec.term) + '</div>' : '') +
+        '<div class="pct">' + ar(rec.pct) + '<small>%</small></div>' +
+        '<div class="who">' + ar(rec.right) + ' من ' + ar(rec.total) + '</div>' +
+        '<div class="tally">' +
+          '<div class="r">صحيحة<b>' + ar(rec.right) + '</b></div>' +
+          '<div class="w">خطأ<b>' + ar(rec.wrong) + '</b></div>' +
+          '<div class="b">بلا إجابة<b>' + ar(rec.blank) + '</b></div>' +
+        '</div>' +
+        timeLineHTML(rec) +
+        '<div class="hint">' + (passed ? "مبروك! نتيجة ناجحة، وشهادتك في الأسفل." : "النجاح من " + ar(PASS) + "٪. راجع الأسئلة بالأسفل ثم عُد إلى مذكرتك.") + '</div>' +
+      '</div>';
+
+  h += '<div class="no-print" style="margin-top:12px"><div class="btnrow" style="margin-top:0">' +
+       '<a class="btn primary" id="waSend" href="https://wa.me/201004115026?text=' + encodeURIComponent(waText(rec)) + '" target="_blank" rel="noopener">ابعت النتيجة للمعلم</a>' +
+       '<button class="btn" id="newAttempt">محاولة جديدة</button>' +
+       '</div></div>';
+
+  h += '<div id="certWrap"' + (passed ? ' class="cert-ok"' : '') + '>';
+  if(passed){
+    h += certHTML(rec);
+  } else {
+    h += '<div class="fail"><h2>لا شهادة هذه المرة</h2>' +
+         '<p>تحتاج ' + ar(PASS) + '٪ للحصول على شهادة التقدير. راجع الأسئلة التي أخطأت فيها بالأسفل، ثم عُد إلى مذكرتك.</p></div>';
+  }
+  h += '</div>';
+
+  if(locked){
+    h += '<div class="locked">سُلم هذا الامتحان على هذا الجهاز في ' + esc(stamp(rec.ts)) +
+         '. المحاولة محفوظة ولا يمكن إعادتها هنا.</div>';
+  }
+
+  h += '<div class="sectionhead"><h2>مراجعة الأسئلة</h2><span>' + ar(rec.total) + ' سؤالاً</span></div>';
+  for(var i=0;i<rec.rows.length;i++){ h += rowHTML(rec.rows[i]); }
+
+  h += '<div class="no-print" style="margin-top:16px">' +
+       (passed ? '<button class="btn primary big" id="printCert">اطبع الشهادة</button>' : '') +
+       '<div class="btnrow"><button class="btn" id="printAll">اطبع النتيجة كاملة</button></div>' +
+       '</div>';
+  h += '<p class="hint">جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي — معلم بالأزهر الشريف وخبير ميكروسوفت<br>واتساب <a href="https://wa.me/201004115026">01004115026</a></p>';
+
+  $("result").innerHTML = h;
+  show("result");
+  stopTicker();
+  var pc = $("printCert");
+  if(pc){ pc.onclick = function(){ printMode("print-cert"); }; }
+  var pa = $("printAll");
+  if(pa){ pa.onclick = function(){ printMode(""); }; }
+  var na = $("newAttempt");
+  if(na){
+    na.onclick = function(){
+      askConfirm("محاولة جديدة",
+        "ستُحذف نتيجة هذه المحاولة من هذا الجهاز نهائياً، ولا يمكن استرجاعها. يبدأ بعدها امتحان جديد بأسئلة واختيارات مختلفة.<br>هل تريد المتابعة؟",
+        "نعم، ابدأ من جديد", resetAttempt);
+    };
+  }
+}
+
+function printMode(cls){
+  var de = document.documentElement;
+  de.classList.remove("print-cert", "print-full");
+  if(cls){ de.classList.add(cls); }
+  setTimeout(function(){ window.print(); }, 30);
+}
+window.addEventListener("afterprint", function(){
+  document.documentElement.classList.remove("print-cert", "print-full");
+});
+
+/* ====== modal ====== */
+var _modalAction = null;
+function askConfirm(title, text, yesLabel, action){
+  $("modalTitle").textContent = title;
+  $("modalText").innerHTML = text;
+  $("modalYes").textContent = yesLabel;
+  _modalAction = action;
+  $("modal").hidden = false;
+}
+
+/* ====== fresh attempt ====== */
+function resetAttempt(){
+  Store.del(RECKEY);
+  Store.del(DRAFTKEY);
+  stopTicker();
+  S = { name:"", order:[], perms:[], ans:[], i:0, started:0, limit:0, endsAt:0, submitted:false, timedOut:false, term:0 };
+  $("result").innerHTML = "";
+  $("result").hidden = true;
+  $("stname").value = "";
+  $("nameErr").hidden = true;
+  $("startBtn").textContent = "ابدأ الامتحان";
+  var radios = document.querySelectorAll('input[name="dur"]');
+  for(var i=0;i<radios.length;i++){ radios[i].checked = (radios[i].value === "0"); }
+  var tr = document.querySelectorAll('input[name="term"]');
+  for(var j=0;j<tr.length;j++){ tr[j].checked = (tr[j].value === "0"); }
+  paintTimer();
+  show("home");
+  syncHome();
+  window.scrollTo(0, 0);
+}
+
+/* the home screen always reflects whether an attempt is already in progress */
+function syncHome(){
+  var has = S.order.length > 0 && !S.submitted;
+  if($("startBtn")){ $("startBtn").hidden = has; }
+  if($("resumePanel")){ $("resumePanel").hidden = !has; }
+  if($("nameCard")){ $("nameCard").hidden = has; }
+  if($("durCard")){ $("durCard").hidden = has; }
+  if($("termCard")){ $("termCard").hidden = has; }
+  if(!has){ return; }
+  var done = 0;
+  for(var i=0;i<S.order.length;i++){ if(answered(i)){ done++; } }
+  var bits = [];
+  bits.push("الطالب: " + (S.name || "—") + ".");
+  bits.push("أجبت عن " + ar(done) + " من " + ar(S.order.length) + " سؤالاً.");
+  if(STAGE.terms && STAGE.terms[S.term]){ bits.push("الترم: " + STAGE.terms[S.term].name + "."); }
+  if(S.endsAt){
+    var left = Math.max(0, S.endsAt - Date.now());
+    bits.push("الوقت المتبقي: " + fmtDur(Math.ceil(left / 1000)) + " من " + fmtDur((S.limit || 0) * 60) + ".");
+  } else {
+    bits.push("بلا وقت محدد.");
+  }
+  $("resumeText").textContent = bits.join(" ");
+}
+
+/* ====== boot ====== */
+function startExam(){
+  if(!S.name){ $("nameErr").hidden = false; $("stname").focus(); return; }
+  var el = document.querySelector('input[name="dur"]:checked');
+  var lim = el ? parseInt(el.value, 10) : 0;
+  if(isNaN(lim)) lim = 0;
+  var te = document.querySelector('input[name="term"]:checked');
+  var tm = te ? parseInt(te.value, 10) : 0;
+  if(isNaN(tm)) tm = 0;
+  buildAttempt(lim, tm);
+  show("exam");
+  renderQ();
+  startTicker();
+}
+
+function boot(){
+  if(!Store.ok){
+    var n = $("storageNote");
+    n.hidden = false;
+    n.innerHTML = "تنبيه: هذا المتصفح لا يسمح بحفظ النتيجة محلياً، لذلك لن يُقفل الامتحان بعد التسليم ولن تُحفظ النتيجة عند إغلاق الصفحة.";
+  }
+  // ?new wipes the stored attempt once, then drops the query so a later reload behaves normally
+  try{
+    if(/[?&]new\b/.test(location.search)){
+      Store.del(RECKEY);
+      Store.del(DRAFTKEY);
+      try{ history.replaceState(null, "", location.pathname); }catch(e){}
+    }
+  }catch(e){}
+  var rec = Store.get(RECKEY);
+  if(rec && rec.rows){
+    renderResult(rec, true);
+    return;
+  }
+  var d = loadDraft();
+  if(d){
+    S.name = d.name || "";
+    S.order = d.order; S.perms = d.perms; S.ans = d.ans;
+    S.i = Math.min(d.i || 0, d.order.length - 1);
+    S.started = d.started || Date.now();
+    S.limit = d.limit || 0;
+    S.endsAt = d.endsAt || 0;
+    S.term = d.term || 0;
+    S.submitted = false;
+    $("stname").value = S.name;
+    // a timed attempt whose clock ran out while the page was closed is submitted as it stands
+    if(S.endsAt && Date.now() >= S.endsAt){ autoSubmit(); return; }
+  }
+  syncHome();
+}
+
+$("startBtn").onclick = function(){
+  S.name = $("stname").value.trim();
+  if(!S.name){ $("nameErr").hidden = false; $("stname").focus(); return; }
+  $("nameErr").hidden = true;
+  if(S.order.length){ saveDraft(); show("exam"); renderQ(); startTicker(); }
+  else { startExam(); }
+};
+$("stname").addEventListener("input", function(){ $("nameErr").hidden = true; });
+$("stname").addEventListener("keydown", function(e){ if(e.key === "Enter"){ $("startBtn").click(); } });
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = prev;
+$("fillInput").addEventListener("input", function(){
+  S.ans[S.i] = this.value; saveDraft();
+});
+$("homeBtn").onclick = function(){ show("home"); paintTimer(); syncHome(); };
+$("backToQ").onclick = function(){ show("exam"); renderQ(); paintTimer(); };
+$("resumeBtn").onclick = function(){ show("exam"); renderQ(); startTicker(); };
+$("newStartBtn").onclick = function(){
+  var pick = (STAGE.terms && STAGE.terms.length) ? "لتختار الترم ووقت الامتحان من جديد" : "لتختار وقت الامتحان من جديد";
+  askConfirm("ابدأ من جديد",
+    "ستُحذف إجابات المحاولة الحالية من هذا الجهاز، وتعود إلى الصفحة الرئيسية " + pick + " ثم تبداً محاولة جديدة بأسئلة مختلفة.<br>هل تريد المتابعة؟",
+    "نعم، ابدأ من جديد", function(){
+      var nm = S.name;
+      Store.del(DRAFTKEY);
+      stopTicker();
+      S = { name:nm, order:[], perms:[], ans:[], i:0, started:0, limit:0, endsAt:0, submitted:false, timedOut:false, term:0 };
+      $("stname").value = nm;
+      $("nameErr").hidden = true;
+      var radios = document.querySelectorAll('input[name="dur"]');
+      for(var i=0;i<radios.length;i++){ radios[i].checked = (radios[i].value === "0"); }
+      var tr = document.querySelectorAll('input[name="term"]');
+      for(var j=0;j<tr.length;j++){ tr[j].checked = (tr[j].value === "0"); }
+      $("startBtn").textContent = "ابدأ الامتحان";
+      paintTimer();
+      show("home");
+      syncHome();
+      window.scrollTo(0, 0);
+    });
+};
+$("submitBtn").onclick = function(){
+  var blanks = 0;
+  for(var i=0;i<S.order.length;i++){ if(!answered(i)) blanks++; }
+  askConfirm("تأكيد التسليم",
+    (blanks
+      ? "لديك <b>" + ar(blanks) + "</b> سؤالاً بلا إجابة، وتُحسب في النتيجة ضمن «بلا إجابة»."
+      : "أجبت عن كل الأسئلة.") +
+    "<br>بعد التسليم تُصحح ورقتك ويُقفل الامتحان على هذا الجهاز، ولا يمكن إعادة المحاولة.",
+    "تأكيد التسليم", function(){ doSubmit(false); });
+};
+$("modalNo").onclick = function(){ $("modal").hidden = true; _modalAction = null; };
+$("modalYes").onclick = function(){
+  $("modal").hidden = true;
+  var a = _modalAction;
+  _modalAction = null;
+  if(a){ a(); }
+};
+boot();
+
+</script>
+</body>
+</html>
