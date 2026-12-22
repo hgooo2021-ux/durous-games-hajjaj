@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جغرافيا التنمية — ماهية التنمية الاقتصادية — أسئلة تفاعلية</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#fff}
+body{direction:rtl;color:#0F2231;overflow:hidden;user-select:none;-webkit-tap-highlight-color:transparent;
+  font-family:"Segoe UI","Tahoma","Noto Naskh Arabic","Traditional Arabic",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;background:#fff}
+.screen{position:absolute;inset:0;display:none;flex-direction:column}
+.screen.on{display:flex}
+#start{align-items:center;justify-content:center;text-align:center;padding:0 7vw}
+#start .kick{font-size:clamp(15px,2.1vmin,30px);color:#0E5C6B;font-weight:700}
+#start .big{font-size:clamp(34px,7.2vmin,104px);font-weight:700;line-height:1.22;margin-top:1.4vmin}
+#start .sub{font-size:clamp(19px,3.1vmin,44px);font-weight:700;color:#1B3A49;margin-top:1.2vmin}
+#start .rule{width:clamp(150px,26vmin,340px);height:5px;border-radius:3px;background:#0E5C6B;margin:3.2vmin 0 2.4vmin}
+#start .list{font-size:clamp(13px,2.1vmin,29px);color:#4A5D6B;line-height:1.65;max-width:76vw}
+#start .who{font-size:clamp(15px,2.4vmin,34px);font-weight:700;margin-top:3.2vmin}
+#start .go{margin-top:2.8vmin;font-size:clamp(14px,2.2vmin,32px);font-weight:700;color:#fff;
+  background:#0E5C6B;border-radius:999px;padding:1.4vmin 4vmin}
+#start .hint{margin-top:2.2vmin;font-size:clamp(13px,1.95vmin,24px);color:#6E7F8C;line-height:1.8}
+.top{height:1.1vmin;min-height:7px;background:#0E5C6B;flex:0 0 auto}
+.hdr{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:2vw;
+  padding:1.6vmin 4vw 1.4vmin;border-bottom:2px solid #E1E8ED}
+.sec{font-size:clamp(13px,2.15vmin,30px);font-weight:700;color:#0E5C6B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnt{font-size:clamp(13px,2.05vmin,28px);font-weight:700;color:#63757F;white-space:nowrap}
+.bar{flex:0 0 auto;height:6px;background:#EAF0F3}
+.bar>i{display:block;height:100%;background:#0E5C6B;width:0;transition:width .25s ease}
+#qbox{flex:0 0 auto;padding:1.6vmin 4vw 0.2vmin;display:flex;align-items:center;min-height:0}
+#qtext{width:100%;font-weight:700;line-height:1.45;text-align:right;overflow:hidden}
+#opts{flex:1 1 auto;display:flex;flex-direction:column;gap:1.3vmin;padding:1.8vmin 4vw 0;min-height:0}
+.opt{flex:1 1 0;min-height:0;display:flex;align-items:center;gap:1.5vmin;padding:0 1.8vmin;
+  background:#F7FAFB;border:2px solid #DCE6EC;border-radius:14px;overflow:hidden}
+.badge{flex:0 0 auto;width:clamp(24px,4.3vmin,60px);height:clamp(24px,4.3vmin,60px);border-radius:50%;
+  background:#0E5C6B;color:#fff;font-weight:700;font-size:clamp(12px,2.2vmin,32px);
+  display:flex;align-items:center;justify-content:center}
+.txt{flex:1 1 auto;min-width:0;font-weight:700;line-height:1.3;text-align:right;color:#152B38;overflow:hidden}
+.opt.correct{background:#177A3D;border-color:#177A3D}
+.opt.correct .txt{color:#fff}
+.opt.correct .badge{background:#fff;color:#177A3D}
+.opt.dim{opacity:.32}
+.chk{flex:0 0 auto;width:clamp(18px,3.5vmin,52px);height:clamp(18px,3.5vmin,52px);display:none}
+.opt.correct .chk{display:block}
+.foot{flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  padding:1.1vmin 4vw 1.3vmin;min-height:5.4vmin}
+.foot .msg{font-size:clamp(15px,2.4vmin,32px);font-weight:700;color:#7A8B95}
+.foot .msg.rev{color:#177A3D}
+#end{align-items:center;justify-content:center;text-align:center;padding:0 6vw}
+#end .kick{font-size:clamp(12px,2vmin,28px);font-weight:700;color:#0E5C6B}
+#end .big{font-size:clamp(30px,6.4vmin,92px);font-weight:700;margin-top:1.2vmin;line-height:1.22}
+#end .rule{width:clamp(140px,24vmin,300px);height:5px;border-radius:3px;background:#0E5C6B;margin:2.6vmin 0 2vmin}
+#end .line{font-size:clamp(13px,2.3vmin,34px);font-weight:700;color:#31485A;line-height:1.55}
+#end .bands{display:flex;gap:1.5vmin;margin-top:3.2vmin;flex-wrap:wrap;justify-content:center}
+#end .band{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:clamp(88px,17vmin,240px);height:clamp(48px,10.5vmin,116px);
+  border:2px solid #DCE6EC;border-radius:14px;background:#F7FAFB}
+#end .bn{font-size:clamp(12px,2.4vmin,32px);font-weight:700;color:#0E5C6B;unicode-bidi:isolate}
+#end .bl{font-size:clamp(10px,1.9vmin,26px);color:#4A5D6B;margin-top:.3vmin}
+#end .again{margin-top:3.6vmin;font-size:clamp(12px,2vmin,30px);font-weight:700;color:#fff;
+  background:#0E5C6B;border-radius:999px;padding:1.2vmin 3.6vmin}
+
+.chk{display:block;visibility:hidden}
+.chk svg{width:100%;height:100%;display:block}
+.opt.correct .chk{display:block;visibility:visible}
+.tstrip{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:2vw;
+  padding:1.1vmin 4vw;background:#F2F7F9;border-bottom:2px solid #E1E8ED}
+.tlabel{font-size:clamp(13px,2.5vmin,38px);font-weight:700;color:#5C6F7A;min-width:9ch}
+.tdigits{font-size:clamp(32px,8.4vmin,112px);font-weight:700;color:#0E5C6B;line-height:1;
+  direction:ltr;font-variant-numeric:tabular-nums;text-align:center;min-width:4.2ch;
+  font-family:"Consolas","Segoe UI",Arial,sans-serif}
+.tbtns{display:flex;gap:1.1vmin}
+.tbtn{font-family:inherit;font-size:clamp(14px,2.35vmin,34px);font-weight:700;color:#0E5C6B;
+  background:#fff;border:2px solid #C9D8E0;border-radius:999px;padding:1.1vmin 2.5vmin;cursor:pointer;white-space:nowrap}
+.tbtn:active{background:#E4EEF2}
+.tstrip.over{background:#FDECEA;border-bottom-color:#F0BCB5}
+.tstrip.over .tdigits,.tstrip.over .tlabel{color:#C62828}
+.tstrip.over .tbtn{color:#C62828;border-color:#F0BCB5}
+.tstrip.paused{background:#F7F4EC}
+.tstrip.paused .tdigits{color:#9A7B2E}
+.tstrip.idle{background:#F4F6F8}
+.tstrip.idle .tdigits{color:#8C9AA3}
+.tstrip.idle .tlabel{color:#8C9AA3}
+.tstrip.idle .tbtn{opacity:.45;cursor:default}
+</style>
+</head>
+<body>
+<div id="app">
+  <section id="start" class="screen on">
+    <div class="kick">جغرافيا التنمية · الصف الثاني الثانوي</div>
+    <div class="big">ماهية التنمية الاقتصادية</div>
+    <div class="sub">الوحدة الثالثة — آخر درس</div>
+    <div class="rule"></div>
+    <div class="list">النمو الاقتصادي والتنمية الاقتصادية · المقومات والمعوقات · استراتيجية التنمية وأساليبها</div>
+    <div class="who">إعداد: أ. فريال محرم</div>
+    <div class="go">ابدأ العرض</div>
+    <div class="hint">١٩ سؤالًا اختياريًا على درس التنمية الاقتصادية · اضغط مرة لعرض السؤال، ومرة لعرض الإجابة، ومرة للانتقال للتالي<br>مؤقت ٣٠ ثانية لكل سؤال: زر إيقاف/استئناف وزر +٣٠ ثانية · مسافة أو سهم ← للتقدم · سهم ↑ للرجوع · حرف F لملء الشاشة</div>
+  </section>
+  <section id="quiz" class="screen">
+    <div class="top"></div>
+    <div class="hdr"><div class="sec" id="sec"></div><div class="cnt" id="cnt"></div></div>
+    <div class="tstrip" id="tstrip">
+      <div class="tlabel" id="tlabel">الوقت المتبقي</div>
+      <div class="tdigits" id="tnum">٠٠:٣٠</div>
+      <div class="tbtns">
+        <button class="tbtn" id="tpause" type="button">إيقاف مؤقت</button>
+        <button class="tbtn" id="tadd" type="button">‎+٣٠ ثانية</button>
+      </div>
+    </div>
+    <div class="bar"><i id="barfill"></i></div>
+    <div id="qbox"><div id="qtext"></div></div>
+    <div id="opts"></div>
+    <div class="foot"><div class="msg" id="msg"></div></div>
+  </section>
+  <section id="end" class="screen">
+    <div class="kick">جغرافيا التنمية · الوحدة الثالثة</div>
+    <div class="big">انتهت الأسئلة</div>
+    <div class="rule"></div>
+    <div class="line">١٩ سؤالًا اختياريًا · لكل إجابة صحيحة درجة واحدة · المجموع ١٩ درجة</div>
+    <div class="bands">
+      <div class="band"><span class="bn">١٨ فأكثر</span><span class="bl">ممتاز</span></div>
+      <div class="band"><span class="bn">١٤ إلى ١٧</span><span class="bl">جيد جدًا</span></div>
+      <div class="band"><span class="bn">١٠ إلى ١٣</span><span class="bl">جيد</span></div>
+      <div class="band"><span class="bn">أقل من ١٠</span><span class="bl">يحتاج مراجعة</span></div>
+    </div>
+    <div class="again">إعادة من البداية</div>
+  </section>
+</div>
+<script>
+var DATA = [{"n":"١","src":"27","sec":"النمو الاقتصادي والتنمية الاقتصادية","q":"في عملية التنمية يتم الانتقال من حالة …………","o":[["أ","الزيادة السكانية إلى الانفجار السكاني"],["ب","التأخر إلى التقدم"],["ج","الصناعة إلى الزراعة"],["د","نمو قطاع إلى نمو قطاع آخر"]],"a":"ب"},{"n":"٢","src":"27","sec":"النمو الاقتصادي والتنمية الاقتصادية","q":"النمو الاقتصادي ظاهرة تحتاج إلى …………","o":[["أ","فترة زمنية طويلة"],["ب","فترة زمنية قصيرة"],["ج","فترة زمنية متوسطة"],["د","لا تحتاج إلى وقت"]],"a":"ب"},{"n":"٣","src":"27","sec":"النمو الاقتصادي والتنمية الاقتصادية","q":"أي العبارات التالية تُعد من خصائص التنمية الاقتصادية؟","o":[["أ","تحدث على المدى القصير"],["ب","تشارك فيها كل فئات المجتمع"],["ج","تسبق النمو الاقتصادي"],["د","تحدث زيادة في ثروة المجتمع فقط"]],"a":"ب"},{"n":"٤","src":"27","sec":"النمو الاقتصادي والتنمية الاقتصادية","q":"تصاحب التنمية الاقتصادية زيادة الثروة مع …………","o":[["أ","انخفاض الدخل القومي"],["ب","عدالة التوزيع وارتفاع مستوى المعيشة"],["ج","زيادة معدلات البطالة"],["د","تراجع مستوى الخدمات"]],"a":"ب"},{"n":"٥","src":"27","sec":"النمو الاقتصادي والتنمية الاقتصادية","q":"استراتيجية التنمية الاقتصادية هي …………","o":[["أ","الخطط والوسائل والطرق التي يجب أن تتبعها أي دولة للوصول إلى التنمية المنشودة"],["ب","حدوث زيادة في الناتج المحلي تؤدي إلى زيادة متوسط نصيب الفرد من الدخل"],["ج","عملية إحداث تغيرات جذرية في الهياكل الاقتصادية والاجتماعية والسياسية والإدارية"],["د","الفرق بين الصادرات والواردات"]],"a":"أ"},{"n":"٦","src":"28","sec":"مقومات التنمية الاقتصادية ومعوقاتها","q":"أساس التنمية الاقتصادية هو …………","o":[["أ","الموارد الطبيعية"],["ب","رأس المال"],["ج","الموارد البشرية"],["د","التكنولوجيا المتطورة"]],"a":"ج"},{"n":"٧","src":"28","sec":"مقومات التنمية الاقتصادية ومعوقاتها","q":"من أهم مصادر تمويل المشروعات الضخمة في الدول النامية …………","o":[["أ","الميزان التجاري"],["ب","البنك الدولي"],["ج","التجارة البينية العربية"],["د","مشروع وصال المغربي"]],"a":"ب"},{"n":"٨","src":"28","sec":"مقومات التنمية الاقتصادية ومعوقاتها","q":"يهتم البنك الدولي بمساعدة …………","o":[["أ","الدول الأكثر فقرًا في العالم"],["ب","الدول المتقدمة صناعيًا"],["ج","الدول ذات الفائض التجاري"],["د","الدول المنتجة للبترول"]],"a":"أ"},{"n":"٩","src":"28","sec":"مقومات التنمية الاقتصادية ومعوقاتها","q":"البيروقراطية والروتين في إنجاز المعاملات من معوقات التنمية …………","o":[["أ","السياسية"],["ب","الاقتصادية"],["ج","الاجتماعية"],["د","الإدارية"]],"a":"د"},{"n":"١٠","src":"28","sec":"مقومات التنمية الاقتصادية ومعوقاتها","q":"انتشار العشوائيات والتلوث من معوقات التنمية …………","o":[["أ","الاقتصادية"],["ب","الاجتماعية"],["ج","السياسية"],["د","الإدارية"]],"a":"ب"},{"n":"١١","src":"29","sec":"استراتيجية التنمية الاقتصادية وأساليبها","q":"تزيد العشوائيات في المدن الكبرى كالقاهرة بنحو ………… منطقة عشوائية","o":[["أ","٣٠"],["ب","٥٠"],["ج","٨٠"],["د","١٠٠"]],"a":"ج"},{"n":"١٢","src":"29","sec":"استراتيجية التنمية الاقتصادية وأساليبها","q":"قد تكون الزيادة السكانية قوة مضافة للتنمية إذا …………","o":[["أ","لم يتزايد الناتج القومي بالقدر الذي يتزايد به السكان"],["ب","استطاعت الدولة استثمار القوى البشرية في مجال الصناعة"],["ج","انتشرت العشوائيات في المدن الكبرى"],["د","زادت الهجرة من الريف إلى المدينة"]],"a":"ب"},{"n":"١٣","src":"28","sec":"استراتيجية التنمية الاقتصادية وأساليبها","q":"تهدف استراتيجية التنمية الاقتصادية إلى تحسين الأوضاع الاقتصادية والاجتماعية للسكان مع الحفاظ على …………","o":[["أ","الميزان التجاري"],["ب","البيئة للأجيال القادمة"],["ج","الصادرات من المواد الخام"],["د","الديون الخارجية"]],"a":"ب"},{"n":"١٤","src":"29","sec":"استراتيجية التنمية الاقتصادية وأساليبها","q":"يهدف مشروع وصال المغربي إلى …………","o":[["أ","القضاء على العشوائيات"],["ب","تطوير البنية التحتية"],["ج","الحد من تصدير المواد الخام"],["د","ضبط معدلات النمو السكاني"]],"a":"ب"},{"n":"١٥","src":"29","sec":"استراتيجية التنمية الاقتصادية وأساليبها","q":"الميزان التجاري هو …………","o":[["أ","الفرق بين السلعة قبل التصنيع وبعده"],["ب","الفرق بين الصادرات والواردات"],["ج","الفرق بين الدخل القومي ودخل الفرد"],["د","الفرق بين الإنتاج والاستهلاك"]],"a":"ب"},{"n":"١٦","src":"29","sec":"استراتيجية التنمية الاقتصادية وأساليبها","q":"تطوير المناطق الريفية لوقف الهجرة من الريف إلى المدينة يمثل الاهتمام بـ …………","o":[["أ","البنية التحتية"],["ب","التنمية الاجتماعية"],["ج","الشراكة والتعاون الدولي"],["د","الميزان التجاري"]],"a":"ب"},{"n":"١٧","src":"28","sec":"استراتيجية التنمية الاقتصادية وأساليبها","q":"التعليم وسيلة لتحقيق السيادة الوطنية وبناء ………… بهدف دفع عجلة الإنتاج والاقتصاد والتنمية","o":[["أ","اقتصاد المعرفة"],["ب","الميزان التجاري"],["ج","التجارة البينية"],["د","الاقتصاد الريعي"]],"a":"أ"},{"n":"١٨","src":"29","sec":"استراتيجية التنمية الاقتصادية وأساليبها","q":"ترشيد استهلاك الموارد البيئية واستخدام مصادر متجددة على أسس بيئية واقتصادية سليمة يمثل …………","o":[["أ","زيادة الصادرات من السلع والخدمات"],["ب","الحد من تصدير المواد الخام"],["ج","ربط السياسات الاقتصادية بالتنمية البيئية"],["د","الشراكة والتعاون الدولي"]],"a":"ج"},{"n":"١٩","src":"29","sec":"استراتيجية التنمية الاقتصادية وأساليبها","q":"التجارة البينية العربية هي …………","o":[["أ","الفرق بين الصادرات والواردات"],["ب","انتقال السلع والخدمات بين الدول العربية بعضها ببعض"],["ج","تحويل المواد الخام إلى منتجات مصنعة"],["د","استثمار القوى البشرية في مجال الصناعة"]],"a":"ب"}];
+var TOTAL = DATA.length, TOTAL_AR = "١٩";
+var state = "start", idx = 0, qRevealed = false;
+function $(id){ return document.getElementById(id); }
+var elStart=$("start"), elQuiz=$("quiz"), elEnd=$("end");
+var elSec=$("sec"), elCnt=$("cnt"), elQ=$("qtext"), elOpts=$("opts"), elBar=$("barfill"), elMsg=$("msg");
+
+function show(w){
+  elStart.className = "screen" + (w==="start" ? " on" : "");
+  elQuiz.className  = "screen" + (w==="quiz"  ? " on" : "");
+  elEnd.className   = "screen" + (w==="end"   ? " on" : "");
+}
+
+function fitIn(el, start, min, maxH){
+  var s = start, g = 0;
+  el.style.fontSize = s + "px";
+  while (g++ < 400 && s > min && el.scrollHeight > maxH){
+    s -= Math.max(1, Math.round(s * 0.04));
+    el.style.fontSize = s + "px";
+  }
+  return s;
+}
+
+function layout(){
+  if (state !== "quiz") return;
+  var w = window.innerWidth, h = window.innerHeight;
+  var narrow = w < 900;
+  var qMax = Math.max(16, Math.min(w * (narrow ? 0.058 : 0.042), h * 0.072));
+  var qLimit = Math.min(h * 0.315, 340);
+  fitIn(elQ, qMax, 14, qLimit);
+
+  var rows = elOpts.children, texts = elOpts.querySelectorAll(".txt");
+  var oMax = Math.max(14, Math.min(w * (narrow ? 0.047 : 0.031), h * 0.052));
+  for (var i = 0; i < texts.length; i++) texts[i].style.fontSize = oMax + "px";
+  var chosen = oMax;
+  for (var j = 0; j < rows.length; j++){
+    var room = rows[j].clientHeight - 8;
+    var s = fitIn(texts[j], oMax, 11, room);
+    if (s < chosen) chosen = s;
+  }
+  for (var k = 0; k < texts.length; k++) texts[k].style.fontSize = chosen + "px";
+}
+
+function renderQuestion(){
+  var d = DATA[idx];
+  elSec.textContent = d.sec;
+  elCnt.textContent = "السؤال " + d.n + " من " + TOTAL_AR;
+  elQ.textContent = d.q;
+  elOpts.innerHTML = "";
+  for (var i = 0; i < d.o.length; i++){
+    var row = document.createElement("div"); row.className = "opt";
+    var b = document.createElement("span"); b.className = "badge"; b.textContent = d.o[i][0];
+    var t = document.createElement("span"); t.className = "txt"; t.textContent = d.o[i][1];
+    var c = document.createElement("span");
+    c.className = "chk";
+    c.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 12.6 L9.6 18.2 L20 6.6" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    row.appendChild(b); row.appendChild(t); row.appendChild(c);
+    elOpts.appendChild(row);
+  }
+  qRevealed = false;
+  elMsg.textContent = "اضغط لعرض الإجابة";
+  elMsg.className = "msg";
+  elBar.style.width = Math.round((idx / TOTAL) * 100) + "%";
+  layout();
+  resetTimer();
+}
+
+function revealed(){ return qRevealed; }
+
+function revealAnswer(){
+  var d = DATA[idx], rows = elOpts.children;
+  qRevealed = true;
+  for (var i = 0; i < rows.length; i++){
+    if (d.o[i][0] === d.a) rows[i].classList.add("correct");
+    else rows[i].classList.add("dim");
+  }
+  elMsg.textContent = "الإجابة الصحيحة (" + d.a + ") — اضغط للسؤال التالي";
+  elMsg.className = "msg rev";
+  elBar.style.width = Math.round(((idx + 1) / TOTAL) * 100) + "%";
+  stopTimer();
+}
+
+function startQuiz(){ state = "quiz"; idx = 0; show("quiz"); renderQuestion(); }
+
+function advance(){
+  if (state === "start"){ startQuiz(); return; }
+  if (state === "quiz"){
+    if (!revealed()){ revealAnswer(); return; }
+    if (idx + 1 < TOTAL){ idx++; renderQuestion(); } else { stopTimer(); state = "end"; show("end"); }
+    return;
+  }
+  startQuiz();
+}
+
+function back(){
+  if (state === "end"){ state = "quiz"; idx = TOTAL - 1; show("quiz"); renderQuestion(); revealAnswer(); return; }
+  if (state === "quiz"){
+    if (revealed() && idx > 0){ idx--; renderQuestion(); revealAnswer(); return; }
+    if (revealed()){ state = "start"; show("start"); return; }
+    if (idx > 0){ idx--; renderQuestion(); return; }
+    state = "start"; show("start");
+  }
+}
+
+document.addEventListener("click", function(){ advance(); });
+document.addEventListener("keydown", function(e){
+  var k = e.key;
+  if (k === " " || k === "Enter" || k === "ArrowRight" || k === "ArrowLeft" ||
+      k === "ArrowDown" || k === "PageDown" || k === "Enter"){ e.preventDefault(); advance(); return; }
+  if (k === "ArrowUp" || k === "PageUp" || k === "Backspace"){ e.preventDefault(); back(); return; }
+  if (k === "p" || k === "P"){ e.preventDefault(); pauseToggle(); return; }
+  if (k === "+" || k === "="){ e.preventDefault(); addTime(); return; }
+  if (k === "Home"){ e.preventDefault(); state = "start"; stopTimer(); show("start"); return; }
+  if (k === "f" || k === "F"){
+    if (!document.fullscreenElement){
+      if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+    } else if (document.exitFullscreen) document.exitFullscreen();
+  }
+});
+window.addEventListener("resize", layout);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+
+/* ---------------- countdown ---------------- */
+var TM_TOTAL = 30;
+var tmLeft = TM_TOTAL, tmRunning = false, tmEndAt = 0, tmId = null, tmExpired = false, tmPaused = false;
+var elStrip = $("tstrip"), elTnum = $("tnum"), elTlabel = $("tlabel"),
+    elPause = $("tpause"), elAdd = $("tadd");
+
+function arDigits(n){
+  var t = String(n);
+  while (t.length < 2) t = "0" + t;
+  return t;
+}
+function fmtTime(s){ s = Math.max(0, Math.round(s)); return arDigits(Math.floor(s / 60)) + ":" + arDigits(s % 60); }
+
+function paintTimer(){
+  elTnum.textContent = fmtTime(tmLeft);
+  elStrip.className = "tstrip" + (tmExpired ? " over" : (tmRunning ? "" : " idle"));
+  if (tmExpired){ elTlabel.textContent = "انتهى الوقت"; }
+  else if (tmRunning){ elTlabel.textContent = "الوقت المتبقي"; }
+  else { elTlabel.textContent = "الوقت متوقف"; }
+  elPause.textContent = tmRunning ? "إيقاف مؤقت" : "استئناف";
+}
+function tick(){
+  if (!tmRunning) return;
+  var left = Math.ceil((tmEndAt - Date.now()) / 1000);
+  if (left <= 0){
+    tmLeft = 0; tmRunning = false; tmExpired = true; paintTimer();
+    return;
+  }
+  if (left !== tmLeft){ tmLeft = left; paintTimer(); }
+}
+function ensureTick(){
+  if (tmId) return;
+  tmId = setInterval(tick, 200);
+}
+function stopTimer(){
+  tmRunning = false; tmPaused = false;
+  if (tmId){ clearInterval(tmId); tmId = null; }
+  paintTimer();
+}
+function resetTimer(){
+  tmRunning = true; tmExpired = false; tmPaused = false; tmLeft = TM_TOTAL;
+  tmEndAt = Date.now() + TM_TOTAL * 1000;
+  ensureTick(); paintTimer();
+}
+function pauseToggle(){
+  if (tmExpired || (state === "quiz" && qRevealed)) return;
+  if (tmRunning){
+    tmLeft = Math.max(0, Math.ceil((tmEndAt - Date.now()) / 1000));
+    tmRunning = false; tmPaused = true;
+    if (tmId){ clearInterval(tmId); tmId = null; }
+  } else {
+    tmPaused = false;
+    tmEndAt = Date.now() + tmLeft * 1000;
+    tmRunning = true; ensureTick();
+  }
+  paintTimer();
+}
+function addTime(){
+  if (state === "quiz" && qRevealed) return;
+  tmLeft += 30;
+  if (tmRunning){ tmEndAt += 30000; }
+  else { tmExpired = false; tmRunning = true; tmPaused = false; tmEndAt = Date.now() + tmLeft * 1000; ensureTick(); }
+  paintTimer();
+}
+elPause.addEventListener("click", function(e){ e.stopPropagation(); pauseToggle(); });
+elAdd.addEventListener("click", function(e){ e.stopPropagation(); addTime(); });
+elPause.addEventListener("mousedown", function(e){ e.stopPropagation(); });
+elAdd.addEventListener("mousedown", function(e){ e.stopPropagation(); });
+</script>
+</body>
+</html>

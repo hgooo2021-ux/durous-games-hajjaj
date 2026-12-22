@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأسئلة المقالية المصححة آليًا — دروس حجاج</title>
+<style>
+:root{
+  --ink:#152420; --ink2:#3d4d47; --teal:#0e5c4d; --teal2:#127a64; --teal3:#e4f1ec;
+  --gold:#c19a3f; --gold2:#fbf3dd; --cream:#f6f2e8; --card:#fffdf8; --line:#e3dccb;
+  --ok:#1f8a52; --half:#c1830f; --bad:#b3402f; --shadow:0 6px 24px rgba(20,40,35,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--cream); color:var(--ink); font-size:17px; line-height:1.75;
+  font-family:"Noto Naskh Arabic","Amiri","Segoe UI",Tahoma,Arial,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:780px;margin:0 auto;padding:14px 14px 40px}
+.top{display:flex;align-items:center;gap:10px;padding:10px 0 4px}
+.logo{width:46px;height:46px;flex:0 0 auto}
+.brand b{display:block;font-size:18px;letter-spacing:.2px}
+.brand span{display:block;font-size:13px;color:var(--ink2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px}
+.hero h1{font-size:24px;margin:6px 0 4px;line-height:1.4}
+.hero p{margin:6px 0;color:var(--ink2);font-size:15.5px}
+.pill{display:inline-block;background:var(--teal3);color:var(--teal);border-radius:999px;padding:3px 12px;font-size:13.5px;font-weight:700}
+.pill.gold{background:var(--gold2);color:#8a6a1c}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:50px;padding:12px 20px;border-radius:14px;border:1px solid transparent;
+  background:var(--teal);color:#fff;font-size:17px;font-weight:700;font-family:inherit;
+  cursor:pointer;text-decoration:none;width:100%;transition:transform .08s ease,background .15s;
+}
+.btn:active{transform:scale(.99)}
+.btn.ghost{background:#fff;color:var(--teal);border-color:#cfe0d9}
+.btn.gold{background:var(--gold);color:#2a2103}
+.btn.sm{min-height:40px;padding:8px 14px;font-size:14.5px;width:auto;border-radius:11px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>.btn{flex:1 1 200px}
+.row.tight>.btn{flex:1 1 130px;font-size:14.5px;padding:10px 8px}
+.mt{margin-top:14px}.mt8{margin-top:8px}
+.hr{height:1px;background:var(--line);margin:16px 0}
+ul.facts{margin:10px 0 0;padding-inline-start:20px;color:var(--ink2);font-size:15.5px}
+ul.facts li{margin:4px 0}
+/* quiz */
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--ink2)}
+.bar{height:8px;background:#eae4d6;border-radius:99px;overflow:hidden;margin:8px 0 16px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--teal2));width:0;transition:width .3s}
+.qtext{font-size:19.5px;font-weight:700;line-height:1.85;margin:10px 0 4px}
+.qhint{font-size:14px;color:var(--ink2);margin-bottom:10px}
+textarea{
+  width:100%;min-height:130px;padding:12px 14px;border-radius:14px;border:1.5px solid #d8d0bd;
+  background:#fff;font-family:inherit;font-size:17px;line-height:1.8;resize:vertical;color:var(--ink);
+}
+textarea:focus{outline:none;border-color:var(--teal2);box-shadow:0 0 0 3px #d9ece5}
+textarea[disabled]{background:#f3efe4;color:var(--ink2)}
+.counter{font-size:13px;color:#8b8676;text-align:left;margin-top:4px}
+/* feedback */
+.fb{margin-top:14px;border-radius:16px;border:1px solid var(--line);overflow:hidden;background:#fff}
+.fb .head{padding:12px 16px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:16.5px}
+.fb.full .head{background:#e8f5ee;color:var(--ok)}
+.fb.half .head{background:#fdf1da;color:var(--half)}
+.fb.zero .head{background:#fbeae7;color:var(--bad)}
+.fb .head .score{margin-inline-start:auto;font-size:15px;background:#fff;border-radius:99px;padding:2px 12px;border:1px solid currentColor}
+.fb .body{padding:14px 16px}
+.el{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed #e9e2d2;font-size:15.5px}
+.el:last-child{border-bottom:none}
+.el .ic{flex:0 0 24px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;margin-top:3px}
+.el.hit .ic{background:var(--ok)}
+.el.miss .ic{background:var(--bad)}
+.el .lab{color:var(--ink2)}
+.el.hit .lab{color:var(--ink);font-weight:700}
+.model{background:var(--gold2);border:1px solid #ecdfb6;border-radius:12px;padding:12px 14px;font-size:15.5px;margin-top:12px}
+.model b{display:block;font-size:13.5px;color:#8a6a1c;margin-bottom:2px}
+.ans{background:#f5f2e9;border-radius:12px;padding:12px 14px;font-size:15.5px;margin-top:10px;color:var(--ink2)}
+.ans mark{background:#cdebd9;color:var(--ink);border-radius:4px;padding:0 2px;font-weight:700}
+.note{font-size:13.5px;color:#8b8676;margin-top:10px}
+/* results */
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.stat div{flex:1 1 120px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--teal)}
+.stat span{font-size:13px;color:var(--ink2)}
+.qrow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed #e9e2d2;font-size:15px}
+.qrow:last-child{border-bottom:none}
+.qrow .n{flex:0 0 30px;height:30px;border-radius:9px;background:var(--teal3);color:var(--teal);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.qrow .t{flex:1}
+.qrow .m{font-weight:700;white-space:nowrap}
+.qrow .m.full{color:var(--ok)}.qrow .m.half{color:var(--half)}.qrow .m.zero{color:var(--bad)}
+details{margin-top:6px}
+details summary{cursor:pointer;font-size:13.5px;color:var(--teal);font-weight:700}
+.warn{background:#fdf1da;border:1px solid #f0dfb4;border-radius:12px;padding:12px 14px;font-size:14.5px;color:#7a5c12;margin-top:12px}
+select.mark{padding:6px 8px;border-radius:9px;border:1px solid #d8d0bd;font-family:inherit;font-size:14px;background:#fff}
+/* certificate */
+.cert{display:none;background:#fffdf8;border:6px double var(--gold);border-radius:14px;padding:26px 20px;text-align:center;margin-top:16px}
+.cert h3{margin:6px 0 2px;font-size:24px;color:var(--teal)}
+.cert .nm{font-size:26px;font-weight:700;margin:14px 0 6px;border-bottom:2px dotted #d8cba3;display:inline-block;padding:0 18px 6px;min-width:60%}
+.cert p{margin:8px 0;font-size:16px}
+.cert .sign{margin-top:22px;display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--ink2);text-align:center}
+footer{margin-top:26px;text-align:center;font-size:13px;color:#8b8676;line-height:1.9}
+footer a{color:var(--teal)}
+.screen{display:none}.screen.on{display:block}
+@media print{
+  body{background:#fff}
+  .noprint{display:none!important}
+  .wrap{max-width:100%;padding:0}
+  .cert{display:block!important;border-color:#b08d2f;page-break-inside:avoid}
+  body.printcert .top,body.printcert #s-home,body.printcert #s-quiz,
+  body.printcert #s-method,body.printcert footer{display:none!important}
+  body.printcert #s-results>.card>*:not(#certwrap){display:none!important}
+  body.printcert #s-results>.card{padding:0;border:none;box-shadow:none;background:none}
+  body.printcert #certwrap{margin:0}
+  body.printcert #cert{display:block!important;position:static}
+  .cert{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top noprint">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#0e5c4d"/>
+      <circle cx="32" cy="32" r="20" fill="none" stroke="#f6f2e8" stroke-width="2"/>
+      <ellipse cx="32" cy="32" rx="9" ry="20" fill="none" stroke="#f6f2e8" stroke-width="2"/>
+      <path d="M13 32h38M18 22h28M18 42h28" stroke="#f6f2e8" stroke-width="2" fill="none"/>
+      <path d="M40 44l6-8 6 8z" fill="#c19a3f"/>
+    </svg>
+    <div class="brand"><b>دروس حجاج</b><span>أسئلة مقالية بتصحيح آلي وعناصر إجابة</span></div>
+  </div>
+
+  <!-- ================= HOME ================= -->
+  <section id="s-home" class="screen on">
+    <div class="card hero">
+      <span class="pill">الصف الثالث الإعدادي — دراسات اجتماعية</span>
+      <h1>الأسئلة المقالية: اكتب إجابتك واحصل على الدرجة كاملة أو نصفها</h1>
+      <p>الوحدة الثالثة: النُّظُم البيئية في قارات العالم الجديد — بم تفسر، ما النتائج المترتبة على، دلل، ما العلاقة، أكمل.</p>
+      <ul class="facts">
+        <li><b id="hcount">16</b> سؤالًا، كل سؤال درجتان: درجة كاملة لو كتبت كل عناصر الإجابة، ونصف درجة لو كتبت بعضها.</li>
+        <li>التصحيح بالعناصر: البرنامج يبحث عن عناصر الإجابة المكتوبة من الكتاب، ولا يخترع كلامًا ولا يقيّم المعنى من عنده.</li>
+        <li>بعد كل سؤال يظهر نموذج الإجابة والعناصر التي لم تكتبها.</li>
+        <li>شهادة تقدير عند ٦٠٪ أو أكثر.</li>
+      </ul>
+      <div class="mt"></div>
+      <button class="btn" id="btn-start">ابدأ الأسئلة</button>
+      <div class="row mt8">
+        <button class="btn ghost sm" id="btn-method" style="flex:1">كيف يعمل التصحيح؟</button>
+        <button class="btn ghost sm" id="btn-demo" style="flex:1">شاهد مثال تصحيح</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section id="s-quiz" class="screen">
+    <div class="card">
+      <div class="qhead">
+        <span id="qpos">سؤال ١ من ١٦</span>
+        <span id="qtype" class="pill gold">بم تفسر</span>
+      </div>
+      <div class="bar"><i id="qbar"></i></div>
+      <div class="qtext" id="qtext">—</div>
+      <div class="qhint">اكتب إجابتك بجملة كاملة. صحّح بعد ما تخلص الكتابة.</div>
+      <textarea id="ans" placeholder="اكتب إجابتك هنا…" autocomplete="off" spellcheck="false"></textarea>
+      <div class="counter"><span id="cnt">٠</span> كلمة</div>
+      <div class="mt8"></div>
+      <button class="btn" id="btn-check">صحّح إجابتي</button>
+      <div id="fb"></div>
+      <div id="fb2"></div>
+      <div id="qnav"></div>
+    </div>
+  </section>
+
+  <!-- ================= RESULTS ================= -->
+  <section id="s-results" class="screen">
+    <div class="card">
+      <h2 style="margin:0 0 4px;font-size:22px">النتيجة</h2>
+      <div class="stat">
+        <div><b id="r-total">٠</b><span>من <span id="r-max">٣٢</span> درجة</span></div>
+        <div><b id="r-pct">٠٪</b><span>النسبة</span></div>
+        <div><b id="r-el">٠</b><span>عناصر مكتوبة</span></div>
+      </div>
+      <div id="r-types" class="mt"></div>
+      <div id="r-list" class="mt"></div>
+      <div id="r-dispute"></div>
+      <div id="certwrap" class="mt">
+        <div id="r-cert-cta"></div>
+        <div class="cert" id="cert">
+          <div style="font-size:14px;color:#8a6a1c;letter-spacing:1px">دروس حجاج — الدراسات الاجتماعية</div>
+          <h3>شهادة تقدير</h3>
+          <div class="nm" id="cert-name">—</div>
+          <p>أتمّ بنجاح أسئلة الوحدة الثالثة «النُّظُم البيئية في قارات العالم الجديد»</p>
+          <p>بنتيجة <b id="cert-score">٠</b> من <span id="cert-max">٣٢</span> — بنسبة <b id="cert-pct">٠٪</b></p>
+          <p style="font-size:14px;color:#3d4d47">الصف الثالث الإعدادي — <span id="cert-date">—</span></p>
+          <div style="margin-top:10px" class="noprint"><button class="btn ghost sm" id="btn-print-cert">طباعة الشهادة فقط</button></div>
+          <div class="sign">
+            <div>مع تحياتي<br><b>أ. حجاج أحمد عبد النبي</b><br>معلم بالأزهر الشريف وخبير ميكروسوفت</div>
+            <div>دروس حجاج<br>01004115026</div>
+          </div>
+        </div>
+      </div>
+      <div class="row tight mt noprint">
+        <button class="btn ghost sm" id="btn-print">طباعة النتيجة</button>
+        <button class="btn ghost sm" id="btn-again">إعادة الاختبار</button>
+        <button class="btn ghost sm" id="btn-home2">الصفحة الرئيسية</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= METHOD ================= -->
+  <section id="s-method" class="screen">
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:22px">كيف يعمل التصحيح؟</h2>
+      <p style="font-size:15.5px;color:var(--ink2)">لا يوجد ذكاء اصطناعي في التصحيح، فلا يوجد ما «يهلوس». البرنامج لا يؤلّف كلامًا ولا يستنتج معنى: هو يبحث في إجابتك عن <b>عناصر الإجابة</b> المكتوبة من الكتاب.</p>
+      <div class="hr"></div>
+      <p><b>١) كل سؤال مقسوم إلى عناصر.</b> مثال: «بم تفسر تُعرف غابات الأمازون برئة العالم؟» عنصران: إنتاج الأكسجين — امتصاص ثاني أكسيد الكربون.</p>
+      <p><b>٢) لكل عنصر كلمات مفتاحية ومرادفات.</b> فتُقبل «تمتص» و«امتصاص»، وتُقبل الأخطاء المطبعية القريبة.</p>
+      <p><b>٣) النص يُنظَّف قبل المقارنة:</b> يُحذف التشكيل، وتُوحَّد الهمزات (أ إ آ ← ا)، والتاء المربوطة (ة ← ه)، والياء (ى ← ي).</p>
+      <p><b>٤) الدرجة:</b> كل العناصر ← درجة كاملة. نصف العناصر أو أكثر ← نصف درجة. أقل من النصف ← صفر. وتظهر لك العناصر التي كتبتها والتي فاتتك.</p>
+      <div class="warn"><b>حدود الطريقة بصراحة:</b> البرنامج يحكم على <b>وجود</b> العناصر لا على صحة المعنى. طالب كتب المعنى الصحيح بكلمات بعيدة جدًا قد لا تُحتسب له؛ لذلك يظهر نموذج الإجابة فورًا، ومع كل سؤال زر «أشك في تصحيحي» ليصل السؤال للمدرس. والبرنامج لا يمنح نفسه حق الحكم على المعنى.</div>
+      <p class="note">للمدرس: بنك الأسئلة والعناصر في أعلى الملف داخل الوسم <code dir="ltr" style="display:inline-block;unicode-bidi:isolate;background:#f2eee2;padding:1px 6px;border-radius:6px;font-size:14px">&lt;script id="engine"&gt;</code>، وكل سؤال عبارة عن بيانات (نص السؤال، العناصر، نموذج الإجابة). إضافة سؤال جديد لا تحتاج تعديل كود.</p>
+      <div class="mt"></div>
+      <button class="btn ghost" data-home>رجوع</button>
+    </div>
+  </section>
+
+  <footer class="noprint">
+    دروس حجاج © 2026 — إعداد: أ. حجاج أحمد عبد النبي<br>
+    واتساب: <a href="https://wa.me/201004115026">01004115026</a>
+  </footer>
+</div>
+
+<!-- ============================================================
+     ENGINE: data + grading. No DOM access here.
+     ============================================================ -->
+<script id="engine">
+var CFG = {
+  fullRatio: 0.999,   // كل العناصر = درجة كاملة
+  halfRatio: 0.5,     // نصف العناصر أو أكثر = نصف درجة
+  fuzzy: 0.82,        // تشابه مقبول لتصحيح الأخطاء المطبعية
+  fuzzyMinLen: 4
+};
+
+var QUESTIONS = [
+  /* ---------- الدرس الأول: نظم الغابات والحشائش ---------- */
+  {
+    lesson: "الدرس الأول",
+    type: "بم تفسر",
+    marks: 2,
+    q: "بم تفسر: تُعرف غابات الأمازون بأنها «رئة العالم».",
+    elements: [
+      { label: "إنتاج الأكسجين", keys: [[ "انتاج","تنتج","ينتج","تنتجه" ], [ "الاكسجين","اكسجين" ]] },
+      { label: "امتصاص غاز ثاني أكسيد الكربون", keys: [[ "امتصاص","تمتص","يمتص","تستهلك","استهلاك" ], [ "ثاني اكسيد الكربون","اكسيد الكربون","co2" ]] }
+    ],
+    model: "لأنها تُسهم بشكل كبير في إنتاج الأكسجين وامتصاص غاز ثاني أكسيد الكربون، وتُعد أكبر غابة مطيرة في العالم."
+  },
+  {
+    lesson: "الدرس الأول",
+    type: "بم تفسر",
+    marks: 2,
+    q: "بم تفسر: تدهورت مساحة غابات البحر المتوسط في شيلي بنسبة وصلت إلى ٩٠٪ في بعض المناطق.",
+    elements: [
+      { label: "الزحف العمراني", keys: [[ "الزحف العمراني","التوسع العمراني","المدن","البناء" ]] },
+      { label: "الرعي", keys: [[ "الرعي","رعي","الرعى","المواشي" ]] },
+      { label: "الجفاف", keys: [[ "الجفاف","جفاف","قلة الامطار","نقص الامطار" ]] }
+    ],
+    model: "بسبب الزحف العمراني والرعي والجفاف، مما أدى إلى انقراض بعض الأنواع وفقدان التنوع الحيوي."
+  },
+  {
+    lesson: "الدرس الأول",
+    type: "ما النتائج المترتبة على",
+    marks: 2,
+    q: "ما النتائج المترتبة على: تحويل الإنسان نظام الحشائش المعتدلة (الإستبس والبراري) إلى نظام استيطاني بشري؟",
+    elements: [
+      { label: "الاعتماد على الرعي التجاري لتربية الماشية", keys: [[ "الرعي التجاري","رعي تجاري","تربيه الماشيه","الماشيه","الثروه الحيوانيه" ]] },
+      { label: "زراعة المحاصيل كالقمح والحبوب", keys: [[ "زراعه","يزرع","المحاصيل","القمح","الحبوب" ]] },
+      { label: "قيام مناطق استيطانية مثل البمباس بالأرجنتين وأوروغواي", keys: [[ "البمباس","الارجنتين","اوروغواي","اوروجواي" ]] }
+    ],
+    model: "تحوّل النظام الطبيعي إلى نظام استيطاني بشري يعتمد على الرعي التجاري لتربية الماشية وزراعة المحاصيل كالقمح والحبوب، كما في منطقة البمباس بالأرجنتين وأوروغواي."
+  },
+  {
+    lesson: "الدرس الأول",
+    type: "بم تفسر",
+    marks: 2,
+    q: "بم تفسر: لنظام الغابات الصنوبرية (المخروطية) أهمية اقتصادية كبيرة.",
+    elements: [
+      { label: "مصدر مهم للمواد الخام", keys: [[ "المواد الخام","مواد خام","مصدر خام" ]] },
+      { label: "الأخشاب المستخدمة في البناء والصناعات الخشبية", keys: [[ "الاخشاب","اخشاب","البناء","الصناعات الخشبيه" ]] }
+    ],
+    model: "لأنها تُعد مصدرًا مهمًا للمواد الخام، وخاصة الأخشاب المستخدمة في البناء والصناعات الخشبية."
+  },
+  {
+    lesson: "الدرس الأول",
+    type: "أكمل",
+    marks: 2,
+    q: "أكمل: يعيش في نظام الحشائش الباردة (التندرا) حيوان ........ الذي يملك أغلى صوف طبيعي في العالم، وطائر ........ الذي يُعد من أكبر الطيور في العالم.",
+    elements: [
+      { label: "الفراغ الأول", keys: [[ "ثور المسك","المسك","مسك" ]] },
+      { label: "الفراغ الثاني", keys: [[ "نسر الانديز","الانديز","نسر" ]] }
+    ],
+    model: "ثور المسك — نسر الإنديز."
+  },
+  {
+    lesson: "الدرس الأول",
+    type: "بم تفسر",
+    marks: 2,
+    q: "بم تفسر: الاستغلال البشري لنظام الحشائش الباردة (التندرا) محدود جدًا.",
+    elements: [
+      { label: "قسوة المناخ وشدة البرودة", keys: [[ "قسوه المناخ","المناخ القاسي","قاسي","قاسيه","شده البروده","البروده","بارد" ]] },
+      { label: "قِصر فصل النمو", keys: [[ "فصل النمو","موسم النمو","النمو","قصير" ]] }
+    ],
+    model: "لقسوة المناخ وقِصر فصل النمو، ويقتصر السكان على مراكز استقرار دائمة في السواحل لممارسة صيد الأسماك والحيوانات البرية."
+  },
+  /* ---------- الدرس الثاني: النظم الصحراوية والمائية ---------- */
+  {
+    lesson: "الدرس الثاني",
+    type: "بم تفسر",
+    marks: 2,
+    q: "بم تفسر: تُعاني أنهار أستراليا (مري ودارلنج) من تذبذب منسوب المياه.",
+    elements: [
+      { label: "قلة الأمطار", keys: [[ "قله الامطار","نقص الامطار","قليل الامطار","قله المطر" ]] },
+      { label: "زيادة معدل البخر", keys: [[ "البخر","التبخر","بخر" ]] }
+    ],
+    model: "بسبب قلة الأمطار وزيادة معدل البخر."
+  },
+  {
+    lesson: "الدرس الثاني",
+    type: "دلل على صحة العبارة",
+    marks: 2,
+    q: "دلل على صحة العبارة: يُعد نهر الأمازون أكبر أنهار العالم من حيث حجم التصريف المائي.",
+    elements: [
+      { label: "يضم نحو خُمس المياه العذبة الجارية في أنهار العالم", keys: [[ "خمس","1/5","الخمس","٥/١" ], [ "المياه العذبه","مياه عذبه","العذبه" ]] },
+      { label: "يأتي في المرتبة الثانية في الطول بعد نهر النيل", keys: [[ "الثاني في الطول","المرتبه الثانيه","ثاني اطول","بعد النيل","بعد نهر النيل" ]] }
+    ],
+    model: "لأنه يضم نحو خُمس المياه العذبة التي تجري في أنهار العالم، ويأتي في المرتبة الثانية من حيث الطول بعد نهر النيل."
+  },
+  {
+    lesson: "الدرس الثاني",
+    type: "أكمل",
+    marks: 2,
+    q: "أكمل: تُعد بحيرة ........ أكبر بحيرة عذبة في العالم مساحةً وتضم ١٠٪ من المياه العذبة السطحية غير المتجمدة، وتشتهر بأسماك ........ والسمك الأبيض.",
+    elements: [
+      { label: "الفراغ الأول", keys: [[ "سوبيريور","سوبريور","سوبيرور" ]] },
+      { label: "الفراغ الثاني", keys: [[ "السلمون","سلمون" ]] }
+    ],
+    model: "سوبيريور — السلمون."
+  },
+  {
+    lesson: "الدرس الثاني",
+    type: "ما العلاقة بين",
+    marks: 2,
+    q: "ما العلاقة بين التيارات البحرية والنُّظُم البيئية الساحلية؟",
+    elements: [
+      { label: "تُسهم في تشكيل الخصائص المناخية والبيئية", keys: [[ "تشكيل الخصائص المناخيه","الخصائص المناخيه","المناخ","تؤثر في المناخ" ]] },
+      { label: "تؤثر إيجابًا على ازدهار النُّظُم البيئية الساحلية", keys: [[ "ازدهار","تزدهر","النظم الساحليه","الساحليه" ]] }
+    ],
+    model: "تمر أمام السواحل تيارات دافئة وباردة تُسهم في تشكيل الخصائص المناخية والبيئية، وتؤثر إيجابًا على ازدهار النُّظُم البيئية الساحلية."
+  },
+  /* ---------- الدرس الثالث: التغير المناخي ---------- */
+  {
+    lesson: "الدرس الثالث",
+    type: "بم تفسر",
+    marks: 2,
+    q: "بم تفسر: يُعد النشاط البشري السبب الرئيسي في التغير المناخي.",
+    elements: [
+      { label: "حرق الوقود الأحفوري والتصنيع وتطوير وسائل النقل", keys: [[ "الوقود الاحفوري","الاحفوري","التصنيع","وسائل النقل" ]] },
+      { label: "قطع أشجار الغابات وزيادة ثاني أكسيد الكربون", keys: [[ "قطع اشجار الغابات","قطع الاشجار","ازاله الغابات","ثاني اكسيد الكربون" ]] },
+      { label: "التوسع الحضري وبناء المدن الخرسانية والطرق الأسفلتية", keys: [[ "التوسع الحضري","التوسع العمراني","العمراني","بناء المدن","المدن الخرسانيه","الخرسانيه","الاسفلتيه","الاسفلت" ]] }
+    ],
+    model: "لأنه يشمل حرق الوقود الأحفوري والتصنيع وتطوير وسائل النقل، وقطع أشجار الغابات الذي أدى إلى زيادة ثاني أكسيد الكربون في الغلاف الجوي، والتوسع الحضري وبناء المدن الخرسانية والطرق الأسفلتية."
+  },
+  {
+    lesson: "الدرس الثالث",
+    type: "ما النتائج المترتبة على",
+    marks: 2,
+    q: "ما النتائج المترتبة على: ارتفاع درجة حرارة مياه البحار والمحيطات؟",
+    elements: [
+      { label: "هجرة الكائنات البحرية إلى المناطق الباردة", keys: [[ "هجره","تهاجر","هجرة" ], [ "البارده","بارده","المناطق البارده" ]] },
+      { label: "موت بعض الكائنات البحرية", keys: [[ "موت","وموت","نفوق","هلاك","تموت","يموت","هلكت" ]] },
+      { label: "تأثير سلبي على الصيد والسياحة", keys: [[ "الصيد" ], [ "السياحه" ]] }
+    ],
+    model: "أدى إلى هجرة الكائنات البحرية إلى المناطق الباردة وموت بعضها، وكان لذلك أثر سلبي على الصيد والسياحة."
+  },
+  {
+    lesson: "الدرس الثالث",
+    type: "ما النتائج المترتبة على",
+    marks: 2,
+    q: "ما النتائج المترتبة على: التغير المناخي على الزراعة؟",
+    elements: [
+      { label: "انخفاض إنتاجية المحاصيل", keys: [[ "انخفاض","تنخفض","تقل","يقل","بيقل","نقص","بتنقص","تراجع","قله" ], [ "الانتاجيه","الانتاج","المحاصيل" ]] },
+      { label: "انتشار الآفات", keys: [[ "الافات","افات","الحشرات" ]] },
+      { label: "تدهور التربة", keys: [[ "تدهور","تدهورت","تتدهور","تلف","سوء" ], [ "التربه" ]] },
+      { label: "تهديد الأمن الغذائي", keys: [[ "الامن الغذائي","الغذائي","الغذاء" ]] }
+    ],
+    model: "انخفاض إنتاجية المحاصيل، وانتشار الآفات، وتدهور التربة، مما يهدد الأمن الغذائي."
+  },
+  {
+    lesson: "الدرس الثالث",
+    type: "ما النتائج المترتبة على",
+    marks: 2,
+    q: "ما النتائج المترتبة على: التغير المناخي على النقل والبنية التحتية؟",
+    elements: [
+      { label: "تعطل الطرق وشبكات الكهرباء بسبب حرائق الغابات", keys: [[ "تعطل الطرق","تتعطل","شبكات الكهرباء","الكهرباء","الكهربا","حرائق الغابات","الحرائق" ]] },
+      { label: "تدمير خطوط الأنابيب بفعل ذوبان الجليد", keys: [[ "خطوط الانابيب","ذوبان الجليد","الانابيب" ]] },
+      { label: "ارتفاع منسوب البحر وتآكل السواحل", keys: [[ "منسوب البحر","ارتفاع المنسوب","تآكل السواحل","تاكل السواحل" ]] }
+    ],
+    model: "تعطل الطرق وشبكات الكهرباء بسبب حرائق الغابات، وتدمير خطوط الأنابيب بفعل ذوبان الجليد، وارتفاع منسوب البحر وتآكل السواحل."
+  },
+  {
+    lesson: "الدرس الثالث",
+    type: "دلل على صحة العبارة",
+    marks: 2,
+    q: "دلل على صحة العبارة: تبذل الجهود الدولية والمحلية جهودًا كبيرة للحد من التغير المناخي.",
+    elements: [
+      { label: "اتفاقية الأمم المتحدة الإطارية بشأن تغير المناخ ١٩٩٢م", keys: [[ "اتفاقيه الامم المتحده","1992","١٩٩٢","الاطاريه" ]] },
+      { label: "مؤتمر دبي COP28 وقضية الخسائر والأضرار", keys: [[ "كوب 28","cop28","مؤتمر دبي","دبي","الخسائر والاضرار" ]] },
+      { label: "التحالف الدولي للطاقة الشمسية", keys: [[ "التحالف الدولي","الطاقه الشمسيه","الطاقة الشمسية","الشمسيه" ]] },
+      { label: "مبادرات وطنية: أستراليا ٢٠٢٥ وأسبوع المياه الإقليمي بأمريكا الجنوبية", keys: [[ "اسبوع المياه الاقليمي","مبادره استراليا","الموارد المائيه","2025","٢٠٢٥" ]] }
+    ],
+    model: "اتفاقية الأمم المتحدة الإطارية بشأن تغير المناخ 1992م، ومؤتمر دبي COP28 الذي ركّز على قضية الخسائر والأضرار، والتحالف الدولي للطاقة الشمسية، ومبادرة أستراليا للموارد المائية 2025م وأسبوع المياه الإقليمي 2025م بأمريكا الجنوبية."
+  },
+  {
+    lesson: "الدرس الثالث",
+    type: "أكمل",
+    marks: 2,
+    q: "أكمل: ركّز مؤتمر دبي COP28 بشكل خاص على قضية ........ للدول المتضررة من التغيرات المناخية.",
+    elements: [
+      { label: "الخسائر والأضرار", keys: [[ "الخسائر والاضرار","الخسائر","الاضرار" ]] }
+    ],
+    model: "الخسائر والأضرار."
+  }
+];
+
+/* ---------- Arabic text normalisation ---------- */
+var AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+
+function normalizeAr(s) {
+  if (!s) return "";
+  s = String(s);
+  s = s.replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g, "");   // تشكيل وتطويل
+  s = s.replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ئ/g, "ي").replace(/ؤ/g, "و").replace(/ة/g, "ه");
+  s = s.replace(/[٠-٩]/g, function (d) { return String(AR_DIGITS.indexOf(d)); });
+  s = s.replace(/[^\p{L}\p{N}]+/gu, " ");
+  return s.toLowerCase().trim();
+}
+
+function tokenize(s) {
+  var n = normalizeAr(s);
+  return n ? n.split(" ").filter(function (t) { return t.length > 0; }) : [];
+}
+
+function stem(w) {
+  var s = w;
+  if (s.length >= 6) s = s.replace(/^(وال|بال|كال|فال)/, "");
+  if (s.length >= 5) s = s.replace(/^(ال|لل)/, "");
+  if (s.length >= 4) s = s.replace(/^[وف]/, "");
+  if (s.length >= 5) s = s.replace(/^[بلك]/, "");
+  if (s.length >= 5) s = s.replace(/(ها|هم|هن|كما|كم|نا|ات|ون|ين|ان|تين|تان)$/, "");
+  if (s.length >= 4) s = s.replace(/[هيك]$/, "");
+  return s;
+}
+
+function levenshtein(a, b) {
+  var m = a.length, n = b.length, i, j, prev, cur;
+  if (!m) return n; if (!n) return m;
+  prev = new Array(n + 1);
+  for (j = 0; j <= n; j++) prev[j] = j;
+  for (i = 1; i <= m; i++) {
+    cur = [i];
+    for (j = 1; j <= n; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+    }
+    prev = cur;
+  }
+  return prev[n];
+}
+
+function dial(w) {                      // بيهاجر / بتهاجر ← يهاجر / تهاجر
+  return w.replace(/^ب(?=[يت])/, "").replace(/^(هي|هو|هم)(?=[يت])/, "");
+}
+
+function tokMatch(a, b) {
+  if (a === b) return true;
+  if (stem(a) === stem(b)) return true;
+  if (dial(a) === b || a === dial(b) || stem(dial(a)) === stem(b) || stem(a) === stem(dial(b))) return true;
+  var mn = Math.min(a.length, b.length);
+  if (mn >= CFG.fuzzyMinLen && Math.abs(a.length - b.length) <= 2 &&
+      (a.indexOf(b) === 0 || b.indexOf(a) === 0)) return true;
+  if (mn >= CFG.fuzzyMinLen && levenshtein(a, b) / Math.max(a.length, b.length) <= (1 - CFG.fuzzy)) return true;
+  return false;
+}
+
+/* does the answer contain every token of this variant? */
+function matchVariant(ansTokens, variant) {
+  var vt = tokenize(variant), used = [], i, j, found;
+  if (!vt.length) return null;
+  for (i = 0; i < vt.length; i++) {
+    found = null;
+    for (j = 0; j < ansTokens.length; j++) {
+      if (tokMatch(ansTokens[j].n, vt[i])) { found = ansTokens[j]; break; }
+    }
+    if (!found) return null;
+    used.push(found.n);
+  }
+  return used;
+}
+
+function elementHit(ansTokens, el) {
+  var groups = el.keys, gi, vi, hitTokens = [], m;
+  for (gi = 0; gi < groups.length; gi++) {
+    var ok = null;
+    for (vi = 0; vi < groups[gi].length; vi++) {
+      m = matchVariant(ansTokens, groups[gi][vi]);
+      if (m) { ok = m; break; }
+    }
+    if (!ok) return { hit: false, tokens: [] };
+    hitTokens = hitTokens.concat(ok);
+  }
+  return { hit: true, tokens: hitTokens };
+}
+
+/* main grading entry point */
+function gradeAnswer(q, answer) {
+  var toks = tokenize(answer).map(function (t) { return { n: t }; });
+  var detail = [], hitCount = 0, matched = {}, i, r;
+  for (i = 0; i < q.elements.length; i++) {
+    r = elementHit(toks, q.elements[i]);
+    detail.push({ label: q.elements[i].label, hit: r.hit });
+    if (r.hit) {
+      hitCount++;
+      r.tokens.forEach(function (t) { matched[t] = true; });
+    }
+  }
+  var ratio = q.elements.length ? hitCount / q.elements.length : 0;
+  var mark;
+  if (!toks.length) mark = 0;
+  else if (ratio >= CFG.fullRatio) mark = q.marks;
+  else if (ratio >= CFG.halfRatio) mark = q.marks / 2;
+  else mark = 0;
+  var verdict = mark === q.marks ? "full" : (mark > 0 ? "half" : "zero");
+  return {
+    mark: mark, max: q.marks, verdict: verdict, ratio: ratio,
+    hitCount: hitCount, total: q.elements.length,
+    detail: detail, matched: matched, words: toks.length
+  };
+}
+</script>
+
+<!-- ============================================================
+     UI
+     ============================================================ -->
+<script>
+var S = { idx: 0, res: [], override: {}, disputes: {}, name: "", practice: false };
+var $ = function (id) { return document.getElementById(id); };
+var AR = "٠١٢٣٤٥٦٧٨٩";
+function arNum(n) { return String(n).replace(/\d/g, function (d) { return AR[+d]; }); }
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function show(id) {
+  ["s-home", "s-quiz", "s-results", "s-method"].forEach(function (s) {
+    $(s).classList.toggle("on", s === id);
+  });
+  window.scrollTo(0, 0);
+}
+
+/* ---------- highlighting the student's own words ---------- */
+function highlight(text, matchedSet) {
+  var re = /[\p{L}\p{N}\u064B-\u0652\u0670\u0640]+/gu, m, out = "", last = 0;
+  while ((m = re.exec(text))) {
+    var w = m[0], n = normalizeAr(w);
+    out += esc(text.slice(last, m.index));
+    out += matchedSet[n] ? "<mark>" + esc(w) + "</mark>" : esc(w);
+    last = m.index + w.length;
+  }
+  return out + esc(text.slice(last));
+}
+
+/* ---------- quiz ---------- */
+function startQuiz(demoAnswers) {
+  S = { idx: 0, res: [], override: {}, disputes: {}, name: S.name || "", practice: false };
+  show("s-quiz");
+  renderQ(demoAnswers && demoAnswers[0]);
+}
+
+function renderQ(prefill) {
+  var q = QUESTIONS[S.idx];
+  $("qpos").textContent = "سؤال " + arNum(S.idx + 1) + " من " + arNum(QUESTIONS.length);
+  $("qtype").textContent = q.type + " · " + q.lesson;
+  $("qbar").style.width = Math.round((S.idx / QUESTIONS.length) * 100) + "%";
+  $("qtext").textContent = q.q;
+  var ta = $("ans");
+  ta.value = prefill || "";
+  ta.disabled = false;
+  $("cnt").textContent = arNum(ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0);
+  $("fb").innerHTML = "";
+  $("fb2").innerHTML = "";
+  S.practice = false;
+  $("qnav").innerHTML = '<div class="row mt8"><button class="btn ghost sm" id="btn-skip" style="flex:1">تخطّي السؤال</button></div>';
+  $("btn-check").style.display = "";
+  $("btn-check").textContent = "صحّح إجابتي";
+  $("btn-skip").onclick = function () {
+    S.res.push({ qi: S.idx, answer: "", g: gradeAnswer(q, ""), practice: false });
+    nextQ();
+  };
+  ta.focus();
+}
+
+function nextQ() {
+  if (S.idx + 1 < QUESTIONS.length) { S.idx++; renderQ(); }
+  else { show("s-results"); renderResults(); }
+}
+
+function feedbackHtml(q, answer, g, noButtons) {
+  var head = g.verdict === "full" ? "درجة كاملة" : (g.verdict === "half" ? "نصف درجة" : "لم تُحتسب");
+  var els = g.detail.map(function (d) {
+    return '<div class="el ' + (d.hit ? "hit" : "miss") + '"><div class="ic">' + (d.hit ? "✓" : "✕") +
+      '</div><div class="lab">' + esc(d.label) + "</div></div>";
+  }).join("");
+  var words = g.words ? "" : '<div class="note">لم تكتب إجابة، فلم تُحتسب درجة.</div>';
+  return '<div class="fb ' + g.verdict + '">' +
+    '<div class="head"><span>' + head + '</span><span class="score">' + arNum(g.mark) + " من " + arNum(g.max) + "</span></div>" +
+    '<div class="body">' +
+    '<div style="font-size:13.5px;color:#8b8676;margin-bottom:6px">عناصر الإجابة: كتبت ' + arNum(g.hitCount) + " من " + arNum(g.total) + "</div>" +
+    els + words +
+    '<div class="model"><b>نموذج الإجابة من الكتاب</b>' + esc(q.model) + "</div>" +
+    (answer ? '<div class="ans"><b style="font-size:13.5px;color:#6b7a73">إجابتك — الكلمات التي طابقتها العناصر محددة:</b><br>' + highlight(answer, g.matched) + "</div>" : "") +
+    '<div class="note">التصحيح بالعناصر لا بالمعنى: إن كنت ترى إجابتك صحيحة، اضغط الزر تحت ليصل السؤال للمدرس.</div>' +
+    (noButtons ? "" :
+    '<div class="row mt8"><button class="btn ghost sm" id="btn-dispute" style="flex:1">أشك في تصحيحي</button>' +
+    '<button class="btn ghost sm" id="btn-practice" style="flex:1">أعد المحاولة (تدريب)</button></div>') +
+    "</div></div>";
+}
+
+function submitAnswer() {
+  var q = QUESTIONS[S.idx];
+  var answer = $("ans").value.trim();
+  if (!answer) { $("ans").focus(); $("ans").style.borderColor = "#b3402f"; return; }
+  var g = gradeAnswer(q, answer);
+  if (S.practice) {
+    $("fb2").innerHTML = '<div class="note">محاولة تدريبية — لا تغيّر درجتك المحفوظة.</div>' + feedbackHtml(q, answer, g, true);
+    $("ans").disabled = true;
+    $("btn-check").style.display = "none";
+    var again = document.createElement("button");
+    again.className = "btn ghost sm";
+    again.textContent = "محاولة تدريب أخرى";
+    again.style.marginTop = "10px";
+    again.onclick = function () {
+      var ta = $("ans");
+      ta.disabled = false; ta.value = ""; ta.focus();
+      $("fb2").innerHTML = "";
+      $("btn-check").style.display = "";
+      $("btn-check").textContent = "صحّح المحاولة (تدريب)";
+    };
+    $("fb2").appendChild(again);
+    return;
+  }
+  S.res.push({ qi: S.idx, answer: answer, g: g, practice: false });
+  $("ans").disabled = true;
+  $("fb").innerHTML = feedbackHtml(q, answer, g);
+  $("btn-check").style.display = "none";
+  $("qnav").innerHTML = '<div class="mt8"></div><button class="btn" id="btn-next">' +
+    (S.idx + 1 < QUESTIONS.length ? "السؤال التالي" : "عرض النتيجة") + "</button>";
+  $("btn-next").onclick = nextQ;
+  $("btn-dispute").onclick = function () {
+    S.disputes[S.idx] = true;
+    $("btn-dispute").textContent = "وصلت للمدرس ✓";
+    $("btn-dispute").disabled = true;
+  };
+  $("btn-practice").onclick = function () {
+    S.practice = true;
+    var ta = $("ans");
+    ta.disabled = false; ta.value = ""; ta.focus();
+    $("fb2").innerHTML = "";
+    $("btn-check").style.display = "";
+    $("btn-check").textContent = "صحّح المحاولة (تدريب)";
+    $("btn-check").scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+  $("fb").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+/* ---------- results ---------- */
+function finalMark(r) {
+  var ov = S.override[r.qi];
+  return ov === undefined ? r.g.mark : ov;
+}
+
+function renderResults() {
+  var total = 0, max = 0, hits = 0, els = 0;
+  S.res.forEach(function (r) {
+    total += finalMark(r);
+    max += QUESTIONS[r.qi].marks;
+    hits += r.g.hitCount;
+    els += r.g.total;
+  });
+  var pct = max ? Math.round((total / max) * 100) : 0;
+  $("r-total").textContent = arNum(total);
+  $("r-max").textContent = arNum(max);
+  $("r-pct").textContent = arNum(pct) + "٪";
+  $("r-el").textContent = arNum(hits) + " من " + arNum(els);
+
+  /* per type */
+  var byType = {};
+  S.res.forEach(function (r) {
+    var t = QUESTIONS[r.qi].type;
+    byType[t] = byType[t] || { got: 0, max: 0, n: 0 };
+    byType[t].n++;
+    byType[t].got += finalMark(r);
+    byType[t].max += QUESTIONS[r.qi].marks;
+  });
+  var rows = Object.keys(byType).map(function (t) {
+    var o = byType[t];
+    return '<div class="qrow"><div class="n">' + arNum(o.n) + '</div><div class="t">' + esc(t) +
+      '</div><div class="m">' + arNum(o.got) + " من " + arNum(o.max) + "</div></div>";
+  }).join("");
+  $("r-types").innerHTML = '<div style="font-size:14px;color:#8b8676;margin-bottom:4px">الدرجة حسب نوع السؤال</div>' + rows;
+
+  /* per question */
+  var list = S.res.map(function (r) {
+    var q = QUESTIONS[r.qi], m = finalMark(r);
+    var cls = m === q.marks ? "full" : (m > 0 ? "half" : "zero");
+    var ov = S.override[r.qi] !== undefined ? ' <span class="pill" style="font-size:11px">تعديل يدوي</span>' : "";
+    var det = '<details><summary>إجابتي والعناصر</summary>' +
+      '<div class="el-list">' + r.g.detail.map(function (d) {
+        return '<div class="el ' + (d.hit ? "hit" : "miss") + '"><div class="ic">' + (d.hit ? "✓" : "✕") +
+          '</div><div class="lab">' + esc(d.label) + "</div></div>";
+      }).join("") + "</div>" +
+      '<div class="ans">' + (r.answer ? highlight(r.answer, r.g.matched) : "لم تُجب") + "</div>" +
+      '<div class="model"><b>نموذج الإجابة</b>' + esc(q.model) + "</div>" +
+      '<div class="mt8"><label style="font-size:13px;color:#8b8676">تصحيح المدرس: </label>' +
+      '<select class="mark" data-qi="' + r.qi + '">' +
+      '<option value="">— تلقائي (' + arNum(r.g.mark) + ') —</option>' +
+      '<option value="' + q.marks + '">درجة كاملة (' + arNum(q.marks) + ')</option>' +
+      '<option value="' + (q.marks / 2) + '">نصف درجة (' + arNum(q.marks / 2) + ')</option>' +
+      '<option value="0">صفر</option></select></div></details>';
+    return '<div class="qrow"><div class="n">' + arNum(r.qi + 1) + '</div><div class="t">' +
+      '<div style="margin-bottom:2px"><span class="pill gold" style="font-size:11.5px;padding:1px 9px">' + esc(q.type) + '</span></div>' +
+      '<div style="font-weight:700;font-size:15px">' + esc(q.q.replace(/^(بم تفسر|ما النتائج المترتبة على|دلل على صحة العبارة|أكمل|ما العلاقة بين)[:：]?\s*/, "")) + ov + "</div>" +
+      det + '</div><div class="m ' + cls + '">' + arNum(m) + " من " + arNum(q.marks) + "</div></div>";
+  }).join("");
+  $("r-list").innerHTML = '<div style="font-size:14px;color:#8b8676;margin-bottom:4px">الأسئلة</div>' + list;
+
+  /* disputes */
+  var disp = Object.keys(S.disputes).map(function (k) { return +k; });
+  if (disp.length) {
+    $("r-dispute").innerHTML = '<div class="warn"><b>' + arNum(disp.length) + " سؤال/أسئلة تحتاج مراجعة المدرس:</b> " +
+      disp.map(function (i) { return "س" + arNum(i + 1); }).join("، ") +
+      "<br>افتح تفاصيل السؤال أعلاه لترى إجابة الطالب ونموذج الإجابة، ويمكنك تعديل الدرجة من القائمة.</div>";
+  } else { $("r-dispute").innerHTML = ""; }
+
+  /* certificate */
+  $("cert-max").textContent = arNum(max);
+  if (pct >= 60) {
+    $("r-cert-cta").innerHTML = '<div class="hr"></div><div style="font-size:15px">وصلت إلى ' + arNum(pct) +
+      '٪ — تستحق شهادة تقدير. اكتب اسمك ثم أصدر الشهادة.</div>' +
+      '<div class="row mt8"><input id="cert-in" placeholder="اسم الطالب" style="flex:2;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid #d8d0bd;font-family:inherit;font-size:16px">' +
+      '<button class="btn gold sm" id="btn-cert" style="flex:1">إصدار الشهادة</button></div>';
+    $("btn-cert").onclick = function () {
+      var nm = ($("cert-in").value || "").trim();
+      if (!nm) { $("cert-in").focus(); return; }
+      $("cert-name").textContent = nm;
+      $("cert-score").textContent = arNum(total);
+      $("cert-pct").textContent = arNum(pct) + "٪";
+      $("cert-date").textContent = new Date().toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" });
+      $("cert").style.display = "block";
+      $("cert").scrollIntoView({ behavior: "smooth" });
+    };
+  } else {
+    $("r-cert-cta").innerHTML = '<div class="warn">تحتاج ٦٠٪ للحصول على شهادة التقدير. راجع العناصر الناقصة في كل سؤال وأعد المحاولة.</div>';
+  }
+
+  /* teacher override handlers */
+  Array.prototype.forEach.call(document.querySelectorAll("select.mark"), function (sel) {
+    sel.value = S.override[sel.dataset.qi] === undefined ? "" : String(S.override[sel.dataset.qi]);
+    sel.onchange = function () {
+      var qi = +sel.dataset.qi;
+      if (sel.value === "") delete S.override[qi];
+      else S.override[qi] = parseFloat(sel.value);
+      renderResults();
+    };
+  });
+}
+
+/* ---------- demo ---------- */
+function runDemo(mode) {
+  if (mode === "graded") {
+    startQuiz(["لأنها تنتج الأكسجين للعالم كله"]);
+    submitAnswer();
+  } else if (mode === "results") {
+    var answers = QUESTIONS.map(function (q, i) {
+      if (i === 4) return "";
+      if (i === 2 || i === 11) return q.model.split("،")[0];
+      return q.model;
+    });
+    startQuiz();
+    answers.forEach(function (a, i) {
+      S.idx = i;
+      $("qtext").textContent = QUESTIONS[i].q;
+      $("ans").value = a;
+      var g = gradeAnswer(QUESTIONS[i], a);
+      S.res.push({ qi: i, answer: a, g: g, practice: false });
+    });
+    S.idx = QUESTIONS.length - 1;
+    show("s-results");
+    renderResults();
+  }
+}
+
+/* ---------- wiring ---------- */
+document.addEventListener("DOMContentLoaded", function () {
+  $("hcount").textContent = arNum(QUESTIONS.length);
+  $("btn-start").onclick = function () { startQuiz(); };
+  $("btn-method").onclick = function () { show("s-method"); };
+  $("btn-demo").onclick = function () { runDemo("graded"); };
+  $("btn-check").onclick = submitAnswer;
+  $("ans").addEventListener("input", function () {
+    var v = this.value.trim();
+    $("cnt").textContent = arNum(v ? v.split(/\s+/).length : 0);
+    this.style.borderColor = "";
+  });
+  $("btn-print").onclick = function () { document.body.classList.remove("printcert"); window.print(); };
+  $("btn-print-cert").onclick = function () {
+    document.body.classList.add("printcert");
+    window.print();
+    setTimeout(function () { document.body.classList.remove("printcert"); }, 800);
+  };
+  $("btn-again").onclick = function () { startQuiz(); };
+  $("btn-home2").onclick = function () { show("s-home"); };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-home]"), function (b) {
+    b.onclick = function () { show("s-home"); };
+  });
+  var p = new URLSearchParams(location.search);
+  if (p.get("demo")) runDemo(p.get("demo"));
+});
+</script>
+</body>
+</html>
