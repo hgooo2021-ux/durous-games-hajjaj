@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#63389c">
+<title>الدراسات الاجتماعية — الصف السادس الابتدائي · مراجعة إلكترونية</title>
+<style>
+:root{
+  --ink:#1d2b2a; --muted:#6d7c79; --brand:#63389c; --brand-d:#452769; --brand-2:#8e6ac4;
+  --line:#e0e4dc; --paper:#fffdf8; --bg:#f2efe6;
+  --ok:#1a7f4b; --okbg:#e9f6ee; --no:#b3392f; --nobg:#fceceb;
+  --hero-ink:#f5f1fb; --hero-kicker:#ece3f8; --hero-sub:#ece3f8;
+  --chip-bg:#f0e9fa; --chip-ink:#452769;
+  --accent:#d9c07a; --cert-line:#c3b0e0;
+  --cert-chip-bg:#f3edfb; --cert-chip-bd:#d8c9ee; --cert-chip-ink:#452769;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Noto Naskh Arabic","Segoe UI","Geeza Pro",Tahoma,system-ui,-apple-system,sans-serif;
+  font-size:17px; line-height:1.85; -webkit-tap-highlight-color:transparent;
+}
+#app{max-width:640px;margin:0 auto;padding:0 14px calc(26px + env(safe-area-inset-bottom))}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-user-select:none;user-select:none}
+h1,h2,p{margin:0}
+[hidden]{display:none !important}
+
+/* ---------- home ---------- */
+.hero{
+  background:linear-gradient(160deg,var(--brand),var(--brand-d) 70%); color:var(--hero-ink);
+  border-radius:0 0 22px 22px; margin:0 -14px 18px; padding:26px 20px 22px;
+  box-shadow:0 6px 18px rgba(20,30,28,.18);
+}
+.kicker{font-size:13px;letter-spacing:.5px;color:var(--hero-kicker);margin-bottom:6px}
+.hero h1{font-size:23px;line-height:1.5;font-weight:700;margin-bottom:8px}
+.hero .sub{font-size:14.5px;color:var(--hero-sub);line-height:1.7}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.30);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--hero-ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{
+  background:var(--paper); border:1.5px solid var(--line); border-radius:16px;
+  padding:14px 14px 13px; text-align:right; display:flex; flex-direction:column; gap:2px;
+  box-shadow:0 1px 2px rgba(29,43,42,.04); transition:transform .08s ease, border-color .15s ease;
+  min-height:104px; border-top:3px solid var(--brand);
+}
+.card:active{transform:scale(.985);border-color:#c3ccc3}
+.card .num{font-size:26px;font-weight:700;color:var(--brand);line-height:1.2}
+.card .num small{font-size:13px;font-weight:400;color:var(--muted);margin-inline-start:3px}
+.card .t{font-size:15.5px;font-weight:700;line-height:1.55}
+.card .d{font-size:12.5px;color:var(--muted);line-height:1.65}
+.btn{
+  display:block;width:100%;background:var(--paper);border:1.5px solid var(--line);
+  border-radius:14px;padding:14px 16px;font-size:17px;font-weight:600;text-align:center;
+  min-height:52px;margin-top:10px;
+}
+.btn:active{transform:scale(.99)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 3px 10px rgba(20,40,60,.22)}
+.btn.primary:active{background:var(--brand-d)}
+.btn.big{padding:17px 16px;font-size:18px;margin-top:12px}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.btnrow .btn{margin-top:0;font-size:15.5px;padding:13px 10px}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin-top:14px}
+.foot{text-align:center;color:#8d9a96;font-size:12.5px;margin-top:22px;padding-top:12px;border-top:1px solid var(--line);line-height:1.9}
+.foot a{color:var(--brand);text-decoration:none;border-bottom:1px solid var(--accent)}
+
+/* ---------- student name ---------- */
+.namerow{margin:0 0 14px}
+.namerow label{display:block;font-size:13.5px;color:var(--muted);margin-bottom:6px;font-weight:600}
+.namerow input{
+  width:100%;font-family:inherit;font-size:17px;line-height:1.6;padding:13px 14px;
+  border:1.5px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);
+}
+.namerow input:focus{outline:2px solid var(--accent);border-color:var(--brand)}
+
+/* ---------- play ---------- */
+.ptop{display:flex;align-items:center;gap:10px;padding:10px 0 8px;position:sticky;top:0;z-index:8;background:var(--bg)}
+.ptop .backarrow{font-size:16px;margin-inline-end:4px}
+.ptop .quit{font-size:14px;color:var(--muted);padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--paper)}
+.ptop .spacer{flex:1}
+.chip{font-size:12.5px;background:var(--chip-bg);color:var(--chip-ink);border-radius:999px;padding:4px 11px;font-weight:600;white-space:nowrap}
+.counter{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.leavebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fdf4e6;border:1.5px solid #ecd6ae;border-radius:12px;padding:9px 12px;margin:0 0 10px;font-size:14px;color:#6b5323}
+.leavebar .leavetxt{flex:1 1 100%;line-height:1.6}
+.leavebar button{border-radius:10px;padding:7px 14px;font-size:14px;font-weight:700;min-height:38px;border:1.5px solid #e3cfa8;background:#fff;color:#6b5323}
+.leavebar .leaveyes{background:#b3392f;border-color:#b3392f;color:#fff}
+.pbar{height:7px;background:#e3e7df;border-radius:999px;overflow:hidden;margin:2px 0 14px}
+.pbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand-d),var(--brand-2));border-radius:999px;transition:width .25s ease}
+.qcard{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:16px 15px 15px;box-shadow:0 2px 6px rgba(29,43,42,.05)}
+.qtext{font-size:18px;line-height:1.95;font-weight:600;margin-bottom:14px;word-wrap:break-word;overflow-wrap:break-word}
+.qtext .qnum{color:var(--muted);font-weight:400;font-size:14px;display:block;margin-bottom:4px}
+.qemoji{font-size:20px;margin-inline-end:4px}
+
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tfbtn{
+  border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:16px 8px;
+  font-size:18px;font-weight:700;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+}
+.tfbtn small{font-size:12px;font-weight:400;color:var(--muted)}
+.tfbtn.correct{background:var(--okbg);border-color:#8fcf9f}
+.tfbtn.wrong{background:var(--nobg);border-color:#e2a9a3}
+.opt{
+  display:flex;align-items:flex-start;gap:10px;width:100%;text-align:right;
+  background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:12px 12px;
+  margin-bottom:9px;font-size:16.5px;line-height:1.75;min-height:52px;
+}
+.opt .b{flex:0 0 26px;height:26px;border-radius:50%;background:#eef1ea;color:#4a5a55;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.opt .tx{flex:1;word-wrap:break-word;overflow-wrap:break-word}
+.opt.correct{background:var(--okbg);border-color:#8fcf9f}
+.opt.correct .b{background:#bfe3c8;color:#135c37}
+.opt.wrong{background:var(--nobg);border-color:#e2a9a3}
+.opt.wrong .b{background:#f2c7c3;color:#8d2b22}
+.opt[disabled]{cursor:default}
+
+.fb{margin-top:14px;border-radius:14px;padding:12px 13px;font-size:15.5px;line-height:1.9;border:1.5px solid}
+.fb.ok{background:var(--okbg);border-color:#a9d8b6}
+.fb.no{background:var(--nobg);border-color:#e5b3ad}
+.fb.info{background:#f1f4ee;border-color:#d8ded4}
+.fb .v{font-weight:700;font-size:16px;margin-bottom:6px}
+.fb.ok .v{color:var(--ok)} .fb.no .v{color:var(--no)}
+.fb .lbl{color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:.3px;margin-bottom:2px}
+.fb .body{color:#25332f}
+.nextwrap{margin-top:14px}
+
+/* ---------- result ---------- */
+.result{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:20px 16px;text-align:center;box-shadow:0 2px 8px rgba(29,43,42,.06)}
+.scorebig{font-size:46px;font-weight:700;color:var(--brand);line-height:1.15;font-variant-numeric:tabular-nums}
+.scorebig .of{font-size:20px;color:var(--muted);font-weight:400}
+.pct{font-size:15px;color:var(--muted);margin-top:2px}
+details.review{margin-top:16px;text-align:right;border:1.5px solid var(--line);border-radius:14px;padding:0 13px;background:#fbfcf9}
+details.review summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+details.review summary::-webkit-details-marker{display:none}
+details.review summary::after{content:"\25BE";color:var(--muted)}
+details.review[open] summary::after{content:"\25B4"}
+.wr{padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.8}
+.wr .wq{font-weight:600}
+.wr .wa{color:var(--ok);font-size:14.5px;margin-top:3px}
+.wr .wx{color:var(--muted);font-size:14px;margin-top:3px}
+
+/* ---------- below 60 ---------- */
+.fail{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:20px 16px;text-align:center;box-shadow:0 2px 8px rgba(29,43,42,.05)}
+.fail h2{font-size:20px;margin-bottom:8px;color:#8d3b2f}
+.fail-score{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:10px}
+.fail p{font-size:15px;color:#41524d;line-height:1.9;margin-bottom:10px}
+.fail-list{list-style:none;padding:0;margin:0 0 12px;text-align:right}
+.fail-list li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fbf6f4;border:1px solid #eddcd7;border-radius:12px;padding:9px 12px;margin-bottom:8px;font-size:15px}
+.fail-list li b{color:#8d3b2f;font-size:14px;white-space:nowrap}
+
+/* ---------- brand ---------- */
+.brand{display:flex;align-items:center;justify-content:center;gap:11px;margin:6px 0 14px}
+.brand-mark{
+  width:46px;height:46px;flex:0 0 46px;border-radius:13px;
+  background:linear-gradient(150deg,var(--brand),var(--brand-d));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px rgba(20,40,60,.22);
+}
+.brand-mark svg{width:26px;height:26px;display:block;color:#fffdf8}
+.brand-text{text-align:right;line-height:1.3}
+.brand-name{font-size:19px;font-weight:700;color:var(--brand);letter-spacing:.2px}
+.brand-sub{font-size:11.5px;color:var(--muted);margin-top:1px}
+.brand-rule{height:2px;width:34px;background:var(--accent);border-radius:2px;margin:6px 0 0}
+.brand-cert{flex-direction:column;gap:7px;margin:0 0 10px}
+.brand-cert .brand-text{text-align:center}
+.brand-cert .brand-rule{margin:5px auto 0}
+
+/* ---------- unit screen ---------- */
+.hero.small{padding:20px 18px 18px}
+.hero.small h1{font-size:20px;line-height:1.6}
+.hero.small .sub{margin-top:4px}
+#unitgrid>.card:nth-child(3){grid-column:auto}
+#unitgrid.full{grid-template-columns:1fr}
+
+/* ---------- certificate ---------- */
+.cert{background:var(--paper);border:2px solid var(--cert-line);border-radius:18px;padding:5px;box-shadow:0 3px 14px rgba(29,43,42,.08)}
+.cert-inner{
+  border:1px solid var(--cert-chip-bd); border-radius:14px; padding:20px 16px 16px; text-align:center;
+  background:radial-gradient(circle at 50% 0%, #fffdf6 0%, #fffdf8 60%);
+}
+.cert-kicker{display:inline-block;font-size:13px;font-weight:700;color:var(--cert-chip-ink);letter-spacing:1px;background:var(--cert-chip-bg);border:1px solid var(--cert-chip-bd);border-radius:999px;padding:3px 14px;margin-bottom:10px}
+.cert-title{font-size:24px;font-weight:700;color:var(--brand);margin-bottom:10px}
+.cert-lead{font-size:14px;color:var(--muted);margin-bottom:4px}
+.cert-name{font-size:26px;font-weight:700;line-height:1.6;margin:2px 0 10px;padding:2px 10px 6px;border-bottom:2px dotted var(--cert-line);display:inline-block;min-width:60%}
+.cert-body{font-size:15.5px;line-height:1.9;color:#33433f;margin:0 auto 12px;max-width:34em}
+.cert-score{display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:center;background:var(--cert-chip-bg);border:1.5px solid var(--cert-chip-bd);border-radius:14px;padding:8px 16px;font-size:16px}
+.cert-score b{font-size:22px;color:var(--brand)}
+.cert-scope{font-size:13px;color:var(--cert-chip-ink);background:var(--cert-chip-bg);border:1px solid var(--cert-chip-bd);border-radius:999px;display:inline-block;padding:2px 12px;margin-top:10px}
+.cert-date{font-size:13.5px;color:var(--muted);margin-top:10px}
+.cert-sign{margin-top:16px;padding-top:12px;border-top:1px solid var(--cert-chip-bd)}
+.cert-sign-name{font-size:16.5px;font-weight:700;color:#2a3b37}
+.cert-sign-role{font-size:13px;color:var(--muted);margin-top:2px}
+.cert-foot{margin-top:14px;padding-top:10px;border-top:1px solid var(--cert-chip-bd);font-size:12px;color:#8a9a95;line-height:1.8}
+.cert-foot a{color:inherit;text-decoration:none}
+.cert-name-input{margin-top:6px;display:flex;gap:8px;justify-content:center;align-items:stretch;max-width:400px;margin-left:auto;margin-right:auto}
+.cert-name-input input{flex:1;min-width:0;width:auto;font-family:inherit;font-size:16px;padding:10px 12px;text-align:center;border:1.5px dashed var(--cert-line);border-radius:12px;background:#fffdf3;color:var(--ink)}
+.cert-name-input input:focus{outline:2px solid var(--accent);border-color:var(--brand)}
+.cert-name-input button{flex:0 0 auto;background:var(--brand);color:#fff;border-radius:12px;padding:0 16px;font-weight:700;font-size:15px;min-height:44px}
+.cert-edit{font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;margin-top:4px;background:none;border:0;display:block;width:fit-content;margin:14px auto 0;padding:2px 6px}
+
+/* ---------- copyright sheet ---------- */
+.foot .footcp{display:inline-block;margin-top:4px;padding:4px 8px;font-size:12.5px;color:var(--brand);text-decoration:underline;text-underline-offset:3px;background:none;border:0}
+.mask{position:fixed;inset:0;background:rgba(18,24,22,.48);z-index:90;display:flex;align-items:flex-end;justify-content:center;padding:0}
+.mask[hidden]{display:none !important}
+.sheet{background:#fff;border-radius:18px 18px 0 0;padding:20px 18px calc(26px + env(safe-area-inset-bottom));width:100%;max-width:520px;animation:up .22s ease-out;text-align:right}
+@keyframes up{from{transform:translateY(24px)}to{transform:none}}
+.sheet h3{margin:0 0 4px;font-size:1.15rem;color:var(--brand-d)}
+.sheet .cpname{font-size:1.2rem;font-weight:800;margin:2px 0 8px}
+.sheet .cptitle{color:var(--brand);font-weight:700;font-size:.95rem}
+.sheet .kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.sheet .kv span:first-child{color:var(--muted)}
+.sheet .kv span:last-child{font-weight:700}
+.sheet p.hint{text-align:right;margin:10px 0 0;font-size:.85rem;line-height:1.8}
+.sheet .row{display:flex;gap:10px;margin-top:16px}
+.sheet .row .btn{flex:1;margin:0;text-align:center;display:block;text-decoration:none;line-height:1.6;padding:13px 10px;min-height:48px;font-size:16px}
+.sheet .btn.ghost{background:#fff;color:var(--brand-d);border:1.5px solid var(--line)}
+
+@media (max-width:360px){
+  .qtext{font-size:17px}
+  .hero h1{font-size:21px}
+  .hero.small h1{font-size:18px}
+  .grid{gap:8px}
+  .card{padding:12px 11px}
+  .scorebig{font-size:40px}
+  .ptop .quit{font-size:13px;padding:5px 9px}
+  .chip{font-size:11.5px;padding:3px 9px}
+  .cert-title{font-size:21px}
+  .cert-name{font-size:23px}
+  .cert-score{font-size:14px;padding:7px 12px;gap:6px}
+  .cert-score b{font-size:19px}
+  .leavebar{font-size:13px}
+  .leavebar button{padding:6px 11px;min-height:36px}
+}
+@media print{
+  @page{margin:12mm}
+  body{background:#fff}
+  #app{max-width:none;padding:0}
+  #home,#unit,#play,.ptop,.pbar,.no-print,.hint,.leavebar,.mask{display:none !important}
+  #result{padding:0}
+  .cert{border:2px solid var(--cert-line);box-shadow:none;page-break-inside:avoid}
+  .cert-inner{padding:26px 22px}
+  .cert-title{font-size:26px}
+  .cert-name{font-size:28px}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- ============ HOME ============ -->
+  <section id="home">
+    <div class="brand" id="homeBrand"></div>
+    <div class="hero">
+      <div class="kicker">مراجعة إلكترونية</div>
+      <h1>الدراسات الاجتماعية · الصف السادس الابتدائي</h1>
+      <p class="sub">المنهج كاملاً · ثلاث وحدات دراسية · صواب وخطأ واختيار من متعدد</p>
+      <div class="pills" id="pills"></div>
+    </div>
+    <div class="namerow">
+      <label for="stname">اسم الطالب</label>
+      <input id="stname" type="text" placeholder="اكتب اسمك هنا ليظهر في الشهادة" autocomplete="off" autocorrect="off" spellcheck="false">
+    </div>
+    <div class="grid" id="unitgrid"></div>
+    <button class="btn primary big" id="playAll"></button>
+    <div class="btnrow">
+      <button class="btn" id="playAllTf"></button>
+      <button class="btn" id="playAllMcq"></button>
+    </div>
+    <p class="hint">اختر وحدة للتدريب عليها، أو ابدأ المراجعة الكاملة للمنهج.</p>
+    <div class="foot">
+      دروس حجاج · الدراسات الاجتماعية — الصف السادس الابتدائي<br>
+      جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي<br>
+      واتساب <a href="https://wa.me/201004115026">01004115026</a><br>
+      <button type="button" class="footcp">حقوق الطبع والنشر ©</button>
+    </div>
+  </section>
+
+  <!-- ============ UNIT ============ -->
+  <section id="unit" hidden>
+    <div class="ptop">
+      <button class="quit" id="unitBack"><span class="backarrow">→</span> الرئيسية</button>
+      <span class="spacer"></span>
+      <span class="chip" id="unitchip"></span>
+    </div>
+    <div class="hero small">
+      <div class="kicker">اختر القسم</div>
+      <h1 id="unitTitle"></h1>
+      <p class="sub" id="unitSub"></p>
+    </div>
+    <div class="grid" id="sections"></div>
+    <button class="btn primary big" id="playUnit"></button>
+    <p class="hint">اختر قسماً واحداً للتدريب المركّز، أو ابدأ الوحدة كاملة.</p>
+    <div class="foot">
+      دروس حجاج · الدراسات الاجتماعية — الصف السادس الابتدائي<br>
+      واتساب <a href="https://wa.me/201004115026">01004115026</a><br>
+      <button type="button" class="footcp">حقوق الطبع والنشر ©</button>
+    </div>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="play" hidden>
+    <div class="ptop">
+      <button class="quit" id="quit"><span class="backarrow">→</span> الرئيسية</button>
+      <span class="spacer"></span>
+      <span class="chip" id="secchip"></span>
+      <span class="counter" id="counter"></span>
+    </div>
+    <div class="leavebar" id="leavebar" hidden>
+      <span class="leavetxt">سيضيع تقدمك في هذه المحاولة.</span>
+      <button class="leaveyes" id="leaveYes">اخرج</button>
+      <button class="leaveno" id="leaveNo">أكمل</button>
+    </div>
+    <div class="pbar"><i id="fill"></i></div>
+    <div class="qcard">
+      <div class="qtext" id="qtext"></div>
+      <div id="answer"></div>
+      <div id="feedback"></div>
+      <div class="nextwrap" id="nextwrap" hidden><button class="btn primary" id="next">السؤال التالي</button></div>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="result" hidden>
+    <div id="resultBody"></div>
+  </section>
+
+  <div class="mask" id="cpMask" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cpTitle">
+      <h3 id="cpTitle">حقوق الطبع والنشر</h3>
+      <div class="cpname">أ. حجاج أحمد عبد النبي</div>
+      <div class="cptitle">معلم أول (أ) جغرافيا — خبير ميكروسوفت</div>
+      <div class="kv"><span>المنصة</span><span>دروس حجاج</span></div>
+      <div class="kv"><span>واتساب</span><span dir="ltr">01004115026</span></div>
+      <div class="kv"><span>المحتوى</span><span>لعبة الدراسات الاجتماعية — الصف السادس الابتدائي</span></div>
+      <p class="hint">جميع أسئلة هذا البنك من إعداد أ. حجاج أحمد عبد النبي. يُسمح باستخدامها للمراجعة داخل الفصل، ولا يُسمح بإعادة نشرها تجارياً أو نسبتها لغير صاحبها.</p>
+      <div class="row">
+        <a class="btn primary" href="https://wa.me/201004115026" target="_blank" rel="noopener">مراسلة على واتساب</a>
+        <button type="button" class="btn ghost" id="cpClose">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script id="qdata" type="application/json">{"grade":"الصف السادس الابتدائي","short":"الصف السادس","unitsWord":"ثلاث","unitsPhrase":"الوحدات الثلاث","units":[{"id":"u1","n":"وطننا العربي","e":"🌍","tf":[{"id":"u1-tf-1","q":"يضم الوطن العربي 22 دولة تقع في قارتي إفريقيا وآسيا.","a":true,"x":"","emoji":"🌍"},{"id":"u1-tf-2","q":"تبلغ مساحة الوطن العربي حوالي 13 مليون كيلومتر مربع.","a":true,"x":"","emoji":"🧭"},{"id":"u1-tf-3","q":"تمثل دول الجناح الآسيوي نحو 72% من مساحة الوطن العربي.","a":false,"x":"التصويب: تمثل 28% بينما الجناح الإفريقي يمثل 72%","emoji":"📍"},{"id":"u1-tf-4","q":"تعتبر دولة البحرين أكبر الدول العربية من حيث المساحة.","a":false,"x":"التصويب: دولة الجزائر هي الأكبر والبحرين هي الأصغر","emoji":"🌊"},{"id":"u1-tf-5","q":"تقع دولة جزر القمر بأكملها في المحيط الهندي خارج النطاق الفلكي للوطن العربي.","a":true,"x":"","emoji":"🌊"},{"id":"u1-tf-6","q":"يمتد الوطن العربي فلكياً بين دائرتي عرض 20° جنوباً و37.5° شمالاً.","a":true,"x":"","emoji":"🌍"},{"id":"u1-tf-7","q":"يمر خط جرينتش بالدولة العربية الوحيدة وهي دولة تونس.","a":false,"x":"التصويب: يمر خط جرينتش بدولة الجزائر","emoji":"🧭"},{"id":"u1-tf-8","q":"يحد الوطن العربي من جهة الغرب المحيط الهندي.","a":false,"x":"التصويب: يحده المحيط الأطلنطي من الغرب","emoji":"🌊"},{"id":"u1-tf-9","q":"تطل جميع الدول العربية على مسطحات مائية مساعدة في تواصلها مع العالم.","a":true,"x":"","emoji":"🗺"},{"id":"u1-tf-10","q":"يصل مضيق جبل طارق بين البحر المتوسط والمحيط الأطلنطي.","a":true,"x":"","emoji":"🌊"},{"id":"u1-tf-11","q":"تشرف دولة عمان وإيران على مضيق باب المندب.","a":false,"x":"التصويب: تشرف عمان وإيران على مضيق هرمز","emoji":"🌍"},{"id":"u1-tf-12","q":"تشرف دولتا اليمن وجيبوتي على مضيق باب المندب.","a":true,"x":"","emoji":"🧭"},{"id":"u1-tf-13","q":"تربط قناة السويس بين البحر الأحمر والبحر المتوسط.","a":true,"x":"","emoji":"🚢"},{"id":"u1-tf-14","q":"نشأت على أرض الوطن العربي حضارة بلاد العراق القديم والحضارة المصرية القديمة.","a":true,"x":"","emoji":"🗺"},{"id":"u1-tf-15","q":"يعد الوطن العربي مهداً للديانات السماوية الثلاث: اليهودية والمسيحية والإسلام.","a":true,"x":"","emoji":"🕌"},{"id":"u1-tf-16","q":"توجد الكعبة المشرفة ومسجد قبة الصخرة في دولة فلسطين.","a":false,"x":"التصويب: الكعبة في السعودية ومسجد قبة الصخرة في فلسطين","emoji":"🕋"},{"id":"u1-tf-17","q":"تتميز الحدود الطبيعية للوطن العربي بأنها منعت تواصله مع العالم الخارجي.","a":false,"x":"التصويب: حافظت على شخصيته ولم تمنع تواصله","emoji":"🧭"},{"id":"u1-tf-18","q":"الأهمية الاستراتيجية تعني أهمية الموقع وقت الحروب والأزمات والصراعات الدولية.","a":true,"x":"","emoji":"📍"},{"id":"u1-tf-19","q":"يقع الخليج العربي وخليج عمان عند الحدود الشرقية للوطن العربي.","a":true,"x":"","emoji":"🗺"},{"id":"u1-tf-20","q":"تحيط جبال طوروس بالوطن العربي من جهة الشرق.","a":false,"x":"التصويب: جبال طوروس تحده من جهة الشمال","emoji":"⛰️"},{"id":"u1-tf-21","q":"تعد الكنيسة المعلقة وكنيسة المهد من المعالم الدينية بالمملكة العربية السعودية.","a":false,"x":"التصويب: كنيسة المهد تقع في فلسطين","emoji":"🌍"},{"id":"u1-tf-22","q":"تتركز معظم مساحة يابس الوطن العربي في الجناح الإفريقي.","a":true,"x":"","emoji":"🧭"},{"id":"u1-tf-23","q":"يبلغ عدد دول الجناح العربي الآسيوي 12 دولة.","a":true,"x":"","emoji":"📍"},{"id":"u1-tf-24","q":"تعرض الوطن العربي للمحاولات الاستعمارية لنهب ثرواته وموقعه المتميز.","a":true,"x":"","emoji":"🗺"},{"id":"u1-tf-25","q":"يحد الصحراء الكبرى الوطن العربي من جهة الشمال.","a":false,"x":"التصويب: تحد الوطن العربي من جهة الجنوب","emoji":"🏜️"},{"id":"u1-tf-26","q":"نشأت جبال أطلس وجبال عمان نتيجة حركات التوائية في القشرة الأرضية.","a":true,"x":"","emoji":"⛰️"},{"id":"u1-tf-27","q":"تعتبر جبال البحر الأحمر ومرتفعات اليمن من الجبال الانكسارية.","a":true,"x":"","emoji":"⛰️"},{"id":"u1-tf-28","q":"أعلى قمة جبلية في الوطن العربي هي قمة جبل توبقال بدولة المغرب.","a":true,"x":"","emoji":"📍"},{"id":"u1-tf-29","q":"تعد هضبة إفريقيا الشمالية أكبر هضاب الوطن العربي مساحة.","a":true,"x":"","emoji":"🗺"},{"id":"u1-tf-30","q":"تقع هضبة بادية الشام في جنوب شبه الجزيرة العربية.","a":false,"x":"التصويب: تقع في شمال شبه الجزيرة العربية وهضبة حضرموت في الجنوب","emoji":"🐪"},{"id":"u1-tf-31","q":"تعتمد الزراعة في الواحات مثل واحة سيوة وعين صالح على مياه الأمطار.","a":false,"x":"التصويب: تعتمد على المياه الجوفية (الآبار والعيون)","emoji":"🌾"},{"id":"u1-tf-32","q":"تعتبر الأودية الجافة مثل وادي العلاقي ووادي الدواسر طارقاً للمواصلات وتخزين المياه الجوفية.","a":true,"x":"","emoji":"💧"},{"id":"u1-tf-33","q":"تكونت السهول الصحراوية بفعل التعرية الهوائية بالنحت والترسيب.","a":true,"x":"","emoji":"🏜️"},{"id":"u1-tf-34","q":"تتميز سهول البحر الأحمر والخليج العربي بخصوبة تربتها الصالحة للزراعة.","a":false,"x":"التصويب: سهول البحر المتوسط صالحة للزراعة بينما البحر الأحمر غنية بالمعادن والمناجم","emoji":"🌊"},{"id":"u1-tf-35","q":"تغطي الثلوج بعض قمم الجبال العالية في لبنان بسبب عامل الارتفاع.","a":true,"x":"","emoji":"⛰️"},{"id":"u1-tf-36","q":"تكون السفوح الجبلية المواجهة للرياح الرطبة أغزر مطراً من السفوح الداخلية.","a":true,"x":"","emoji":"🌍"},{"id":"u1-tf-37","q":"يسود الإقليم الصحراوي الحار معظم مساحة الوطن العربي بنسبة تزيد على 80%.","a":true,"x":"","emoji":"🏜️"},{"id":"u1-tf-38","q":"تنمو أشجار الأرز والزيتون في الغابات المدارية جنوب الوطن العربي.","a":false,"x":"التصويب: تنمو في الغابات المعتدلة بإقليم البحر المتوسط","emoji":"🌾"},{"id":"u1-tf-39","q":"يُستخرج الصمغ العربي من أشجار السنط التي تنمو بالإقليم المداري.","a":true,"x":"","emoji":"🗺"},{"id":"u1-tf-40","q":"تتربى الأغنام والماعز على حشائش الاستبس في إقليم البحر المتوسط.","a":true,"x":"","emoji":"🐑"},{"id":"u1-tf-41","q":"يعاني الوطن العربي من ندرة المياه العذبة بسبب زيادة السكان وقلة الأمطار.","a":true,"x":"","emoji":"💧"},{"id":"u1-tf-42","q":"حدثت أكبر موجة جفاف ومجاعة بالوطن العربي في دولة الصومال.","a":true,"x":"","emoji":"🧭"},{"id":"u1-tf-43","q":"الرعي الجائر وقطع الأشجار من الأسباب البشرية المؤدية للتصحر.","a":true,"x":"","emoji":"📍"},{"id":"u1-tf-44","q":"تستخدم مخرات السيول والسدود لحماية المنشآت والاستفادة من مياه السيول.","a":true,"x":"","emoji":"💧"},{"id":"u1-tf-45","q":"أطلقت مصر مبادرة لزراعة 100 مليون شجرة لمواجهة التغيرات المناخية.","a":true,"x":"","emoji":"🌦️"},{"id":"u1-tf-46","q":"تنشئ المملكة العربية السعودية مدينة نيوم الخضراء كمدينة تعتمد على الطاقة النظيفة.","a":true,"x":"","emoji":"🌍"},{"id":"u1-tf-47","q":"تنمو نباتات شوكية مثل الصبار في المناطق غزيرة الأمطار بالإقليم الصحراوي.","a":false,"x":"التصويب: تنمو في المناطق نادرة الأمطار","emoji":"🏜️"},{"id":"u1-tf-48","q":"تقع مدينة الإسكندرية في مصر ضمن الإقليم المناخي المداري.","a":false,"x":"التصويب: تقع ضمن إقليم البحر المتوسط المعتدل","emoji":"🌦️"},{"id":"u1-tf-49","q":"تتدرج حشائش السافانا في الطول من الجنوب إلى الشمال حسب كمية المطر.","a":true,"x":"","emoji":"🗺"},{"id":"u1-tf-50","q":"يساعد استخدام أساليب الري الحديثة بالرش والتنقيط على ترشيد استهلاك المياه.","a":true,"x":"","emoji":"💧"}],"mcq":[{"id":"u1-mcq-1","q":"أكبر دول الوطن العربي مساحة هي دولة:","o":["مصر","الجزائر","السودان","السعودية"],"c":1,"x":"","emoji":"🌍"},{"id":"u1-mcq-2","q":"أصغر دول الوطن العربي مساحة هي دولة:","o":["قطر","البحرين","جيبوتي","لبنان"],"c":1,"x":"","emoji":"🧭"},{"id":"u1-mcq-3","q":"تعد الدولة العربية الوحيدة التي تقع بالكامل في المحيط الهندي خارج النطاق الفلكي هي:","o":["جزر القمر","الصومال","اليمن","جيبوتي"],"c":0,"x":"","emoji":"🌊"},{"id":"u1-mcq-4","q":"يمتد الوطن العربي في قارتين هما:","o":["آسيا وأوروبا","إفريقيا وآسيا","إفريقيا وأوروبا","آسيا وأستراليا"],"c":1,"x":"","emoji":"🗺"},{"id":"u1-mcq-5","q":"يصل مضيق باب المندب بين البحر الأحمر و:","o":["الخليج العربي","خليج عدن","البحر المتوسط","خليج عمان"],"c":1,"x":"","emoji":"🌊"},{"id":"u1-mcq-6","q":"تشرف دولة المغرب وإسبانيا على مضيق:","o":["هرمز","جبل طارق","باب المندب","قناة السويس"],"c":1,"x":"","emoji":"🌍"},{"id":"u1-mcq-7","q":"تشرف دولة عمان ودولة إيران على مضيق:","o":["جبل طارق","هرمز","باب المندب","تيران"],"c":1,"x":"","emoji":"🧭"},{"id":"u1-mcq-8","q":"يحد الوطن العربي من جهة الغرب:","o":["المحيط الهندي","المحيط الأطلنطي","البحر المتوسط","جبال زاجروس"],"c":1,"x":"","emoji":"📍"},{"id":"u1-mcq-9","q":"يمر خط الطول الرئيسي (جرينتش) في الوطن العربي عبر دولة:","o":["مصر","الجزائر","تونس","المغرب"],"c":1,"x":"","emoji":"🧭"},{"id":"u1-mcq-10","q":"تضم فلسطين معالم دينية مقدسة للمسلمين والمسيحيين مثل كنيسة المهد و:","o":["المسجد الأقصى","الجامع الأزهر","المسجد الأموي","الكعبة المشرفة"],"c":0,"x":"","emoji":""},{"id":"u1-mcq-11","q":"يبلغ عدد دول الجناح العربي الإفريقي:","o":["10 دول","12 دولة","8 دول","14 دولة"],"c":0,"x":"","emoji":"🌍"},{"id":"u1-mcq-12","q":"يبلغ عدد دول الجناح العربي الآسيوي:","o":["10 دول","12 دولة","14 دولة","15 دولة"],"c":1,"x":"","emoji":"🧭"},{"id":"u1-mcq-13","q":"يحد الوطن العربي شمالاً البحر المتوسط وجبال:","o":["زاجروس","طوروس","كردستان","أطلس"],"c":1,"x":"","emoji":"⛰️"},{"id":"u1-mcq-14","q":"تصل نسبة مساحة دول الجناح الإفريقي من مساحة الوطن العربي إلى:","o":["28%","72%","50%","60%"],"c":1,"x":"","emoji":"🗺"},{"id":"u1-mcq-15","q":"الممر المائي الذي يربط بين البحر الأحمر والبحر المتوسط هو:","o":["مضيق هرمز","قناة السويس","مضيق جبل طارق","مضيق باب المندب"],"c":1,"x":"","emoji":"🌊"},{"id":"u1-mcq-16","q":"قامت على أرض العراق القديم إحدى الحضارات القديمة وهي حضارة:","o":["الفراعنة","بلاد الرافدين","فينيقيا","قرطاج"],"c":1,"x":"","emoji":"🌍"},{"id":"u1-mcq-17","q":"يقع الخليج العربي وخليج عمان عند الحدود:","o":["الشمالية","الشرقية","الغربية","الجنوبية"],"c":1,"x":"","emoji":"🧭"},{"id":"u1-mcq-18","q":"يقع الوطن العربي في وسط قارات العالم القديم وهي آسيا وإفريقيا و:","o":["أستراليا","أوروبا","أمريكا الشمالية","أمريكا الجنوبية"],"c":1,"x":"","emoji":"📍"},{"id":"u1-mcq-19","q":"من الدول العربية التي تطل على البحر الأحمر والدول الآسيوية:","o":["السعودية","مصر","السودان","تونس"],"c":0,"x":"","emoji":"🌊"},{"id":"u1-mcq-20","q":"ترتب على موقع الوطن العربي الجغرافي المتميز تعرضه لـ:","o":["الرخاء المستمر","المحاولات الاستعمارية","العزلة الدولية","قلة السكان"],"c":1,"x":"","emoji":""},{"id":"u1-mcq-21","q":"تكونت جبال أطلس نتيجة لـ:","o":["الحركات الانكسارية","الحركات الالتوائية","التعرية المائية","الجمود الجليدي"],"c":1,"x":"","emoji":"⛰️"},{"id":"u1-mcq-22","q":"من الجبال الانكسارية في الوطن العربي جبال:","o":["أطلس","عمان","البحر الأحمر","زاجروس"],"c":2,"x":"","emoji":"⛰️"},{"id":"u1-mcq-23","q":"أعلى قمة جبلية بالوطن العربي تقع في جبال أطلس وهي قمة جبل:","o":["توبقال","سانت كاترين","العوينات","موسى"],"c":0,"x":"","emoji":"⛰️"},{"id":"u1-mcq-24","q":"تعد هضبة نجد من هضاب الجناح العربي الآسيوي وتقع في:","o":["شمال شبه الجزيرة","وسط شبه الجزيرة","جنوب شبه الجزيرة","شرق العراق"],"c":1,"x":"","emoji":"🗺"},{"id":"u1-mcq-25","q":"توجد واحة عين صالح الصحراوية في دولة:","o":["مصر","الجزائر","ليبيا","تونس"],"c":1,"x":"","emoji":"🏜️"},{"id":"u1-mcq-26","q":"من الأودية الجافة في مصر وادي:","o":["الدواسر","العلاقي","النيل","قنا"],"c":1,"x":"","emoji":"🌍"},{"id":"u1-mcq-27","q":"تستخرج الأملاح والمعادن الثمينة ومصادر الطاقة من سهول الشواطئ لـ:","o":["البحر المتوسط","البحر الأحمر والخليج العربي","نهر النيل","دجلة والفرات"],"c":1,"x":"","emoji":"🪨"},{"id":"u1-mcq-28","q":"تكون بحر الرمال العظيم بين مصر وليبيا بفعل التعرية:","o":["المائية","الهوائية","الانكسارية","البركانية"],"c":1,"x":"","emoji":"📍"},{"id":"u1-mcq-29","q":"تنخفض درجة الحرارة بمعدل 1° مئوية كلما ارتفعنا عن مستوى سطح البحر بمقدار:","o":["100 متر","150 متراً","200 متر","500 متر"],"c":1,"x":"","emoji":"🌊"},{"id":"u1-mcq-30","q":"تتساقط الثلوج فوق قمم جبال دولة:","o":["لبنان","مصر","السودان","الكويت"],"c":0,"x":"","emoji":"⛰️"},{"id":"u1-mcq-31","q":"تنمو الغابات المعتدلة في إقليم البحر المتوسط ومن أهم أشجارها شجرة:","o":["السنط","الأرز","الصبار","النخيل"],"c":1,"x":"","emoji":"🌲"},{"id":"u1-mcq-32","q":"يستخرج الصمغ العربي من أشجار السنط التي تنمو في الغابات:","o":["المعتدلة","المدارية","الاستوائية","الصحراوية"],"c":1,"x":"","emoji":"🌲"},{"id":"u1-mcq-33","q":"تتربى الأغنام والماعز في الشمال على حشائش:","o":["السافانا","الاستبس","الأعشاب الشوكية","التندرا"],"c":1,"x":"","emoji":"🐑"},{"id":"u1-mcq-34","q":"تعيش حيوانات مفترسة مثل الأسود والنمور والزراف في حشائش:","o":["الاستبس","السافانا","الصحراوية","القطبية"],"c":1,"x":"","emoji":"🗺"},{"id":"u1-mcq-35","q":"تتميز أجزاء الوطن العربي الواقعة في إقليم البحر المتوسط بمناخ دافئ ممطر في فصل:","o":["الصيف","الشتاء","الربيع","الخريف"],"c":1,"x":"","emoji":"🌊"},{"id":"u1-mcq-36","q":"تسقط الأمطار في الإقليم المداري في فصل:","o":["الشتاء","الصيف","الربيع","الخريف"],"c":1,"x":"","emoji":"🌧️"},{"id":"u1-mcq-37","q":"تعاني دولة الصومال من مشكلة بيئية خطيرة هي موجات:","o":["السيول","الجفاف والمجاعة","تلوث الهواء","الأعاصير الجليدية"],"c":1,"x":"","emoji":"🧭"},{"id":"u1-mcq-38","q":"تناقص قدرة الأرض الزراعية على الإنتاج يُعرف بـ:","o":["الجفاف","التصحر","السيول","الاحتباس الحراري"],"c":1,"x":"","emoji":"🌾"},{"id":"u1-mcq-39","q":"تدفق مائي فجائي وسريع للأمطار الغزيرة في الأودية الجافة يُعرف بـ:","o":["الجفاف","السيول","التصحر","التلوث"],"c":1,"x":"","emoji":"🗺"},{"id":"u1-mcq-40","q":"من جهود المملكة العربية السعودية لمواجهة التغير المناخي إطلاق مبادرة زراعة:","o":["100 مليون شجرة","450 مليون شجرة","10 ملايين شجرة","50 مليون شجرة"],"c":1,"x":"","emoji":"🌦️"},{"id":"u1-mcq-41","q":"المدينة الخضراء النظيفة التي تشيدها السعودية على البحر الأحمر هي مدينة:","o":["الرياض","جدة","نيوم","الدمام"],"c":2,"x":"","emoji":"🌊"},{"id":"u1-mcq-42","q":"تُبنى مخرات السيول والسدود بهدف:","o":["زيادة التلوث","تصريف مياه السيول وحماية المنشآت","تشجيع الرعي الجائر","قطع الأشجار"],"c":1,"x":"","emoji":"💧"},{"id":"u1-mcq-43","q":"من الأسباب الطبيعية التي تؤدي للتصحر زحف:","o":["الكثبان الرملية","التوسع العمراني","الرعي الجائر","قطع الأشجار"],"c":0,"x":"","emoji":"📍"},{"id":"u1-mcq-44","q":"تنمو الأعشاب القصيرة في الإقليم الصحراوي في المناطق:","o":["قليلة المطر","نادرة المطر","غزيرة المطر","الدائمة المطر"],"c":0,"x":"","emoji":"🏜️"},{"id":"u1-mcq-45","q":"تنمو النباتات الشوكية كالصبّار في الإقليم الصحراوي في المناطق:","o":["غزيرة المطر","نادرة المطر","المعتدلة المطر","الساحلية"],"c":1,"x":"","emoji":"🏜️"},{"id":"u1-mcq-46","q":"تؤدي العواصف الرملية وحرق النفايات وعوادم السيارات إلى:","o":["تلوث المياه","تلوث الهواء","التصحر","الانكسارات"],"c":1,"x":"","emoji":"🌍"},{"id":"u1-mcq-47","q":"يساعد استخدام أساليب الري الحديثة مثل الرش والتنقيط على حماية البيئة من مشكلة:","o":["ندرة المياه العذبة","تلوث الهواء","قطع الأشجار","السيول"],"c":0,"x":"","emoji":"💧"},{"id":"u1-mcq-48","q":"تُعد واحة سيوة من الواحات المميزة في دولة:","o":["الجزائر","مصر","السودان","ليبيا"],"c":1,"x":"","emoji":"📍"},{"id":"u1-mcq-49","q":"تتميز سهول نهر النيل ودجلة والفرات بأنها سهول:","o":["صحراوية","فيضية خصبة","ساحلية صخرية","مرتفعات جبلية"],"c":1,"x":"","emoji":"🏞️"},{"id":"u1-mcq-50","q":"تمتد جبال أطلس في ثلاث دول عربية هي المغرب وتونس و:","o":["مصر","الجزائر","ليبيا","السودان"],"c":1,"x":"","emoji":"⛰️"}]},{"id":"u2","n":"الدولة الإسلامية","e":"🕌","tf":[{"id":"u2-tf-1","q":"ساد النظام القبلي في شبه الجزيرة العربية قبل ظهور الإسلام.","a":true,"x":"","emoji":"🐪"},{"id":"u2-tf-2","q":"كانت قبيلة قريش بمكة من أشهر القبائل العربية قبل الإسلام.","a":true,"x":"","emoji":"🕋"},{"id":"u2-tf-3","q":"تعد حرفة الزراعة أكثر الحرف انتشاراً بين العرب قبل ظهور الإسلام.","a":false,"x":"التصويب: حرفة رعي الأغنام هي الأكثر انتشاراً في البيئة الصحراوية","emoji":"🌾"},{"id":"u2-tf-4","q":"نظم أهل مكة رحلتي الشتاء إلى الشام والصيف إلى اليمن.","a":false,"x":"التصويب: رحلة الشتاء إلى اليمن ورحلة الصيف إلى الشام","emoji":"🕋"},{"id":"u2-tf-5","q":"تميز المجتمع العربي قبل الإسلام بعادات حسنة مثل الكرم والشجاعة والوفاء بالعهد.","a":true,"x":"","emoji":"🕌"},{"id":"u2-tf-6","q":"من العادات السيئة بين العرب قبل الإسلام وأد البنات ولعب الميسر والأخذ بالثأر.","a":true,"x":"","emoji":"🕌"},{"id":"u2-tf-7","q":"كانت الأسواق عند العرب قديماً مثل سوق عكاظ وذي المجاز للتجارة فقط.","a":false,"x":"التصويب: كانت أيضاً ميدانا للتنافس بين الشعراء والخطباء","emoji":"📜"},{"id":"u2-tf-8","q":"ولد النبي محمد صلى الله عليه وسلم عام 570م والمعروف بعام الفيل.","a":true,"x":"","emoji":"🕌"},{"id":"u2-tf-9","q":"توفي والد النبي صلى الله عليه وسلم (عبد الله) وهو في السادسة من عمره.","a":false,"x":"التصويب: توفي والده قبل ولادته، أما أمه فتكفلته حتى توفيت وهو في السادسة","emoji":"🕌"},{"id":"u2-tf-10","q":"أرضعت النبي صلى الله عليه وسلم السيدة حليمة السعدية في ديار بني سعد.","a":true,"x":"","emoji":"🕌"},{"id":"u2-tf-11","q":"عمل النبي صلى الله عليه وسلم في صغره بحرفة رعي الأغنام لمساعدة عمه أبي طالب.","a":true,"x":"","emoji":"🐑"},{"id":"u2-tf-12","q":"لقب النبي صلى الله عليه وسلم قبل بعثته بالصادق الأمين لخلقه وشرفه.","a":true,"x":"","emoji":"🕌"},{"id":"u2-tf-13","q":"نزل الوحي على النبي صلى الله عليه وسلم وهو يتعبد في غار ثور في شهر رمضان.","a":false,"x":"التصويب: نزل الوحي في غار حراء بينما غار ثور اختبأ فيه أثناء الهجرة","emoji":"🕌"},{"id":"u2-tf-14","q":"استغرقت المرحلة السرية للدعوة الإسلامية ثلاث سنوات.","a":true,"x":"","emoji":"🕌"},{"id":"u2-tf-15","q":"اتخذ النبي صلى الله عليه وسلم من دار الأرقم بن أبي الأرقم مدرسة لتعليم المسلمين.","a":true,"x":"","emoji":"🕌"},{"id":"u2-tf-16","q":"أول من آمن من الصبيان بالدعوة الإسلامية هو علي بن أبي طالب رضي الله عنه.","a":true,"x":"","emoji":"🕌"},{"id":"u2-tf-17","q":"أمر النبي صلى الله عليه وسلم المسلمين بالهجرة الأولى إلى يثرب.","a":false,"x":"التصويب: الهجرة الأولى كانت إلى الحبشة لأن بها ملكاً عادلاً (النجاشي)","emoji":"🐪"},{"id":"u2-tf-18","q":"كان ملك الحبشة (النجاشي) ملكاً ظالماً يضطهد المسلمين.","a":false,"x":"التصويب: كان ملكاً عادلاً لا يُظلم عنده أحد","emoji":"🐪"},{"id":"u2-tf-19","q":"حاصرت قريش المسلمين وقاطعتهم اقتصادياً واجتماعياً لمنع نشر الدعوة.","a":true,"x":"","emoji":"🕋"},{"id":"u2-tf-20","q":"استجاب وفد من أهل يثرب للدعوة الإسلامية خلال موسم الحج بمكة.","a":true,"x":"","emoji":"🕋"},{"id":"u2-tf-21","q":"اجتمع زعماء قريش في دار الندوة للتآمر على قتل النبي صلى الله عليه وسلم لمنعه من الهجرة.","a":true,"x":"","emoji":"🕋"},{"id":"u2-tf-22","q":"اختبأ النبي صلى الله عليه وسلم وصاحبه أبو بكر في غار ثور لمدة 3 أيام.","a":true,"x":"","emoji":"🕌"},{"id":"u2-tf-23","q":"استأجر النبي صلى الله عليه وسلم رجلاً أميناً هو عبد الله بن أريقط ليدله على طريق الهجرة.","a":true,"x":"","emoji":"🐪"},{"id":"u2-tf-24","q":"أول عمل قام به النبي صلى الله عليه وسلم بعد وصوله المدينة هو المؤاخاة بين المهاجرين والأنصار.","a":false,"x":"التصويب: أول عمل هو بناء المسجد (مسجد قباء/المدينة) لتأكيد الطاعة والمشورة","emoji":"🕌"},{"id":"u2-tf-25","q":"المهاجرون هم أهل المدينة الذين نصروا النبي صلى الله عليه وسلم وآووه.","a":false,"x":"التصويب: الأنصار هم أهل المدينة، بينما المهاجرون هم أهل مكة الذين هاجروا للمدينة","emoji":"🕌"},{"id":"u2-tf-26","q":"وضعت صحيفة المدينة لتحديد الحقوق والواجبات وتنظيم التعايش السلمي مع غير المسلمين.","a":true,"x":"","emoji":"🕌"},{"id":"u2-tf-27","q":"انتصر المسلمون في غزوة بدر عام 2 هـ رغم قلة عددهم بتوفيق الله ومشور الحباب بن المنذر.","a":true,"x":"","emoji":"⚔️"},{"id":"u2-tf-28","q":"انتصر المسلمون في غزوة أحد عام 3 هـ بعد التزام الرماة بأوامر النبي صلى الله عليه وسلم.","a":false,"x":"التصويب: تحول النصر إلى هزيمة بسبب مخالفتهم لأوامره وترك موقعهم لجمع الغنائم","emoji":"🕌"},{"id":"u2-tf-29","q":"اقترح الصحابي سلمان الفارسي حفر الخندق حول المدينة في غزوة الأحزاب (الخندق) 5 هـ.","a":true,"x":"","emoji":"⚔️"},{"id":"u2-tf-30","q":"تم عقد صلح الحديبية بين المسلمين وقريش عام 6 هـ ونص على هدنة مدتها 10 سنوات.","a":true,"x":"","emoji":"🕋"},{"id":"u2-tf-31","q":"بدأت مرحلة عالمية الدعوة الإسلامية بعد فتح مكة 8 هـ مباشرة.","a":false,"x":"التصويب: بدأت بعد صلح الحديبية 6 هـ حين أرسل الرسول الرسل للملوك","emoji":"🕋"},{"id":"u2-tf-32","q":"فتح النبي صلى الله عليه وسلم مكة عام 8 هـ دون قتال وعفا عن أهلها قاطبة.","a":true,"x":"","emoji":"🕋"},{"id":"u2-tf-33","q":"ألقى النبي صلى الله عليه وسلم خطبة الوداع أثناء أداء فريضة الحج عام 10 هـ.","a":true,"x":"","emoji":"🕌"},{"id":"u2-tf-34","q":"توفي النبي صلى الله عليه وسلم في العام 11 هـ بعد أن أدى الأمانة وبلغ الرسالة.","a":true,"x":"","emoji":"🕌"},{"id":"u2-tf-35","q":"اجتمع الصحابة بعد وفاة النبي في سقيفة بني ساعدة واختاروا أبا بكر الصديق خليفة.","a":true,"x":"","emoji":"🕌"},{"id":"u2-tf-36","q":"أول أعمال أبي بكر الصديق رضي الله عنه هو محاربة المرتدين وإرسال جيش أسامة بن زيد للشام.","a":true,"x":"","emoji":"🕌"},{"id":"u2-tf-37","q":"كلف الخليفة أبو بكر الصديق الصحابي زيد بن ثابت بجمع القرآن الكريم.","a":true,"x":"","emoji":"🕌"},{"id":"u2-tf-38","q":"لقب الخليفة عمر بن الخطاب رضي الله عنه بالفاروق لأنه فرق بين الحق والباطل.","a":true,"x":"","emoji":"📜"},{"id":"u2-tf-39","q":"أنشأ الخليفة عمر بن الخطاب الدواوين مثل ديوان بيت المال وديوان الجند ووضع التقويم الهجري.","a":true,"x":"","emoji":"📜"},{"id":"u2-tf-40","q":"تم فتح مصر في عهد الخليفة عمر بن الخطاب على يد القائد عمرو بن العاص عام 21 هـ.","a":true,"x":"","emoji":"📜"},{"id":"u2-tf-41","q":"أنشأ الخليفة عثمان بن عفان أول أسطول بحري إسلامي لحماية الشواطئ من الروم.","a":true,"x":"","emoji":"📖"},{"id":"u2-tf-42","q":"أمر الخليفة عثمان بن عفان بنسخ القرآن الكريم في مصحف واحد وتوزيعه على الولايات.","a":true,"x":"","emoji":"📖"},{"id":"u2-tf-43","q":"نقل الخليفة علي بن أبي طالب مقر الخلافة الإسلامية من المدينة المنورة إلى دمشق.","a":false,"x":"التصويب: نقل المقر إلى مدينة الكوفة بالعراق","emoji":"🕌"},{"id":"u2-tf-44","q":"نظم الخليفة علي بن أبي طالب الشرطة للحفاظ على الأمن وملاحقة الخارجين عن القانون.","a":true,"x":"","emoji":"🛡️"},{"id":"u2-tf-45","q":"اتخذ معاوية بن أبي سفيان أول خلفاء الدولة الأموية من دمشق عاصمة للدولة.","a":true,"x":"","emoji":"🏛️"},{"id":"u2-tf-46","q":"قام الخليفة عبد الملك بن مروان بسك أول عملة إسلامية ونقط المصحف وتعريب الدواوين.","a":true,"x":"","emoji":"📋"},{"id":"u2-tf-47","q":"شيد الخليفة الوليد بن عبد الملك المسجد الأموي بدمشق ووسع المسجد النبوي.","a":true,"x":"","emoji":"🕌"},{"id":"u2-tf-48","q":"لقب الخليفة الأموي عمر بن عبد العزيز بـ (خامس الخلفاء الراشدين) لعدله وزهده.","a":true,"x":"","emoji":"📜"},{"id":"u2-tf-49","q":"تأسست الدولة العباسية عام 132 هـ بعد هزيمة الأمويين في معركة الزاب الكبرى.","a":true,"x":"","emoji":"🏛️"},{"id":"u2-tf-50","q":"أسس الخليفة العباسي هارون الرشيد مكتبة (بيت الحكمة) وسوق الوراقين ببغداد.","a":true,"x":"","emoji":"🏛️"}],"mcq":[{"id":"u2-mcq-1","q":"كان النظام السياسي السائد في شبه الجزيرة العربية قبل الإسلام هو:","o":["الملكي","القبلي","الإمبراطوري","الجمهوري"],"c":1,"x":"","emoji":"🐪"},{"id":"u2-mcq-2","q":"أهم الحرف التي مارسها العرب في الصحراء قبل الإسلام هي حرفة:","o":["الزراعة","الرعي","الصناعة","الصيد"],"c":1,"x":"","emoji":"🏜️"},{"id":"u2-mcq-3","q":"نظم أهل مكة التجاريون رحلتين تجاريتين هما رحلة الشتاء إلى اليمن ورحلة الصيف إلى:","o":["مصر","الشام","العراق","الحبشة"],"c":1,"x":"","emoji":"🕋"},{"id":"u2-mcq-4","q":"من العادات السيئة التي انتشرت بين العرب قبل الإسلام:","o":["الكرم","وأد البنات","الشجاعة","الوفاء بالعهد"],"c":1,"x":"","emoji":"🕌"},{"id":"u2-mcq-5","q":"ولد النبي محمد صلى الله عليه وسلم في عام:","o":["الفيل","الحزن","الفتح","الجماعة"],"c":0,"x":"","emoji":"🕌"},{"id":"u2-mcq-6","q":"توفي والد النبي صلى الله عليه وسلم (عبد الله) ودُفن في مدينة:","o":["مكة","يثرب (المدينة)","الطائف","تبوك"],"c":1,"x":"","emoji":"🕌"},{"id":"u2-mcq-7","q":"نزل الوحي جبريل عليه السلام على النبي صلى الله عليه وسلم في غار:","o":["ثور","حراء","حراء وثور","أحد"],"c":1,"x":"","emoji":"🕌"},{"id":"u2-mcq-8","q":"بدأت الدعوة الإسلامية سرية لمدة:","o":["سنة واحدة","ثلاث سنوات","خمس سنوات","سبع سنوات"],"c":1,"x":"","emoji":"🕌"},{"id":"u2-mcq-9","q":"المكان الذي اتخذه النبي مقراً لتعليم المسلمين في الدعوة السرية هو دار:","o":["الندوة","الأرقم بن أبي الأرقم","أبي بكر","السيدة خديجة"],"c":1,"x":"","emoji":"🕌"},{"id":"u2-mcq-10","q":"أول هجرة للمسلمين كانت إلى الحبشة بسبب عدالة ملكها الذي يُدعى:","o":["الكسرى","النجاشي","المقوقس","قيصر"],"c":1,"x":"","emoji":"⚔"},{"id":"u2-mcq-11","q":"اجتمع المشركون لمنع النبي من الهجرة وتآمروا على قتله في دار:","o":["الأرقم","الندوة","الحكمة","سقيفة بني ساعدة"],"c":1,"x":"","emoji":"🐪"},{"id":"u2-mcq-12","q":"اختبأ النبي صلى الله عليه وسلم وأبو بكر الصديق أثناء الهجرة في غار:","o":["حراء","ثور","أحد","ثبير"],"c":1,"x":"","emoji":"🐪"},{"id":"u2-mcq-13","q":"الدليل الخبير الذي استأجره النبي ليدلهما على طريق الصحراء أثناء الهجرة هو:","o":["سلمان الفارسي","عبد الله بن أريقط","زيد بن حارثة","عمرو بن العاص"],"c":1,"x":"","emoji":"🏜️"},{"id":"u2-mcq-14","q":"أول مسجد بُني في الإسلام هو مسجد:","o":["القباء","النبوي","الأقصى","الحرام"],"c":0,"x":"","emoji":"🕌"},{"id":"u2-mcq-15","q":"يطلق على سكان المدينة الذين نصروا النبي وآووا أصحابه اسم:","o":["المهاجرون","الأنصار","المرتدون","الموالون"],"c":1,"x":"","emoji":"🕌"},{"id":"u2-mcq-16","q":"الوثيقة التي وضعها النبي في المدينة لتنظيم العلاقات والتعايش مع غير المسلمين هي:","o":["صلح الحديبية","صحيفة المدينة","خطبة الوداع","بيعة العقبة"],"c":1,"x":"","emoji":"🕌"},{"id":"u2-mcq-17","q":"أشار الصحابي الحباب بن المنذر على النبي بالمعسكر عند أقرب بئر ماء في غزوة:","o":["بدر","أحد","الخندق","تبوك"],"c":0,"x":"","emoji":"🕌"},{"id":"u2-mcq-18","q":"تحول نصر المسلمين إلى هزيمة في غزوة أحد بسبب مخالفتهم لأوامر النبي ورغبتهم في جمع الغنائم بواسطة:","o":["الفرسان","الرماة","المشاة","الحراس"],"c":1,"x":"","emoji":"🕌"},{"id":"u2-mcq-19","q":"اقترح حفر الخندق حول المدينة المنورة في غزوة الأحزاب الصحابي الجليل:","o":["أبو عبيدة بن الجراح","سلمان الفارسي","خالد بن الوليد","علي بن أبي طالب"],"c":1,"x":"","emoji":"🕌"},{"id":"u2-mcq-20","q":"تم عقد صلح الحديبية في السنة الهجرية:","o":["الثالثة (3 هـ)","الخامسة (5 هـ)","السادسة (6 هـ)","الثامنة (8 هـ)"],"c":2,"x":"","emoji":"⚔"},{"id":"u2-mcq-21","q":"دخل المسلمون مكة فاتحين دون قتال وحطموا الأصنام في العام الهجري:","o":["الخامس (5 هـ)","السادس (6 هـ)","الثامن (8 هـ)","العاشر (10 هـ)"],"c":2,"x":"","emoji":"🕋"},{"id":"u2-mcq-22","q":"ألقى النبي صلى الله عليه وسلم خطبة الوداع أثناء فريضة الحج في العام الهجري:","o":["الثامن (8 هـ)","التاسع (9 هـ)","العاشر (10 هـ)","الحادي عشر (11 هـ)"],"c":2,"x":"","emoji":"🕌"},{"id":"u2-mcq-23","q":"أول خلفاء الدولة الإسلامية بعد وفاة النبي صلى الله عليه وسلم هو:","o":["عمر بن الخطاب","أبو بكر الصديق","عثمان بن عفان","علي بن أبي طالب"],"c":1,"x":"","emoji":"🕌"},{"id":"u2-mcq-24","q":"قام الخليفة أبو بكر الصديق بجمع القرآن الكريم بعد استشهاد الحفظة في حرب:","o":["المرتدين","اليرموك","القادسية","تبوك"],"c":0,"x":"","emoji":"🕌"},{"id":"u2-mcq-25","q":"الصحابي الذي كُلف بجمع القرآن الكريم في عهد أبي بكر الصديق هو:","o":["زيد بن ثابت","عبد الله بن مسعود","أبي بن كعب","معاذ بن جبل"],"c":0,"x":"","emoji":"📖"},{"id":"u2-mcq-26","q":"لقّب النبي صلى الله عليه وسلم الصحابي عمر بن الخطاب بلقب:","o":["الصديق","الفاروق","ذو النورين","سيف الله المسلول"],"c":1,"x":"","emoji":"🕌"},{"id":"u2-mcq-27","q":"تم فتح الشام في عهد عمر بن الخطاب في معركة اليرموك بقيادة القائد:","o":["سعد بن أبي وقاص","خالد بن الوليد","عمرو بن العاص","أبو عبيدة"],"c":1,"x":"","emoji":"📜"},{"id":"u2-mcq-28","q":"انتصر المسلمون على الفرس في معركة القادسية بقيادة القائد:","o":["سعد بن أبي وقاص","خالد بن الوليد","النعمان بن مقرن","عمرو بن العاص"],"c":0,"x":"","emoji":"⚔️"},{"id":"u2-mcq-29","q":"أول من وضع التقويم الهجري وأنشأ ديوان بيت المال والجند هو الخليفة:","o":["أبو بكر الصديق","عمر بن الخطاب","عثمان بن عفان","علي بن أبي طالب"],"c":1,"x":"","emoji":"🌙"},{"id":"u2-mcq-30","q":"أنشأ أول أسطول بحري في التاريخ الإسلامي لحماية السواحل الخليفة:","o":["عمر بن الخطاب","عثمان بن عفان","علي بن أبي طالب","معاوية بن أبي سفيان"],"c":1,"x":"","emoji":"🕌"},{"id":"u2-mcq-31","q":"أول فدائي في الإسلام نومه في فراش النبي ليلة الهجرة هو الخليفة:","o":["أبو بكر الصديق","علي بن أبي طالب","عمر بن الخطاب","عثمان بن عفان"],"c":1,"x":"","emoji":"🐪"},{"id":"u2-mcq-32","q":"قام الخليفة علي بن أبي طالب بنقل مقر الخلافة الإسلامية من المدينة إلى مدينة:","o":["دمشق","الكوفة","الأنبار","بغداد"],"c":1,"x":"","emoji":"🕌"},{"id":"u2-mcq-33","q":"أول خلفاء الدولة الأموية والذي اتخذ من مدينة دمشق عاصمة له هو:","o":["عبد الملك بن مروان","معاوية بن أبي سفيان","الوليد بن عبد الملك","عمر بن عبد العزيز"],"c":1,"x":"","emoji":"🏛️"},{"id":"u2-mcq-34","q":"الخليفة الأموي الذي قام بسك أول عملة إسلامية ونقط المصحف الشريف هو:","o":["معاوية بن أبي سفيان","عبد الملك بن مروان","الوليد بن عبد الملك","مروان بن محمد"],"c":1,"x":"","emoji":"📖"},{"id":"u2-mcq-35","q":"قام بإنشاء المسجد الأموي بدمشق الخليفة الأموي:","o":["عبد الملك بن مروان","الوليد بن عبد الملك","هشام بن عبد الملك","معاوية بن أبي سفيان"],"c":1,"x":"","emoji":"🕌"},{"id":"u2-mcq-36","q":"يُطلق على الخليفة الأموي عمر بن عبد العزيز لقب:","o":["الفاروق","خامس الخلفاء الراشدين","الصادق الأمين","المؤسس الثاني"],"c":1,"x":"","emoji":"🕌"},{"id":"u2-mcq-37","q":"قامت الدولة العباسية بعد هزيمة الأمويين في معركة:","o":["اليرموك","القادسية","الزاب الكبرى","عين جالوت"],"c":2,"x":"","emoji":"🏛️"},{"id":"u2-mcq-38","q":"المؤسس الحقيقي للدولة العباسية والذي بنى مدينة بغداد واتخذها عاصمة هو:","o":["أبو العباس","أبو جعفر المنصور","هارون الرشيد","المأمون"],"c":1,"x":"","emoji":"🏛️"},{"id":"u2-mcq-39","q":"الخليفة العباسي الذي أسس مكتبة (بيت الحكمة) وازدهر في عهده العلم هو:","o":["أبو جعفر المنصور","هارون الرشيد","المأمون","المعتصم"],"c":1,"x":"","emoji":"🏛️"},{"id":"u2-mcq-40","q":"الخليفة العباسي الذي شجع حركة الترجمة وأنشأ أول مرصد فلكي ببغداد هو:","o":["هارون الرشيد","المأمون","المعتصم","أبو العباس"],"c":1,"x":"","emoji":"🏛️"},{"id":"u2-mcq-41","q":"الخليفة العباسي الذي بنى مدينة سامراء واهتم بتشكيل جيش من الأتراك هو:","o":["المأمون","المعتصم بالله","الرشيد","أبو العباس"],"c":1,"x":"","emoji":"🏛️"},{"id":"u2-mcq-42","q":"سقطت الدولة العباسية عام 656 هـ على يد:","o":["الصليبيين","المغول","الروم","البيزنطيين"],"c":1,"x":"","emoji":"🏛️"},{"id":"u2-mcq-43","q":"أنشأ معاوية بن أبي سفيان ديواناً لحماية رسائل الدولة من التزوير يُسمى ديوان:","o":["الجند","الخاتم","البريد","الرسائل"],"c":1,"x":"","emoji":"🐪"},{"id":"u2-mcq-44","q":"أنشأ معاوية بن أبي سفيان مدينة في شمال إفريقيا لنشر الإسلام وهي مدينة:","o":["القيروان","الكوفة","الفسطاط","بغداد"],"c":0,"x":"","emoji":"🕌"},{"id":"u2-mcq-45","q":"شيد الخليفة عبد الملك بن مروان مسجداً شهيراً بفلسطين هو مسجد:","o":["قبة الصخرة","الجامع الأزهر","المسجد الأموي","الزيتونة"],"c":0,"x":"","emoji":"⚔"},{"id":"u2-mcq-46","q":"سُميت معركة فتح الفتوح بالنصر الناجز للمسلمين على الفرس في معركة:","o":["اليرموك","القادسية","نهاوند","حطين"],"c":2,"x":"","emoji":"⚔️"},{"id":"u2-mcq-47","q":"استشهد الخليفة عمر بن الخطاب رضي الله عنه أثناء صلاة الفجر على يد:","o":["عبد الرحمن بن ملجم","أبي لؤلؤة المجوسي","عبد الله بن سبأ","مُسَيلمة الكذاب"],"c":1,"x":"","emoji":"📜"},{"id":"u2-mcq-48","q":"استشهد الخليفة علي بن أبي طالب رضي الله عنه على يد الخارجي:","o":["أبي لؤلؤة المجوسي","عبد الرحمن بن ملجم","عبد الله بن سبأ","أبرهة الحبشي"],"c":1,"x":"","emoji":"🛡️"},{"id":"u2-mcq-49","q":"تولى أبو بكر الصديق الخلافة واختار إرسال جيش القائد الشاب إلى الشام وهو:","o":["أسامة بن زيد","خالد بن الوليد","عمرو بن العاص","سعد بن أبي وقاص"],"c":0,"x":"","emoji":"🕌"},{"id":"u2-mcq-50","q":"تم تنظيم أسواق الوراقين المخصصة لنسخ الكتب وبيعها في بغداد في عهد الخليفة:","o":["أبو جعفر المنصور","هارون الرشيد","المأمون","المعتصم"],"c":1,"x":"","emoji":"🏛️"}]},{"id":"u3","n":"التنمية الاقتصادية","e":"🌾","tf":[{"id":"u3-tf-1","q":"تتوافر التربة الخصبة في سهول نهر النيل بمصر والسودان وسهول دجلة والفرات بالعراق.","a":true,"x":"","emoji":"🏞️"},{"id":"u3-tf-2","q":"يساعد تنوع المناخ في الوطن العربي على تنوع المحاصيل الزراعية.","a":true,"x":"","emoji":"🌾"},{"id":"u3-tf-3","q":"تعد دول الخليج العربي من أكثر الدول العربية امتلاكاً لرأس المال اللازم للمشاريع الزراعية.","a":true,"x":"","emoji":"🌾"},{"id":"u3-tf-4","q":"تعتبر مصر الأولى عربياً في إنتاج محصول القمح وصناعة الخبز.","a":true,"x":"","emoji":"🌾"},{"id":"u3-tf-5","q":"يُزرع قصب السكر في مناطق متعددة بشمال الدلتا في مصر.","a":false,"x":"التصويب: يُزرع في مناطق صعيد مصر بالجنوب لملاءمة المناخ الحار","emoji":"🧳"},{"id":"u3-tf-6","q":"تتصدر مصر دول الوطن العربي في إنتاج القطن طويل التيلة المتميز بنعومته.","a":true,"x":"","emoji":"☁️"},{"id":"u3-tf-7","q":"تعتبر قلة الأمطار وندرة المياه العذبة من التحديات والمشكلات التي تواجه الزراعة.","a":true,"x":"","emoji":"🌾"},{"id":"u3-tf-8","q":"يعتمد مشروع توشكى بجنوب الصحراء الغربية في مصر على مياه الأمطار.","a":false,"x":"التصويب: يعتمد على مياه نهر النيل من بحيرة ناصر","emoji":"🏜️"},{"id":"u3-tf-9","q":"يهدف مشروع مستقبل مصر للزراعة المستدامة إلى استصلاح أكثر من مليون فدان.","a":true,"x":"","emoji":""},{"id":"u3-tf-10","q":"يساعد استخدام البذور المقاومة للتغيرات المناخية على تحسين الإنتاج الزراعي.","a":true,"x":"","emoji":"🌾"},{"id":"u3-tf-11","q":"تتوزع المراعي الطبيعية المعتدلة (الاستبس) جنوب الوطن العربي.","a":false,"x":"التصويب: تتوزع شمال الوطن العربي في دولة المغرب","emoji":"🌾"},{"id":"u3-tf-12","q":"تربى الأبقار والأغنام على حشائش السافانا الحارة في دولة السودان.","a":true,"x":"","emoji":"🐑"},{"id":"u3-tf-13","q":"تعد دولة السودان أكثر الدول العربية تربية للأبقار والأغنام والماعز والخيول.","a":true,"x":"","emoji":"🐑"},{"id":"u3-tf-14","q":"تحتل دولة الصومال المركز الأول عربياً في تربية الإبل (الجمال) لطبيعة بيئتها الجافة.","a":true,"x":"","emoji":"🐪"},{"id":"u3-tf-15","q":"تحتل مصر المركز الأول عربياً في تربية الجاموس لوفرة البيئة الفيضية الرطبة.","a":true,"x":"","emoji":"🧳"},{"id":"u3-tf-16","q":"تهتم الدول العربية بتربية الدواجن لتعويض النقص في اللحوم الحمراء.","a":true,"x":"","emoji":"🌾"},{"id":"u3-tf-17","q":"تعد مصر والسعودية أكثر الدول العربية إنتاجاً للدواجن.","a":true,"x":"","emoji":"💧"},{"id":"u3-tf-18","q":"تعتبر دولة المغرب أولى الدول العربية إنتاجاً للأسماك من المصايد البحرية.","a":true,"x":"","emoji":"🌊"},{"id":"u3-tf-19","q":"تحتل دولة مصر المركز الأول عربياً في إنتاج الأسماك من المزارع السمكية.","a":true,"x":"","emoji":"🐟"},{"id":"u3-tf-20","q":"يساعد الصيد الجائر وتلوث المياه على زيادة وتنمية الثروة السمكية.","a":false,"x":"التصويب: يؤدي إلى تدهور وقلة الإنتاج السمكي","emoji":"🐟"},{"id":"u3-tf-21","q":"تعد موريتانيا الأولى عربياً في إنتاج معدن الحديد.","a":true,"x":"","emoji":"🔩"},{"id":"u3-tf-22","q":"تُعد سلطنة عمان والمغرب من أولى الدول العربية إنتاجاً لمعدن النحاس.","a":true,"x":"","emoji":"💧"},{"id":"u3-tf-23","q":"يُستخدم معدن المنجنيز في صناعة الأسمدة الزراعية والطوب الحراري.","a":false,"x":"التصويب: يُستخدم الفوسفات في الأسمدة بينما المنجنيز في صناعة الصلب ومواد الطلاء","emoji":"🌾"},{"id":"u3-tf-24","q":"تعتبر دولتا السودان ومصر من أكثر الدول العربية إنتاجاً لمعدن الذهب.","a":true,"x":"","emoji":""},{"id":"u3-tf-25","q":"يستخدم الكبريت في الصناعات الكيميائية والأدوية وتتصدر العراق إنتاجه.","a":true,"x":"","emoji":"🧳"},{"id":"u3-tf-26","q":"يُعد الفحم أكثر مصادر الطاقة غير المتجددة تلويثاً للبيئة.","a":true,"x":"","emoji":"🌾"},{"id":"u3-tf-27","q":"يعتبر الغاز الطبيعي أقل مصادر الطاقة غير المتجددة تلويثاً للبيئة.","a":true,"x":"","emoji":"🔥"},{"id":"u3-tf-28","q":"تُعد السعودية والعراق والكويت من أكبر الدول العربية إنتاجاً للبترول.","a":true,"x":"","emoji":"🛢"},{"id":"u3-tf-29","q":"تعتبر مصر الدولة الأولى عربياً في توليد الكهرباء من طاقة الرياح.","a":true,"x":"","emoji":"💧"},{"id":"u3-tf-30","q":"تعتمد مصر والسودان على الطاقة الكهرومائية المولدة من الأنهار والسدود.","a":true,"x":"","emoji":"💧"},{"id":"u3-tf-31","q":"تعد زيارة الأهرامات في مصر وبابل في العراق من أنواع السياحة الثقافية.","a":true,"x":"","emoji":"🧳"},{"id":"u3-tf-32","q":"تعد زيارة الكعبة المشرفة والمسجد الأقصى من أنواع السياحة الدينية.","a":true,"x":"","emoji":"🧳"},{"id":"u3-tf-33","q":"تعد زيارة عيون موسى بمصر وعين ماعين بالأردن من أنواع السياحة العلاجية.","a":true,"x":"","emoji":"🧳"},{"id":"u3-tf-34","q":"زيارة محمية أرز الشوف بلبنان ومحمية علبة بمصر تندرج تحت السياحة البيئية.","a":true,"x":"","emoji":"🧳"},{"id":"u3-tf-35","q":"تعتبر المشاركة في كأس العالم بقطر أو ممارسة الغوص سياحة رياضية.","a":true,"x":"","emoji":"🧳"},{"id":"u3-tf-36","q":"تسهم السياحة في زيادة الدخل القومي وتوفير فرص عمل للشباب.","a":true,"x":"","emoji":"🧳"},{"id":"u3-tf-37","q":"تقيم دولة الإمارات ومصر والسعودية مؤتمرات علمية تدخل ضمن سياحة المعارض والمؤتمرات.","a":true,"x":"","emoji":"💧"},{"id":"u3-tf-38","q":"تعد مدينة العلمين الجديدة بمصر والمتحف المصري الكبير من الجهود لتنشيط السياحة.","a":true,"x":"","emoji":"🧳"},{"id":"u3-tf-39","q":"تنظم السعودية فعاليات ترفيهية كبرى مثل موسم الرياض لتشجيع السياحة الترفيهية.","a":true,"x":"","emoji":"🧳"},{"id":"u3-tf-40","q":"تقتصر المقومات السياحية بالوطن العربي على المقومات البشرية فقط دون الطبيعية.","a":false,"x":"التصويب: تتكامل المقومات الطبيعية (الموقع والمناخ والآثار) مع البشرية (الأمن والفنادق)","emoji":"🧳"},{"id":"u3-tf-41","q":"يساعد التوسع الزراعي باستخدام الري المحوري على زيادة المساحات الخضراء.","a":true,"x":"","emoji":"🌾"},{"id":"u3-tf-42","q":"تستخدم مياه الصرف الصحي المعالجة في الري لمواجهة مشكلة ندرة المياه.","a":true,"x":"","emoji":"💧"},{"id":"u3-tf-43","q":"يساعد إنشاء بركة غليون في مصر على تنمية الاستزراع السمكي.","a":true,"x":"","emoji":"🐟"},{"id":"u3-tf-44","q":"يعتبر النفط والبترول من مصادر الطاقة المتجددة التي لا تنفد.","a":false,"x":"التصويب: البترول من مصادر الطاقة غير المتجددة القابلة للنفاذ","emoji":"🛢️"},{"id":"u3-tf-45","q":"تُعتبر الطاقة الشمسية مصدر طاقة نظيف وصديق للبيئة.","a":true,"x":"","emoji":"🧳"},{"id":"u3-tf-46","q":"يدخل معدن النحاس في صناعة الأسلاك الكهربائية والأجهزة الإلكترونية.","a":true,"x":"","emoji":"🌾"},{"id":"u3-tf-47","q":"تُعد المغرب وتونس من الدول المهتمة بتطوير المواقع التراثية لتشجيع السياحة الثقافية.","a":true,"x":"","emoji":"🧳"},{"id":"u3-tf-48","q":"يُستخدم قصب السكر في صناعة الملابس والمنسوجات الفاخرة.","a":false,"x":"التصويب: القطن يُستخدم في الملابس وقصب السكر يُستخدم في صناعة السكر","emoji":"🛢"},{"id":"u3-tf-49","q":"تعتبر تربية الجاموس شائعة في المناطق الصحراوية الجافة بالوطن العربي.","a":false,"x":"التصويب: تربية الجاموس تحتاج إلى بيئة رطبة وفيضية كما في مصر والعراق","emoji":"🏜️"},{"id":"u3-tf-50","q":"تسهم الزراعة في توفير المواد الخام اللازمة للصناعات المختلفة مثل القطن وقصب السكر.","a":true,"x":"","emoji":"🌾"}],"mcq":[{"id":"u3-mcq-1","q":"أولى دول الوطن العربي في إنتاج محصول القمح هي دولة:","o":["مصر","السودان","المغرب","الجزائر"],"c":0,"x":"","emoji":"🌾"},{"id":"u3-mcq-2","q":"يُزرع قصب السكر بشكل رئيسي في مصر بـ:","o":["شمال الدلتا","صعيد مصر (الجنوب)","الساحل الشمالي","السيناء"],"c":1,"x":"","emoji":"💧"},{"id":"u3-mcq-3","q":"تتصدر مصر دول الوطن العربي في إنتاج أجود أنواع القطن وهو القطن:","o":["قصير التيلة","متوسط التيلة","طويل التيلة","الهجين"],"c":2,"x":"","emoji":"☁️"},{"id":"u3-mcq-4","q":"من العوامل البشرية المهمة لشراء الآلات والبذور وإنشاء المشروعات الزراعية:","o":["التربة الخصبة","تنوع المناخ","رأس المال","الأمطار"],"c":2,"x":"","emoji":"🌾"},{"id":"u3-mcq-5","q":"يعتمد مشروع توشكى بجنوب الوادي في مصر على مياه:","o":["الأمطار","نهر النيل","المياه الجوفية","تحلية البحر"],"c":1,"x":"","emoji":"🧳"},{"id":"u3-mcq-6","q":"يهدف مشروع مستقبل مصر للزراعة المستدامة إلى استصلاح أكثر من:","o":["مليون فدان","500 ألف فدان","100 ألف فدان","5 ملايين فدان"],"c":0,"x":"","emoji":"🌾"},{"id":"u3-mcq-7","q":"من العوامل الطبيعية لقيام الزراعة بالوطن العربي:","o":["التربة الخصبة","السوق","وسائل النقل","رأس المال"],"c":0,"x":"","emoji":"🌾"},{"id":"u3-mcq-8","q":"تنتشر الزراعة المعتمدة على مياه الأمطار في الوطن العربي في الأجزاء:","o":["الصحراوية","الشمالية الساحلية","وسط شبه الجزيرة","المناطق الجافة"],"c":1,"x":"","emoji":"🌾"},{"id":"u3-mcq-9","q":"تستخدم مياه الآبار والعيون (المياه الجوفية) للزراعة في المناطق:","o":["الفيضية","الصحراوية (الواحات)","الساحلية","الاستوائية"],"c":1,"x":"","emoji":"💧"},{"id":"u3-mcq-10","q":"تعتبر دول الخليج العربي من أكثر الدول مالكة لـ:","o":["الأنهار العذبة","رأس المال","الأمطار الغزيرة","التربة الفيضية"],"c":1,"x":"","emoji":"🧳"},{"id":"u3-mcq-11","q":"تنتشر حشائش الاستبس المعتدلة لتربية الأغنام والماعز في شمال الوطن العربي في دولة:","o":["السودان","المغرب","الصومال","مصر"],"c":1,"x":"","emoji":"🐑"},{"id":"u3-mcq-12","q":"تنتشر حشائش السافانا الحارة لتربية الأبقار والأغنام في دولة:","o":["مصر","السودان","تونس","الكويت"],"c":1,"x":"","emoji":"🐑"},{"id":"u3-mcq-13","q":"أولى دول الوطن العربي في تربية الإبل (الجمال) هي دولة:","o":["السودان","الصومال","السعودية","مصر"],"c":1,"x":"","emoji":"🐪"},{"id":"u3-mcq-14","q":"تتركز تربية الجاموس في الوطن العربي بشكل رئيسي في دولة:","o":["مصر","المغرب","السودان","الصومال"],"c":0,"x":"","emoji":""},{"id":"u3-mcq-15","q":"تتصدر مصر والسعودية دول الوطن العربي في إنتاج:","o":["الإبل","الدواجن","الخيول","الأغنام"],"c":1,"x":"","emoji":"🧳"},{"id":"u3-mcq-16","q":"أولى دول الوطن العربي إنتاجاً للأسماك من المصايد البحرية هي دولة:","o":["مصر","المغرب","السودان","العراق"],"c":1,"x":"","emoji":"🌊"},{"id":"u3-mcq-17","q":"أولى دول الوطن العربي إنتاجاً للأسماك من المزارع السمكية هي دولة:","o":["المغرب","مصر","تونس","موريتانيا"],"c":1,"x":"","emoji":"🐟"},{"id":"u3-mcq-18","q":"من أكبر المزارع السمكية في مصر مزرعة:","o":["بركة غليون","الريان","قارون","توشكى"],"c":0,"x":"","emoji":"🐟"},{"id":"u3-mcq-19","q":"من الأسباب المؤدية لتدهور المراعي الطبيعية الإفراط في:","o":["استصلاح الأراضي","الرعي الجائر","تحلية المياه","زراعة الأشجار"],"c":1,"x":"","emoji":""},{"id":"u3-mcq-20","q":"تسهم الثروة السمكية في توفير غذاء غني بـ:","o":["الكربوهيدرات","البروتين الحيواني","النشويات","السسكريات"],"c":1,"x":"","emoji":"🐟"},{"id":"u3-mcq-21","q":"أولى دول الوطن العربي في إنتاج معدن الحديد هي دولة:","o":["مصر","موريتانيا","الجزائر","المغرب"],"c":1,"x":"","emoji":"🔩"},{"id":"u3-mcq-22","q":"تتصدر سلطنة عمان والمغرب دول الوطن العربي في إنتاج معدن:","o":["الحديد","النحاس","الذهب","الفوسفات"],"c":1,"x":"","emoji":"💧"},{"id":"u3-mcq-23","q":"أولى دول الوطن العربي في إنتاج معدن الذهب هما السودان و:","o":["مصر","تونس","السعودية","العراق"],"c":0,"x":"","emoji":"🛢"},{"id":"u3-mcq-24","q":"يُستخدم معدن المنجنيز بشكل رئيسي في صناعة:","o":["الأسمدة","الصلب ومواد الطلاء","الحلي","الأسلاك"],"c":1,"x":"","emoji":""},{"id":"u3-mcq-25","q":"يُستخدم معدن الفوسفات في صناعة الأسمدة الزراعية والطوب الحراري وتتصدر إنتاجه دولة:","o":["موريتانيا","المغرب","السودان","عمان"],"c":1,"x":"","emoji":"🌾"},{"id":"u3-mcq-26","q":"تتصدر دولة العراق دول الوطن العربي في إنتاج معدن:","o":["الذهب","الكبريت","النحاس","الحديد"],"c":1,"x":"","emoji":"🌾"},{"id":"u3-mcq-27","q":"أكبر دولة عربية منتجة للبترول في العالم والوطن العربي هي:","o":["مصر","السعودية","الجزائر","المغرب"],"c":1,"x":"","emoji":"💧"},{"id":"u3-mcq-28","q":"تعد دولة قطر والجزائر ومصر من أكبر الدول إنتاجاً لـ:","o":["الفحم","الغاز الطبيعي","الحديد","النحاس"],"c":1,"x":"","emoji":"🛢"},{"id":"u3-mcq-29","q":"أكثر مصادر الطاقة غير المتجددة تلويثاً للبيئة هو:","o":["الغاز الطبيعي","البترول","الفحم","الشمس"],"c":2,"x":"","emoji":""},{"id":"u3-mcq-30","q":"تتصدر مصر دول الوطن العربي في توليد الكهرباء من طاقة:","o":["الرياح","الفحم","الغاز","النووي"],"c":0,"x":"","emoji":"🧳"},{"id":"u3-mcq-31","q":"تعتمد مصر والسودان في توليد الطاقة الكهرومائية على وجود:","o":["البحار","الأنهار والسدود","الصحاري","العيون الكبريتية"],"c":1,"x":"","emoji":"🌾"},{"id":"u3-mcq-32","q":"تعتبر الطاقة الشمسية وطاقة الرياح من مصادر الطاقة:","o":["غير المتجددة","المتجددة والنظيفة","القابلة للنفاذ","الملوثة للبيئة"],"c":1,"x":"","emoji":"💧"},{"id":"u3-mcq-33","q":"تعتبر زيارة المسجد الحرام بالسعودية والمسجد الأقصى بفلسطين سياحة:","o":["ثقافية","دينية","علاجية","ترفيهية"],"c":1,"x":"","emoji":"🕌"},{"id":"u3-mcq-34","q":"تعتبر زيارة الأهرامات في مصر ومدينة بابل في العراق سياحة:","o":["ترفيهية","ثقافية","علاجية","رياضية"],"c":1,"x":"","emoji":""},{"id":"u3-mcq-35","q":"تُصنف زيارة عيون موسى بمصر وعين ماعين بالأردن ضمن السياحة:","o":["العلاجية","الدينية","التسوق","الرياضية"],"c":0,"x":"","emoji":"🧳"},{"id":"u3-mcq-36","q":"تعتبر زيارة شواطئ شرم الشيخ بالغردقة وجزر القمر وسلطنة عمان سياحة:","o":["ثقافية","ترفيهية","دينية","مؤتمرات"],"c":1,"x":"","emoji":"🌾"},{"id":"u3-mcq-37","q":"تندرج زيارة المحميات الطبيعية مثل محمية أرز الشوف بلبنان ومحمية علبة بمصر تحت السياحة:","o":["البيئية","الدينية","العلاجية","التسوق"],"c":0,"x":"","emoji":"🧳"},{"id":"u3-mcq-38","q":"تعد المشاركة في استضافة كأس العالم بقطر أو سباقات الجمال من أنواع السياحة:","o":["الثقافية","الرياضية","العلاجية","الدينية"],"c":1,"x":"","emoji":"🧳"},{"id":"u3-mcq-39","q":"من الدول المشهورة بسياحة التسوق في المجمعات الحديثة دولة الإمارات و:","o":["البحرين والكويت","الصومال","جيبوتي","موريتانيا"],"c":0,"x":"","emoji":""},{"id":"u3-mcq-40","q":"من المقومات البشرية التي تساهم في نجاح السياحة توافر الأمن و:","o":["الموقع الجغرافي","المناخ المعتدل","الفنادق وحسن الضيافة","التنوع الطبيعي"],"c":2,"x":"","emoji":"🧳"},{"id":"u3-mcq-41","q":"تنظم المملكة العربية السعودية فعاليات ترفيهية كبرى لجذب السياح تُعرف بـ:","o":["موسم الرياض","مهرجان الأهرام","معرض دبي","مهرجان قرطاج"],"c":0,"x":"","emoji":"🌾"},{"id":"u3-mcq-42","q":"قام مشروع جزيرة النخلة وبرج خليفة لتنشيط السياحة في دولة:","o":["مصر","الإمارات","السعودية","الكويت"],"c":1,"x":"","emoji":"🧳"},{"id":"u3-mcq-43","q":"تسهم السياحة في دعم الاقتصاد العربي من خلال توفير:","o":["النفط","فرص عمل وزيادة الدخل القومي","المعادن","المحاصيل"],"c":1,"x":"","emoji":"🧳"},{"id":"u3-mcq-44","q":"تعتبر زيارة مدينة القيروان التاريخية بتونس من أنواع السياحة:","o":["الثقافية","العلاجية","الرياضية","البيئية"],"c":0,"x":"","emoji":"🧳"},{"id":"u3-mcq-45","q":"من المشروعات الحديثة التي أقامتها مصر لتنشيط السياحة والمتاحف المتحف:","o":["الكبير","الإسلامي","القبطي","الروماني"],"c":0,"x":"","emoji":"🧳"},{"id":"u3-mcq-46","q":"يدخل القطن في صناعة:","o":["السكر","الملابس والمنسوجات الفاخرة","الأدوية","الأسمدة"],"c":1,"x":"","emoji":"☁️"},{"id":"u3-mcq-47","q":"يستخرج النحاس بشكل واسع لاستخدامه في صناعة:","o":["السيارات","الأسلاك الكهربائية","الطوب الحراري","الأسمدة"],"c":1,"x":"","emoji":"💧"},{"id":"u3-mcq-48","q":"تعد المياه الجوفية المقوم الأساسي للزراعة في:","o":["الواحات","السهول الفيضية","السهول الساحلية","ضفاف الأنهار"],"c":0,"x":"","emoji":"💧"},{"id":"u3-mcq-49","q":"تعتمد دولة المغرب في إنتاج الكهرباء النظيفة بشكل كبير على طاقة:","o":["الرياح والطفل الزيتي","الفحم","الغاز","النووي"],"c":0,"x":"","emoji":""},{"id":"u3-mcq-50","q":"تهتم دولتا المغرب وتونس بالسياحة الثقافية عن طريق الاهتمام بـ:","o":["المدن والمواقع التراثية القديمة","المناجم","المصانع","المزارع السمكية"],"c":0,"x":"","emoji":"🧳"}]}]}</script>
+<script>
+(function(){
+"use strict";
+var DATA = JSON.parse(document.getElementById('qdata').textContent);
+var UNITS = DATA.units;
+var GRADE = DATA.grade;
+var UNITSWORD = DATA.unitsWord || 'أربع';
+var UNITSPHRASE = DATA.unitsPhrase || ('الوحدات ' + UNITSWORD);
+var SECTIONS = [
+  {key:'tf',  name:'صواب وخطأ',        desc:'مع التصويب والتعليل'},
+  {key:'mcq', name:'اختيار من متعدد',  desc:'أربعة بدائل لكل سؤال'}
+];
+var SNAME = {tf:'صواب وخطأ', mcq:'اختيار من متعدد', all:'كل الأسئلة'};
+var LETTERS = ['أ','ب','جـ','د'];
+var PASS = 60;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function unitById(id){ for(var i=0;i<UNITS.length;i++){ if(UNITS[i].id===id) return UNITS[i]; } return null; }
+function unitNo(id){ for(var i=0;i<UNITS.length;i++){ if(UNITS[i].id===id) return i+1; } return 0; }
+function unitTotal(u){ return u.tf.length + u.mcq.length; }
+function grandTotal(){ var n=0; for(var i=0;i<UNITS.length;i++){ n+=unitTotal(UNITS[i]); } return n; }
+function secTotal(k){ var n=0; for(var i=0;i<UNITS.length;i++){ n+=UNITS[i][k].length; } return n; }
+
+var S = null;
+
+/* ---------- items ---------- */
+function buildItems(unitId, sec){
+  var us = (unitId==='all') ? UNITS : [unitById(unitId)];
+  var secs = (sec==='all') ? ['tf','mcq'] : [sec];
+  var items = [];
+  for(var a=0;a<us.length;a++){
+    if(!us[a]) continue;
+    for(var b=0;b<secs.length;b++){
+      var arr = us[a][secs[b]] || [];
+      for(var i=0;i<arr.length;i++){
+        var s = arr[i];
+        items.push({id:s.id, type:secs[b], q:s.q, a:s.a, x:s.x, o:s.o, c:s.c,
+                    emoji:s.emoji || us[a].e, unitId:us[a].id});
+      }
+    }
+  }
+  return items;
+}
+
+function startSession(unitId, sec, items){
+  var list = items || buildItems(unitId, sec);
+  for(var i=0;i<list.length;i++){
+    var it = list[i];
+    if(it.type==='mcq'){
+      var pairs = [];
+      for(var j=0;j<it.o.length;j++){ pairs.push({t:it.o[j], ok:(j===it.c)}); }
+      it.opts = shuffle(pairs);
+    }
+  }
+  S = {unitId:unitId, sec:sec, items:list, i:0, correct:0, graded:0, wrong:[], byType:{}};
+  showScreen('play');
+  render();
+}
+
+function showScreen(name){
+  $('home').hidden = name!=='home';
+  $('unit').hidden = name!=='unit';
+  $('play').hidden = name!=='play';
+  $('result').hidden = name!=='result';
+  window.scrollTo(0,0);
+}
+
+/* ---------- labels ---------- */
+function chipLabel(unitId, sec){
+  if(unitId==='all') return (sec==='all') ? 'المنهج كامل' : SNAME[sec];
+  var head = 'الوحدة ' + unitNo(unitId);
+  if(sec==='all') return head;
+  return head + ' · ' + SNAME[sec];
+}
+function scopeLabel(unitId, sec){
+  if(unitId==='all') return 'منهج الدراسات الاجتماعية — ' + GRADE + ' كاملاً — ' + UNITSPHRASE;
+  var u = unitById(unitId);
+  if(sec==='all') return 'الوحدة ' + unitNo(unitId) + ': ' + u.n + ' — القسمان';
+  return 'الوحدة ' + unitNo(unitId) + ': ' + u.n + ' — ' + SNAME[sec];
+}
+function scopeShort(unitId, sec){
+  if(unitId==='all') return 'المنهج كامل';
+  if(sec==='all') return 'الوحدة ' + unitNo(unitId) + ' كاملة';
+  return 'الوحدة ' + unitNo(unitId) + ' · ' + SNAME[sec];
+}
+
+/* ---------- rendering ---------- */
+function render(){
+  var it = S.items[S.i];
+  var n = S.items.length;
+  $('counter').textContent = (S.i+1) + ' من ' + n;
+  $('secchip').textContent = chipLabel(S.unitId, S.sec);
+  $('fill').style.width = (((S.i+1)/n)*100).toFixed(1) + '%';
+  $('qtext').innerHTML = '<span class="qnum">سؤال ' + (S.i+1) + ' · ' + esc(SNAME[it.type]||'') + '</span>' +
+    (it.emoji ? '<span class="qemoji">' + esc(it.emoji) + '</span>' : '') + esc(it.q);
+
+  var box = $('answer');
+  $('feedback').innerHTML = '';
+  $('nextwrap').hidden = true;
+  if($('leavebar')) $('leavebar').hidden = true;
+
+  if(it.type==='tf'){ renderTF(it, box); } else { renderMCQ(it, box); }
+}
+
+function renderTF(it, box){
+  box.innerHTML =
+    '<div class="tfrow">' +
+      '<button class="tfbtn" data-v="1">صواب<small>العبارة صحيحة</small></button>' +
+      '<button class="tfbtn" data-v="0">خطأ<small>العبارة غير صحيحة</small></button>' +
+    '</div>';
+  var btns = box.querySelectorAll('.tfbtn');
+  for(var i=0;i<btns.length;i++){
+    btns[i].onclick = function(){
+      var v = this.getAttribute('data-v')==='1';
+      var ok = (v===it.a);
+      for(var k=0;k<btns.length;k++){ btns[k].disabled = true; }
+      this.classList.add(ok?'correct':'wrong');
+      if(!ok){ btns[v?1:0].classList.add('correct'); }
+      var head = ok ? 'إجابة صحيحة' : 'إجابة غير صحيحة — الصواب: ' + (it.a?'صواب':'خطأ');
+      feedback(ok, head, it.x ? (it.a ? 'التعليل' : 'التصويب') : '', it.x);
+      mark(ok, it, (it.a?'صواب':'خطأ') + (it.x ? ' — ' + it.x : ''));
+      allowNext();
+    };
+  }
+}
+
+function renderMCQ(it, box){
+  var html = '';
+  for(var i=0;i<it.opts.length;i++){
+    html += '<button class="opt" data-i="' + i + '"><span class="b">' + LETTERS[i] + '</span><span class="tx">' + esc(it.opts[i].t) + '</span></button>';
+  }
+  box.innerHTML = html;
+  var btns = box.querySelectorAll('.opt');
+  for(var j=0;j<btns.length;j++){
+    btns[j].onclick = function(){
+      var idx = parseInt(this.getAttribute('data-i'),10);
+      var ok = !!it.opts[idx].ok;
+      for(var k=0;k<btns.length;k++){ btns[k].disabled = true; if(it.opts[k].ok) btns[k].classList.add('correct'); }
+      if(!ok) this.classList.add('wrong');
+      var rightText = '';
+      for(var m=0;m<it.opts.length;m++){ if(it.opts[m].ok) rightText = it.opts[m].t; }
+      feedback(ok, ok ? 'إجابة صحيحة' : 'إجابة غير صحيحة', 'الإجابة الصحيحة', rightText, it.x);
+      mark(ok, it, rightText);
+      allowNext();
+    };
+  }
+}
+
+/* ---------- feedback + scoring ---------- */
+function feedback(ok, head, label, body, note){
+  var cls = ok===true ? 'ok' : (ok===false ? 'no' : 'info');
+  var icon = ok===true ? '✓ ' : (ok===false ? '✕ ' : '');
+  var html = '<div class="fb ' + cls + '">';
+  if(head){ html += '<div class="v">' + icon + esc(head) + '</div>'; }
+  if(label && body && !/^التصويب/.test(String(body))){ html += '<div class="lbl">' + esc(label) + '</div>'; }
+  if(body){ html += '<div class="body">' + esc(body) + '</div>'; }
+  if(note && note !== body){ html += '<div class="lbl" style="margin-top:8px">التعليل</div><div class="body">' + esc(note) + '</div>'; }
+  html += '</div>';
+  $('feedback').innerHTML = html;
+}
+
+function mark(ok, it, rightText){
+  if(it._done) return;
+  it._done = true;
+  var bt = S.byType[it.type] || (S.byType[it.type] = {c:0,g:0});
+  S.graded++; bt.g++;
+  if(ok){ S.correct++; bt.c++; } else { S.wrong.push({it:it, right:rightText}); }
+}
+
+function allowNext(){
+  $('next').textContent = (S.i === S.items.length-1) ? 'عرض النتيجة' : 'السؤال التالي';
+  $('nextwrap').hidden = false;
+}
+function next(){
+  if(S.i < S.items.length-1){ S.i++; render(); } else { finish(); }
+}
+
+/* ---------- result ---------- */
+var BRAND_MARK = '<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6.4C16.2 3.6 11 2.6 5 2.6v21.2c6 0 11.2 1 15 3.8 3.8-2.8 9-3.8 15-3.8V2.6c-6 0-11.2 1-15 3.8Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M20 6.4v21.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>';
+function brandInner(cert){
+  return BRAND_MARK +
+    '<div class="brand-text"><div class="brand-name">دروس حجاج</div>' +
+    '<div class="brand-sub">الدراسات الاجتماعية — ' + esc(GRADE) + '</div></div>' +
+    (cert ? '<div class="brand-rule"></div>' : '');
+}
+function studentName(){ var el = $('stname'); return el ? el.value.trim() : ''; }
+function todayArabic(){
+  try{ return new Date().toLocaleDateString('ar-EG', { day:'numeric', month:'long', year:'numeric' }); }
+  catch(e){ return ''; }
+}
+function sectionStats(){
+  var order = ['tf','mcq'], out = [];
+  for(var i=0;i<order.length;i++){
+    var k = order[i], d = S.byType[k];
+    if(d && d.g) out.push({ name:SNAME[k], c:d.c, g:d.g, pct:Math.round(d.c/d.g*100) });
+  }
+  out.sort(function(a,b){ return a.pct - b.pct; });
+  return out;
+}
+function copyItem(it){
+  return {id:it.id, type:it.type, q:it.q, a:it.a, x:it.x, o:it.o, c:it.c, emoji:it.emoji, unitId:it.unitId};
+}
+function restart(){ startSession(S.unitId, S.sec); }
+
+function finish(){
+  var graded = S.graded, correct = S.correct;
+  var pct = graded ? Math.round(correct / graded * 100) : 0;
+  var name = studentName();
+  var passed = graded > 0 && pct >= PASS;
+  var html = '';
+
+  if(passed){
+    html += '<div class="cert"><div class="cert-inner">' +
+      '<div class="brand brand-cert">' + brandInner(true) + '</div>' +
+      '<div class="cert-kicker">مراجعة إلكترونية</div>' +
+      '<div class="cert-title">شهادة تقدير</div>' +
+      '<div class="cert-lead">تُمنح هذه الشهادة إلى</div>' +
+      '<div class="cert-name" id="certName">' + (name ? esc(name) : 'اسم الطالب') + '</div>' +
+      '<div class="cert-name-input no-print" hidden><input id="certNameInput" type="text" placeholder="اكتب اسمك هنا" autocomplete="off"><button type="button" id="certNameOk">تم</button></div>' +
+      '<button type="button" class="cert-edit no-print" id="certEdit">' + (name ? 'تعديل الاسم' : 'أضف اسمك') + '</button>' +
+      '<div class="cert-body">لاجتيازه مراجعة <b>' + esc(scopeLabel(S.unitId, S.sec)) + '</b> بنتيجة طيبة.</div>' +
+      '<div class="cert-score"><span>النتيجة</span><b>' + correct + '</b><span>من ' + graded + '</span><span>—</span><b>' + pct + '%</b></div>' +
+      '<div class="cert-scope">' + esc(scopeShort(S.unitId, S.sec)) + '</div>' +
+      '<div class="cert-date">' + esc(todayArabic()) + '</div>' +
+      '<div class="cert-sign">' +
+        '<div class="cert-sign-name">مع تحياتي أ. حجاج أحمد عبد النبي</div>' +
+        '<div class="cert-sign-role">معلم بالأزهر الشريف وخبير ميكروسوفت</div>' +
+      '</div>' +
+      '<div class="cert-foot">جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي · واتساب <a href="https://wa.me/201004115026">01004115026</a></div>' +
+    '</div></div>';
+    html += '<div class="no-print">' +
+      '<button class="btn primary" id="printCert">اطبع الشهادة</button>' +
+      '<div class="btnrow"><button class="btn" id="again">أعد المحاولة</button><button class="btn" id="toHome">اختر قسماً آخر</button></div>' +
+    '</div>';
+  } else {
+    var stats = sectionStats(), weak = [];
+    for(var i=0;i<stats.length && weak.length<3;i++){ if(stats[i].pct < 75) weak.push(stats[i]); }
+    if(!weak.length && stats.length) weak = [stats[0]];
+    var list = '';
+    for(var j=0;j<weak.length;j++){
+      list += '<li' + (j===0 ? ' class="top"' : '') + '><span>' + esc(weak[j].name) + '</span><b>' + weak[j].c + ' من ' + weak[j].g + ' — ' + weak[j].pct + '%</b></li>';
+    }
+    html += '<div class="fail">' +
+      '<h2>تحتاج مراجعة قبل الشهادة</h2>' +
+      '<div class="fail-score">نتيجتك ' + correct + ' من ' + graded + ' — ' + pct + '%</div>' +
+      '<div class="fail-scope">' + esc(scopeShort(S.unitId, S.sec)) + '</div>' +
+      '<p>الشهادة تحتاج ٦٠٪ أو أكثر. أضعف ما عندك الآن:</p>' +
+      '<ul class="fail-list">' + list + '</ul>' +
+      '<p>ارجع إلى مذكرة الدرس في هذه الأجزاء، ثم أعد المحاولة.</p>' +
+      '<div class="btnrow"><button class="btn primary" id="again">أعد المحاولة</button><button class="btn" id="toHome">اختر قسماً آخر</button></div>' +
+    '</div>';
+  }
+
+  if(S.wrong.length){
+    var rows = '';
+    for(var w=0;w<S.wrong.length;w++){
+      var wi = S.wrong[w].it;
+      rows += '<div class="wr"><div class="wq">' + esc(wi.q) + '</div><div class="wa">' + esc(S.wrong[w].right) + '</div>' +
+              (wi.x ? '<div class="wx">' + esc(wi.x) + '</div>' : '') + '</div>';
+    }
+    html += '<details class="review no-print" id="reviewBox"><summary><span>راجع الأسئلة التي أخطأت فيها</span><span>' + S.wrong.length + ' سؤال</span></summary>' + rows + '</details>';
+    html += '<button class="btn no-print" id="retryWrong">أعد الأسئلة التي أخطأت فيها</button>';
+  }
+
+  $('resultBody').innerHTML = html;
+
+  if($('printCert')) $('printCert').onclick = function(){ window.print(); };
+  if($('again')) $('again').onclick = restart;
+  if($('toHome')) $('toHome').onclick = function(){ openUnit(S.unitId==='all' ? null : S.unitId); };
+  if($('retryWrong')) $('retryWrong').onclick = retryWrong;
+  var ni = $('certNameInput'), ed = $('certEdit'), wrap = ni ? ni.parentNode : null, okBtn = $('certNameOk');
+  if(ni){
+    ni.oninput = function(){ $('certName').textContent = this.value.trim() || 'اسم الطالب'; };
+    ni.onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); if(okBtn) okBtn.click(); } };
+  }
+  if(okBtn && ni && wrap && ed){
+    okBtn.onclick = function(){
+      wrap.hidden = true; ed.hidden = false;
+      ed.textContent = ni.value.trim() ? 'تعديل الاسم' : 'أضف اسمك';
+    };
+  }
+  if(ed && ni && wrap){
+    ed.onclick = function(){
+      var cur = ($('certName').textContent || '').trim();
+      ni.value = (cur && cur !== 'اسم الطالب') ? cur : '';
+      wrap.hidden = false; ed.hidden = true; ni.focus();
+      try{ ni.setSelectionRange(ni.value.length, ni.value.length); }catch(err){}
+    };
+  }
+
+  showScreen('result');
+  window.scrollTo(0,0);
+}
+
+function retryWrong(){
+  var items = [];
+  for(var i=0;i<S.wrong.length;i++){ items.push(copyItem(S.wrong[i].it)); }
+  startSession(S.unitId, S.sec, items);
+}
+
+/* ---------- home + unit screens ---------- */
+function buildHome(){
+  var grid = $('unitgrid');
+  if(UNITS.length === 3) grid.classList.add('full');
+  var html = '';
+  for(var i=0;i<UNITS.length;i++){
+    var u = UNITS[i];
+    html += '<button class="card" data-unit="' + u.id + '">' +
+              '<span class="num">' + unitTotal(u) + ' <small>سؤال</small></span>' +
+              '<span class="t">الوحدة ' + (i+1) + ': ' + esc(u.n) + '</span>' +
+              '<span class="d">' + u.tf.length + ' صواب وخطأ · ' + u.mcq.length + ' اختيار من متعدد</span>' +
+            '</button>';
+  }
+  grid.innerHTML = html;
+  var cards = grid.querySelectorAll('.card');
+  for(var j=0;j<cards.length;j++){
+    cards[j].onclick = function(){ openUnit(this.getAttribute('data-unit')); };
+  }
+  $('pills').innerHTML = '<span class="pill">' + grandTotal() + ' سؤال</span>' +
+    '<span class="pill">' + UNITS.length + ' وحدات</span>' +
+    '<span class="pill">صواب وخطأ ' + secTotal('tf') + '</span>' +
+    '<span class="pill">اختيار من متعدد ' + secTotal('mcq') + '</span>' +
+    '<span class="pill">يعمل بدون إنترنت</span>';
+}
+
+function openUnit(unitId){
+  S = null;
+  if(!unitId){ showScreen('home'); return; }
+  var u = unitById(unitId);
+  if(!u){ showScreen('home'); return; }
+  $('unitTitle').textContent = 'الوحدة ' + unitNo(unitId) + ': ' + u.n;
+  $('unitSub').textContent = unitTotal(u) + ' سؤالاً في قسمين · ' + GRADE;
+  $('unitchip').textContent = 'الوحدة ' + unitNo(unitId);
+  var grid = $('sections');
+  var html = '';
+  for(var i=0;i<SECTIONS.length;i++){
+    var s = SECTIONS[i];
+    html += '<button class="card" data-sec="' + s.key + '">' +
+              '<span class="num">' + u[s.key].length + ' <small>سؤال</small></span>' +
+              '<span class="t">' + esc(s.name) + '</span>' +
+              '<span class="d">' + esc(s.desc) + '</span>' +
+            '</button>';
+  }
+  grid.innerHTML = html;
+  var cards = grid.querySelectorAll('.card');
+  for(var j=0;j<cards.length;j++){
+    cards[j].onclick = function(){ startSession(unitId, this.getAttribute('data-sec')); };
+  }
+  $('playUnit').onclick = function(){ startSession(unitId, 'all'); };
+  $('playUnit').textContent = 'كل الوحدة — ' + unitTotal(u) + ' سؤال';
+  showScreen('unit');
+}
+
+/* ---------- wiring ---------- */
+$('playAll').onclick = function(){ startSession('all','all'); };
+$('playAllTf').onclick = function(){ startSession('all','tf'); };
+$('playAllMcq').onclick = function(){ startSession('all','mcq'); };
+$('next').onclick = next;
+$('unitBack').onclick = function(){ S = null; showScreen('home'); };
+function goHome(){ S = null; if($('leavebar')) $('leavebar').hidden = true; showScreen('home'); }
+$('quit').onclick = function(){
+  var hasProgress = !!(S && (S.graded > 0 || S.i > 0));
+  if(!hasProgress){ goHome(); return; }
+  $('leavebar').hidden = false;
+};
+$('leaveYes').onclick = goHome;
+$('leaveNo').onclick = function(){ $('leavebar').hidden = true; };
+
+var cpMask = $('cpMask');
+function openCp(){ cpMask.hidden = false; }
+function closeCp(){ cpMask.hidden = true; }
+var cpBtns = document.querySelectorAll('.footcp');
+for(var ci=0; ci<cpBtns.length; ci++){ cpBtns[ci].onclick = openCp; }
+$('cpClose').onclick = closeCp;
+cpMask.onclick = function(e){ if(e.target === cpMask) closeCp(); };
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !cpMask.hidden) closeCp(); });
+
+buildHome();
+$('homeBrand').innerHTML = brandInner(false);
+$('playAll').textContent = 'كل المراجعة — ' + grandTotal() + ' سؤال';
+$('playAllTf').textContent = 'صواب وخطأ — كل المنهج (' + secTotal('tf') + ')';
+$('playAllMcq').textContent = 'اختيار من متعدد — كل المنهج (' + secTotal('mcq') + ')';
+showScreen('home');
+})();
+</script>
+</body>
+</html>

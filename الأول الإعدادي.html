@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d6fb8">
+<title>الدراسات الاجتماعية — الصف الأول الإعدادي · مراجعة إلكترونية</title>
+<style>
+:root{
+  --ink:#1d2b2a; --muted:#6d7c79; --brand:#1d6fb8; --brand-d:#144f85; --brand-2:#5aa0dc;
+  --line:#e0e4dc; --paper:#fffdf8; --bg:#f2efe6;
+  --ok:#1a7f4b; --okbg:#e9f6ee; --no:#b3392f; --nobg:#fceceb;
+  --hero-ink:#f2f7fc; --hero-kicker:#e8f1fa; --hero-sub:#e8f1fa;
+  --chip-bg:#e7eff8; --chip-ink:#1a4e80;
+  --accent:#d9c07a; --cert-line:#a9c6e2;
+  --cert-chip-bg:#eef4fb; --cert-chip-bd:#cfe0f2; --cert-chip-ink:#1a4e80;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Noto Naskh Arabic","Segoe UI","Geeza Pro",Tahoma,system-ui,-apple-system,sans-serif;
+  font-size:17px; line-height:1.85; -webkit-tap-highlight-color:transparent;
+}
+#app{max-width:640px;margin:0 auto;padding:0 14px calc(26px + env(safe-area-inset-bottom))}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-user-select:none;user-select:none}
+h1,h2,p{margin:0}
+[hidden]{display:none !important}
+
+/* ---------- home ---------- */
+.hero{
+  background:linear-gradient(160deg,var(--brand),var(--brand-d) 70%); color:var(--hero-ink);
+  border-radius:0 0 22px 22px; margin:0 -14px 18px; padding:26px 20px 22px;
+  box-shadow:0 6px 18px rgba(20,30,28,.18);
+}
+.kicker{font-size:13px;letter-spacing:.5px;color:var(--hero-kicker);margin-bottom:6px}
+.hero h1{font-size:23px;line-height:1.5;font-weight:700;margin-bottom:8px}
+.hero .sub{font-size:14.5px;color:var(--hero-sub);line-height:1.7}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.30);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--hero-ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{
+  background:var(--paper); border:1.5px solid var(--line); border-radius:16px;
+  padding:14px 14px 13px; text-align:right; display:flex; flex-direction:column; gap:2px;
+  box-shadow:0 1px 2px rgba(29,43,42,.04); transition:transform .08s ease, border-color .15s ease;
+  min-height:104px; border-top:3px solid var(--brand);
+}
+.card:active{transform:scale(.985);border-color:#c3ccc3}
+.card .num{font-size:26px;font-weight:700;color:var(--brand);line-height:1.2}
+.card .num small{font-size:13px;font-weight:400;color:var(--muted);margin-inline-start:3px}
+.card .t{font-size:15.5px;font-weight:700;line-height:1.55}
+.card .d{font-size:12.5px;color:var(--muted);line-height:1.65}
+.btn{
+  display:block;width:100%;background:var(--paper);border:1.5px solid var(--line);
+  border-radius:14px;padding:14px 16px;font-size:17px;font-weight:600;text-align:center;
+  min-height:52px;margin-top:10px;
+}
+.btn:active{transform:scale(.99)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 3px 10px rgba(20,40,60,.22)}
+.btn.primary:active{background:var(--brand-d)}
+.btn.big{padding:17px 16px;font-size:18px;margin-top:12px}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.btnrow .btn{margin-top:0;font-size:15.5px;padding:13px 10px}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin-top:14px}
+.foot{text-align:center;color:#8d9a96;font-size:12.5px;margin-top:22px;padding-top:12px;border-top:1px solid var(--line);line-height:1.9}
+.foot a{color:var(--brand);text-decoration:none;border-bottom:1px solid var(--accent)}
+
+/* ---------- student name ---------- */
+.namerow{margin:0 0 14px}
+.namerow label{display:block;font-size:13.5px;color:var(--muted);margin-bottom:6px;font-weight:600}
+.namerow input{
+  width:100%;font-family:inherit;font-size:17px;line-height:1.6;padding:13px 14px;
+  border:1.5px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);
+}
+.namerow input:focus{outline:2px solid var(--accent);border-color:var(--brand)}
+
+/* ---------- play ---------- */
+.ptop{display:flex;align-items:center;gap:10px;padding:10px 0 8px;position:sticky;top:0;z-index:8;background:var(--bg)}
+.ptop .backarrow{font-size:16px;margin-inline-end:4px}
+.ptop .quit{font-size:14px;color:var(--muted);padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--paper)}
+.ptop .spacer{flex:1}
+.chip{font-size:12.5px;background:var(--chip-bg);color:var(--chip-ink);border-radius:999px;padding:4px 11px;font-weight:600;white-space:nowrap}
+.counter{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.leavebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fdf4e6;border:1.5px solid #ecd6ae;border-radius:12px;padding:9px 12px;margin:0 0 10px;font-size:14px;color:#6b5323}
+.leavebar .leavetxt{flex:1 1 100%;line-height:1.6}
+.leavebar button{border-radius:10px;padding:7px 14px;font-size:14px;font-weight:700;min-height:38px;border:1.5px solid #e3cfa8;background:#fff;color:#6b5323}
+.leavebar .leaveyes{background:#b3392f;border-color:#b3392f;color:#fff}
+.pbar{height:7px;background:#e3e7df;border-radius:999px;overflow:hidden;margin:2px 0 14px}
+.pbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand-d),var(--brand-2));border-radius:999px;transition:width .25s ease}
+.qcard{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:16px 15px 15px;box-shadow:0 2px 6px rgba(29,43,42,.05)}
+.qtext{font-size:18px;line-height:1.95;font-weight:600;margin-bottom:14px;word-wrap:break-word;overflow-wrap:break-word}
+.qtext .qnum{color:var(--muted);font-weight:400;font-size:14px;display:block;margin-bottom:4px}
+.qemoji{font-size:20px;margin-inline-end:4px}
+
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tfbtn{
+  border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:16px 8px;
+  font-size:18px;font-weight:700;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+}
+.tfbtn small{font-size:12px;font-weight:400;color:var(--muted)}
+.tfbtn.correct{background:var(--okbg);border-color:#8fcf9f}
+.tfbtn.wrong{background:var(--nobg);border-color:#e2a9a3}
+.opt{
+  display:flex;align-items:flex-start;gap:10px;width:100%;text-align:right;
+  background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:12px 12px;
+  margin-bottom:9px;font-size:16.5px;line-height:1.75;min-height:52px;
+}
+.opt .b{flex:0 0 26px;height:26px;border-radius:50%;background:#eef1ea;color:#4a5a55;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.opt .tx{flex:1;word-wrap:break-word;overflow-wrap:break-word}
+.opt.correct{background:var(--okbg);border-color:#8fcf9f}
+.opt.correct .b{background:#bfe3c8;color:#135c37}
+.opt.wrong{background:var(--nobg);border-color:#e2a9a3}
+.opt.wrong .b{background:#f2c7c3;color:#8d2b22}
+.opt[disabled]{cursor:default}
+
+.fb{margin-top:14px;border-radius:14px;padding:12px 13px;font-size:15.5px;line-height:1.9;border:1.5px solid}
+.fb.ok{background:var(--okbg);border-color:#a9d8b6}
+.fb.no{background:var(--nobg);border-color:#e5b3ad}
+.fb.info{background:#f1f4ee;border-color:#d8ded4}
+.fb .v{font-weight:700;font-size:16px;margin-bottom:6px}
+.fb.ok .v{color:var(--ok)} .fb.no .v{color:var(--no)}
+.fb .lbl{color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:.3px;margin-bottom:2px}
+.fb .body{color:#25332f}
+.nextwrap{margin-top:14px}
+
+/* ---------- result ---------- */
+.result{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:20px 16px;text-align:center;box-shadow:0 2px 8px rgba(29,43,42,.06)}
+.scorebig{font-size:46px;font-weight:700;color:var(--brand);line-height:1.15;font-variant-numeric:tabular-nums}
+.scorebig .of{font-size:20px;color:var(--muted);font-weight:400}
+.pct{font-size:15px;color:var(--muted);margin-top:2px}
+details.review{margin-top:16px;text-align:right;border:1.5px solid var(--line);border-radius:14px;padding:0 13px;background:#fbfcf9}
+details.review summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+details.review summary::-webkit-details-marker{display:none}
+details.review summary::after{content:"\25BE";color:var(--muted)}
+details.review[open] summary::after{content:"\25B4"}
+.wr{padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.8}
+.wr .wq{font-weight:600}
+.wr .wa{color:var(--ok);font-size:14.5px;margin-top:3px}
+.wr .wx{color:var(--muted);font-size:14px;margin-top:3px}
+
+/* ---------- below 60 ---------- */
+.fail{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:20px 16px;text-align:center;box-shadow:0 2px 8px rgba(29,43,42,.05)}
+.fail h2{font-size:20px;margin-bottom:8px;color:#8d3b2f}
+.fail-score{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:10px}
+.fail p{font-size:15px;color:#41524d;line-height:1.9;margin-bottom:10px}
+.fail-list{list-style:none;padding:0;margin:0 0 12px;text-align:right}
+.fail-list li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fbf6f4;border:1px solid #eddcd7;border-radius:12px;padding:9px 12px;margin-bottom:8px;font-size:15px}
+.fail-list li b{color:#8d3b2f;font-size:14px;white-space:nowrap}
+
+/* ---------- brand ---------- */
+.brand{display:flex;align-items:center;justify-content:center;gap:11px;margin:6px 0 14px}
+.brand-mark{
+  width:46px;height:46px;flex:0 0 46px;border-radius:13px;
+  background:linear-gradient(150deg,var(--brand),var(--brand-d));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px rgba(20,40,60,.22);
+}
+.brand-mark svg{width:26px;height:26px;display:block;color:#fffdf8}
+.brand-text{text-align:right;line-height:1.3}
+.brand-name{font-size:19px;font-weight:700;color:var(--brand);letter-spacing:.2px}
+.brand-sub{font-size:11.5px;color:var(--muted);margin-top:1px}
+.brand-rule{height:2px;width:34px;background:var(--accent);border-radius:2px;margin:6px 0 0}
+.brand-cert{flex-direction:column;gap:7px;margin:0 0 10px}
+.brand-cert .brand-text{text-align:center}
+.brand-cert .brand-rule{margin:5px auto 0}
+
+/* ---------- unit screen ---------- */
+.hero.small{padding:20px 18px 18px}
+.hero.small h1{font-size:20px;line-height:1.6}
+.hero.small .sub{margin-top:4px}
+#unitgrid>.card:nth-child(3){grid-column:auto}
+
+/* ---------- certificate ---------- */
+.cert{background:var(--paper);border:2px solid var(--cert-line);border-radius:18px;padding:5px;box-shadow:0 3px 14px rgba(29,43,42,.08)}
+.cert-inner{
+  border:1px solid var(--cert-chip-bd); border-radius:14px; padding:20px 16px 16px; text-align:center;
+  background:radial-gradient(circle at 50% 0%, #fffdf6 0%, #fffdf8 60%);
+}
+.cert-kicker{display:inline-block;font-size:13px;font-weight:700;color:var(--cert-chip-ink);letter-spacing:1px;background:var(--cert-chip-bg);border:1px solid var(--cert-chip-bd);border-radius:999px;padding:3px 14px;margin-bottom:10px}
+.cert-title{font-size:24px;font-weight:700;color:var(--brand);margin-bottom:10px}
+.cert-lead{font-size:14px;color:var(--muted);margin-bottom:4px}
+.cert-name{font-size:26px;font-weight:700;line-height:1.6;margin:2px 0 10px;padding:2px 10px 6px;border-bottom:2px dotted var(--cert-line);display:inline-block;min-width:60%}
+.cert-body{font-size:15.5px;line-height:1.9;color:#33433f;margin:0 auto 12px;max-width:34em}
+.cert-score{display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:center;background:var(--cert-chip-bg);border:1.5px solid var(--cert-chip-bd);border-radius:14px;padding:8px 16px;font-size:16px}
+.cert-score b{font-size:22px;color:var(--brand)}
+.cert-scope{font-size:13px;color:var(--cert-chip-ink);background:var(--cert-chip-bg);border:1px solid var(--cert-chip-bd);border-radius:999px;display:inline-block;padding:2px 12px;margin-top:10px}
+.cert-date{font-size:13.5px;color:var(--muted);margin-top:10px}
+.cert-sign{margin-top:16px;padding-top:12px;border-top:1px solid var(--cert-chip-bd)}
+.cert-sign-name{font-size:16.5px;font-weight:700;color:#2a3b37}
+.cert-sign-role{font-size:13px;color:var(--muted);margin-top:2px}
+.cert-foot{margin-top:14px;padding-top:10px;border-top:1px solid var(--cert-chip-bd);font-size:12px;color:#8a9a95;line-height:1.8}
+.cert-foot a{color:inherit;text-decoration:none}
+.cert-name-input{margin-top:6px;display:flex;gap:8px;justify-content:center;align-items:stretch;max-width:400px;margin-left:auto;margin-right:auto}
+.cert-name-input input{flex:1;min-width:0;width:auto;font-family:inherit;font-size:16px;padding:10px 12px;text-align:center;border:1.5px dashed var(--cert-line);border-radius:12px;background:#fffdf3;color:var(--ink)}
+.cert-name-input input:focus{outline:2px solid var(--accent);border-color:var(--brand)}
+.cert-name-input button{flex:0 0 auto;background:var(--brand);color:#fff;border-radius:12px;padding:0 16px;font-weight:700;font-size:15px;min-height:44px}
+.cert-edit{font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;margin-top:4px;background:none;border:0;display:block;width:fit-content;margin:14px auto 0;padding:2px 6px}
+
+/* ---------- copyright sheet ---------- */
+.foot .footcp{display:inline-block;margin-top:4px;padding:4px 8px;font-size:12.5px;color:var(--brand);text-decoration:underline;text-underline-offset:3px;background:none;border:0}
+.mask{position:fixed;inset:0;background:rgba(18,24,22,.48);z-index:90;display:flex;align-items:flex-end;justify-content:center;padding:0}
+.mask[hidden]{display:none !important}
+.sheet{background:#fff;border-radius:18px 18px 0 0;padding:20px 18px calc(26px + env(safe-area-inset-bottom));width:100%;max-width:520px;animation:up .22s ease-out;text-align:right}
+@keyframes up{from{transform:translateY(24px)}to{transform:none}}
+.sheet h3{margin:0 0 4px;font-size:1.15rem;color:var(--brand-d)}
+.sheet .cpname{font-size:1.2rem;font-weight:800;margin:2px 0 8px}
+.sheet .cptitle{color:var(--brand);font-weight:700;font-size:.95rem}
+.sheet .kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.sheet .kv span:first-child{color:var(--muted)}
+.sheet .kv span:last-child{font-weight:700}
+.sheet p.hint{text-align:right;margin:10px 0 0;font-size:.85rem;line-height:1.8}
+.sheet .row{display:flex;gap:10px;margin-top:16px}
+.sheet .row .btn{flex:1;margin:0;text-align:center;display:block;text-decoration:none;line-height:1.6;padding:13px 10px;min-height:48px;font-size:16px}
+.sheet .btn.ghost{background:#fff;color:var(--brand-d);border:1.5px solid var(--line)}
+
+@media (max-width:360px){
+  .qtext{font-size:17px}
+  .hero h1{font-size:21px}
+  .hero.small h1{font-size:18px}
+  .grid{gap:8px}
+  .card{padding:12px 11px}
+  .scorebig{font-size:40px}
+  .ptop .quit{font-size:13px;padding:5px 9px}
+  .chip{font-size:11.5px;padding:3px 9px}
+  .cert-title{font-size:21px}
+  .cert-name{font-size:23px}
+  .cert-score{font-size:14px;padding:7px 12px;gap:6px}
+  .cert-score b{font-size:19px}
+  .leavebar{font-size:13px}
+  .leavebar button{padding:6px 11px;min-height:36px}
+}
+@media print{
+  @page{margin:12mm}
+  body{background:#fff}
+  #app{max-width:none;padding:0}
+  #home,#unit,#play,.ptop,.pbar,.no-print,.hint,.leavebar,.mask{display:none !important}
+  #result{padding:0}
+  .cert{border:2px solid var(--cert-line);box-shadow:none;page-break-inside:avoid}
+  .cert-inner{padding:26px 22px}
+  .cert-title{font-size:26px}
+  .cert-name{font-size:28px}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- ============ HOME ============ -->
+  <section id="home">
+    <div class="brand" id="homeBrand"></div>
+    <div class="hero">
+      <div class="kicker">مراجعة إلكترونية</div>
+      <h1>الدراسات الاجتماعية · الصف الأول الإعدادي</h1>
+      <p class="sub">المنهج كاملاً · أربع وحدات دراسية · صواب وخطأ واختيار من متعدد</p>
+      <div class="pills" id="pills"></div>
+    </div>
+    <div class="namerow">
+      <label for="stname">اسم الطالب</label>
+      <input id="stname" type="text" placeholder="اكتب اسمك هنا ليظهر في الشهادة" autocomplete="off" autocorrect="off" spellcheck="false">
+    </div>
+    <div class="grid" id="unitgrid"></div>
+    <button class="btn primary big" id="playAll"></button>
+    <div class="btnrow">
+      <button class="btn" id="playAllTf"></button>
+      <button class="btn" id="playAllMcq"></button>
+    </div>
+    <p class="hint">اختر وحدة للتدريب عليها، أو ابدأ المراجعة الكاملة للمنهج.</p>
+    <div class="foot">
+      دروس حجاج · الدراسات الاجتماعية — الصف الأول الإعدادي<br>
+      جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي<br>
+      واتساب <a href="https://wa.me/201004115026">01004115026</a><br>
+      <button type="button" class="footcp">حقوق الطبع والنشر ©</button>
+    </div>
+  </section>
+
+  <!-- ============ UNIT ============ -->
+  <section id="unit" hidden>
+    <div class="ptop">
+      <button class="quit" id="unitBack"><span class="backarrow">→</span> الرئيسية</button>
+      <span class="spacer"></span>
+      <span class="chip" id="unitchip"></span>
+    </div>
+    <div class="hero small">
+      <div class="kicker">اختر القسم</div>
+      <h1 id="unitTitle"></h1>
+      <p class="sub" id="unitSub"></p>
+    </div>
+    <div class="grid" id="sections"></div>
+    <button class="btn primary big" id="playUnit"></button>
+    <p class="hint">اختر قسماً واحداً للتدريب المركّز، أو ابدأ الوحدة كاملة.</p>
+    <div class="foot">
+      دروس حجاج · الدراسات الاجتماعية — الصف الأول الإعدادي<br>
+      واتساب <a href="https://wa.me/201004115026">01004115026</a><br>
+      <button type="button" class="footcp">حقوق الطبع والنشر ©</button>
+    </div>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="play" hidden>
+    <div class="ptop">
+      <button class="quit" id="quit"><span class="backarrow">→</span> الرئيسية</button>
+      <span class="spacer"></span>
+      <span class="chip" id="secchip"></span>
+      <span class="counter" id="counter"></span>
+    </div>
+    <div class="leavebar" id="leavebar" hidden>
+      <span class="leavetxt">سيضيع تقدمك في هذه المحاولة.</span>
+      <button class="leaveyes" id="leaveYes">اخرج</button>
+      <button class="leaveno" id="leaveNo">أكمل</button>
+    </div>
+    <div class="pbar"><i id="fill"></i></div>
+    <div class="qcard">
+      <div class="qtext" id="qtext"></div>
+      <div id="answer"></div>
+      <div id="feedback"></div>
+      <div class="nextwrap" id="nextwrap" hidden><button class="btn primary" id="next">السؤال التالي</button></div>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="result" hidden>
+    <div id="resultBody"></div>
+  </section>
+
+  <div class="mask" id="cpMask" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cpTitle">
+      <h3 id="cpTitle">حقوق الطبع والنشر</h3>
+      <div class="cpname">أ. حجاج أحمد عبد النبي</div>
+      <div class="cptitle">معلم أول (أ) جغرافيا — خبير ميكروسوفت</div>
+      <div class="kv"><span>المنصة</span><span>دروس حجاج</span></div>
+      <div class="kv"><span>واتساب</span><span dir="ltr">01004115026</span></div>
+      <div class="kv"><span>المحتوى</span><span>لعبة الدراسات الاجتماعية — الصف الأول الإعدادي</span></div>
+      <p class="hint">جميع أسئلة هذا البنك من إعداد أ. حجاج أحمد عبد النبي. يُسمح باستخدامها للمراجعة داخل الفصل، ولا يُسمح بإعادة نشرها تجارياً أو نسبتها لغير صاحبها.</p>
+      <div class="row">
+        <a class="btn primary" href="https://wa.me/201004115026" target="_blank" rel="noopener">مراسلة على واتساب</a>
+        <button type="button" class="btn ghost" id="cpClose">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script id="qdata" type="application/json">{"grade":"الصف الأول الإعدادي","short":"الأول الإعدادي","units":[{"id":"u1","n":"الملامح الطبيعية لإفريقيا","e":"🌍","tf":[{"id":"u1-tf-1","q":"تعد قارة إفريقيا ثاني أكبر قارات العالم مساحة بعد قارة آسيا.","a":true,"x":"","emoji":"🌍"},{"id":"u1-tf-2","q":"يحد قارة إفريقيا من جهة الغرب المحيط الهندي.","a":false,"x":"التصويب: يحدها غرباً المحيط الأطلنطي (الهندي يحدها من الشرق).","emoji":"🌊"},{"id":"u1-tf-3","q":"تقترب قارة إفريقيا من قارة أوروبا عند مضيق جبل طارق.","a":true,"x":"","emoji":"⚓"},{"id":"u1-tf-4","q":"تضم قارة إفريقيا 54 دولة مختلفة في المساحة.","a":true,"x":"","emoji":"🗺"},{"id":"u1-tf-5","q":"تعد مصر أكبر دول قارة إفريقيا من حيث المساحة.","a":false,"x":"التصويب: تعد الجزائر أكبر دول إفريقيا مساحة.","emoji":"🇪🇬"},{"id":"u1-tf-6","q":"تقع معظم مساحة قارة إفريقيا في النصف الجنوبي للكرة الأرضية.","a":false,"x":"التصويب: يقع نحو ثلثي مساحتها في النصف الشمالي والثلث في الجنوبي.","emoji":"🌍"},{"id":"u1-tf-7","q":"قام الرحالة المصري حرخوف بأربع رحلات استكشافية إلى جنوب مصر في عصر الدولة القديمة.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u1-tf-8","q":"أرسل الملك نخاو الثاني بعثة فينيقية للدوران حول إفريقيا استغرقت ثلاث سنوات.","a":true,"x":"","emoji":"📍"},{"id":"u1-tf-9","q":"نجح الرحالة ابن بطوطة في اختراق الصحراء الكبرى حتى وصل إلى دولة مالي.","a":true,"x":"","emoji":"🏜️"},{"id":"u1-tf-10","q":"أول أوروبي أبحر حول الطرف الجنوبي لإفريقيا (رأس الرجاء الصالح) هو بارتولوميو دياس.","a":true,"x":"","emoji":""},{"id":"u1-tf-11","q":"يعد جون سبيك أول من أطلق اسم منبع النيل على بحيرة فيكتوريا.","a":true,"x":"","emoji":"🏞️"},{"id":"u1-tf-12","q":"تتصل قارة إفريقيا بقارة آسيا عن طريق شبه جزيرة سيناء.","a":true,"x":"","emoji":"🧭"},{"id":"u1-tf-13","q":"تعد هضبة الحبشة (الإثيوبية) أعلى هضاب قارة إفريقيا.","a":true,"x":"","emoji":"📍"},{"id":"u1-tf-14","q":"يقع جبل العوينات على الحدود بين مصر وليبيا والسودان فوق هضبة شمال إفريقيا.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u1-tf-15","q":"تعد هضبة البحيرات الاستوائية المنبع الموسمي لمياه نهر النيل.","a":false,"x":"التصويب: هضبة البحيرات الاستوائية هي المنبع الدائم (الحبشة هي المنبع الموسمي).","emoji":"🏞️"},{"id":"u1-tf-16","q":"يقطع الأخدود الإفريقي العظيم الجزء الشرقي من الهضبة الجنوبية بإفريقيا.","a":true,"x":"","emoji":"🌋"},{"id":"u1-tf-17","q":"تعد جبال أطلس من الجبال الانكسارية في شمال غرب إفريقيا.","a":false,"x":"التصويب: جبال أطلس جبال التوائية وتحصر بينها هضبة الشطوط.","emoji":"⛰️"},{"id":"u1-tf-18","q":"يعد جبل توبقال بالمغرب أعلى قمة جبلية في سلسلة جبال أطلس.","a":true,"x":"","emoji":"📍"},{"id":"u1-tf-19","q":"تعد جبال البحر الأحمر جبالاً انكسارية تمتد في مصر والسودان وإريتريا.","a":true,"x":"","emoji":"🌊"},{"id":"u1-tf-20","q":"يعد جبل كلمنجارو أعلى قمة جبلية في قارة إفريقيا وتغطي قمة الجليد.","a":true,"x":"","emoji":""},{"id":"u1-tf-21","q":"تنحدر هضبة البحيرات الاستوائية من الشمال إلى الجنوب.","a":false,"x":"التصويب: تنحدر من الجنوب إلى الشمال متجهة نحو مصب النيل.","emoji":"🌴"},{"id":"u1-tf-22","q":"تتسع السهول الساحلية للبحر المتوسط في بلاد المغرب العربي.","a":false,"x":"التصويب: تضيق في بلاد المغرب العربي بسبب اقتراب جبال أطلس من الساحل.","emoji":"🌊"},{"id":"u1-tf-23","q":"تعد جزيرة مدغشقر أكبر جزر قارة إفريقيا وتقع في المحيط الأطلنطي.","a":false,"x":"التصويب: تقع في المحيط الهندي ويفصلها مضيق موزمبيق.","emoji":"🌊"},{"id":"u1-tf-24","q":"تشغل مساحة حوض نهر النيل نحو 10% من مساحة قارة إفريقيا.","a":true,"x":"","emoji":"🏞️"},{"id":"u1-tf-25","q":"تأسس تجمع دول حوض النيل (الأندوجو) عام 1983م بمبادرة من مصر.","a":true,"x":"","emoji":"🏞️"},{"id":"u1-tf-26","q":"تتميز المنابع الدائمة لنهر النيل بسقوط الأمطار الصيفية فقط.","a":false,"x":"التصويب: تتميز بسقوط الأمطار الغزيرة طوال العام.","emoji":"🏞️"},{"id":"u1-tf-27","q":"تعد بحيرة فيكتوريا ثاني أكبر البحيرات الطبيعية العذبة في العالم.","a":true,"x":"","emoji":"🧭"},{"id":"u1-tf-28","q":"يمد النيل الأزرق ونهر عطبرة نهر النيل بالمياه في فصل الصيف.","a":true,"x":"","emoji":"🏞️"},{"id":"u1-tf-29","q":"قامت مصر بتمويل وإنشاء خزان سنار على النيل الأزرق لصالح السودان.","a":true,"x":"","emoji":"🏞️"},{"id":"u1-tf-30","q":"شيدت مصر سد أوين في أوغندا لتوليد الطاقة الكهربائية.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u1-tf-31","q":"نصت اتفاقية عام 1929م على عدم قيام أي دولة بمشروعات على النيل دون موافقة مصر.","a":true,"x":"","emoji":"🏞️"},{"id":"u1-tf-32","q":"وقعت مصر وإثيوبيا والسودان اتفاقية إعلان المبادئ في عام 2015م.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u1-tf-33","q":"نشأت حضارة كوش القديمة في شمال دولة السودان حول نهر النيل.","a":true,"x":"","emoji":"🏞️"},{"id":"u1-tf-34","q":"تأثر الكوشيون بالحضارة المصرية القديمة في بناء الأهرامات وعبادة الإله آمون.","a":true,"x":"","emoji":"👑"},{"id":"u1-tf-35","q":"نشأت حضارة أكسوم القديمة في شمال إفريقيا بدولة تونس.","a":false,"x":"التصويب: نشأت في شرق إفريقيا بدولتي إثيوبيا وإريتريا.","emoji":"🏛️"},{"id":"u1-tf-36","q":"اعتمدت حضارة قرطاج في نشأتها أساساً على الزراعة في حوض نهر النيل.","a":false,"x":"التصويب: قامت على التجارة البحرية واستقلت عن الفينيقيين.","emoji":"🏞️"},{"id":"u1-tf-37","q":"يرجع الفضل للفينيقيين في تأسيس مدينة قرطاج على البحر المتوسط.","a":true,"x":"","emoji":"🌊"},{"id":"u1-tf-38","q":"تقع مصر في الركن الشمالي الشرقي لقارة إفريقيا.","a":true,"x":"","emoji":"👑"},{"id":"u1-tf-39","q":"يحد قارة إفريقيا من الشمال البحر الأحمر.","a":false,"x":"التصويب: يحدها من الشمال البحر المتوسط الذي يفصلها عن أوروبا.","emoji":"🌊"},{"id":"u1-tf-40","q":"يمر خط جرينتش (خط الطول الرئيسي) بالجزء الغربي من قارة إفريقيا.","a":true,"x":"","emoji":"🧭"},{"id":"u1-tf-41","q":"يصنع نهر كاجيرا المنبع الرئيسي المتجه لبحيرة فيكتوريا.","a":true,"x":"","emoji":"🌍"},{"id":"u1-tf-42","q":"تحيط السهول الفيضية بأنهار النيجر والكونغو والنيل وتتميز بخصوبة تربتها.","a":true,"x":"","emoji":"🏞️"},{"id":"u1-tf-43","q":"تتميز سهول البحر الأحمر بالاتساع الكبير وغناها بالزراعة المطرية.","a":false,"x":"التصويب: سهول البحر الأحمر ضيقة لاقتراب الجبال وغنية بالمعادن والمناجم.","emoji":"🌊"},{"id":"u1-tf-44","q":"تعد جبال دراكنزبرج من السلاسل الجبلية في جنوب قارة إفريقيا.","a":true,"x":"","emoji":"🗺"},{"id":"u1-tf-45","q":"يقصد بالاقتصاد الأزرق الاستثمار المستدام للموارد المائية والبحرية.","a":true,"x":"","emoji":""},{"id":"u1-tf-46","q":"تضم هضبة شمال إفريقيا واحة سيوة بمصر وواحة الجوف بليبيا.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u1-tf-47","q":"شهدت بحيرة فيكتوريا انخفاضاً شديداً في البخر مما زاد وصول مياهها لمصر.","a":false,"x":"التصويب: يفقد معظم مياه المنابع الاستوائية بسبب كثرة المستنقعات والبخر.","emoji":"🇪🇬"},{"id":"u1-tf-48","q":"استخدم البرتغاليون طريق رأس الرجاء الصالح للوصول إلى الهند في القرن 15م.","a":true,"x":"","emoji":"📍"},{"id":"u1-tf-49","q":"تولى الرئيس عبد الفتاح السيسي رئاسة الاتحاد الإفريقي عام 2019م.","a":true,"x":"","emoji":"🗺"},{"id":"u1-tf-50","q":"تضم قارة إفريقيا 70 دائرة عرض وتمر بها 3 دوائر رئيسية.","a":true,"x":"","emoji":""}],"mcq":[{"id":"u1-mcq-1","q":"تعد قارة إفريقيا ثاني أكبر قارات العالم مساحة وتبلغ مساحتها حوالي …… مليون كم2.","o":["44.5","30.4","24.2","17.8"],"c":1,"x":"","emoji":"🌍"},{"id":"u1-mcq-2","q":"يفصل قارة إفريقيا عن قارة أوروبا من جهة الشمال ……","o":["البحر الأحمر","البحر المتوسط","المحيط الأطلنطي","المحيط الهندي"],"c":1,"x":"","emoji":"🧭"},{"id":"u1-mcq-3","q":"تقترب قارة إفريقيا من قارة آسيا عند مضيق ……","o":["جبل طارق","موزمبيق","باب المندب","هرمز"],"c":2,"x":"","emoji":"📍"},{"id":"u1-mcq-4","q":"تعد دولة …… أكبر دول قارة إفريقيا مساحة.","o":["مصر","نيجيريا","السودان","الجزائر"],"c":3,"x":"","emoji":"🗺"},{"id":"u1-mcq-5","q":"قام الرحالة المصري …… بأربع رحلات إلى الجنوب في عصر الدولة القديمة.","o":["حرخوف","ابن بطوطة","المسعودي","أحمس"],"c":0,"x":"","emoji":"🇪🇬"},{"id":"u1-mcq-6","q":"أرسل الملك …… بعثة من الفينيقيين للدوران حول قارة إفريقيا.","o":["سنفرو","نخاو الثاني","رمسيس الثاني","تحتمس الثالث"],"c":1,"x":"","emoji":"🌍"},{"id":"u1-mcq-7","q":"الرحالة العربي الذي اخترق الصحراء الكبرى ووصل إلى مدينة مالي هو ……","o":["الإدريسي","المسعودي","ابن بطوطة","ابن خلدون"],"c":2,"x":"","emoji":"🏜️"},{"id":"u1-mcq-8","q":"أول مستكشف أوروبي أبحر حول رأس الرجاء الصالح هو ……","o":["فاسكو دي جاما","بارتولوميو دياس","جون سبيك","ماجلان"],"c":1,"x":"","emoji":"📍"},{"id":"u1-mcq-9","q":"تعد هضبة …… أعلى هضاب قارة إفريقيا وتربتها بركانية خصبة.","o":["البحيرات الاستوائية","شمال إفريقيا","الحبشة (إثيوبيا)","الهضبة الجنوبية"],"c":2,"x":"","emoji":"🗺"},{"id":"u1-mcq-10","q":"يعد جبل …… أعلى قمة جبلية في قارة إفريقيا وتغطي قمة الجليد.","o":["كلمنجارو","كينيا","توبقال","شايب البنات"],"c":0,"x":"","emoji":""},{"id":"u1-mcq-11","q":"تمتد جبال أطلس في شمال غرب إفريقيا وتحصر بينها هضبة ……","o":["الشطوط","العوينات","دكن","الحبشة"],"c":0,"x":"","emoji":"🌍"},{"id":"u1-mcq-12","q":"أعلى قمة جبلية في جبال البحر الأحمر بمصر هي جبل ……","o":["العوينات","كاترين","شايب البنات","موسى"],"c":2,"x":"","emoji":"🌊"},{"id":"u1-mcq-13","q":"تقع بحيرة فيكتوريا ضمن هضبة …… وتعد المصدر الرئيسي لمياه النيل الاستوائي.","o":["الحبشة","البحيرات الاستوائية","الصحراء الكبرى","الشطوط"],"c":1,"x":"","emoji":"🏞️"},{"id":"u1-mcq-14","q":"تتصل قارة إفريقيا بقارة آسيا برياً عن طريق ……","o":["مضيق باب المندب","شبه جزيرة سيناء","مضيق جبل طارق","قناة السويس"],"c":1,"x":"","emoji":"🗺"},{"id":"u1-mcq-15","q":"أكبر جزر قارة إفريقيا مساحة وتقع في المحيط الهندي هي جزيرة ……","o":["القمر","مدغشقر","سقاطرة","الرأس الأخضر"],"c":1,"x":"","emoji":"🌊"},{"id":"u1-mcq-16","q":"يطلق على التجمع الاقتصادي والمائي لدول حوض النيل الذي تأسس عام 1983 اسم ……","o":["الأندوجو","الكوميسا","الإيكواس","النيباد"],"c":0,"x":"","emoji":"🏞️"},{"id":"u1-mcq-17","q":"معنى كلمة «الأندوجو» باللغة السواحلية هو ……","o":["التنمية","السلام","الإخاء","التعاون"],"c":2,"x":"","emoji":"🧭"},{"id":"u1-mcq-18","q":"تنبع معظم مياه النيل الموسمية من هضبة …… في فصل الصيف.","o":["البحيرات الاستوائية","الحبشة","الشطوط","العوينات"],"c":1,"x":"","emoji":"🏞️"},{"id":"u1-mcq-19","q":"يعد نهر …… المصدر الرئيسي والمنبع الأول لمياه بحيرة فيكتوريا.","o":["كاجيرا","السوباط","النيل الأزرق","عطبرة"],"c":0,"x":"","emoji":"🗺"},{"id":"u1-mcq-20","q":"شيدت مصر سد أواين في دولة …… لتوليد الطاقة الكهربائية.","o":["السودان","كينيا","أوغندا","تنزانيا"],"c":2,"x":"","emoji":"🇪🇬"},{"id":"u1-mcq-21","q":"أنشأت مصر خزان …… على النيل الأزرق لصالح دولة السودان.","o":["سنار","جبل الأولياء","أسوان","التاجي"],"c":0,"x":"","emoji":"🏞️"},{"id":"u1-mcq-22","q":"قامت حضارة كوش القديمة في شمال دولة …… وتمركزت في بدايتها بمدينة نبتة.","o":["إثيوبيا","تونس","السودان","ليبيا"],"c":2,"x":"","emoji":"👑"},{"id":"u1-mcq-23","q":"تعد أهرامات مروي الأثرية من أبرز مخلفات حضارة …… القديمة.","o":["أكسوم","قرطاج","كوش","الفينيقية"],"c":2,"x":"","emoji":"🏛️"},{"id":"u1-mcq-24","q":"نشأت حضارة أكسوم القديمة في شرق إفريقيا بدولتي ……","o":["مصر والسودان","إثيوبيا وإريتريا","تونس والجزائر","كينيا وتنزانيا"],"c":1,"x":"","emoji":"🏛️"},{"id":"u1-mcq-25","q":"أسس الفينيقيون مدينة …… على الساحل الشمالي لإفريقيا لتأمين تجارتهم.","o":["قرطاج","مروي","أكسوم","طيبة"],"c":0,"x":"","emoji":"👑"},{"id":"u1-mcq-26","q":"تقع واحة سيوة في مصر فوق هضبة ……","o":["الحبشة","شمال إفريقيا","البحيرات الاستوائية","الجنوبية"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u1-mcq-27","q":"يحد قارة إفريقيا من جهة الشرق البحر الأحمر و ……","o":["المحيط الأطلنطي","البحر المتوسط","المحيط الهندي","خليج غينيا"],"c":2,"x":"","emoji":"🌊"},{"id":"u1-mcq-28","q":"المستكشف البريطاني الذي وصل إلى بحيرة فيكتوريا وسماها منبع النيل هو ……","o":["جون سبيك","دياس","فاسكو دي جاما","هنري الملاح"],"c":0,"x":"","emoji":"🏞️"},{"id":"u1-mcq-29","q":"استكشف محمد علي باشا منابع النيل الأبيض عام ……م.","o":["1798","1839","1869","1914"],"c":1,"x":"","emoji":"🏞️"},{"id":"u1-mcq-30","q":"تضيق السهول الساحلية للبحر المتوسط في بلاد المغرب العربي بسبب اقتراب جبال ……","o":["أطلس","البحر الأحمر","الكاب","كلمنجارو"],"c":0,"x":"","emoji":"🌊"},{"id":"u1-mcq-31","q":"يفصل جزيرة مدغشقر عن الساحل الشرقي لإفريقيا مضيق ……","o":["جبل طارق","باب المندب","موزمبيق","هرمز"],"c":2,"x":"","emoji":"🌍"},{"id":"u1-mcq-32","q":"تتميز هضبة الحبشة بخصوبة تربتها بفضل الطفوح ……","o":["الرسوبية","البركانية","الرملية","الجيرية"],"c":1,"x":"","emoji":"🧭"},{"id":"u1-mcq-33","q":"من الأنهار التي تمد نهر النيل بالمياه من المنابع الموسمية نهر ……","o":["النيل الأزرق","كاجيرا","الكونغو","الزامبيزي"],"c":0,"x":"","emoji":"🏞️"},{"id":"u1-mcq-34","q":"وقعت مصر وإثيوبيا والسودان اتفاقية إعلان المبادئ الخاصة بنهر النيل عام ……م.","o":["1929","1959","2015","2020"],"c":2,"x":"","emoji":"🏞️"},{"id":"u1-mcq-35","q":"اشتهرت حضارة أكسوم بتصدير الذهب و العاج و ……","o":["الخشب والحديد","العطور والتوابل","البردي والكتان","الأقمشة والسجاد"],"c":1,"x":"","emoji":"🏛️"},{"id":"u1-mcq-36","q":"أول بناء حجري ضخم في التاريخ هو هرم زوسر المدرج الذي بناه الوزير ……","o":["إيمحوتب","حرخوف","إنيني","سمير"],"c":0,"x":"","emoji":"🌍"},{"id":"u1-mcq-37","q":"تمتد قارة إفريقيا بين دائرتي عرض 37°30' شمالاً و …… جنوباً.","o":["34°30'","51°","17°","23°50'"],"c":0,"x":"","emoji":"🧭"},{"id":"u1-mcq-38","q":"يمر مدار …… بجنوب قارة إفريقيا.","o":["السرطان","الجدي","الاستواء","القطب الشمالي"],"c":1,"x":"","emoji":"🧭"},{"id":"u1-mcq-39","q":"يوجد جبل العوينات على الحدود المثلثة بين مصر وليبيا و ……","o":["الجزائر","السودان","تشاد","النيجر"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u1-mcq-40","q":"من الجبال البركانية في وسط قارة إفريقيا جبل ……","o":["كينيا","أطلس","شايب البنات","الكاب"],"c":0,"x":"","emoji":"⛰️"},{"id":"u1-mcq-41","q":"تصب مياه نهر النيل في نهايته شمالاً في ……","o":["البحر الأحمر","البحر المتوسط","المحيط الأطلنطي","المحيط الهندي"],"c":1,"x":"","emoji":"🏞️"},{"id":"u1-mcq-42","q":"تشمل المستنقعات الكثيفة في النيل الاستوائي إهدار كميات مائية بسبب ارتفاع نسبة ……","o":["الأمطار","البخر","التكثف","الجليد"],"c":1,"x":"","emoji":"🏞️"},{"id":"u1-mcq-43","q":"تولى محمد علي باشا وابنه وخلفاؤه اهتماماً بكشف منابع النيل لتأمين الأمن …… لمصر.","o":["العسكري فقط","المائي والقومي","السياحي","التجاري الداخلي"],"c":1,"x":"","emoji":"🏞️"},{"id":"u1-mcq-44","q":"تمتاز سهول المحيط الأطلنطي غرب إفريقيا بكونها ……","o":["ضيقة جداً","واسعة وغنية بالحقول الزراعية","صحراوية قاحلة","جبلية صخرية"],"c":1,"x":"","emoji":"🌊"},{"id":"u1-mcq-45","q":"عبدت مملكة كوش بعض الآلهة المصرية القديمة مثل الإله ……","o":["آتون","آمون","مورو","بعل"],"c":1,"x":"","emoji":"👑"},{"id":"u1-mcq-46","q":"قامت حضارة قرطاج بموقع استراتيجي منتصف طريق التجارة بالبحر المتوسط بين مدن ……","o":["الشام وإسبانيا","مصر والنوبة","الهند واليمن","كوش وأكسوم"],"c":0,"x":"","emoji":"🌊"},{"id":"u1-mcq-47","q":"يرجع تقسيم إفريقيا إلى 54 دولة إلى تصارع الدول …… لنهب ثرواتها.","o":["الإسلامية","الاستعمارية","الإفريقية","الآسيوية"],"c":1,"x":"","emoji":"🧭"},{"id":"u1-mcq-48","q":"يحد قارة إفريقيا من الشمال البحر المتوسط ومن الغرب المحيط ……","o":["الهندي","الهادي","الأطلنطي","القطبي"],"c":2,"x":"","emoji":"🌊"},{"id":"u1-mcq-49","q":"نهر يصب في بحيرة فيكتوريا من جهة الغرب يعد المصدر الأول لمياهها هو ……","o":["النيل الأبيض","كاجيرا","عطبرة","السوباط"],"c":1,"x":"","emoji":"🗺"},{"id":"u1-mcq-50","q":"الاستثمار المستدام للموارد البحرية والمائية يسمى بالاقتصاد ……","o":["الأخضر","الأزرق","الدائري","الرقمي"],"c":1,"x":"","emoji":""}]},{"id":"u2","n":"الحضارة المصرية القديمة وإفريقيا","e":"🏺","tf":[{"id":"u2-tf-1","q":"يضم العصر العتيق الأسرتين الأولى والثانية وشهد توحيد الملك نعرمر لمصر.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u2-tf-2","q":"اتخذ الملك نعرمر مدينة طيبة عاصمة لمصر في العصر العتيق.","a":false,"x":"التصويب: اتخذ مدينة من-نفر (منف) عاصمة لمصر الموحدة.","emoji":"🇪🇬"},{"id":"u2-tf-3","q":"أطلق المؤرخون على عصر الدولة القديمة اسم عصر بناة الأهرام.","a":true,"x":"","emoji":"🔺"},{"id":"u2-tf-4","q":"يعد هرم الملك زوسر المدرج بسقارة أول بناء حجري ضخم في التاريخ.","a":true,"x":"","emoji":"📜"},{"id":"u2-tf-5","q":"صمم الوزير إيمحوتب الهرم الأكبر للملك خوفو.","a":false,"x":"التصويب: صمم الهرم المدرج بسقارة للملك زوسر (الهرم الأكبر مهندسه لم يذكر صراحة بالاسم).","emoji":"🏛"},{"id":"u2-tf-6","q":"أرسل الملك سنفرو أسطولاً بحرياً مكوناً من 40 سفينة لإحضار خشب الأرز من فينيقيا.","a":true,"x":"","emoji":"🔺"},{"id":"u2-tf-7","q":"لقب الملك سنفرو بالملك المحسن المحبوب بسبب عدله وازدهار البلاد في عهده.","a":true,"x":"","emoji":"👑"},{"id":"u2-tf-8","q":"أطلق الكهنة على تمثال شيخ البلد هذا الاسم بسبب تشابهه مع شيخ بلدتهم، واسمه الأصلي كاعبر.","a":true,"x":"","emoji":"🏺"},{"id":"u2-tf-9","q":"يعد تمثال الكاتب المصري الجالس من التماثيل التي تعكس مكانة الكاتب المرموقة.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u2-tf-10","q":"الملك أوسركاف هو مؤسس الأسرة الرابعة وشيد الأهرامات الكاملة بالجيزة.","a":false,"x":"التصويب: مؤسس الأسرة الخامسة وشيد معابد الشمس المكشوفة في أبي صير.","emoji":"🔺"},{"id":"u2-tf-11","q":"الملك أوناس هو أول من كتب نصوص الأهرام (متون الأهرام) داخل حجرة الدفن.","a":true,"x":"","emoji":"🔺"},{"id":"u2-tf-12","q":"سادت الفوضى وتدهورت البلاد في أواخر عهد الملك بيبي الثاني بالأسرة السادسة.","a":true,"x":"","emoji":"👑"},{"id":"u2-tf-13","q":"انتشرت بعض المعبودات المصرية مثل الصقر (حورس) في أوغندا خلال عصر الدولة القديمة.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u2-tf-14","q":"أرسل الملك بيبي الثاني رسالة شكر للرحالة حرخوف بعد رحلته الرابعة لجنوب مصر.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u2-tf-15","q":"نجح حكام مدينة طيبة في تأسيس الأسرة الحادية عشرة وإعادة توحيد البلاد في الدولة الوسطى.","a":true,"x":"","emoji":"🏛"},{"id":"u2-tf-16","q":"يعد الملك منتوحتب الثاني مؤسس الأسرة الحادية عشرة وقضى على نفوذ حكام الأقاليم.","a":true,"x":"","emoji":"🔺"},{"id":"u2-tf-17","q":"نقل الملك أمنمحات الأول عاصمة البلاد من طيبة إلى مدينة إثيت تاوي (اللشت بالجيزة).","a":true,"x":"","emoji":"👑"},{"id":"u2-tf-18","q":"أقيمت سلسلة حصون على الحدود الغربية للدلتا في عهد أمنمحات الأول للحماية من الغارات الليبية.","a":true,"x":"","emoji":"🏺"},{"id":"u2-tf-19","q":"شيد الملك سنوسرت الثالث حصني سمنة وقمنة عند الجندل الثاني لتأمين الحدود الجنوبية.","a":true,"x":"","emoji":"📜"},{"id":"u2-tf-20","q":"أمر الملك سنوسرت الثالث بحفر قناة سيزوستريس لتربط البحر الأحمر بالبحر المتوسط عن طريق النيل.","a":true,"x":"","emoji":"🏞️"},{"id":"u2-tf-21","q":"أنشأ الملك أمنمحات الثالث سد اللاهون عند مدخل بحيرة موريس (قارون) للحماية من المجاعة.","a":true,"x":"","emoji":"🔺"},{"id":"u2-tf-22","q":"أقام الملك أمنمحات الثالث مقياساً للنيل عند الجندل الأول بالقاهرة.","a":false,"x":"التصويب: أقامه عند الجندل الثاني لتحديد المساحات المزروعة والضرائب.","emoji":"👑"},{"id":"u2-tf-23","q":"تعد الملكة سبك نفرو أول حاكمة سميت على اسم الإله سبك وهي آخر حكام الأسرة 12.","a":true,"x":"","emoji":"🏺"},{"id":"u2-tf-24","q":"جاء الهكسوس من وسط آسيا واتخذوا من مدينة أواريس عاصمة لهم بشرق الدلتا.","a":true,"x":"","emoji":"📜"},{"id":"u2-tf-25","q":"حارب الملك سقنن رع الثاني الهكسوس واستشهد في المعركة وشجعته زوجته إياح حتب.","a":true,"x":"","emoji":"🏛"},{"id":"u2-tf-26","q":"قاد الملك كامس حملة مفاجئة على بلاد كوش لقطع الإمدادات عن الهكسوس.","a":true,"x":"","emoji":"👑"},{"id":"u2-tf-27","q":"تمكن الملك أحمس الأول من طرد الهكسوس ومطاردتهم حتى فلسطين وتأسيس الدولة الحديثة.","a":true,"x":"","emoji":"👑"},{"id":"u2-tf-28","q":"لعبت الملكة إياح حتب دوراً عسكرياً وقيادياً شجعت فيه أبناءها كامس وأحمس.","a":true,"x":"","emoji":"🏺"},{"id":"u2-tf-29","q":"يطلق على عصر الدولة الحديثة عصر المجد الحربي وبناة الإمبراطورية.","a":true,"x":"","emoji":"📜"},{"id":"u2-tf-30","q":"اتخذ الملك أحمس الأول من مدينة أواريس عاصمة لمصر في الدولة الحديثة.","a":false,"x":"التصويب: اتخذ من مدينة طيبة عاصمة لمصر.","emoji":"🇪🇬"},{"id":"u2-tf-31","q":"جعل الملك تحتمس الأول المنطقة من نبتة إلى شمال إدفو وحدة إدارية يحكمها الابن الملكي لكوش.","a":true,"x":"","emoji":"👑"},{"id":"u2-tf-32","q":"اختار المهندس إنيني منطقة وادي الملوك لدفن الملك تحتمس الأول بأمان.","a":true,"x":"","emoji":"👑"},{"id":"u2-tf-33","q":"أرسلت الملكة حتشبسوت بعثة تجارية شهيرة إلى بلاد بونت (الصومال حالياً).","a":true,"x":"","emoji":"⛵"},{"id":"u2-tf-34","q":"قاد الملك تحتمس الثالث 16 حملة عسكرية في آسيا وانتصر في معركة مجدو على أمراء قادش.","a":true,"x":"","emoji":"📜"},{"id":"u2-tf-35","q":"حرص تحتمس الثالث على تربية أبناء أمراء آسيا في مصر لضمان ولائهم.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u2-tf-36","q":"دعت الثورة الدينية للملك إخناتون (أمنحتب الرابع) إلى عبادة الإله آمون.","a":false,"x":"التصويب: دعت إلى عبادة إله واحد هو آتون ورُمز له بقرص الشمس.","emoji":"🔺"},{"id":"u2-tf-37","q":"أعاد الملك توت عنخ آمون عاصمة البلاد إلى طيبة وأعاد لعبادة آمون مكانتها.","a":true,"x":"","emoji":"👑"},{"id":"u2-tf-38","q":"ترجع شهرة الملك توت عنخ آمون العالمية إلى اكتشاف مقبرته كاملة بكنوزها عام 1922م.","a":true,"x":"","emoji":"🏺"},{"id":"u2-tf-39","q":"خاض الملك رمسيس الثاني معركة قادش ضد الحيثيين وأبرم معهم أول معاهدة سلام.","a":true,"x":"","emoji":"📜"},{"id":"u2-tf-40","q":"أمر الملك رمسيس الثاني بنحت معبدين في أبو سمبل أحدهما له والآخر لزوجته نفرتاري.","a":true,"x":"","emoji":"🏛"},{"id":"u2-tf-41","q":"يعد الملك رمسيس الثالث المؤسس الحقيقي للأسرة العشرين وتصدى لشعوب البحر المتوسط.","a":true,"x":"","emoji":"🌊"},{"id":"u2-tf-42","q":"ساد العصر المتأخر حالة من القوة والازدهار العسكري في كافة أنحاء مصر.","a":false,"x":"التصويب: شهد ضعفاً وتفككاً وأطماعاً خارجية انتهت بدخول الإسكندر الأكبر.","emoji":"🇪🇬"},{"id":"u2-tf-43","q":"أقام المصريون القدماء محطات تجارية جنوباً على طول النيل لتبادل السلع مع كوش.","a":true,"x":"","emoji":"🏞️"},{"id":"u2-tf-44","q":"ارتدى نبلاء مملكة كوش ملابس مشابهة للنخبة المصرية تأثراً بالحضارة المصرية.","a":true,"x":"","emoji":"👑"},{"id":"u2-tf-45","q":"كانت مقبرة الملك خوفو تتكون من ست مصاطب مدرجة فوق بعضها.","a":false,"x":"التصويب: هرم زوسر هو المدرج 6 مصاطب أما خوفو فهرم كامل.","emoji":"🏛"},{"id":"u2-tf-46","q":"شيد الملك أوسركاف معابد الشمس المكشوفة في منطقة أبي صير بالجيزة.","a":true,"x":"","emoji":"🔺"},{"id":"u2-tf-47","q":"أطلق اسم عصر الرخاء الاقتصادي على عصر الدولة القديمة.","a":false,"x":"التصويب: أطلق على عصر الدولة الوسطى (القديمة هو بناة الأهرام).","emoji":"👑"},{"id":"u2-tf-48","q":"حفر الملك سنوسرت الثالث قناة سيزوستريس لربط النيل بالبحر الأحمر.","a":true,"x":"","emoji":"🏞️"},{"id":"u2-tf-49","q":"تولت الملكة حتشبسوت الحكم وتميز عهدها بالسلام والازدهار التجاري والمعماري.","a":true,"x":"","emoji":"📜"},{"id":"u2-tf-50","q":"انتهى حكم الهكسوس لمصر بعد هزيمتهم على يد أمراء طيبة بقيادة الملك أحمس الأول.","a":true,"x":"","emoji":"🇪🇬"}],"mcq":[{"id":"u2-mcq-1","q":"بدأ العصر العتيق بتوحيد مملكتي الشمال والجنوب على يد الملك …… وتأسيس عاصمة من-نفر.","o":["سنفرو","نعرمر (مينا)","زوسر","أحمس"],"c":1,"x":"","emoji":"🔺"},{"id":"u2-mcq-2","q":"أول بناء حجري ضخم في التاريخ هو هرم الملك …… المدرج بسقارة.","o":["خوفو","خفرع","زوسر","منكاورع"],"c":2,"x":"","emoji":"👑"},{"id":"u2-mcq-3","q":"الوزير والمهندس الذي شيد هرم زوسر المدرج هو ……","o":["إيمحوتب","إنيني","حرخوف","كاعبر"],"c":0,"x":"","emoji":"🏺"},{"id":"u2-mcq-4","q":"لقب الملك …… بالملك المحسن المحبوب وأرسل 40 سفينة لجلب خشب الأرز من فينيقيا.","o":["خوفو","سنفرو","أوسركاف","أوناس"],"c":1,"x":"","emoji":"📜"},{"id":"u2-mcq-5","q":"تمثال شيخ البلد يعود للنبيل …… ويظهر دقة فن النحت في الدولة القديمة.","o":["إيمحوتب","كاعبر","إنيني","أحمس"],"c":1,"x":"","emoji":"🏛"},{"id":"u2-mcq-6","q":"المؤسس الحقيقي للأسرة الخامسة والذي كان كبيراً لكهنة الإله رع هو الملك ……","o":["أوسركاف","أوناس","بيبي الثاني","زوسر"],"c":0,"x":"","emoji":"🔺"},{"id":"u2-mcq-7","q":"أول ملك كتب نصوص الأهرام الدينية الهيروغليفية على جدران مقبرته هو الملك ……","o":["أوسركاف","أوناس","خوفو","خفرع"],"c":1,"x":"","emoji":"🔺"},{"id":"u2-mcq-8","q":"سادت الفوضى وانتهى عصر الدولة القديمة في أواخر عهد الملك ……","o":["سنفرو","بيبي الثاني","زوسر","خفرع"],"c":1,"x":"","emoji":"🏺"},{"id":"u2-mcq-9","q":"نجح حكام مدينة …… في إعادة توحيد البلاد وتأسيس الأسرة 11 في الدولة الوسطى.","o":["منف","أواريس","طيبة","أهناسيا"],"c":2,"x":"","emoji":"📜"},{"id":"u2-mcq-10","q":"الملك الذي نقل عاصمة البلاد من طيبة إلى إثيت تاوي (اللشت) هو ……","o":["منتوحتب الثاني","أمنمحات الأول","سنوسرت الثالث","أمنمحات الثالث"],"c":1,"x":"","emoji":"🏛"},{"id":"u2-mcq-11","q":"شيد الملك سنوسرت الثالث حصني …… وقمنة عند الجندل الثاني لحماية الحدود الجنوبية.","o":["سمنة","بوهين","طرة","أواريس"],"c":0,"x":"","emoji":"🔺"},{"id":"u2-mcq-12","q":"أمر الملك سنوسرت الثالث بحفر قناة …… لربط البحر الأحمر بالبحر المتوسط عن طريق النيل.","o":["السويس","سيزوستريس","أمير المؤمنين","سمنة"],"c":1,"x":"","emoji":"🏞️"},{"id":"u2-mcq-13","q":"أقام الملك أمنمحات الثالث سد …… عند مدخل بحيرة موريس لتخزين مياه الفيضان.","o":["العالي","اللاهون","سنار","أسوان"],"c":1,"x":"","emoji":"🏺"},{"id":"u2-mcq-14","q":"أول حاكمة مصرية يتم تسميتها على اسم الإله سبك هي الملكة ……","o":["حتشبسوت","سبك نفرو","نفرتاري","إياح حتب"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u2-mcq-15","q":"اتخذ الهكسوس من مدينة …… عاصمة لهم بشرق الدلتا.","o":["منف","طيبة","أواريس","إثيت تاوي"],"c":2,"x":"","emoji":"🏛"},{"id":"u2-mcq-16","q":"قتلت قوات الهكسوس الملك …… في ساحة المعركة وواصل ابناه الكفاح من بعده.","o":["سقنن رع الثاني","كامس","أحمس","سنوسرت"],"c":0,"x":"","emoji":"🔺"},{"id":"u2-mcq-17","q":"البطل الذي طرد الهكسوس نهائياً من مصر وملاحقتهم حتى فلسطين هو الملك ……","o":["كامس","أحمس الأول","تحتمس الثالث","رمسيس الثاني"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u2-mcq-18","q":"والدة الملكين كامس وأحمس التي لعبت دوراً كبيراً في التحرير هي الملكة ……","o":["حتشبسوت","إياح حتب","نفرتيتي","سبك نفرو"],"c":1,"x":"","emoji":"🏺"},{"id":"u2-mcq-19","q":"جعل الملك تحتمس الأول حاكم المنطقة من نبتة إلى إدفو يلقب بـ ……","o":["حاكم الإقليم","الابن الملكي لكوش","كاهن آمون","مشرف المحاجر"],"c":1,"x":"","emoji":"🏛️"},{"id":"u2-mcq-20","q":"المهندس الذي اختار منطقة وادي الملوك لدفن تحتمس الأول هو ……","o":["إيمحوتب","إنيني","كاعبر","حرخوف"],"c":1,"x":"","emoji":"🏛"},{"id":"u2-mcq-21","q":"أرسلت الملكة حتشبسوت بعثة تجارية مكونة من سفن إلى بلاد …… لجلب البخور والعاج.","o":["فينيقيا","بونت","النوبة","قرطاج"],"c":1,"x":"","emoji":"🔺"},{"id":"u2-mcq-22","q":"قاد الملك تحتمس الثالث 16 حملة انتصر في أشهرها بمعركة ……","o":["مجدو","قادش","سبيطلة","حطين"],"c":0,"x":"","emoji":"👑"},{"id":"u2-mcq-23","q":"قاد الملك تحتمس الثالث جيشه في معركة مجدو ضد تحالف أمراء الشام بقيادة أمير ……","o":["قادش","بابل","فينيقيا","أواريس"],"c":0,"x":"","emoji":"🏺"},{"id":"u2-mcq-24","q":"دعت ثورة الملك إخناتون الدينية إلى عبادة إله واحد هو الإله ……","o":["آمون","رع","آتون","أوزوريس"],"c":2,"x":"","emoji":"📜"},{"id":"u2-mcq-25","q":"اكتشفت مقبرة الملك توت عنخ آمون كاملة في وادي الملوك عام ……م.","o":["1822","1922","1952","2000"],"c":1,"x":"","emoji":"🏛"},{"id":"u2-mcq-26","q":"قاد الملك رمسيس الثاني معركة …… ضد الحيثيين وأبرم بعدها أول معاهدة سلام.","o":["مجدو","قادش","العريش","حطين"],"c":1,"x":"","emoji":"🔺"},{"id":"u2-mcq-27","q":"أنشأ الملك رمسيس الثاني معبداً خاصاً لزوجته الملكة …… في أبو سمبل.","o":["حتشبسوت","نفرتاري","إياح حتب","تي"],"c":1,"x":"","emoji":"👑"},{"id":"u2-mcq-28","q":"المؤسس الحقيقي للأسرة العشرين الذي تصدى لشعوب البحر المتوسط هو الملك ……","o":["رمسيس الثاني","رمسيس الثالث","أحمس","سيتي الأول"],"c":1,"x":"","emoji":"🌊"},{"id":"u2-mcq-29","q":"نقشت نصوص الأهرام بالخط …… على جدران الأهرامات.","o":["الهيراطيقي","الديموطيقي","الهيروغليفي","القبطي"],"c":2,"x":"","emoji":"🔺"},{"id":"u2-mcq-30","q":"أقام الملك أمنمحات الثالث مقياساً للنيل عند الجندل …… لمراقبة منسوب المياه.","o":["الأول","الثاني","الثالث","الرابع"],"c":1,"x":"","emoji":"🏛"},{"id":"u2-mcq-31","q":"اتخذ الملك أحمس الأول من مدينة …… عاصمة لمصر في بداية الدولة الحديثة.","o":["منف","طيبة","أون","أواريس"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u2-mcq-32","q":"أطلق المؤرخون على عصر الدولة الوسطى اسم عصر ……","o":["بناة الأهرام","الرخاء الاقتصادي","المجد الحربي","الاضمحلال"],"c":1,"x":"","emoji":"👑"},{"id":"u2-mcq-33","q":"أطلق على الملك سنفرو لقب الملك المحسن ……","o":["المحبوب","العظيم","المظفر","الشجاع"],"c":0,"x":"","emoji":"🏺"},{"id":"u2-mcq-34","q":"بنى الملك خفرع الهرم الأوسط وأمر بنحت تمثال ……","o":["الكاتب","أبو الهول","شيخ البلد","رمسيس"],"c":1,"x":"","emoji":"📜"},{"id":"u2-mcq-35","q":"استخرج الملك أمنمحات الثالث المعادن والأحجار وأرسل 24 بعثة إلى شبه جزيرة ……","o":["النوبة","سيناء","فينيقيا","بونت"],"c":1,"x":"","emoji":"🏛"},{"id":"u2-mcq-36","q":"جاءت قبائل الهكسوس الغازية إلى مصر قادمة من وسط قارة ……","o":["إفريقيا","أوروبا","آسيا","أستراليا"],"c":2,"x":"","emoji":"🇪🇬"},{"id":"u2-mcq-37","q":"استشهد الملك كامس أثناء معاركه ضد الهكسوس بعد أن طردهم من مصر ……","o":["السفلى","الوسطى","العليا","سيناء"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u2-mcq-38","q":"غير الملك توت عنخ آتون اسمه إلى توت عنخ آمون ونقل العاصمة من أخت أتون إلى ……","o":["طيبة","منف","أواريس","صان الحجر"],"c":0,"x":"","emoji":"🏺"},{"id":"u2-mcq-39","q":"امتدت الإمبراطورية المصرية في عهد تحتمس الثالث جنوباً حتى ما وراء الجندل ……","o":["الأول","الثاني","الرابع","السادس"],"c":2,"x":"","emoji":"🇪🇬"},{"id":"u2-mcq-40","q":"تم نحت تمثال أبو الهول بجسم أسد ليدل على القوة ورأس إنسان ليدل على ……","o":["العقل والحكمة","السرعة","التسامح","الثراء"],"c":0,"x":"","emoji":"🏛"},{"id":"u2-mcq-41","q":"شيد الملك أوسركاف مسلات ضخمة ومعابد مكشوفة للإله رع في منطقة ……","o":["سقارة","أبي صير","الجيزة","الأقصر"],"c":1,"x":"","emoji":"🔺"},{"id":"u2-mcq-42","q":"سُمي عصر الدولة الحديثة بعصر المجد الحربي وعصر بناة ……","o":["الأهرام","الإمبراطورية","الحصون","القنوات"],"c":1,"x":"","emoji":"👑"},{"id":"u2-mcq-43","q":"خاض الملك رمسيس الثاني حرباً ضد الحيثيين استمرت 15 عاماً وانتهت بـ ……","o":["هزيمة مصر","إبرام أول معاهدة سلام","احتلال الشام","تدمير بابل"],"c":1,"x":"","emoji":"🏺"},{"id":"u2-mcq-44","q":"انتشرت عبادة الإله المصري …… في بعض أنحاء إفريقيا كأوغندا في الدولة القديمة.","o":["الصقر (حورس)","آتون","سوبك","بتاح"],"c":0,"x":"","emoji":"🇪🇬"},{"id":"u2-mcq-45","q":"تم اكتشاف التحنيط في بعض جثث ملوك وأمراء دولة …… تأثراً بالتحنيط المصري.","o":["تونس","الكونغو","غانا","مالي"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u2-mcq-46","q":"كانت تجارة مصر مع كوش بالدولة الوسطى تتضمن تبادل العاج والعطور وزيت ……","o":["الزيتون والنخيل","الذرة","الصويا","السمسم"],"c":0,"x":"","emoji":"👑"},{"id":"u2-mcq-47","q":"أقام المصريون القدماء مراكز ومحطات تجارية لتخزين السلع جنوباً على طول نهر ……","o":["النيجر","النيل","الكونغو","الزامبيزي"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u2-mcq-48","q":"تم نقل الخشب الجيد (الأرز) لمصر في عهد سنفرو وخوفو قادماً من بلاد ……","o":["بونت","فينيقيا","النوبة","كوش"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u2-mcq-49","q":"استطاع الملك منتوحتب الثاني الانتصار على ملوك مدينة …… بالوجه البحري.","o":["أهناسيا","منف","طيبة","أواريس"],"c":0,"x":"","emoji":"📜"},{"id":"u2-mcq-50","q":"يمثل وادي الملوك في الأقصر الموقع الذي اختاره ملوك الدولة …… لدفنهم بدلاً من الأهرامات.","o":["القديمة","الوسطى","الحديثة","العتيقة"],"c":2,"x":"","emoji":"🔺"}]},{"id":"u3","n":"النظم البيئية في إفريقيا","e":"🌿","tf":[{"id":"u3-tf-1","q":"يمثل النظام البيئي منطقة جغرافية متكاملة تضم مكونات حية وغير حية تتفاعل فيما بينها.","a":true,"x":"","emoji":"🌿"},{"id":"u3-tf-2","q":"يعد الغلاف الحيوي لكوكب الأرض أكبر النظم البيئية على إطلاقها.","a":true,"x":"","emoji":"🌳"},{"id":"u3-tf-3","q":"التوازن البيئي هو حالة من الاختلال والاضطراب المستمر في عناصر الطبيعة.","a":false,"x":"التصويب: التوازن البيئي هو حالة من الاستقرار والتفاعل الموزون بين مكونات البيئة.","emoji":"🦁"},{"id":"u3-tf-4","q":"تمتد الغابات المدارية المطيرة (الاستوائية) بشكل رئيسي بين دائرتي عرض 10° شمالاً و 10° جنوباً.","a":true,"x":"","emoji":"🌴"},{"id":"u3-tf-5","q":"يتميز نظام الغابات المدارية المطيرة بارتفاع المدى الحراري السنوي.","a":false,"x":"التصويب: يتميز بانخفاض المدى الحراري السنوي لثبات الحرارة والغزارة طوال العام.","emoji":"🌲"},{"id":"u3-tf-6","q":"تشمل أشجار الغابات المدارية المطيرة الماهوجني والأبنوس والمطاط والكاكاو.","a":true,"x":"","emoji":"🌲"},{"id":"u3-tf-7","q":"تتميز الغابات المدارية المطيرة بكثرة الحيوانات الضخمة آكلة العشب كالفيلة.","a":false,"x":"التصويب: تندر بها الحيوانات الضخمة لصعوبة الحركة وتكثر القردة والزواحف والتماسيح.","emoji":"🌲"},{"id":"u3-tf-8","q":"تتسم تربة الغابات المدارية المطيرة باللون الأحمر لغناها بأكسيد الحديد.","a":true,"x":"","emoji":"🌲"},{"id":"u3-tf-9","q":"تمتص غابات حوض نهر الكونغو انبعاثات كربونية أكبر من تلك الصادرة من قارة إفريقيا بأكملها.","a":true,"x":"","emoji":"🌳"},{"id":"u3-tf-10","q":"يمتد نظام غابات البحر المتوسط بين دائرتي عرض 30° و 45° شمالاً وجنوباً.","a":true,"x":"","emoji":"🌊"},{"id":"u3-tf-11","q":"يتميز مناخ غابات البحر المتوسط بأنه حار ممطر صيفاً دافئ جاف شتاءً.","a":false,"x":"التصويب: مناخها حار جاف صيفاً دافئ ممطر شتاءً.","emoji":"🌊"},{"id":"u3-tf-12","q":"أشجار غابات البحر المتوسط دائمة الخضرة وأوراقها صغيرة مغطاة بطبقة شمعية.","a":true,"x":"","emoji":"🌊"},{"id":"u3-tf-13","q":"تشمل أشجار غابات البحر المتوسط الأرز والصنوبر والبلوط الفليني.","a":true,"x":"","emoji":"🌊"},{"id":"u3-tf-14","q":"بلغت خسارة إفريقيا لمساحات الغابات المحترقة أكثر من ثلثي المساحة المحترقة بالعالم.","a":true,"x":"","emoji":"🌲"},{"id":"u3-tf-15","q":"يقع نظام حشائش السافانا في منطقة انتقالية بين الغابات المدارية المطيرة والصحاري الحارة.","a":true,"x":"","emoji":"🦁"},{"id":"u3-tf-16","q":"تمتد حشائش السافانا بين دائرتي عرض 10° و 18° شمال وجنوب دائرة الاستواء.","a":true,"x":"","emoji":"🦁"},{"id":"u3-tf-17","q":"تسقط الأمطار في نظام حشائش السافانا في فصل الشتاء.","a":false,"x":"التصويب: تسقط الأمطار في فصل الصيف وتتميز بالارتفاع الحراري.","emoji":"🦁"},{"id":"u3-tf-18","q":"تنمو السافانا الغنية (البستانية) بالقرب من نظام الصحاري الحارة.","a":false,"x":"التصويب: تنمو بالقرب من الغابات المدارية المطيرة وتتخللها أشجار كالسنط.","emoji":"🦁"},{"id":"u3-tf-19","q":"يطلق على نظام حشائش السافانا حديقة حيوان طبيعية لكثرة آكلات العشب وآكلات اللحوم.","a":true,"x":"","emoji":"🦁"},{"id":"u3-tf-20","q":"تنمو حشائش السنط في السافانا الغنية وتعد مصدر للحصول على الصمغ.","a":true,"x":"","emoji":"🦁"},{"id":"u3-tf-21","q":"تمتد حشائش الإستبس (المعتدلة) في جنوب إفريقيا بإقليم الفلد بين عرض 24° و 32° جنوباً.","a":true,"x":"","emoji":"🌿"},{"id":"u3-tf-22","q":"تستغل حشائش الإستبس كمراعٍ طبيعية للأغنام والماشية.","a":true,"x":"","emoji":"🌳"},{"id":"u3-tf-23","q":"تشغل الصحاري نحو ثلث مساحة اليابس على كوكب الأرض.","a":true,"x":"","emoji":"🦁"},{"id":"u3-tf-24","q":"تقع الصحاري الحارة في إفريقيا بين دائرتي عرض 18° و 30° شمالاً وجنوباً.","a":true,"x":"","emoji":"🌴"},{"id":"u3-tf-25","q":"تتميز الصحاري الحارة بانخفاض المدى الحراري اليومي والسنوي.","a":false,"x":"التصويب: تتميز بارتفاع وتطرف المدى الحراري اليومي والسنوي.","emoji":"🌧"},{"id":"u3-tf-26","q":"تستطيع النباتات الصحراوية كالصبار والأكاسيا التكيف مع الجفاف بجذور طويلة أو سيقان مخزنة للماء.","a":true,"x":"","emoji":"🏜️"},{"id":"u3-tf-27","q":"يعيش الغزال المصري في النظم الصحراوية ويتغذى على أشجار السيال (الأكاسيا).","a":true,"x":"","emoji":"🇪🇬"},{"id":"u3-tf-28","q":"طائر الحباري من الطيور المهددة بالانقراض في الصحراء الكبرى.","a":true,"x":"","emoji":"🏜️"},{"id":"u3-tf-29","q":"تعد النظم البيئية المائية المورد الأول للأكسجين والغذاء والبروتين السمكي.","a":true,"x":"","emoji":"🌴"},{"id":"u3-tf-30","q":"تشمل النظم البيئية للمياه العذبة الأنهار والبحيرات العذبة والمستنقعات.","a":true,"x":"","emoji":"🌧"},{"id":"u3-tf-31","q":"حوض نهر الكونغو هو ثاني أغنى أحواض الأنهار في التنوع البيولوجي بعد نهر الأمازون.","a":true,"x":"","emoji":"🌳"},{"id":"u3-tf-32","q":"شهدت بحيرة فيكتوريا أكبر انقراض جماعي للفقاريات في العصر الحديث بسبب التلوث وإدخال أنواع غريبة.","a":true,"x":"","emoji":"🌳"},{"id":"u3-tf-33","q":"تعد مستنقعات السد في جنوب السودان من النظم البرمائية للأراضي الرطبة العذبة.","a":true,"x":"","emoji":"🦁"},{"id":"u3-tf-34","q":"تنمو أشجار المانجروف في الشواطئ البحرية الضحلة المحمية في المناطق المدارية.","a":true,"x":"","emoji":"🧭"},{"id":"u3-tf-35","q":"تأتي قارة إفريقيا في المرتبة الأولى عالمياً في مساحة نبات المانجروف.","a":false,"x":"التصويب: تأتي في المرتبة الثانية بعد قارة آسيا.","emoji":"🌧"},{"id":"u3-tf-36","q":"أعلنت جميع مناطق المانجروف في مصر (نبق وعلبة وحماطة) محميات طبيعية.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u3-tf-37","q":"تقع معظم الشعاب المرجانية في مصر على سواحل البحر المتوسط.","a":false,"x":"التصويب: تقع على سواحل البحر الأحمر كالغردقة ورأس محمد ودهب.","emoji":"🌊"},{"id":"u3-tf-38","q":"توفر الشعاب المرجانية المأوى والحماية لأكثر من 25% من الكائنات البحرية.","a":true,"x":"","emoji":"🦁"},{"id":"u3-tf-39","q":"تقع محمية الزرانيق والبردويل بشمال سيناء ضمن نظم الأراضي الرطبة المالحة.","a":true,"x":"","emoji":"🌴"},{"id":"u3-tf-40","q":"أطلقت الأمم المتحدة مبادرة الشبكات الشمسية الصغيرة لتوليد الكهرباء الخضراء بإفريقيا.","a":true,"x":"","emoji":"🌧"},{"id":"u3-tf-41","q":"تأسس الصندوق الإفريقي لتغير المناخ عام 2014م لمساعدة الدول الإفريقية.","a":true,"x":"","emoji":"🌦️"},{"id":"u3-tf-42","q":"أسست وانجاري ماثاي الكينية حركة الحزام الأخضر وزرعت أكثر من 30 مليون شجرة.","a":true,"x":"","emoji":"🌳"},{"id":"u3-tf-43","q":"حازت وانجاري ماثاي الكينية على جائزة نوبل للسلام لجهودها في حماية البيئة.","a":true,"x":"","emoji":"🦁"},{"id":"u3-tf-44","q":"الغابات المطيرة الاستوائية هي بيئة فقيرة جداً في الكائنات الحية.","a":false,"x":"التصويب: تعد من أغنى النظم البيئية تنوعاً حيوياً على كوكب الأرض.","emoji":"🌴"},{"id":"u3-tf-45","q":"تربة غابات البحر المتوسط تربة صالحة للزراعة وتتنوع ألوانها بين الأحمر والبني والأسود.","a":true,"x":"","emoji":"🌊"},{"id":"u3-tf-46","q":"السافانا الفقيرة هي حشائش قصيرة تقع بالقرب من نطاق الصحاري الحارة.","a":true,"x":"","emoji":"🦁"},{"id":"u3-tf-47","q":"يرجع السبب الرئيسي لنمو الجليد فوق قمة كلمنجارو إلى الارتفاع الشديد عن سطح البحر.","a":true,"x":"","emoji":"🌳"},{"id":"u3-tf-48","q":"تمثل الأراضي الرطبة العذبة مصداً يقلل من انبعاثات ثاني أكسيد الكربون والاحتباس الحراري.","a":true,"x":"","emoji":"🦁"},{"id":"u3-tf-49","q":"بحيرة المنزلة والبردويل بمصر هي بحيرات عذبة تنمو بها أسماك النيل.","a":false,"x":"التصويب: بحيرات ساحلية مالحة شمال مصر.","emoji":"🏞️"},{"id":"u3-tf-50","q":"تهدف رؤية مصر 2030 إلى التوسع في إنتاج الطاقة النظيفة وإنشاء المدن الخضراء الذكية.","a":true,"x":"","emoji":"🇪🇬"}],"mcq":[{"id":"u3-mcq-1","q":"يمتد نظام الغابات المدارية المطيرة في إفريقيا أساساً بين دائرتي عرض ……","o":["10°ش - 10°ج","18°ش - 30°ش","30°ش - 45°ش","24°ج - 32°ج"],"c":0,"x":"","emoji":"🌲"},{"id":"u3-mcq-2","q":"تتسم الغابات المدارية المطيرة بـ …… المدى الحراري السنوي.","o":["ارتفاع","انخفاض","تذبذب","تطرف"],"c":1,"x":"","emoji":"🌲"},{"id":"u3-mcq-3","q":"من الأشجار الصلبة ذات القيمة الاقتصادية العالية في الغابات الاستوائية شجر ……","o":["الماهوجني والأبنوس","الأرز","الصنوبر","الزيتون"],"c":0,"x":"","emoji":"🌴"},{"id":"u3-mcq-4","q":"تتسم تربة الغابات الاستوائية باللون …… لغناها بأكسيد الحديد.","o":["الأحمر","الأسود","الأصفر","الأبيض"],"c":0,"x":"","emoji":"🌴"},{"id":"u3-mcq-5","q":"يمتد نظام غابات البحر المتوسط في المناطق الواقعة بين دائرتي عرض ……","o":["10° - 10°","18° - 30°","30° - 45°","0° - 10°"],"c":2,"x":"","emoji":"🌊"},{"id":"u3-mcq-6","q":"يتسم مناخ غابات البحر المتوسط بأنه حار جاف صيفاً و ……","o":["بارد ممطر شتاءً","دافئ ممطر شتاءً","شديد البرودة صيفاً","جاف طوال العام"],"c":1,"x":"","emoji":"🌊"},{"id":"u3-mcq-7","q":"تتميز أوراق أشجار غابات البحر المتوسط بكونها مغطاة بطبقة …… لتقليل النتح.","o":["شمعية","شوكية","قطنية","جيرية"],"c":0,"x":"","emoji":"🌊"},{"id":"u3-mcq-8","q":"تمتد حشائش السافانا الحارة في النطاق الانتقالي بين دائرتي عرض ……","o":["10° - 18° شمالاً وجنوباً","30° - 45°","18° - 30°","0° - 5°"],"c":0,"x":"","emoji":"🦁"},{"id":"u3-mcq-9","q":"يطلق على نظام حشائش السافانا اسم حديقة …… الطبيعية.","o":["الحيوان","النبات","البحار","الطيور"],"c":0,"x":"","emoji":"🦁"},{"id":"u3-mcq-10","q":"تسقط الأمطار في نظام حشائش السافانا في فصل ……","o":["الشتاء","الصيف","الربيع","الخريف"],"c":1,"x":"","emoji":"🦁"},{"id":"u3-mcq-11","q":"السافانا التي تتخللها أشجار كثيفة وتنمو بالقرب من الغابات الاستوائية هي السافانا ……","o":["الفقيرة","الغنية (البستانية)","المكشوفة","الصحراوية"],"c":1,"x":"","emoji":"🦁"},{"id":"u3-mcq-12","q":"يستخرج الصمغ العربي من أشجار …… التي تنمو في السافانا.","o":["السنط","الأبنوس","المطاط","البلوط"],"c":0,"x":"","emoji":"🦁"},{"id":"u3-mcq-13","q":"تنمو حشائش الإستبس المعتدلة جنوب إفريقيا في إقليم ……","o":["الفلد","الكاب","الصحراء الكبرى","كالاهاري"],"c":0,"x":"","emoji":"🦁"},{"id":"u3-mcq-14","q":"تشغل الصحاري الحارة النطاق الفلكي الواقع بين دائرتي عرض ……","o":["10° - 18°","18° - 30°","30° - 45°","0° - 10°"],"c":1,"x":"","emoji":"🌴"},{"id":"u3-mcq-15","q":"يتسم مناخ الصحاري الحارة بـ …… المدى الحراري اليومي والسنوي.","o":["انخفاض","ثبات","ارتفاع وتطرف","انعدام"],"c":2,"x":"","emoji":"🌧"},{"id":"u3-mcq-16","q":"من الحيوانات المتكيفة في الصحاري المصرية والتي تتغذى على الأكاسيا غزال ……","o":["الريم","المصري","المها","البري"],"c":1,"x":"","emoji":"🦁"},{"id":"u3-mcq-17","q":"طائر صحراوي مهدد بالانقراض في الصحراء الكبرى هو طائر ……","o":["الحباري","النورس","صقر الجديان","الهدهد"],"c":0,"x":"","emoji":"🏜️"},{"id":"u3-mcq-18","q":"يأتي حوض نهر …… في المرتبة الثانية عالمياً من حيث التنوع البيولوجي المائي بعد الأمازون.","o":["النيل","النيجر","الكونغو","الزامبيزي"],"c":2,"x":"","emoji":"🦁"},{"id":"u3-mcq-19","q":"حدث أكبر انقراض جماعي للفقاريات في العصر الحديث في بحيرة ……","o":["تانا","فيكتوريا","تشاد","ناصر"],"c":1,"x":"","emoji":"🌴"},{"id":"u3-mcq-20","q":"تقع مستنقعات «السد» الشهيرة كواحدة من الأراضي الرطبة في دولة ……","o":["مصر","جنوب السودان","نيجيريا","كينيا"],"c":1,"x":"","emoji":"🌧"},{"id":"u3-mcq-21","q":"تنمو نباتات المانجروف الساحلية في المناطق البحرية الضحلة بالدول المدارية وتأتي إفريقيا في المرتبة …… عالمياً.","o":["الأولى","الثانية","الثالثة","الرابعة"],"c":1,"x":"","emoji":"🧭"},{"id":"u3-mcq-22","q":"أعلنت منطقة المانجروف في محمية …… بمصر محميات طبيعية.","o":["نبق وعلبة وحماطة","رأس محمد فقط","سيوة","البردويل"],"c":0,"x":"","emoji":"🇪🇬"},{"id":"u3-mcq-23","q":"تنتشر الشعاب المرجانية بمصر في مياه البحر ……","o":["المتوسط","الأحمر","الميت","الأسود"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u3-mcq-24","q":"تقع محمية حوض آركين للتراث العالمي للأراضي الرطبة في دولة ……","o":["تونس","موريتانيا","المغرب","مصر"],"c":1,"x":"","emoji":"🌴"},{"id":"u3-mcq-25","q":"مؤسسة حركة الحزام الأخضر الكينية والحاصلة على جائزة نوبل هي الناشطة ……","o":["وانجاري ماثاي","سيسيليا","أمينة","مريم"],"c":0,"x":"","emoji":"🌧"},{"id":"u3-mcq-26","q":"المحمية الشهيرة للشعاب المرجانية في جنوب سيناء والمصنفة تراثاً عالمياً هي محمية ……","o":["نبق","رأس محمد","علبة","اشتوم الجميل"],"c":1,"x":"","emoji":"🌿"},{"id":"u3-mcq-27","q":"تمتص غابات الكونغو كميات ضخمة من غاز …… مما ينقي الغلاف الجوي.","o":["الأكسجين","ثاني أكسيد الكربون","النيتروجين","الهيدروجين"],"c":1,"x":"","emoji":"🌳"},{"id":"u3-mcq-28","q":"تتميز أشجار غابات البحر المتوسط بكونها دائمة ……","o":["التساقط","الخضرة","الجفاف","التزهر"],"c":1,"x":"","emoji":"🌊"},{"id":"u3-mcq-29","q":"تنمو حشائش السافانا الفقيرة بالقرب من نطاق ……","o":["الغابات","الصحاري الحارة","الإستبس","البحار"],"c":1,"x":"","emoji":"🦁"},{"id":"u3-mcq-30","q":"تسقط الأمطار على نظام غابات البحر المتوسط في فصل ……","o":["الصيف","الشتاء","الخريف","الربيع"],"c":1,"x":"","emoji":"🌧️"},{"id":"u3-mcq-31","q":"تتميز تربة نظام حشائش السافانا بلونها …… وغناها بالمواد العضوية.","o":["الأحمر","الأسود","الأصفر","الأبيض"],"c":1,"x":"","emoji":"🦁"},{"id":"u3-mcq-32","q":"يمتد إقليم حشائش الإستبس بين نطاق غابات البحر المتوسط ونطاق ……","o":["الغابات الاستوائية","الصحاري الحارة","السافانا الغنية","البحيرات"],"c":1,"x":"","emoji":"🌊"},{"id":"u3-mcq-33","q":"تعد الصحراء …… أكبر صحراء حارة في العالم مساحة.","o":["الكبرى","كلهاري","ناميبيا","العربية"],"c":0,"x":"","emoji":"🏜️"},{"id":"u3-mcq-34","q":"تعيش في غابات البحر المتوسط حيوانات مثل ……","o":["الفيلة والزراف","الأغنام والماعز والثعالب","النمور والتماسيح","الغزلان والأسود"],"c":1,"x":"","emoji":"🌊"},{"id":"u3-mcq-35","q":"تنمو بالقرب من الأنهار في نطاق الإستبس أشجار بينما تنمو في المناطق الأقل مطراً ……","o":["الحشائش والأعشاب","الصبار","المانجروف","النخيل"],"c":0,"x":"","emoji":"🌧"},{"id":"u3-mcq-36","q":"تتميز أشجار السيال والصبار بقبول الجفاف من خلال امتداد جذورها أو خزن الماء في ……","o":["أوراقها","سيقانها وجذورها","ثمارها","أزهارها"],"c":1,"x":"","emoji":"🏜️"},{"id":"u3-mcq-37","q":"تسمى الأراضي المشبعة بالمياه بصورة دائمة أو موسمية باسم الأراضي ……","o":["الصحراوية","الرطبة","المرتفعة","الجبلية"],"c":1,"x":"","emoji":"🌳"},{"id":"u3-mcq-38","q":"تقع بحيرة البردويل والزرانيق للأراضي الرطبة المالحة في محافظة ……","o":["شمال سيناء","البحر الأحمر","كفر الشيخ","مطروح"],"c":0,"x":"","emoji":"🦁"},{"id":"u3-mcq-39","q":"أسست دول إفريقيا الصندوق الإفريقي لتغير المناخ عام ……م.","o":["2000","2014","2020","2022"],"c":1,"x":"","emoji":"🌦️"},{"id":"u3-mcq-40","q":"مبادرة إفريقيا لاستعادة المناظر الطبيعية للغابات تهدف لاستعادة 260 مليون فدان بحلول عام ……م.","o":["2025","2030","2050","2063"],"c":1,"x":"","emoji":"🌧"},{"id":"u3-mcq-41","q":"زرعت حركة الحزام الأخضر في إفريقيا أكثر من …… مليون شجرة.","o":["5","10","30","100"],"c":2,"x":"","emoji":"🌿"},{"id":"u3-mcq-42","q":"تنمو أشجار الأرز والصنوبر والبلوط الفليني في نظام ……","o":["الغابات الاستوائية","غابات البحر المتوسط","السافانا","المانجروف"],"c":1,"x":"","emoji":"🌳"},{"id":"u3-mcq-43","q":"تعيش في الغابات الاستوائية حيوانات تسلقية وقارضة مثل ……","o":["القردة والأفاعي","الأغنام والماعز","الغزلان والخيول","الماشية والجمال"],"c":0,"x":"","emoji":"🌴"},{"id":"u3-mcq-44","q":"يرجع انخفاض المدى الحراري في الغابات الاستوائية إلى ثبات درجات الحرارة وغزارة ……","o":["الرياح","الأمطار طوال العام","الثلوج","الجفاف"],"c":1,"x":"","emoji":"🌴"},{"id":"u3-mcq-45","q":"يمتد نظام الصحاري الحارة جنوب قارة إفريقيا في صحراء …… وصحراء ناميبيا.","o":["النوبة","كلهاري","الشطوط","العوينات"],"c":1,"x":"","emoji":"🌧"},{"id":"u3-mcq-46","q":"صقر الجديان الإفريقي هو أحد الطيور التي تعيش في نظام حشائش ……","o":["السافانا","الإستبس","الاستوائية","الصحراوية"],"c":1,"x":"","emoji":"🌿"},{"id":"u3-mcq-47","q":"تعتبر الشعاب المرجانية بيئة مثالية لسياحة الغوص والاستجمام في مدينة …… بمصر.","o":["الإسكندرية","الغردقة ودهب","مطروح","بورسعيد"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u3-mcq-48","q":"تقع بحيرة تشاد العذبة في قارة إفريقيا ضمن النظم البحيرية في نطاق ……","o":["السافانا والصحراء","الغابات الاستوائية","البحر المتوسط","الكاب"],"c":0,"x":"","emoji":"🦁"},{"id":"u3-mcq-49","q":"تتصف تربة الغابات الاستوائية بأنها فقيرة في الأملاح القابلة للذوبان رغم كثرة النباتات بسبب غزارة ……","o":["الجفاف","الأمطار والحرارة","الرياح","التلوث"],"c":1,"x":"","emoji":"🌴"},{"id":"u3-mcq-50","q":"تهدف وثيقة أجندة إفريقيا 2063 («إفريقيا التي نريدها») إلى تحقيق التنمية …… والاصلاح البيئي.","o":["المؤقتة","المستدامة","السريعة","التجارية"],"c":1,"x":"","emoji":"🌧"}]},{"id":"u4","n":"علاقة مصر بإفريقيا في العصور الوسطى","e":"🕌","tf":[{"id":"u4-tf-1","q":"وصل المسلمون الأوائل إلى إفريقيا لأول مرة أثناء الهجرة إلى بلاد الحبشة.","a":true,"x":"","emoji":"🕌"},{"id":"u4-tf-2","q":"تعد شبه جزيرة سيناء المعبر المائي الوحيد بين شبه الجزيرة العربية وإفريقيا.","a":false,"x":"التصويب: سيناء هي المعبر البري الوحيد (أما المعابر المائية فهي البحر الأحمر وباب المندب).","emoji":"📜"},{"id":"u4-tf-3","q":"لعب التجار المسلمون دوراً بارزاً في نشر الإسلام بأخلاقهم وصدقهم وأمانتهم.","a":true,"x":"","emoji":"🕌"},{"id":"u4-tf-4","q":"تحولت مدينة كانو في نيجيريا ومدينة تمبكتو في مالي إلى مراكز ثقافية إسلامية.","a":true,"x":"","emoji":"👑"},{"id":"u4-tf-5","q":"تم فتح مصر على يد القائد عمرو بن العاص في عهد الخليفة عمر بن الخطاب.","a":true,"x":"","emoji":"🕌"},{"id":"u4-tf-6","q":"حاصر عمرو بن العاص مدينة طرابلس لمدة شهر حتى انحسرت المياه عن شواطئها.","a":true,"x":"","emoji":"🕌"},{"id":"u4-tf-7","q":"نجح القائد عبد الله بن أبي السرح في فتح مدينة سبيطلة بتونس بعد هزيمة الروم.","a":true,"x":"","emoji":"📜"},{"id":"u4-tf-8","q":"أصبحت اللغة العربية اللغة الرسمية في دول إفريقية مثل الصومال وموريتانيا.","a":true,"x":"","emoji":"🐪"},{"id":"u4-tf-9","q":"جامع سنكوري بمدينة تمبكتو في مالي كان منارة علمية لتدريس العلوم الإسلامية.","a":true,"x":"","emoji":"🕌"},{"id":"u4-tf-10","q":"خصص الأزهر الشريف رواق الجبرتية لطلاب شمال إفريقيا والمغرب العربي.","a":false,"x":"التصويب: رواق الجبرتية خصص لطلاب الحبشة والبحر الأحمر (رواق المغاربة لطلاب المغرب).","emoji":"📚"},{"id":"u4-tf-11","q":"كانت الكنيسة الحبشية تابعة للكنيسة المصرية ويتم تعيين مطران مصري لها.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u4-tf-12","q":"ساعد المماليك حكام بلاد الحبشة في تنظيم الإدارة وجباية الأموال وتطوير الجيش.","a":true,"x":"","emoji":"⚔️"},{"id":"u4-tf-13","q":"عد مرور فريضة الحج عبر مصر من أهم عوامل قيام العلاقات الثقافية مع إفريقيا.","a":true,"x":"","emoji":"🕋"},{"id":"u4-tf-14","q":"كانت مصر الوسيط الاقتصادي الوحيد لنقل سلع الشرق إلى قارة إفريقيا.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u4-tf-15","q":"فر العديد من بني أمية إلى السودان بعد قيام الدولة العباسية ونشروا الإسلام هناك.","a":true,"x":"","emoji":"🕌"},{"id":"u4-tf-16","q":"تأسست مملكة غانة ومملكة مالي كإحدى الممالك الإسلامية العظيمة في غرب إفريقيا.","a":true,"x":"","emoji":"🕌"},{"id":"u4-tf-17","q":"استخدم المسلمون طريق البحر الأحمر وحفروا خليج أمير المؤمنين لنقل التجارة والمؤن.","a":true,"x":"","emoji":"🌊"},{"id":"u4-tf-18","q":"رفض سكان شمال إفريقيا الفتح الإسلامي وقاوموه بسبب العدل والحرية.","a":false,"x":"التصويب: رحبوا بالفتح الإسلامي للتخلص من ظلم واضطهاد الروم.","emoji":"🕌"},{"id":"u4-tf-19","q":"كفل الفتح الإسلامي حرية العقيدة والعبادة لأصحاب الديانات الأخرى دون إكراه.","a":true,"x":"","emoji":"🕌"},{"id":"u4-tf-20","q":"أحدث الإسلام ذوباناً عرقياً بين العرب والأفارقة من خلال الزواج والمصاهرة.","a":true,"x":"","emoji":"🕌"},{"id":"u4-tf-21","q":"خصص الأزهر الشريف الإقامة والرواتب والخدمات بالمجان للطلاب الوافدين.","a":true,"x":"","emoji":"📚"},{"id":"u4-tf-22","q":"تولى عمرو بن العاص فتح إقليم برقة غرب مصر لتأمين الحدود المصرية.","a":true,"x":"","emoji":"🕌"},{"id":"u4-tf-23","q":"استمرت هجرات العرب المسلمين لإفريقيا بحثاً عن المعادن والأحجار الكريمة.","a":true,"x":"","emoji":"🐪"},{"id":"u4-tf-24","q":"أرسل الخليفة الأموي عبد الملك بن مروان البنائين للساحل الشرقي لإفريقيا.","a":true,"x":"","emoji":"⚔"},{"id":"u4-tf-25","q":"أتاح الإسلام للمرأة حرية اختيار الزوج وحق الحضانة والميراث ونظم الأسرة.","a":true,"x":"","emoji":"🕌"},{"id":"u4-tf-26","q":"نشأ جامع الأزهر الشريف بالقاهرة وأصبح المركز الفكري والتنويري للإسلام في العالم.","a":true,"x":"","emoji":"📚"},{"id":"u4-tf-27","q":"استوردت مصر من إفريقيا العاج وريش النعام والصمغ والجلود في العصور الوسطى.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u4-tf-28","q":"منح مطارنة مصر بالحبشة مكانة رفيعة تلي مكانة الملك في البلاط الحبشي.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u4-tf-29","q":"عرفت إفريقيا الإسلام لأول مرة عندما هاجر الصحابة إلى بلاد الحبشة.","a":true,"x":"","emoji":"🕌"},{"id":"u4-tf-30","q":"تعد مدينة الفسطاط أول عاصمة إسلامية بنيت في إفريقيا على يد عمرو بن العاص.","a":true,"x":"","emoji":"🕌"},{"id":"u4-tf-31","q":"اتخذت القاهرة مركزاً للسلطة السياسية والدينية في عصر المماليك والخلافة العباسية.","a":true,"x":"","emoji":"⚔️"},{"id":"u4-tf-32","q":"سادت عادات الغش والربا بين التجار المسلمين في الموانئ الإفريقية.","a":false,"x":"التصويب: تميز التجار المسلمون بالأمانة والصدق ورفض التعامل بالربا والغش.","emoji":"📜"},{"id":"u4-tf-33","q":"أنشئ رواق المغاربة بالأزهر الشريف خصيصاً لطلاب الحبشة وإثيوبيا.","a":false,"x":"التصويب: خصص لطلاب شمال إفريقيا وبلاد المغرب العربي.","emoji":"📚"},{"id":"u4-tf-34","q":"اشتهرت المنسوجات والسجاد والأواني المصرية بالجودة والدقة العالية لدى إفريقيا.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u4-tf-35","q":"تم فتح مدينة طرابلس دون حصار نظرًا لعدم وجود أسوار لها.","a":false,"x":"التصويب: حاصرتها قوات عمرو بن العاص شهراً كاملاً حتى انحسر الماء عن الشاطئ.","emoji":""},{"id":"u4-tf-36","q":"سبيطلة هي المدينة التي دارت فيها المعركة بين عبد الله بن أبي السرح والروم.","a":true,"x":"","emoji":"🕌"},{"id":"u4-tf-37","q":"ارتبط انتشار الإسلام بين سكان إفريقيا بانتشار تعلم اللغة العربية.","a":true,"x":"","emoji":"🕌"},{"id":"u4-tf-38","q":"تولى المماليك حماية الحرمين الشريفين وطرق الحج في العصور الوسطى.","a":true,"x":"","emoji":"⚔️"},{"id":"u4-tf-39","q":"كانت التجارة بين مصر وإفريقيا تعبر عبر الصحراء الكبرى بواسطة القوافل.","a":true,"x":"","emoji":"🏜️"},{"id":"u4-tf-40","q":"عثر على أوانٍ وفخار وعملات مصرية تاريخية في مناطق بالساحل الغربي لإفريقيا.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u4-tf-41","q":"تعد دولة نيجيريا من الدول الإفريقية التي ظهرت بها مراكز تجارية إسلامية.","a":true,"x":"","emoji":"🕌"},{"id":"u4-tf-42","q":"استعان ملوك الحبشة بالمماليك المصريين لتطوير نظم جباية الأموال والدواوين.","a":true,"x":"","emoji":"⚔️"},{"id":"u4-tf-43","q":"منع الإسلام المرأة الإفريقية من حق الملكية أو الميراث.","a":false,"x":"التصويب: منح الإسلام المرأة حق الميراث والملكية وحرية اختيار الزوج.","emoji":"🕌"},{"id":"u4-tf-44","q":"قاد موسى بن نصير وعقبة بن نافع الفتوحات الإسلامية في بلاد المغرب العربي.","a":true,"x":"","emoji":"🕌"},{"id":"u4-tf-45","q":"أرسلت القبائل الإفريقية أبناءها إلى معاهد العلم بمصر لتلقي العلوم الشرعية.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u4-tf-46","q":"أعيد حفر قناة خليج أمير المؤمنين في عهد الخليفة عمر بن الخطاب.","a":true,"x":"","emoji":"🕌"},{"id":"u4-tf-47","q":"تعتبر مدينة تمبكتو في مالي حاضرة العلم والثقافة الإسلامية بغرب إفريقيا.","a":true,"x":"","emoji":"🕌"},{"id":"u4-tf-48","q":"تميز الفتح الإسلامي لشمال إفريقيا بالقتل والتدمير وإجبار السكان على الإسلام.","a":false,"x":"التصويب: تميز بالسماحة والعدل وحرية العقيدة ومحبة السكان للفتوحات.","emoji":"🕌"},{"id":"u4-tf-49","q":"كانت القاهرة في القرنين 14 و 15 الميلاديين محط أنظار علماء العالم الإسلامي وابن خلدون.","a":true,"x":"","emoji":"🕌"},{"id":"u4-tf-50","q":"تمتلك مصر تاريخاً زاخراً من العلاقات الحضارية والثقافية مع دول قارة إفريقيا.","a":true,"x":"","emoji":"🇪🇬"}],"mcq":[{"id":"u4-mcq-1","q":"عرفت إفريقيا الإسلام لأول مرة عندما أشار النبي (ص) على أصحابه بالهجرة إلى ……","o":["مصر","بلاد الحبشة","تونس","مالي"],"c":1,"x":"","emoji":"🕌"},{"id":"u4-mcq-2","q":"المعبر البري الوحيد الذي يربط شبه الجزيرة العربية بالقارة الإفريقية هو ……","o":["مضيق باب المندب","شبه جزيرة سيناء","جبل طارق","قناة السويس"],"c":1,"x":"","emoji":"🌍"},{"id":"u4-mcq-3","q":"قناة مائية أعيد حفرها بمصر في العهد الإسلامي لربط الفسطاط بالبحر الأحمر هي خليج ……","o":["سيزوستريس","أمير المؤمنين","السويس","الإسماعيلية"],"c":1,"x":"","emoji":"🌊"},{"id":"u4-mcq-4","q":"تحولت مدينة …… في نيجيريا ومدينة تمبكتو في مالي إلى مراكز تجارية وثقافية إسلامية.","o":["كانو","نبتة","أكسوم","قرطاج"],"c":0,"x":"","emoji":"👑"},{"id":"u4-mcq-5","q":"تم فتح مصر ونشر الإسلام بها على يد القائد المسلم …… في عهد عمر بن الخطاب.","o":["عبد الله بن أبي السرح","عمرو بن العاص","عقبة بن نافع","موسى بن نصير"],"c":1,"x":"","emoji":"🕌"},{"id":"u4-mcq-6","q":"حاصر عمرو بن العاص مدينة …… لمدة شهر واقتحمها بعد انحسار الماء عن شواطئها.","o":["برقة","طرابلس","الإسكندرية","سبيطلة"],"c":1,"x":"","emoji":"🕌"},{"id":"u4-mcq-7","q":"انتصر القائد عبد الله بن أبي السرح على الروم وفتح مدينة سبيطلة في دولة …… حالياً.","o":["ليبيا","تونس","الجزائر","المغرب"],"c":1,"x":"","emoji":"📜"},{"id":"u4-mcq-8","q":"أصبحت اللغة العربية هي اللغة الرسمية في دول إفريقية مثل …… وموريتانيا.","o":["الصومال","غانا","كينيا","نيجيريا"],"c":0,"x":"","emoji":"🐪"},{"id":"u4-mcq-9","q":"جامع علمي شهير في مدينة تمبكتو بدولة مالي ألقيت فيه علوم الشريعة والفلك هو جامع ……","o":["سنكوري","الزيتونة","الأزهر","القرويين"],"c":0,"x":"","emoji":"👑"},{"id":"u4-mcq-10","q":"خصص الأزهر الشريف رواق …… لطلاب بلاد الحبشة وسواحل البحر الأحمر.","o":["المغاربة","الجبرتية","الشاميين","الأتراك"],"c":1,"x":"","emoji":"🌊"},{"id":"u4-mcq-11","q":"خصص الأزهر الشريف رواق المغاربة للطلاب الوافدين من ……","o":["الحبشة","شمال إفريقيا وبلاد المغرب","السنغال","اليمن"],"c":1,"x":"","emoji":"📚"},{"id":"u4-mcq-12","q":"كانت الكنيسة الحبشية تابعة للكنيسة المصرية في الإسكندرية ويقوم البطريرك بتعيين …… مصري لها.","o":["ملك","مطران","حاكم","سفير"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u4-mcq-13","q":"استعان ملوك بلاد الحبشة ببعض جنود …… لتطوير فنون الحرب والرمي وتصنيع السلاح.","o":["المماليك","الفاطميين","الروم","الأيوبيين"],"c":0,"x":"","emoji":"🐪"},{"id":"u4-mcq-14","q":"كان مرور موكب الحجاج الإفريقيين عبر مصر لبلاد الحرمين سبباً في تعزيز العلاقات ……","o":["العسكرية","الثقافية والدينية","البحرية","الزراعية"],"c":1,"x":"","emoji":"🕋"},{"id":"u4-mcq-15","q":"كانت مصر الوسيط الوحيد ونقلت لإفريقيا المصنوعات النحاسية والحديدية و ……","o":["الزجاجية والسجاد","النفط والغاز","الشاي والقهوة","البخور فقط"],"c":0,"x":"","emoji":"🇪🇬"},{"id":"u4-mcq-16","q":"فر العديد من بني أمية إلى دولة …… عقب قيام الخلافة العباسية ونشروا الإسلام هناك.","o":["تونس","السودان","نيجيريا","الصومال"],"c":1,"x":"","emoji":"🕌"},{"id":"u4-mcq-17","q":"من الممالك الإسلامية العظيمة التي قامت في غرب إفريقيا مملكة غانة ومملكة ……","o":["مالي","كوش","قرطاج","أكسوم"],"c":0,"x":"","emoji":"🕌"},{"id":"u4-mcq-18","q":"أول مدينة إسلامية بنيت في إفريقيا وتأسست كعاصمة لمصر الإسلامية هي ……","o":["القاهرة","الفسطاط","القيروان","العسكر"],"c":1,"x":"","emoji":"🕌"},{"id":"u4-mcq-19","q":"أرسل الخليفة الأموي …… البنائين والمهندسين لبناء المدن بالساحل الشرقي لإفريقيا.","o":["معاوية بن أبي سفيان","عبد الملك بن مروان","الوليد بن عبد الملك","عمر بن عبد العزيز"],"c":1,"x":"","emoji":"⚔"},{"id":"u4-mcq-20","q":"تم فتح إقليم …… أولاً بشرق ليبيا على يد عمرو بن العاص لتأمين مصر.","o":["برقة","طرابلس","سبيطلة","فاس"],"c":0,"x":"","emoji":"🕌"},{"id":"u4-mcq-21","q":"تولى الأزهر الشريف تقديم الإقامة الرواتب وخدمات التغذية بالمجان للطلاب الوافدين في النواحي المسمى بـ ……","o":["الكتاتيب","الأروقة","الدواوين","الخانات"],"c":1,"x":"","emoji":"📚"},{"id":"u4-mcq-22","q":"استوردت مصر من إفريقيا في العصور الوسطى سلعاً مثل الصمغ والعاج و ……","o":["ريش النعام والجلود","الأواني النحاسية","الكتب والمخطوطات","الزجاج"],"c":0,"x":"","emoji":"🇪🇬"},{"id":"u4-mcq-23","q":"تمتعت مصر بمكانة ممتازة في العصور الوسطى لتوليتها حماية الحرمين الشريفين وتمركز الخلافة في ……","o":["الإسكندرية","القاهرة","أسوان","دمياط"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u4-mcq-24","q":"تميز التجار المسلمون في إفريقيا بالسماحة والصدق ورفض التعامل بـ ……","o":["الربا والغش","المقايضة","الذهب","الأمانة"],"c":0,"x":"","emoji":"⚔"},{"id":"u4-mcq-25","q":"وصف المؤرخ والرحالة …… مدينة القاهرة بأنها حاضرة الدنيا وبستان العلم.","o":["ابن بطوطة","ابن خلدون","المسعودي","الإدريسي"],"c":1,"x":"","emoji":""},{"id":"u4-mcq-26","q":"من المعابر المائية التي وصل عبرها العرب والتجار المسلمون لإفريقيا المحيط الهندي ومضيق ……","o":["جبل طارق","باب المندب","موزمبيق","هرمز"],"c":1,"x":"","emoji":"🌊"},{"id":"u4-mcq-27","q":"تم فتح مدينة سبيطلة في عهد الخليفة الراشدي الثالث ……","o":["عمر بن الخطاب","عثمان بن عفان","علي بن أبي طالب","أبي بكر الصديق"],"c":1,"x":"","emoji":"📜"},{"id":"u4-mcq-28","q":"كان للذوبان العرقي بين العرب والأفارقة نتيجة المصاهرة دور في تكوين جيل يعتز بأصله العربي و ……","o":["الأوروبي","الإفريقي","الآسيوي","الهندوسي"],"c":1,"x":"","emoji":"🐪"},{"id":"u4-mcq-29","q":"منح الإسلام المرأة الإفريقية حرية اختيار الزوج وحق الحضانة و ……","o":["الميراث","الخدمة الإجبارية","التفرقة","الحرمان التجاري"],"c":0,"x":"","emoji":"🕌"},{"id":"u4-mcq-30","q":"قاد القائد المسلم …… الفتوحات الإسلامية واستكمل فتح بلاد المغرب العربي.","o":["عقبة بن نافع وموسى بن نصير","حرخوف","كاعبر","طارق بن زياد فقط"],"c":0,"x":"","emoji":"🕌"},{"id":"u4-mcq-31","q":"تعد مدينة الأقصر الحالية هي مدينة …… القديمة المسجلة بالتراث العالمي.","o":["منف","طيبة","أواريس","نبتة"],"c":1,"x":"","emoji":"🕌"},{"id":"u4-mcq-32","q":"أرسل عبد الله بن أبي السرح حملات استطلاعية قبل فتح سبيطلة لمعرفة قوة قيادات ……","o":["الفرس","الروم","الهكسوس","البيزنطيين في آسيا"],"c":1,"x":"","emoji":"📜"},{"id":"u4-mcq-33","q":"أولى المحطات التي وصل إليها الإسلام خارج شبه الجزيرة العربية هي ……","o":["مصر","بلاد الحبشة","تونس","السودان"],"c":1,"x":"","emoji":"🕌"},{"id":"u4-mcq-34","q":"ارتبط انتشار الإسلام في إفريقيا بالمعاملة الحسنة والدعوة المعتمدة على الأسلوب ……","o":["العسكري","السلمي والإقناع","القسري","التجاري فقط"],"c":1,"x":"","emoji":"🕌"},{"id":"u4-mcq-35","q":"من المؤسسات العلمية المصرية التي خرجت علماء وقادة فكر لدول إفريقيا ……","o":["دار الحكمة","الأزهر الشريف","مدرسة الإسكندرية اليونانية","مجمع العلم"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u4-mcq-36","q":"تطل القوافل التجارية المتجهة من مصر لغرب إفريقيا وجنوبها عبر طريق ……","o":["البحر المتوسط","الصحراء الكبرى","المحيط الهادي","النيل الاستوائي"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u4-mcq-37","q":"ساعد المماليك حكام بلاد الحبشة في تنظيم الإدارة وإنشاء ديوان خاص بـ ……","o":["جباية الأموال","الزراعة","الأسطول","القضاء الشرعي"],"c":0,"x":"","emoji":"⚔️"},{"id":"u4-mcq-38","q":"ساعد انتشار الإسلام على تحول النظم الاجتماعية بالقبائل إلى نظام …… المستقرة.","o":["الإمبراطورية","الدولة","الإقليمية المفككة","الإقطاعية"],"c":1,"x":"","emoji":"🕌"},{"id":"u4-mcq-39","q":"أقام التجار المسلمون المساجد واختاروا الطلاب المتميزين لإرسالهم للدراسة في ……","o":["مصر وشمال إفريقيا","أوروبا","الهند","الصين"],"c":0,"x":"","emoji":"⚔"},{"id":"u4-mcq-40","q":"ساعد حفر قناة خليج أمير المؤمنين على ربط الفسطاط بـ …… لتسهيل التجارة والنقل.","o":["البحر المتوسط","البحر الأحمر","النيل الأزرق","بحيرة تشاد"],"c":1,"x":"","emoji":"🐪"},{"id":"u4-mcq-41","q":"تقع مدينة تمبكتو العلمية الشهيرة في دولة …… الحالية.","o":["نيجيريا","مالي","السنغال","السودان"],"c":1,"x":"","emoji":"📚"},{"id":"u4-mcq-42","q":"تأسس الفتح الإسلامي لمصر عام …… هجرية / 641 م.","o":["10","21","35","50"],"c":1,"x":"","emoji":"🕌"},{"id":"u4-mcq-43","q":"استشهد العديد من الصحابة وواصل الفاتحون نشر الإسلام حتى وصلوا شواطئ المحيط …… غرباً.","o":["الهندي","الأطلنطي","الهادي","المتجمد"],"c":1,"x":"","emoji":"🕌"},{"id":"u4-mcq-44","q":"كانت العلاقات بين مصر وإفريقيا بالدولة المملوكية تتسم بالازدهار في الحركة ……","o":["العلمية والأدبية","الفتنية فقط","الجاهلية","الاستعمارية"],"c":0,"x":"","emoji":"🇪🇬"},{"id":"u4-mcq-45","q":"تم بناء الكنائس واستقرار المطارنة المصريين بالحبشة لحفظ الحقوق والتسامح بين ……","o":["المسلمين والمسيحيين","الوثنيين فقط","اليونانيين","الرومان"],"c":0,"x":"","emoji":"🇪🇬"},{"id":"u4-mcq-46","q":"أقيمت العلاقات السياسية بين مصر وحكام إفريقيا لمنحهم التأييد والشرعية من السلطة في ……","o":["القاهرة","بغداد","مكة","دمشق"],"c":0,"x":"","emoji":"🇪🇬"},{"id":"u4-mcq-47","q":"تعتبر مدينة كانو التجارية مركزاً إسلامياً وثقافياً في دولة ……","o":["مالي","نيجيريا","الكاميرون","غانا"],"c":1,"x":"","emoji":"📜"},{"id":"u4-mcq-48","q":"حرم الإسلام الشرب للخمور والتفرقة العنصرية ودعا إلى العمل …… الاجتماعي.","o":["الفردي","الخيري التعاوني","التجاري القسري","العسكري"],"c":1,"x":"","emoji":"🕌"},{"id":"u4-mcq-49","q":"أول قائد مسلم دخل إقليم برقة وفتح طرابلس هو القائد ……","o":["عبد الله بن أبي السرح","عمرو بن العاص","عقبة بن نافع","طارق بن زياد"],"c":1,"x":"","emoji":"🕌"},{"id":"u4-mcq-50","q":"تؤكد الحقائق التاريخية أن دور مصر في القارة الإفريقية كان دائماً دوراً …… ورائداً.","o":["استعمارياً","حضارياً وتنموياً","عزلياً","هامشياً"],"c":1,"x":"","emoji":"🌍"}]}]}</script>
+<script>
+(function(){
+"use strict";
+var DATA = JSON.parse(document.getElementById('qdata').textContent);
+var UNITS = DATA.units;
+var GRADE = DATA.grade;
+var SECTIONS = [
+  {key:'tf',  name:'صواب وخطأ',        desc:'مع التصويب والتعليل'},
+  {key:'mcq', name:'اختيار من متعدد',  desc:'أربعة بدائل لكل سؤال'}
+];
+var SNAME = {tf:'صواب وخطأ', mcq:'اختيار من متعدد', all:'كل الأسئلة'};
+var LETTERS = ['أ','ب','جـ','د'];
+var PASS = 60;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function unitById(id){ for(var i=0;i<UNITS.length;i++){ if(UNITS[i].id===id) return UNITS[i]; } return null; }
+function unitNo(id){ for(var i=0;i<UNITS.length;i++){ if(UNITS[i].id===id) return i+1; } return 0; }
+function unitTotal(u){ return u.tf.length + u.mcq.length; }
+function grandTotal(){ var n=0; for(var i=0;i<UNITS.length;i++){ n+=unitTotal(UNITS[i]); } return n; }
+function secTotal(k){ var n=0; for(var i=0;i<UNITS.length;i++){ n+=UNITS[i][k].length; } return n; }
+
+var S = null;
+
+/* ---------- items ---------- */
+function buildItems(unitId, sec){
+  var us = (unitId==='all') ? UNITS : [unitById(unitId)];
+  var secs = (sec==='all') ? ['tf','mcq'] : [sec];
+  var items = [];
+  for(var a=0;a<us.length;a++){
+    if(!us[a]) continue;
+    for(var b=0;b<secs.length;b++){
+      var arr = us[a][secs[b]] || [];
+      for(var i=0;i<arr.length;i++){
+        var s = arr[i];
+        items.push({id:s.id, type:secs[b], q:s.q, a:s.a, x:s.x, o:s.o, c:s.c,
+                    emoji:s.emoji || us[a].e, unitId:us[a].id});
+      }
+    }
+  }
+  return items;
+}
+
+function startSession(unitId, sec, items){
+  var list = items || buildItems(unitId, sec);
+  for(var i=0;i<list.length;i++){
+    var it = list[i];
+    if(it.type==='mcq'){
+      var pairs = [];
+      for(var j=0;j<it.o.length;j++){ pairs.push({t:it.o[j], ok:(j===it.c)}); }
+      it.opts = shuffle(pairs);
+    }
+  }
+  S = {unitId:unitId, sec:sec, items:list, i:0, correct:0, graded:0, wrong:[], byType:{}};
+  showScreen('play');
+  render();
+}
+
+function showScreen(name){
+  $('home').hidden = name!=='home';
+  $('unit').hidden = name!=='unit';
+  $('play').hidden = name!=='play';
+  $('result').hidden = name!=='result';
+  window.scrollTo(0,0);
+}
+
+/* ---------- labels ---------- */
+function chipLabel(unitId, sec){
+  if(unitId==='all') return (sec==='all') ? 'المنهج كامل' : SNAME[sec];
+  var head = 'الوحدة ' + unitNo(unitId);
+  if(sec==='all') return head;
+  return head + ' · ' + SNAME[sec];
+}
+function scopeLabel(unitId, sec){
+  if(unitId==='all') return 'منهج الدراسات الاجتماعية — ' + GRADE + ' كاملاً — الوحدات الأربع';
+  var u = unitById(unitId);
+  if(sec==='all') return 'الوحدة ' + unitNo(unitId) + ': ' + u.n + ' — القسمان';
+  return 'الوحدة ' + unitNo(unitId) + ': ' + u.n + ' — ' + SNAME[sec];
+}
+function scopeShort(unitId, sec){
+  if(unitId==='all') return 'المنهج كامل';
+  if(sec==='all') return 'الوحدة ' + unitNo(unitId) + ' كاملة';
+  return 'الوحدة ' + unitNo(unitId) + ' · ' + SNAME[sec];
+}
+
+/* ---------- rendering ---------- */
+function render(){
+  var it = S.items[S.i];
+  var n = S.items.length;
+  $('counter').textContent = (S.i+1) + ' من ' + n;
+  $('secchip').textContent = chipLabel(S.unitId, S.sec);
+  $('fill').style.width = (((S.i+1)/n)*100).toFixed(1) + '%';
+  $('qtext').innerHTML = '<span class="qnum">سؤال ' + (S.i+1) + ' · ' + esc(SNAME[it.type]||'') + '</span>' +
+    (it.emoji ? '<span class="qemoji">' + esc(it.emoji) + '</span>' : '') + esc(it.q);
+
+  var box = $('answer');
+  $('feedback').innerHTML = '';
+  $('nextwrap').hidden = true;
+  if($('leavebar')) $('leavebar').hidden = true;
+
+  if(it.type==='tf'){ renderTF(it, box); } else { renderMCQ(it, box); }
+}
+
+function renderTF(it, box){
+  box.innerHTML =
+    '<div class="tfrow">' +
+      '<button class="tfbtn" data-v="1">صواب<small>العبارة صحيحة</small></button>' +
+      '<button class="tfbtn" data-v="0">خطأ<small>العبارة غير صحيحة</small></button>' +
+    '</div>';
+  var btns = box.querySelectorAll('.tfbtn');
+  for(var i=0;i<btns.length;i++){
+    btns[i].onclick = function(){
+      var v = this.getAttribute('data-v')==='1';
+      var ok = (v===it.a);
+      for(var k=0;k<btns.length;k++){ btns[k].disabled = true; }
+      this.classList.add(ok?'correct':'wrong');
+      if(!ok){ btns[v?1:0].classList.add('correct'); }
+      var head = ok ? 'إجابة صحيحة' : 'إجابة غير صحيحة — الصواب: ' + (it.a?'صواب':'خطأ');
+      feedback(ok, head, it.x ? (it.a ? 'التعليل' : 'التصويب') : '', it.x);
+      mark(ok, it, (it.a?'صواب':'خطأ') + (it.x ? ' — ' + it.x : ''));
+      allowNext();
+    };
+  }
+}
+
+function renderMCQ(it, box){
+  var html = '';
+  for(var i=0;i<it.opts.length;i++){
+    html += '<button class="opt" data-i="' + i + '"><span class="b">' + LETTERS[i] + '</span><span class="tx">' + esc(it.opts[i].t) + '</span></button>';
+  }
+  box.innerHTML = html;
+  var btns = box.querySelectorAll('.opt');
+  for(var j=0;j<btns.length;j++){
+    btns[j].onclick = function(){
+      var idx = parseInt(this.getAttribute('data-i'),10);
+      var ok = !!it.opts[idx].ok;
+      for(var k=0;k<btns.length;k++){ btns[k].disabled = true; if(it.opts[k].ok) btns[k].classList.add('correct'); }
+      if(!ok) this.classList.add('wrong');
+      var rightText = '';
+      for(var m=0;m<it.opts.length;m++){ if(it.opts[m].ok) rightText = it.opts[m].t; }
+      feedback(ok, ok ? 'إجابة صحيحة' : 'إجابة غير صحيحة', 'الإجابة الصحيحة', rightText, it.x);
+      mark(ok, it, rightText);
+      allowNext();
+    };
+  }
+}
+
+/* ---------- feedback + scoring ---------- */
+function feedback(ok, head, label, body, note){
+  var cls = ok===true ? 'ok' : (ok===false ? 'no' : 'info');
+  var icon = ok===true ? '✓ ' : (ok===false ? '✕ ' : '');
+  var html = '<div class="fb ' + cls + '">';
+  if(head){ html += '<div class="v">' + icon + esc(head) + '</div>'; }
+  if(label && body && !/^التصويب/.test(String(body))){ html += '<div class="lbl">' + esc(label) + '</div>'; }
+  if(body){ html += '<div class="body">' + esc(body) + '</div>'; }
+  if(note && note !== body){ html += '<div class="lbl" style="margin-top:8px">التعليل</div><div class="body">' + esc(note) + '</div>'; }
+  html += '</div>';
+  $('feedback').innerHTML = html;
+}
+
+function mark(ok, it, rightText){
+  if(it._done) return;
+  it._done = true;
+  var bt = S.byType[it.type] || (S.byType[it.type] = {c:0,g:0});
+  S.graded++; bt.g++;
+  if(ok){ S.correct++; bt.c++; } else { S.wrong.push({it:it, right:rightText}); }
+}
+
+function allowNext(){
+  $('next').textContent = (S.i === S.items.length-1) ? 'عرض النتيجة' : 'السؤال التالي';
+  $('nextwrap').hidden = false;
+}
+function next(){
+  if(S.i < S.items.length-1){ S.i++; render(); } else { finish(); }
+}
+
+/* ---------- result ---------- */
+var BRAND_MARK = '<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6.4C16.2 3.6 11 2.6 5 2.6v21.2c6 0 11.2 1 15 3.8 3.8-2.8 9-3.8 15-3.8V2.6c-6 0-11.2 1-15 3.8Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M20 6.4v21.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>';
+function brandInner(cert){
+  return BRAND_MARK +
+    '<div class="brand-text"><div class="brand-name">دروس حجاج</div>' +
+    '<div class="brand-sub">الدراسات الاجتماعية — ' + esc(GRADE) + '</div></div>' +
+    (cert ? '<div class="brand-rule"></div>' : '');
+}
+function studentName(){ var el = $('stname'); return el ? el.value.trim() : ''; }
+function todayArabic(){
+  try{ return new Date().toLocaleDateString('ar-EG', { day:'numeric', month:'long', year:'numeric' }); }
+  catch(e){ return ''; }
+}
+function sectionStats(){
+  var order = ['tf','mcq'], out = [];
+  for(var i=0;i<order.length;i++){
+    var k = order[i], d = S.byType[k];
+    if(d && d.g) out.push({ name:SNAME[k], c:d.c, g:d.g, pct:Math.round(d.c/d.g*100) });
+  }
+  out.sort(function(a,b){ return a.pct - b.pct; });
+  return out;
+}
+function copyItem(it){
+  return {id:it.id, type:it.type, q:it.q, a:it.a, x:it.x, o:it.o, c:it.c, emoji:it.emoji, unitId:it.unitId};
+}
+function restart(){ startSession(S.unitId, S.sec); }
+
+function finish(){
+  var graded = S.graded, correct = S.correct;
+  var pct = graded ? Math.round(correct / graded * 100) : 0;
+  var name = studentName();
+  var passed = graded > 0 && pct >= PASS;
+  var html = '';
+
+  if(passed){
+    html += '<div class="cert"><div class="cert-inner">' +
+      '<div class="brand brand-cert">' + brandInner(true) + '</div>' +
+      '<div class="cert-kicker">مراجعة إلكترونية</div>' +
+      '<div class="cert-title">شهادة تقدير</div>' +
+      '<div class="cert-lead">تُمنح هذه الشهادة إلى</div>' +
+      '<div class="cert-name" id="certName">' + (name ? esc(name) : 'اسم الطالب') + '</div>' +
+      '<div class="cert-name-input no-print" hidden><input id="certNameInput" type="text" placeholder="اكتب اسمك هنا" autocomplete="off"><button type="button" id="certNameOk">تم</button></div>' +
+      '<button type="button" class="cert-edit no-print" id="certEdit">' + (name ? 'تعديل الاسم' : 'أضف اسمك') + '</button>' +
+      '<div class="cert-body">لاجتيازه مراجعة <b>' + esc(scopeLabel(S.unitId, S.sec)) + '</b> بنتيجة طيبة.</div>' +
+      '<div class="cert-score"><span>النتيجة</span><b>' + correct + '</b><span>من ' + graded + '</span><span>—</span><b>' + pct + '%</b></div>' +
+      '<div class="cert-scope">' + esc(scopeShort(S.unitId, S.sec)) + '</div>' +
+      '<div class="cert-date">' + esc(todayArabic()) + '</div>' +
+      '<div class="cert-sign">' +
+        '<div class="cert-sign-name">مع تحياتي أ. حجاج أحمد عبد النبي</div>' +
+        '<div class="cert-sign-role">معلم بالأزهر الشريف وخبير ميكروسوفت</div>' +
+      '</div>' +
+      '<div class="cert-foot">جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي · واتساب <a href="https://wa.me/201004115026">01004115026</a></div>' +
+    '</div></div>';
+    html += '<div class="no-print">' +
+      '<button class="btn primary" id="printCert">اطبع الشهادة</button>' +
+      '<div class="btnrow"><button class="btn" id="again">أعد المحاولة</button><button class="btn" id="toHome">اختر قسماً آخر</button></div>' +
+    '</div>';
+  } else {
+    var stats = sectionStats(), weak = [];
+    for(var i=0;i<stats.length && weak.length<3;i++){ if(stats[i].pct < 75) weak.push(stats[i]); }
+    if(!weak.length && stats.length) weak = [stats[0]];
+    var list = '';
+    for(var j=0;j<weak.length;j++){
+      list += '<li' + (j===0 ? ' class="top"' : '') + '><span>' + esc(weak[j].name) + '</span><b>' + weak[j].c + ' من ' + weak[j].g + ' — ' + weak[j].pct + '%</b></li>';
+    }
+    html += '<div class="fail">' +
+      '<h2>تحتاج مراجعة قبل الشهادة</h2>' +
+      '<div class="fail-score">نتيجتك ' + correct + ' من ' + graded + ' — ' + pct + '%</div>' +
+      '<div class="fail-scope">' + esc(scopeShort(S.unitId, S.sec)) + '</div>' +
+      '<p>الشهادة تحتاج ٦٠٪ أو أكثر. أضعف ما عندك الآن:</p>' +
+      '<ul class="fail-list">' + list + '</ul>' +
+      '<p>ارجع إلى مذكرة الدرس في هذه الأجزاء، ثم أعد المحاولة.</p>' +
+      '<div class="btnrow"><button class="btn primary" id="again">أعد المحاولة</button><button class="btn" id="toHome">اختر قسماً آخر</button></div>' +
+    '</div>';
+  }
+
+  if(S.wrong.length){
+    var rows = '';
+    for(var w=0;w<S.wrong.length;w++){
+      var wi = S.wrong[w].it;
+      rows += '<div class="wr"><div class="wq">' + esc(wi.q) + '</div><div class="wa">' + esc(S.wrong[w].right) + '</div>' +
+              (wi.x ? '<div class="wx">' + esc(wi.x) + '</div>' : '') + '</div>';
+    }
+    html += '<details class="review no-print" id="reviewBox"><summary><span>راجع الأسئلة التي أخطأت فيها</span><span>' + S.wrong.length + ' سؤال</span></summary>' + rows + '</details>';
+    html += '<button class="btn no-print" id="retryWrong">أعد الأسئلة التي أخطأت فيها</button>';
+  }
+
+  $('resultBody').innerHTML = html;
+
+  if($('printCert')) $('printCert').onclick = function(){ window.print(); };
+  if($('again')) $('again').onclick = restart;
+  if($('toHome')) $('toHome').onclick = function(){ openUnit(S.unitId==='all' ? null : S.unitId); };
+  if($('retryWrong')) $('retryWrong').onclick = retryWrong;
+  var ni = $('certNameInput'), ed = $('certEdit'), wrap = ni ? ni.parentNode : null, okBtn = $('certNameOk');
+  if(ni){
+    ni.oninput = function(){ $('certName').textContent = this.value.trim() || 'اسم الطالب'; };
+    ni.onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); if(okBtn) okBtn.click(); } };
+  }
+  if(okBtn && ni && wrap && ed){
+    okBtn.onclick = function(){
+      wrap.hidden = true; ed.hidden = false;
+      ed.textContent = ni.value.trim() ? 'تعديل الاسم' : 'أضف اسمك';
+    };
+  }
+  if(ed && ni && wrap){
+    ed.onclick = function(){
+      var cur = ($('certName').textContent || '').trim();
+      ni.value = (cur && cur !== 'اسم الطالب') ? cur : '';
+      wrap.hidden = false; ed.hidden = true; ni.focus();
+      try{ ni.setSelectionRange(ni.value.length, ni.value.length); }catch(err){}
+    };
+  }
+
+  showScreen('result');
+  window.scrollTo(0,0);
+}
+
+function retryWrong(){
+  var items = [];
+  for(var i=0;i<S.wrong.length;i++){ items.push(copyItem(S.wrong[i].it)); }
+  startSession(S.unitId, S.sec, items);
+}
+
+/* ---------- home + unit screens ---------- */
+function buildHome(){
+  var grid = $('unitgrid');
+  var html = '';
+  for(var i=0;i<UNITS.length;i++){
+    var u = UNITS[i];
+    html += '<button class="card" data-unit="' + u.id + '">' +
+              '<span class="num">' + unitTotal(u) + ' <small>سؤال</small></span>' +
+              '<span class="t">الوحدة ' + (i+1) + ': ' + esc(u.n) + '</span>' +
+              '<span class="d">' + u.tf.length + ' صواب وخطأ · ' + u.mcq.length + ' اختيار من متعدد</span>' +
+            '</button>';
+  }
+  grid.innerHTML = html;
+  var cards = grid.querySelectorAll('.card');
+  for(var j=0;j<cards.length;j++){
+    cards[j].onclick = function(){ openUnit(this.getAttribute('data-unit')); };
+  }
+  $('pills').innerHTML = '<span class="pill">' + grandTotal() + ' سؤال</span>' +
+    '<span class="pill">4 وحدات</span>' +
+    '<span class="pill">صواب وخطأ ' + secTotal('tf') + '</span>' +
+    '<span class="pill">اختيار من متعدد ' + secTotal('mcq') + '</span>' +
+    '<span class="pill">يعمل بدون إنترنت</span>';
+}
+
+function openUnit(unitId){
+  S = null;
+  if(!unitId){ showScreen('home'); return; }
+  var u = unitById(unitId);
+  if(!u){ showScreen('home'); return; }
+  $('unitTitle').textContent = 'الوحدة ' + unitNo(unitId) + ': ' + u.n;
+  $('unitSub').textContent = unitTotal(u) + ' سؤالاً في قسمين · ' + GRADE;
+  $('unitchip').textContent = 'الوحدة ' + unitNo(unitId);
+  var grid = $('sections');
+  var html = '';
+  for(var i=0;i<SECTIONS.length;i++){
+    var s = SECTIONS[i];
+    html += '<button class="card" data-sec="' + s.key + '">' +
+              '<span class="num">' + u[s.key].length + ' <small>سؤال</small></span>' +
+              '<span class="t">' + esc(s.name) + '</span>' +
+              '<span class="d">' + esc(s.desc) + '</span>' +
+            '</button>';
+  }
+  grid.innerHTML = html;
+  var cards = grid.querySelectorAll('.card');
+  for(var j=0;j<cards.length;j++){
+    cards[j].onclick = function(){ startSession(unitId, this.getAttribute('data-sec')); };
+  }
+  $('playUnit').onclick = function(){ startSession(unitId, 'all'); };
+  $('playUnit').textContent = 'كل الوحدة — ' + unitTotal(u) + ' سؤال';
+  showScreen('unit');
+}
+
+/* ---------- wiring ---------- */
+$('playAll').onclick = function(){ startSession('all','all'); };
+$('playAllTf').onclick = function(){ startSession('all','tf'); };
+$('playAllMcq').onclick = function(){ startSession('all','mcq'); };
+$('next').onclick = next;
+$('unitBack').onclick = function(){ S = null; showScreen('home'); };
+function goHome(){ S = null; if($('leavebar')) $('leavebar').hidden = true; showScreen('home'); }
+$('quit').onclick = function(){
+  var hasProgress = !!(S && (S.graded > 0 || S.i > 0));
+  if(!hasProgress){ goHome(); return; }
+  $('leavebar').hidden = false;
+};
+$('leaveYes').onclick = goHome;
+$('leaveNo').onclick = function(){ $('leavebar').hidden = true; };
+
+var cpMask = $('cpMask');
+function openCp(){ cpMask.hidden = false; }
+function closeCp(){ cpMask.hidden = true; }
+var cpBtns = document.querySelectorAll('.footcp');
+for(var ci=0; ci<cpBtns.length; ci++){ cpBtns[ci].onclick = openCp; }
+$('cpClose').onclick = closeCp;
+cpMask.onclick = function(e){ if(e.target === cpMask) closeCp(); };
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !cpMask.hidden) closeCp(); });
+
+buildHome();
+$('homeBrand').innerHTML = brandInner(false);
+$('playAll').textContent = 'كل المراجعة — ' + grandTotal() + ' سؤال';
+$('playAllTf').textContent = 'صواب وخطأ — كل المنهج (' + secTotal('tf') + ')';
+$('playAllMcq').textContent = 'اختيار من متعدد — كل المنهج (' + secTotal('mcq') + ')';
+showScreen('home');
+})();
+</script>
+</body>
+</html>

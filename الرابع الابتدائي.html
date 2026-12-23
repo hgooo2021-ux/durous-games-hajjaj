@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a3322b">
+<title>الدراسات الاجتماعية — الصف الرابع الابتدائي · مراجعة إلكترونية</title>
+<style>
+:root{
+  --ink:#1d2b2a; --muted:#6d7c79; --brand:#a3322b; --brand-d:#7a221d; --brand-2:#c85c4f;
+  --line:#e0e4dc; --paper:#fffdf8; --bg:#f2efe6;
+  --ok:#1a7f4b; --okbg:#e9f6ee; --no:#b3392f; --nobg:#fceceb;
+  --hero-ink:#fdf3f2; --hero-kicker:#fbe9e7; --hero-sub:#fbe9e7;
+  --chip-bg:#fbeeed; --chip-ink:#7a221d;
+  --accent:#d9c07a; --cert-line:#e0b3ae;
+  --cert-chip-bg:#fbeeed; --cert-chip-bd:#eccfcb; --cert-chip-ink:#7a221d;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Noto Naskh Arabic","Segoe UI","Geeza Pro",Tahoma,system-ui,-apple-system,sans-serif;
+  font-size:17px; line-height:1.85; -webkit-tap-highlight-color:transparent;
+}
+#app{max-width:640px;margin:0 auto;padding:0 14px calc(26px + env(safe-area-inset-bottom))}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-user-select:none;user-select:none}
+h1,h2,p{margin:0}
+[hidden]{display:none !important}
+
+/* ---------- home ---------- */
+.hero{
+  background:linear-gradient(160deg,var(--brand),var(--brand-d) 70%); color:var(--hero-ink);
+  border-radius:0 0 22px 22px; margin:0 -14px 18px; padding:26px 20px 22px;
+  box-shadow:0 6px 18px rgba(20,30,28,.18);
+}
+.kicker{font-size:13px;letter-spacing:.5px;color:var(--hero-kicker);margin-bottom:6px}
+.hero h1{font-size:23px;line-height:1.5;font-weight:700;margin-bottom:8px}
+.hero .sub{font-size:14.5px;color:var(--hero-sub);line-height:1.7}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.30);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--hero-ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{
+  background:var(--paper); border:1.5px solid var(--line); border-radius:16px;
+  padding:14px 14px 13px; text-align:right; display:flex; flex-direction:column; gap:2px;
+  box-shadow:0 1px 2px rgba(29,43,42,.04); transition:transform .08s ease, border-color .15s ease;
+  min-height:104px; border-top:3px solid var(--brand);
+}
+.card:active{transform:scale(.985);border-color:#c3ccc3}
+.card .num{font-size:26px;font-weight:700;color:var(--brand);line-height:1.2}
+.card .num small{font-size:13px;font-weight:400;color:var(--muted);margin-inline-start:3px}
+.card .t{font-size:15.5px;font-weight:700;line-height:1.55}
+.card .d{font-size:12.5px;color:var(--muted);line-height:1.65}
+.btn{
+  display:block;width:100%;background:var(--paper);border:1.5px solid var(--line);
+  border-radius:14px;padding:14px 16px;font-size:17px;font-weight:600;text-align:center;
+  min-height:52px;margin-top:10px;
+}
+.btn:active{transform:scale(.99)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 3px 10px rgba(20,40,60,.22)}
+.btn.primary:active{background:var(--brand-d)}
+.btn.big{padding:17px 16px;font-size:18px;margin-top:12px}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.btnrow .btn{margin-top:0;font-size:15.5px;padding:13px 10px}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin-top:14px}
+.foot{text-align:center;color:#8d9a96;font-size:12.5px;margin-top:22px;padding-top:12px;border-top:1px solid var(--line);line-height:1.9}
+.foot a{color:var(--brand);text-decoration:none;border-bottom:1px solid var(--accent)}
+
+/* ---------- student name ---------- */
+.namerow{margin:0 0 14px}
+.namerow label{display:block;font-size:13.5px;color:var(--muted);margin-bottom:6px;font-weight:600}
+.namerow input{
+  width:100%;font-family:inherit;font-size:17px;line-height:1.6;padding:13px 14px;
+  border:1.5px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);
+}
+.namerow input:focus{outline:2px solid var(--accent);border-color:var(--brand)}
+
+/* ---------- play ---------- */
+.ptop{display:flex;align-items:center;gap:10px;padding:10px 0 8px;position:sticky;top:0;z-index:8;background:var(--bg)}
+.ptop .backarrow{font-size:16px;margin-inline-end:4px}
+.ptop .quit{font-size:14px;color:var(--muted);padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--paper)}
+.ptop .spacer{flex:1}
+.chip{font-size:12.5px;background:var(--chip-bg);color:var(--chip-ink);border-radius:999px;padding:4px 11px;font-weight:600;white-space:nowrap}
+.counter{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.leavebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fdf4e6;border:1.5px solid #ecd6ae;border-radius:12px;padding:9px 12px;margin:0 0 10px;font-size:14px;color:#6b5323}
+.leavebar .leavetxt{flex:1 1 100%;line-height:1.6}
+.leavebar button{border-radius:10px;padding:7px 14px;font-size:14px;font-weight:700;min-height:38px;border:1.5px solid #e3cfa8;background:#fff;color:#6b5323}
+.leavebar .leaveyes{background:#b3392f;border-color:#b3392f;color:#fff}
+.pbar{height:7px;background:#e3e7df;border-radius:999px;overflow:hidden;margin:2px 0 14px}
+.pbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand-d),var(--brand-2));border-radius:999px;transition:width .25s ease}
+.qcard{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:16px 15px 15px;box-shadow:0 2px 6px rgba(29,43,42,.05)}
+.qtext{font-size:18px;line-height:1.95;font-weight:600;margin-bottom:14px;word-wrap:break-word;overflow-wrap:break-word}
+.qtext .qnum{color:var(--muted);font-weight:400;font-size:14px;display:block;margin-bottom:4px}
+.qemoji{font-size:20px;margin-inline-end:4px}
+
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tfbtn{
+  border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:16px 8px;
+  font-size:18px;font-weight:700;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+}
+.tfbtn small{font-size:12px;font-weight:400;color:var(--muted)}
+.tfbtn.correct{background:var(--okbg);border-color:#8fcf9f}
+.tfbtn.wrong{background:var(--nobg);border-color:#e2a9a3}
+.opt{
+  display:flex;align-items:flex-start;gap:10px;width:100%;text-align:right;
+  background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:12px 12px;
+  margin-bottom:9px;font-size:16.5px;line-height:1.75;min-height:52px;
+}
+.opt .b{flex:0 0 26px;height:26px;border-radius:50%;background:#eef1ea;color:#4a5a55;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.opt .tx{flex:1;word-wrap:break-word;overflow-wrap:break-word}
+.opt.correct{background:var(--okbg);border-color:#8fcf9f}
+.opt.correct .b{background:#bfe3c8;color:#135c37}
+.opt.wrong{background:var(--nobg);border-color:#e2a9a3}
+.opt.wrong .b{background:#f2c7c3;color:#8d2b22}
+.opt[disabled]{cursor:default}
+
+.fb{margin-top:14px;border-radius:14px;padding:12px 13px;font-size:15.5px;line-height:1.9;border:1.5px solid}
+.fb.ok{background:var(--okbg);border-color:#a9d8b6}
+.fb.no{background:var(--nobg);border-color:#e5b3ad}
+.fb.info{background:#f1f4ee;border-color:#d8ded4}
+.fb .v{font-weight:700;font-size:16px;margin-bottom:6px}
+.fb.ok .v{color:var(--ok)} .fb.no .v{color:var(--no)}
+.fb .lbl{color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:.3px;margin-bottom:2px}
+.fb .body{color:#25332f}
+.nextwrap{margin-top:14px}
+
+/* ---------- result ---------- */
+.result{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:20px 16px;text-align:center;box-shadow:0 2px 8px rgba(29,43,42,.06)}
+.scorebig{font-size:46px;font-weight:700;color:var(--brand);line-height:1.15;font-variant-numeric:tabular-nums}
+.scorebig .of{font-size:20px;color:var(--muted);font-weight:400}
+.pct{font-size:15px;color:var(--muted);margin-top:2px}
+details.review{margin-top:16px;text-align:right;border:1.5px solid var(--line);border-radius:14px;padding:0 13px;background:#fbfcf9}
+details.review summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+details.review summary::-webkit-details-marker{display:none}
+details.review summary::after{content:"\25BE";color:var(--muted)}
+details.review[open] summary::after{content:"\25B4"}
+.wr{padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.8}
+.wr .wq{font-weight:600}
+.wr .wa{color:var(--ok);font-size:14.5px;margin-top:3px}
+.wr .wx{color:var(--muted);font-size:14px;margin-top:3px}
+
+/* ---------- below 60 ---------- */
+.fail{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:20px 16px;text-align:center;box-shadow:0 2px 8px rgba(29,43,42,.05)}
+.fail h2{font-size:20px;margin-bottom:8px;color:#8d3b2f}
+.fail-score{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:10px}
+.fail p{font-size:15px;color:#41524d;line-height:1.9;margin-bottom:10px}
+.fail-list{list-style:none;padding:0;margin:0 0 12px;text-align:right}
+.fail-list li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fbf6f4;border:1px solid #eddcd7;border-radius:12px;padding:9px 12px;margin-bottom:8px;font-size:15px}
+.fail-list li b{color:#8d3b2f;font-size:14px;white-space:nowrap}
+
+/* ---------- brand ---------- */
+.brand{display:flex;align-items:center;justify-content:center;gap:11px;margin:6px 0 14px}
+.brand-mark{
+  width:46px;height:46px;flex:0 0 46px;border-radius:13px;
+  background:linear-gradient(150deg,var(--brand),var(--brand-d));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px rgba(20,40,60,.22);
+}
+.brand-mark svg{width:26px;height:26px;display:block;color:#fffdf8}
+.brand-text{text-align:right;line-height:1.3}
+.brand-name{font-size:19px;font-weight:700;color:var(--brand);letter-spacing:.2px}
+.brand-sub{font-size:11.5px;color:var(--muted);margin-top:1px}
+.brand-rule{height:2px;width:34px;background:var(--accent);border-radius:2px;margin:6px 0 0}
+.brand-cert{flex-direction:column;gap:7px;margin:0 0 10px}
+.brand-cert .brand-text{text-align:center}
+.brand-cert .brand-rule{margin:5px auto 0}
+
+/* ---------- unit screen ---------- */
+.hero.small{padding:20px 18px 18px}
+.hero.small h1{font-size:20px;line-height:1.6}
+.hero.small .sub{margin-top:4px}
+#unitgrid>.card:nth-child(3){grid-column:auto}
+#unitgrid.full{grid-template-columns:1fr}
+
+/* ---------- certificate ---------- */
+.cert{background:var(--paper);border:2px solid var(--cert-line);border-radius:18px;padding:5px;box-shadow:0 3px 14px rgba(29,43,42,.08)}
+.cert-inner{
+  border:1px solid var(--cert-chip-bd); border-radius:14px; padding:20px 16px 16px; text-align:center;
+  background:radial-gradient(circle at 50% 0%, #fffdf6 0%, #fffdf8 60%);
+}
+.cert-kicker{display:inline-block;font-size:13px;font-weight:700;color:var(--cert-chip-ink);letter-spacing:1px;background:var(--cert-chip-bg);border:1px solid var(--cert-chip-bd);border-radius:999px;padding:3px 14px;margin-bottom:10px}
+.cert-title{font-size:24px;font-weight:700;color:var(--brand);margin-bottom:10px}
+.cert-lead{font-size:14px;color:var(--muted);margin-bottom:4px}
+.cert-name{font-size:26px;font-weight:700;line-height:1.6;margin:2px 0 10px;padding:2px 10px 6px;border-bottom:2px dotted var(--cert-line);display:inline-block;min-width:60%}
+.cert-body{font-size:15.5px;line-height:1.9;color:#33433f;margin:0 auto 12px;max-width:34em}
+.cert-score{display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:center;background:var(--cert-chip-bg);border:1.5px solid var(--cert-chip-bd);border-radius:14px;padding:8px 16px;font-size:16px}
+.cert-score b{font-size:22px;color:var(--brand)}
+.cert-scope{font-size:13px;color:var(--cert-chip-ink);background:var(--cert-chip-bg);border:1px solid var(--cert-chip-bd);border-radius:999px;display:inline-block;padding:2px 12px;margin-top:10px}
+.cert-date{font-size:13.5px;color:var(--muted);margin-top:10px}
+.cert-sign{margin-top:16px;padding-top:12px;border-top:1px solid var(--cert-chip-bd)}
+.cert-sign-name{font-size:16.5px;font-weight:700;color:#2a3b37}
+.cert-sign-role{font-size:13px;color:var(--muted);margin-top:2px}
+.cert-foot{margin-top:14px;padding-top:10px;border-top:1px solid var(--cert-chip-bd);font-size:12px;color:#8a9a95;line-height:1.8}
+.cert-foot a{color:inherit;text-decoration:none}
+.cert-name-input{margin-top:6px;display:flex;gap:8px;justify-content:center;align-items:stretch;max-width:400px;margin-left:auto;margin-right:auto}
+.cert-name-input input{flex:1;min-width:0;width:auto;font-family:inherit;font-size:16px;padding:10px 12px;text-align:center;border:1.5px dashed var(--cert-line);border-radius:12px;background:#fffdf3;color:var(--ink)}
+.cert-name-input input:focus{outline:2px solid var(--accent);border-color:var(--brand)}
+.cert-name-input button{flex:0 0 auto;background:var(--brand);color:#fff;border-radius:12px;padding:0 16px;font-weight:700;font-size:15px;min-height:44px}
+.cert-edit{font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;margin-top:4px;background:none;border:0;display:block;width:fit-content;margin:14px auto 0;padding:2px 6px}
+
+/* ---------- copyright sheet ---------- */
+.foot .footcp{display:inline-block;margin-top:4px;padding:4px 8px;font-size:12.5px;color:var(--brand);text-decoration:underline;text-underline-offset:3px;background:none;border:0}
+.mask{position:fixed;inset:0;background:rgba(18,24,22,.48);z-index:90;display:flex;align-items:flex-end;justify-content:center;padding:0}
+.mask[hidden]{display:none !important}
+.sheet{background:#fff;border-radius:18px 18px 0 0;padding:20px 18px calc(26px + env(safe-area-inset-bottom));width:100%;max-width:520px;animation:up .22s ease-out;text-align:right}
+@keyframes up{from{transform:translateY(24px)}to{transform:none}}
+.sheet h3{margin:0 0 4px;font-size:1.15rem;color:var(--brand-d)}
+.sheet .cpname{font-size:1.2rem;font-weight:800;margin:2px 0 8px}
+.sheet .cptitle{color:var(--brand);font-weight:700;font-size:.95rem}
+.sheet .kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.sheet .kv span:first-child{color:var(--muted)}
+.sheet .kv span:last-child{font-weight:700}
+.sheet p.hint{text-align:right;margin:10px 0 0;font-size:.85rem;line-height:1.8}
+.sheet .row{display:flex;gap:10px;margin-top:16px}
+.sheet .row .btn{flex:1;margin:0;text-align:center;display:block;text-decoration:none;line-height:1.6;padding:13px 10px;min-height:48px;font-size:16px}
+.sheet .btn.ghost{background:#fff;color:var(--brand-d);border:1.5px solid var(--line)}
+
+@media (max-width:360px){
+  .qtext{font-size:17px}
+  .hero h1{font-size:21px}
+  .hero.small h1{font-size:18px}
+  .grid{gap:8px}
+  .card{padding:12px 11px}
+  .scorebig{font-size:40px}
+  .ptop .quit{font-size:13px;padding:5px 9px}
+  .chip{font-size:11.5px;padding:3px 9px}
+  .cert-title{font-size:21px}
+  .cert-name{font-size:23px}
+  .cert-score{font-size:14px;padding:7px 12px;gap:6px}
+  .cert-score b{font-size:19px}
+  .leavebar{font-size:13px}
+  .leavebar button{padding:6px 11px;min-height:36px}
+}
+@media print{
+  @page{margin:12mm}
+  body{background:#fff}
+  #app{max-width:none;padding:0}
+  #home,#unit,#play,.ptop,.pbar,.no-print,.hint,.leavebar,.mask{display:none !important}
+  #result{padding:0}
+  .cert{border:2px solid var(--cert-line);box-shadow:none;page-break-inside:avoid}
+  .cert-inner{padding:26px 22px}
+  .cert-title{font-size:26px}
+  .cert-name{font-size:28px}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- ============ HOME ============ -->
+  <section id="home">
+    <div class="brand" id="homeBrand"></div>
+    <div class="hero">
+      <div class="kicker">مراجعة إلكترونية</div>
+      <h1>الدراسات الاجتماعية · الصف الرابع الابتدائي</h1>
+      <p class="sub">المنهج كاملاً · ثلاث وحدات دراسية · صواب وخطأ واختيار من متعدد</p>
+      <div class="pills" id="pills"></div>
+    </div>
+    <div class="namerow">
+      <label for="stname">اسم الطالب</label>
+      <input id="stname" type="text" placeholder="اكتب اسمك هنا ليظهر في الشهادة" autocomplete="off" autocorrect="off" spellcheck="false">
+    </div>
+    <div class="grid" id="unitgrid"></div>
+    <button class="btn primary big" id="playAll"></button>
+    <div class="btnrow">
+      <button class="btn" id="playAllTf"></button>
+      <button class="btn" id="playAllMcq"></button>
+    </div>
+    <p class="hint">اختر وحدة للتدريب عليها، أو ابدأ المراجعة الكاملة للمنهج.</p>
+    <div class="foot">
+      دروس حجاج · الدراسات الاجتماعية — الصف الرابع الابتدائي<br>
+      جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي<br>
+      واتساب <a href="https://wa.me/201004115026">01004115026</a><br>
+      <button type="button" class="footcp">حقوق الطبع والنشر ©</button>
+    </div>
+  </section>
+
+  <!-- ============ UNIT ============ -->
+  <section id="unit" hidden>
+    <div class="ptop">
+      <button class="quit" id="unitBack"><span class="backarrow">→</span> الرئيسية</button>
+      <span class="spacer"></span>
+      <span class="chip" id="unitchip"></span>
+    </div>
+    <div class="hero small">
+      <div class="kicker">اختر القسم</div>
+      <h1 id="unitTitle"></h1>
+      <p class="sub" id="unitSub"></p>
+    </div>
+    <div class="grid" id="sections"></div>
+    <button class="btn primary big" id="playUnit"></button>
+    <p class="hint">اختر قسماً واحداً للتدريب المركّز، أو ابدأ الوحدة كاملة.</p>
+    <div class="foot">
+      دروس حجاج · الدراسات الاجتماعية — الصف الرابع الابتدائي<br>
+      واتساب <a href="https://wa.me/201004115026">01004115026</a><br>
+      <button type="button" class="footcp">حقوق الطبع والنشر ©</button>
+    </div>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="play" hidden>
+    <div class="ptop">
+      <button class="quit" id="quit"><span class="backarrow">→</span> الرئيسية</button>
+      <span class="spacer"></span>
+      <span class="chip" id="secchip"></span>
+      <span class="counter" id="counter"></span>
+    </div>
+    <div class="leavebar" id="leavebar" hidden>
+      <span class="leavetxt">سيضيع تقدمك في هذه المحاولة.</span>
+      <button class="leaveyes" id="leaveYes">اخرج</button>
+      <button class="leaveno" id="leaveNo">أكمل</button>
+    </div>
+    <div class="pbar"><i id="fill"></i></div>
+    <div class="qcard">
+      <div class="qtext" id="qtext"></div>
+      <div id="answer"></div>
+      <div id="feedback"></div>
+      <div class="nextwrap" id="nextwrap" hidden><button class="btn primary" id="next">السؤال التالي</button></div>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="result" hidden>
+    <div id="resultBody"></div>
+  </section>
+
+  <div class="mask" id="cpMask" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cpTitle">
+      <h3 id="cpTitle">حقوق الطبع والنشر</h3>
+      <div class="cpname">أ. حجاج أحمد عبد النبي</div>
+      <div class="cptitle">معلم أول (أ) جغرافيا — خبير ميكروسوفت</div>
+      <div class="kv"><span>المنصة</span><span>دروس حجاج</span></div>
+      <div class="kv"><span>واتساب</span><span dir="ltr">01004115026</span></div>
+      <div class="kv"><span>المحتوى</span><span>لعبة الدراسات الاجتماعية — الصف الرابع الابتدائي</span></div>
+      <p class="hint">جميع أسئلة هذا البنك من إعداد أ. حجاج أحمد عبد النبي. يُسمح باستخدامها للمراجعة داخل الفصل، ولا يُسمح بإعادة نشرها تجارياً أو نسبتها لغير صاحبها.</p>
+      <div class="row">
+        <a class="btn primary" href="https://wa.me/201004115026" target="_blank" rel="noopener">مراسلة على واتساب</a>
+        <button type="button" class="btn ghost" id="cpClose">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script id="qdata" type="application/json">{"grade":"الصف الرابع الابتدائي","short":"الصف الرابع","unitsWord":"ثلاث","unitsPhrase":"الوحدات الثلاث","units":[{"id":"u1","n":"اتجاهاتنا ترسم خطواتنا","e":"🧭","tf":[{"id":"u1-tf-1","q":"رسم مخطط مصغر للمنزل يساعد على معرفة تفاصيله بطريقة أوضح من الوصف بالكلمات.","a":true,"x":"","emoji":"🧭"},{"id":"u1-tf-2","q":"توجد خمسة اتجاهات أصلية رئيسية على البوصلة.","a":false,"x":"","emoji":"🧭"},{"id":"u1-tf-3","q":"يقع اتجاه الشمال الغربي بين اتجاهي الشمال والغرب.","a":true,"x":"","emoji":"🧭"},{"id":"u1-tf-4","q":"عند مواجهة الشمس وقت شروقها يكون اتجاه الغرب أمامك مباشرة.","a":false,"x":"","emoji":"☀️"},{"id":"u1-tf-5","q":"استخدم المصريون القدماء النجم القطبي لتحديد اتجاه الشمال ليلاً.","a":true,"x":"","emoji":"🧭"},{"id":"u1-tf-6","q":"تشير الإبرة المغناطيسية في البوصلة دائماً إلى اتجاه الجنوب.","a":false,"x":"","emoji":"🧭"},{"id":"u1-tf-7","q":"البوصلة الرقمية في الهواتف الذكية تساعد في تحديد الاتجاهات بسرعة ودقة أكبر.","a":true,"x":"","emoji":"🧭"},{"id":"u1-tf-8","q":"اختيار الطريق للوصول إلى الأماكن يعتمد فقط على السرعة ولا يراعي السهولة والهدف.","a":false,"x":"","emoji":"🗺"},{"id":"u1-tf-9","q":"الخريطة هي رسم مصغر يوضح سطح الأرض أو جزءاً منه باستخدام الرموز والألوان ومقياس رسم محدد.","a":true,"x":"","emoji":"🗺️"},{"id":"u1-tf-10","q":"يساعد عنوان الخريطة في شرح معاني الألوان والرموز المستخدمة في الخريطة.","a":false,"x":"","emoji":"🗺️"},{"id":"u1-tf-11","q":"نلون السهول على الخريطة باللون الأخضر.","a":true,"x":"","emoji":"🗺️"},{"id":"u1-tf-12","q":"تظهر المرتفعات والجبال على الخريطة باللون الأزرق.","a":false,"x":"","emoji":"🗺️"},{"id":"u1-tf-13","q":"يشير اللون الأزرق على الخريطة إلى المسطحات المائية مثل البحار والبحيرات.","a":true,"x":"","emoji":"🗺️"},{"id":"u1-tf-14","q":"يشير مقياس الرسم إلى النسبة بين المسافة على الخريطة وما يقابلها على أرض الواقع.","a":true,"x":"","emoji":"🗺️"},{"id":"u1-tf-15","q":"يستخدم المزارع الخريطة في تحديد مواقع المعارك العسكرية.","a":false,"x":"","emoji":"🗺️"},{"id":"u1-tf-16","q":"تساعد الخريطة قبطان السفينة وطيار الطائرة في تحديد مسار الرحلات.","a":true,"x":"","emoji":"🗺️"},{"id":"u1-tf-17","q":"رسم المصريون القدماء الخرائط لمسار نهر النيل ومواقع المناجم على ورق البردي وجدران المعابد.","a":true,"x":"","emoji":"🏞️"},{"id":"u1-tf-18","q":"برع العالم العربي الإدريسي في رسم خريطة للعالم.","a":true,"x":"","emoji":"🗺"},{"id":"u1-tf-19","q":"طورت العالمة مريم الإسطرلابي أداة الإسطرلاب لتحديد اتجاه القبلة وأوقات الصلاة.","a":true,"x":"","emoji":""},{"id":"u1-tf-20","q":"يعتمد نظام تحديد المواقع العالمي (GPS) على الأقمار الصناعية في تحديد المواقع.","a":true,"x":"","emoji":"🏠"},{"id":"u1-tf-21","q":"يتم التقاط الصور الجوية بواسطة الأقمار الصناعية من الفضاء الخارجي.","a":false,"x":"","emoji":"🧭"},{"id":"u1-tf-22","q":"تغطي الصور الفضائية مساحات أوسع من الصور الجوية.","a":true,"x":"","emoji":"📍"},{"id":"u1-tf-23","q":"المصادر الأولية هي مصادر سجلت بعد وقوع الحدث بفترة زمنية طويلة.","a":false,"x":"","emoji":"🗺"},{"id":"u1-tf-24","q":"تعد النقوش الأثرية والبرديات من المصادر الأولية لجمع المعلومات.","a":true,"x":"","emoji":""},{"id":"u1-tf-25","q":"صنع المصريون القدماء ورق البردي من نبات البردي الذي ينمو على ضفاف نهر النيل.","a":true,"x":"","emoji":"🏞️"},{"id":"u1-tf-26","q":"تعد الكتب والموسوعات والمقالات التي كتبت حديثاً مصادر ثانوية للمعلومات.","a":true,"x":"","emoji":"🧭"},{"id":"u1-tf-27","q":"الحقائق هي معلومات صحيحة تم التأكد منها ويمكن إثباتها.","a":true,"x":"","emoji":"📍"},{"id":"u1-tf-28","q":"تعبر الآراء عن معلومات مؤكدة وقاطعة لا تحتمل الخطأ.","a":false,"x":"","emoji":"🗺"},{"id":"u1-tf-29","q":"الشائعات هي الأخبار غير الصحيحة التي يتناقلها الناس دون معرفة مصدرها.","a":true,"x":"","emoji":"📰"},{"id":"u1-tf-30","q":"تسهم مواجهة الأخبار الزائفة والشائعات في استقرار المجتمع.","a":true,"x":"","emoji":"📰"},{"id":"u1-tf-31","q":"يقع اتجاه الجنوب الشرقي بين اتجاهي الجنوب والشرق.","a":true,"x":"","emoji":"🧭"},{"id":"u1-tf-32","q":"النجم القطبي هو نجم لامع يشير دائماً إلى اتجاه الشرق.","a":false,"x":"","emoji":"⭐"},{"id":"u1-tf-33","q":"يكون اتجاه الشمال على يسارك عندما تواجه الشمس وقت الشروق.","a":true,"x":"","emoji":"🧭"},{"id":"u1-tf-34","q":"وُضع اسم العالمة مريم الإسطرلابي على أحد الكويكبات تكريماً لإسهاماتها العلمية.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u1-tf-35","q":"وردة البوصلة تساعدنا في تحديد الموقع والاتجاهات على الخريطة.","a":true,"x":"","emoji":"🧭"},{"id":"u1-tf-36","q":"يقع اتجاه الجنوب الغربي بين اتجاهي الجنوب والغرب.","a":true,"x":"","emoji":"🧭"},{"id":"u1-tf-37","q":"تستخدم معلمات الدراسات الاجتماعية الخريطة للشرح في الفصل.","a":true,"x":"","emoji":"🗺️"},{"id":"u1-tf-38","q":"إذا كانت المسافة على الخريطة 5 سم ومقياس الرسم 1 سم = 100 كم، فإن المسافة الحقيقية هي 500 كم.","a":true,"x":"","emoji":"🗺️"},{"id":"u1-tf-39","q":"أداة الإسطرلاب هي أداة حديثة تم اختراعها في القرن الحادي والعشرين.","a":false,"x":"","emoji":""},{"id":"u1-tf-40","q":"الأفلام التاريخية تعد من المصادر الثانوية لجمع المعلومات.","a":true,"x":"","emoji":"🏠"},{"id":"u1-tf-41","q":"كتابات المؤرخين الذين عاصروا الحدث تعد من المصادر الأولية.","a":true,"x":"","emoji":"🧭"},{"id":"u1-tf-42","q":"تنوع مصادر جمع المعلومات يساعد على تجنب التحيز لمصدر واحد.","a":true,"x":"","emoji":"📍"},{"id":"u1-tf-43","q":"يظهر اتجاه الشمال على البوصلة مشيراً إلى جهة الأعلى.","a":true,"x":"","emoji":"🧭"},{"id":"u1-tf-44","q":"تعد البرديات من المصادر الثانوية لأنها زاهية الألوان.","a":false,"x":"","emoji":""},{"id":"u1-tf-45","q":"توفر الصور الجوية معالم واضحة لسطح الأرض لأنها تُتقط من مكان قريب بآلات تصوير بالطائرات.","a":true,"x":"","emoji":"🏠"},{"id":"u1-tf-46","q":"الاتجاه الفرعي المقابل لاتجاه الشمال الشرقي هو الجنوب الغربي.","a":true,"x":"","emoji":"🧭"},{"id":"u1-tf-47","q":"يستفيد المهندس من الخريطة عند التخطيط لإنشاء المباني والطرق.","a":true,"x":"","emoji":"🗺️"},{"id":"u1-tf-48","q":"تم استخدام نظام GPS قديماً في عهد الفراعنة لتحديد مواقع المناجم.","a":false,"x":"","emoji":"👑"},{"id":"u1-tf-49","q":"الآثار المبنية والمحفورة التي تركها أجدادنا تعد من المصادر الأولية.","a":true,"x":"","emoji":"🏺"},{"id":"u1-tf-50","q":"العبارة 'مدينة الغردقة أجمل مدينة في العالم' تعبر عن رأي شخصي وليست حقيقة.","a":true,"x":"","emoji":"🏠"}],"mcq":[{"id":"u1-mcq-1","q":"المسئول عن تصميم وبناء المنازل والمدارس هو:","o":["المعلم","المهندس","الطبيب","المزارع"],"c":1,"x":"","emoji":"🧭"},{"id":"u1-mcq-2","q":"الجهة الفرعية التي تقع بين الشمال والشرق هي:","o":["الشمال الغربي","الجنوب الشرقي","الشمال الشرقي","الجنوب الغربي"],"c":2,"x":"","emoji":"🧭"},{"id":"u1-mcq-3","q":"عندما تقف مواجهاً للشمس في الصباح، فإن اتجاه الشمال يكون على:","o":["يمينك","يسارك","خلفك","أمامك"],"c":1,"x":"","emoji":"🧭"},{"id":"u1-mcq-4","q":"استعان المصريون القدماء بتحديد الاتجاهات ليلاً عن طريق:","o":["البوصلة الرقمية","النجم القطبي","تطبيق GPS","الصور الجوية"],"c":1,"x":"","emoji":"🧭"},{"id":"u1-mcq-5","q":"الإبرة المغناطيسية في البوصلة تشير دائماً إلى اتجاه:","o":["الجنوب","الشرق","الشمال","الغرب"],"c":2,"x":"","emoji":"🧭"},{"id":"u1-mcq-6","q":"رسم مصغر يوضح سطح الأرض أو جزءاً منه باستخدام الرموز والألوان يُسمى:","o":["المخطط","الخريطة","الصورة الجوية","المجسم"],"c":1,"x":"","emoji":"🧭"},{"id":"u1-mcq-7","q":"العنصر الذي يوضح موضوع الخريطة وما تحتوي عليه من بيانات هو:","o":["مفتاح الخريطة","عنوان الخريطة","مقياس الرسم","وردة البوصلة"],"c":1,"x":"","emoji":"🗺️"},{"id":"u1-mcq-8","q":"يشرح معاني الألوان والرموز المستخدمة في الخريطة:","o":["مفتاح الخريطة","عنوان الخريطة","مقياس الرسم","خطوط الطول"],"c":0,"x":"","emoji":"🗺️"},{"id":"u1-mcq-9","q":"النسبة بين المسافة على الخريطة وما يقابلها على أرض الواقع هي:","o":["وردة البوصلة","مقياس الرسم","مفتاح الخريطة","شبكة الإحداثيات"],"c":1,"x":"","emoji":"🗺️"},{"id":"u1-mcq-10","q":"نلون المرتفعات والجبال على الخريطة باللون:","o":["الأخضر","الأزرق","البني","الأصفر"],"c":2,"x":"","emoji":"🗺️"},{"id":"u1-mcq-11","q":"نلون المسطحات المائية مثل البحار والبحيرات على الخريطة باللون:","o":["البني","الأخضر","الأصفر","الأزرق"],"c":3,"x":"","emoji":"🗺️"},{"id":"u1-mcq-12","q":"نلون الأراضي السهلية الأقل ارتفاعاً على الخريطة باللون:","o":["الأخضر","البني","الأزرق","البنفسجي"],"c":0,"x":"","emoji":"🗺️"},{"id":"u1-mcq-13","q":"يستعين الجندي بالخريطة في تحديد:","o":["مسار الطيران","المواقع العسكرية","الأراضي الزراعية","الأماكن السياحية"],"c":1,"x":"","emoji":"🗺️"},{"id":"u1-mcq-14","q":"يستخدم المزارع الخريطة في تحديد موقع:","o":["الأسواق","الأرض الزراعية","الفنادق","السفن"],"c":1,"x":"","emoji":"🗺️"},{"id":"u1-mcq-15","q":"من أشهر العلماء العرب الذين برعوا في رسم خريطة العالم:","o":["ابن سينا","الخوارزمي","الإدريسي","ابن خلدون"],"c":2,"x":"","emoji":"🇪🇬"},{"id":"u1-mcq-16","q":"طورت أداة الإسطرلاب قديماً لتحديد المواقع والاتجاهات العالمة الفلكية:","o":["سميرة موسى","مريم الإسطرلابي","صفية زغلول","ملك حفني ناصف"],"c":1,"x":"","emoji":"🧭"},{"id":"u1-mcq-17","q":"يعتمد نظام تحديد المواقع العالمي (GPS) على:","o":["الطائرات","الأقمار الصناعية","السفن","البوصلة اليدوية"],"c":1,"x":"","emoji":"📍"},{"id":"u1-mcq-18","q":"يتم التقاط الصور الجوية بواسطة:","o":["الأقمار الصناعية","الطائرات","الغواصات","السفن"],"c":1,"x":"","emoji":"🗺"},{"id":"u1-mcq-19","q":"يتم التقاط الصور الفضائية بواسطة:","o":["الطائرات","الأقمار الصناعية","المنطاد","الكاميرات اليدوية"],"c":1,"x":"","emoji":""},{"id":"u1-mcq-20","q":"مصادر سجلت في زمن وقوع الحدث وتتميز بالدقة هي المصادر:","o":["الثانوية","الأولية","غير الموثوقة","الفرعية"],"c":1,"x":"","emoji":"🏠"},{"id":"u1-mcq-21","q":"صنع المصريون القدماء ورق البردي لتسجيل أحداثهم من نبات البردي الذي ينمو على ضفاف:","o":["البحر المتوسط","نهر النيل","البحر الأحمر","بحيرة ناصر"],"c":1,"x":"","emoji":"🏺"},{"id":"u1-mcq-22","q":"تعتبر الكتب والموسوعات التي تم تأليفها بعد وقوع الحدث بفترة طويلة من المصادر:","o":["الأولية","الثانوية","المباشرة","التاريخية القديمة"],"c":1,"x":"","emoji":"📍"},{"id":"u1-mcq-23","q":"معلومات صحيحة تم التأكد منها ويمكن إثباتها ودقتها تُسمى:","o":["الآراء","الحقائق","الشائعات","الانطباعات"],"c":1,"x":"","emoji":"🗺"},{"id":"u1-mcq-24","q":"الأخبار غير الصحيحة التي يتناقلها الناس دون التأكد من مصدرها هي:","o":["الحقائق","الشائعات","الآراء","النظريات"],"c":1,"x":"","emoji":"📰"},{"id":"u1-mcq-25","q":"أداة فلكية قديمة استخدمت لتحديد أوقات الصلاة واتجاه القبلة من النجوم هي:","o":["البوصلة الرقمية","الإسطرلاب","GPS","ميزان القامة"],"c":1,"x":"","emoji":"🏠"},{"id":"u1-mcq-26","q":"الاتجاه الفرعي الذي يقع بين الجنوب والغرب يُسمى:","o":["الشمال الغربي","الجنوب الشرقي","الجنوب الغربي","الشمال الشرقي"],"c":2,"x":"","emoji":"🧭"},{"id":"u1-mcq-27","q":"أي من التالي يعد من المصادر الأولية؟","o":["الموسوعات الحديثة","البرديات والنقوش","المقالات الصحفية اليومية","الكتب المدرسية"],"c":1,"x":"","emoji":"📍"},{"id":"u1-mcq-28","q":"أي من التالي يعد حقيقة وليست رأياً؟","o":["مصر بلد جميل","يجري نهر النيل في مصر","القراءة أفضل الهوايات","فصل الصيف أجمل الفصول"],"c":1,"x":"","emoji":"🗺"},{"id":"u1-mcq-29","q":"عندما ترسم خطة مصغرة لبيتك أو مدرستك كأنك تراه من الأعلى، فهذا يسمى:","o":["خريطة فضائية","مخططاً","صوراً جوية","أطلساً"],"c":1,"x":"","emoji":""},{"id":"u1-mcq-30","q":"يحدد الاتجاهات على الخريطة ويساعدنا في معرفة الجهات الأربع:","o":["وردة البوصلة","مقياس الرسم","مفتاح الخريطة","عنوان الخريطة"],"c":0,"x":"","emoji":"🧭"},{"id":"u1-mcq-31","q":"إذا كانت المسافة على الخريطة 3 سم وكان المقياس (1سم = 10 كم)، فإن المسافة في الواقع هي:","o":["13 كم","30 كم","300 كم","3 كم"],"c":1,"x":"","emoji":"🗺️"},{"id":"u1-mcq-32","q":"السائح يستعين بالخريطة للوصول إلى:","o":["الأرض الزراعية","الأماكن السياحية والأثرية","المواقع العسكرية","مراكز الطيران"],"c":1,"x":"","emoji":"🗺️"},{"id":"u1-mcq-33","q":"رسم المصري القديم الخرائط قديماً على جدران المعابد وورق البردي لوصف مسار:","o":["نهر النيل ومواقع المناجم","الطرق البرية العالمية","قارات العالم القديم","الخطوط الجوية"],"c":0,"x":"","emoji":"🇪🇬"},{"id":"u1-mcq-34","q":"تم تسمية أحد الكويكبات الفضائية باسم العالمة:","o":["سميرة موسى","مريم الإسطرلابي","لطفية النادي","درية شفيق"],"c":1,"x":"","emoji":""},{"id":"u1-mcq-35","q":"تتميز الصور الفضائية عن الصور الجوية بأنها تغطي مساحات:","o":["أصغر","أوسع وأكبر","متساوية","محددة جداً"],"c":1,"x":"","emoji":"🏠"},{"id":"u1-mcq-36","q":"النقوش المحفورة على جدران معبد الكرنك تعتبر مصدراً:","o":["ثانوياً","أولياً","غامضاً","غير موثوق"],"c":1,"x":"","emoji":"🧭"},{"id":"u1-mcq-37","q":"تعبر عبارة 'الشمس تشرق من الشرق وتغرب من الغرب' عن:","o":["رأي شخصي","حقيقة علمية","شائعة","خيال"],"c":1,"x":"","emoji":"☀️"},{"id":"u1-mcq-38","q":"أي التخصصات التالية مسئول عن شرح دروس الدراسات وتوضيح الخرائط للتلاميذ؟","o":["مهندس الطرق","المعلم","المزارع","قبطان السفينة"],"c":1,"x":"","emoji":"🗺"},{"id":"u1-mcq-39","q":"الاتجاه الأصلي المقابل لاتجاه الشمال هو:","o":["الشرق","الغرب","الجنوب","الشمال الشرقي"],"c":2,"x":"","emoji":"🧭"},{"id":"u1-mcq-40","q":"اتجاه الجنوب الشرقي يقع بين:","o":["الشمال والشرق","الجنوب والشرق","الجنوب والغرب","الشمال والغرب"],"c":1,"x":"","emoji":"🧭"},{"id":"u1-mcq-41","q":"كتابات المؤرخين المعاصرين للحدث التاريخي تعتبر مصدراً:","o":["أولياً","ثانوياً","شائعة","رأياً"],"c":0,"x":"","emoji":"🧭"},{"id":"u1-mcq-42","q":"الأفلام الوثائقية والتاريخية التي تم إنتاجها مؤخراً تعتبر مصدراً:","o":["أولياً","ثانوياً","أثرياً","نقشاً"],"c":1,"x":"","emoji":"📍"},{"id":"u1-mcq-43","q":"يساعدنا تنويع مصادر جمع المعلومات على:","o":["نشر الشائعات","تجنب التحيز ومقارنة المعلومات","صعوبة الفهم","إلغاء الحقائق"],"c":1,"x":"","emoji":"🗺"},{"id":"u1-mcq-44","q":"اتجاه الغرب يكون خلفك عندما تكون مواجهاً للشمس وقت:","o":["الشروق","الغروب","الظهيرة","منتصف الليل"],"c":0,"x":"","emoji":""},{"id":"u1-mcq-45","q":"يستخدم قبطان السفينة الخريطة في البحر لتحديد:","o":["نوع الأسماك","مسار الرحلة","سرعة الرياح فقط","عمق القاع"],"c":1,"x":"","emoji":"🗺️"},{"id":"u1-mcq-46","q":"أي مما يلي يمثل مصدراً ثانوياً لجمع المعلومات؟","o":["البرديات","النقوش الأثرية","الموسوعات والكتب الحديثة","التماثيل"],"c":2,"x":"","emoji":"🧭"},{"id":"u1-mcq-47","q":"اللون المستخدم لتمثيل البحار والمحيطات على الخريطة هو:","o":["الأخضر","الأصفر","الأزرق","البني"],"c":2,"x":"","emoji":"🗺️"},{"id":"u1-mcq-48","q":"تم استخدام حسابات رياضية دقيقة قديماً لتطوير الإسطرلاب على يد:","o":["مريم الإسطرلابي","الإدريسي","ابن بطوطة","الحسن بن الهيثم"],"c":0,"x":"","emoji":"🗺"},{"id":"u1-mcq-49","q":"يطلق على الصورة التي يلتقطها الجسيم الفضائي أو القمر الصناعي اسم:","o":["صورة جوية","صورة فضائية","رسم بياني","مخطط مساحي"],"c":1,"x":"","emoji":""},{"id":"u1-mcq-50","q":"مواجهة الأخبار الزائفة من قبل الدولة يساعد في حماية المجتمع من:","o":["التطور","الفوضى والخوف","التكنولوجيا","البناء"],"c":1,"x":"","emoji":"📰"}]},{"id":"u2","n":"مدينتنا وحياتنا اليومية","e":"🏙️","tf":[{"id":"u2-tf-1","q":"استقر المصريون القدماء على ضفاف نهر النيل بسبب وفرة المياه العذبة والتربة الخصبة.","a":true,"x":"","emoji":"🏞️"},{"id":"u2-tf-2","q":"القرية هي تجمع سكني تتركز فيه أنشطة الصناعة والتجارة وتتكون من أحياء متعددة.","a":false,"x":"","emoji":""},{"id":"u2-tf-3","q":"تتركز أنشطة الزراعة وتربية الحيوانات في القرى.","a":true,"x":"","emoji":"🌾"},{"id":"u2-tf-4","q":"تستفيد المدينة من المنتجات الزراعية التي توفرها القرية.","a":true,"x":"","emoji":"🚦"},{"id":"u2-tf-5","q":"تعد مدينة القاهرة من المدن الساحلية الواقعة على ساحل البحر المتوسط.","a":false,"x":"","emoji":"🌊"},{"id":"u2-tf-6","q":"تقع مدينتا الإسكندرية وبورسعيد على ساحل البحر المتوسط.","a":true,"x":"","emoji":"🌊"},{"id":"u2-tf-7","q":"تقع مدينتا الغردقة وشرم الشيخ على ساحل البحر الأحمر.","a":true,"x":"","emoji":"🌊"},{"id":"u2-tf-8","q":"تعد مدينة الخارجة بمحافظة الوادي الجديد مثالاً للمدن الصحراوية.","a":true,"x":"","emoji":"🏫"},{"id":"u2-tf-9","q":"تنتشر المناطق الزراعية في القرى وتعد ثروة قومية يجب الحفاظ عليها.","a":true,"x":"","emoji":"🚦"},{"id":"u2-tf-10","q":"يجب بناء المناطق الصناعية في قلب المناطق السكنية لتقليل التلوث.","a":false,"x":"","emoji":"🏥"},{"id":"u2-tf-11","q":"تبنى المناطق الترفيهية كالحدائق في قلب المدن وتعمل على تنقية الهواء.","a":true,"x":"","emoji":"🏙"},{"id":"u2-tf-12","q":"سميت الكنيسة المعلقة بهذا الاسم لأنها بنيت فوق برجين من بقايا حصن عسكري قديم.","a":true,"x":"","emoji":"⛪"},{"id":"u2-tf-13","q":"يعد جامع عمرو بن العاص أول جامع أقيم في مصر وفي إفريقيا.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u2-tf-14","q":"تهدف الدولة من بناء المدن الجديدة إلى زيادة التكدس والازدحام السكاني.","a":false,"x":"","emoji":"🚦"},{"id":"u2-tf-15","q":"تهدف مبادرة 'حياة كريمة' إلى تطوير الريف المصري وتحسين معيشة المواطنين.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u2-tf-16","q":"تقع محطة الجبل الأصفر لمعالجة مياه الصرف الصحي في محافظة القليوبية.","a":true,"x":"","emoji":"🏙"},{"id":"u2-tf-17","q":"تصدت المقاومة الشعبية بالتعاون مع الجيش والشرطة للعدوان الإسرائيلي ومنعته من دخول مدينة السويس.","a":true,"x":"","emoji":"👮"},{"id":"u2-tf-18","q":"تطورت وسائل المواصلات في مصر من خلال إنشاء الكباري والأنفاق ومحور روض الفرج.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u2-tf-19","q":"تعد وسائل مثل القطار الكهربائي ومترو الأنفاق والأتوبيس الترددي وسائلاً صديقة للبيئة.","a":true,"x":"","emoji":"🚦"},{"id":"u2-tf-20","q":"استخدام الدراجات يسبب تلوث البيئة ويزيد من الازدحام المروري.","a":false,"x":"","emoji":"🚦"},{"id":"u2-tf-21","q":"اعتمد السكان قديماً على الهواتف المحمولة والساعات الذكية في أنشطتهم اليومية.","a":false,"x":"","emoji":"🏙"},{"id":"u2-tf-22","q":"من النتائج الإيجابية لتطور المدن تحسن مستوى المعيشة وتوافر فرص عمل جديدة.","a":true,"x":"","emoji":""},{"id":"u2-tf-23","q":"يعد ارتفاع التلوث وتكاليف المعيشة من التحديات المصاحبة لتطور المدن.","a":true,"x":"","emoji":"🏫"},{"id":"u2-tf-24","q":"تقدم المدارس والجامعات خدمات تعليمية متميزة للطلاب.","a":true,"x":"","emoji":"🚦"},{"id":"u2-tf-25","q":"تقدم المستشفيات والوحدات الصحية الخدمات الأمنية للمواطنين.","a":false,"x":"","emoji":"🏥"},{"id":"u2-tf-26","q":"أطلقت الدولة مبادرة '100 مليون صحة' للكشف المبكر عن الأمراض وتقديم العلاج.","a":true,"x":"","emoji":"🏙"},{"id":"u2-tf-27","q":"من مهام رجال الشرطة حفظ الأمن والنظام وتنظيم المرور وضبط المخالفين.","a":true,"x":"","emoji":"👮"},{"id":"u2-tf-28","q":"يقوم مركز الحماية المدنية (الإطفاء) بإخماد الحرائق والإنقاذ في الكوارث كالزلازل.","a":true,"x":"","emoji":"🏫"},{"id":"u2-tf-29","q":"تقدم الأسواق والمحلات التجارية الخدمات التجارية لشراء السلع والمستلزمات.","a":true,"x":"","emoji":"🚦"},{"id":"u2-tf-30","q":"تعمل الدولة على مراقبة الأسعار بالأسواق لمنع الغلاء والتأكد من سلامة المنتجات.","a":true,"x":"","emoji":"🏥"},{"id":"u2-tf-31","q":"شيد الملك إخناتون مدينة 'أخيتاتون' (تل العمارنة بالمنيا) على الضفة الشرقية لنهر النيل.","a":true,"x":"","emoji":"🏞️"},{"id":"u2-tf-32","q":"التخطيط لبناء المدن يساعد على الظهور بشكل منظم حل مشكلات التلوث والازدحام.","a":true,"x":"","emoji":""},{"id":"u2-tf-33","q":"يتوقع أن تعتمد وسائل المواصلات في مدن المستقبل على الطاقة الشمسية والتكنولوجيا الذاتية.","a":true,"x":"","emoji":"☀️"},{"id":"u2-tf-34","q":"تحول الألواح الشمسية ضوء الشمس إلى طاقة كهربائية تشغل الأجهزة والسيارات.","a":true,"x":"","emoji":"☀️"},{"id":"u2-tf-35","q":"يمكن التخلي عن القيم التاريخية مثل التعاون والانتماء والتسامح في المستقبل.","a":false,"x":"","emoji":"🏥"},{"id":"u2-tf-36","q":"تقسم مصر إدارياً إلى 27 محافظة يفصل بينها حدود إدارية.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u2-tf-37","q":"تعد محافظة الوادي الجديد أصغر محافظات مصر مساحة.","a":false,"x":"","emoji":"🇪🇬"},{"id":"u2-tf-38","q":"تعد محافظة دمياط أصغر محافظات مصر من حيث المساحة.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u2-tf-39","q":"تنتمي محافظات الجيزة والفيوم والمنيا وقنا وأسوان إلى محافظات الوجه البحري.","a":false,"x":"","emoji":"🌊"},{"id":"u2-tf-40","q":"تنتمي محافظات القاهرة والإسكندرية والشرقية والمنوفية والبحيرة إلى الوجه البحري.","a":true,"x":"","emoji":"🌊"},{"id":"u2-tf-41","q":"محافظات الحدود الصحراوية هي 5 محافظات منها شمال وجنوب سيناء ومطروح.","a":true,"x":"","emoji":"⛰️"},{"id":"u2-tf-42","q":"تعد مدينة القاهرة من أقدم العواصم التاريخية واشتهرت بمدينة الألف مئذنة.","a":true,"x":"","emoji":"🌆"},{"id":"u2-tf-43","q":"أنشئت العاصمة الإدارية الجديدة شرق القاهرة وتعتمد على التكنولوجيا والنظافة.","a":true,"x":"","emoji":"🌆"},{"id":"u2-tf-44","q":"شعار المحافظة هو راية تتخذها المحافظة رمزا يعبر عن نشاط سكانها أو تاريخها.","a":true,"x":"","emoji":"🚦"},{"id":"u2-tf-45","q":"يتكون شعار محافظة القاهرة من الجامع الأزهر وخلفه شمس ساطعة ومكتوب على قاعدته القاهرة.","a":true,"x":"","emoji":"🌆"},{"id":"u2-tf-46","q":"تحتفـل القاهرة بعيدها القومي في 6 يوليو ذكرى وضع حجر أساس المدينة عام 969م.","a":true,"x":"","emoji":"🌆"},{"id":"u2-tf-47","q":"يرفع شعار المحافظة على مبنى المحافظة والمؤسسات الحكومية في المناسبات الوطنية.","a":true,"x":"","emoji":""},{"id":"u2-tf-48","q":"تقع مدينة شرم الشيخ على ساحل البحر المتوسط.","a":false,"x":"","emoji":"🌊"},{"id":"u2-tf-49","q":"مشروع بشاير الخير بالإسكندرية يعتبر من مشروعات بناء السكن البديل والآمن.","a":true,"x":"","emoji":"⚓"},{"id":"u2-tf-50","q":"استخدام الذكاء الاصطناعي في مستشفيات المستقبل يساهم في تشخيص الأمراض بسرعة.","a":true,"x":"","emoji":"🏥"}],"mcq":[{"id":"u2-mcq-1","q":"استقر المصريون القدماء على ضفاف النيل ومارسوا حرفة:","o":["التجارة","الزراعة","الصيد البحري","التعدين"],"c":1,"x":"","emoji":"🏞️"},{"id":"u2-mcq-2","q":"تجمع سكني تتركز فيه الخدمات والأنشطة كالصناعة والتجارة وتتكون من أحياء هي:","o":["القرية","المدينة","المخيم","المزرعة"],"c":1,"x":"","emoji":""},{"id":"u2-mcq-3","q":"أي من المدن التالية تقع على ساحل البحر المتوسط؟","o":["أسوان","الإسكندرية","الغردقة","شرم الشيخ"],"c":1,"x":"","emoji":"🌊"},{"id":"u2-mcq-4","q":"تقع مدينة شرم الشيخ على ساحل البحر:","o":["المتوسط","الأحمر","الأسود","الميت"],"c":1,"x":"","emoji":"🌊"},{"id":"u2-mcq-5","q":"تعد مدينة الخارجة من المدن:","o":["الساحلية","النيلية","الصحراوية","الجبلية"],"c":2,"x":"","emoji":"🏥"},{"id":"u2-mcq-6","q":"يجب بناء المصانع والمناطق الصناعية عادة:","o":["في وسط المدينة","بين المنازل","على أطراف المدن","بالقرب من المدارس"],"c":2,"x":"","emoji":"🏙"},{"id":"u2-mcq-7","q":"توجد الحدائق العامة والأندية الرياضية عادة في:","o":["أطراف الصحراء","قلب المدن","داخل المصانع","المناطق الحدودية"],"c":1,"x":"","emoji":""},{"id":"u2-mcq-8","q":"سميت الكنيسة المعلقة بالقاهرة بهذا الاسم لأنها بنيت فوق برجين من بقايا:","o":["حصن عسكري قديم","جبل مرتفع","معبد فرعوني","هرم مدرج"],"c":0,"x":"","emoji":"⛪"},{"id":"u2-mcq-9","q":"أول جامع بني في مصر وإفريقيا هو جامع:","o":["الأزهر الشريف","عمرو بن العاص","السلطان حسن","أحمد بن طولون"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u2-mcq-10","q":"تسعى الدولة من خلال بناء المدن الجديدة في المناطق الصحراوية إلى:","o":["زيادة التلوث","تقليل الازدحام","إلغاء الخدمات","نشر العشوائيات"],"c":1,"x":"","emoji":"🏥"},{"id":"u2-mcq-11","q":"تستهدف مبادرة 'حياة كريمة' تطوير وتحسين الحياة في:","o":["المدن الجديدة","الريف المصري","العواصم العالمية","المناطق الصحراوية"],"c":1,"x":"","emoji":"🏙"},{"id":"u2-mcq-12","q":"تقع محطة الجبل الأصفر لمعالجة مياه الصرف الصحي في محافظة:","o":["الإسكندرية","القليوبية","أسوان","مطروح"],"c":1,"x":"","emoji":""},{"id":"u2-mcq-13","q":"تصدت المقاومة الشعبية والجيش للعدوان الإسرائيلي في حرب أكتوبر 1973 بمدينة:","o":["السويس","القاهرة","طنطا","سوهاج"],"c":0,"x":"","emoji":"🏫"},{"id":"u2-mcq-14","q":"من وسائل المواصلات الحديثة غير الضارة بالبيئة التي تنقل الملايين:","o":["السيارات القديمة","القطار الكهربائي والمترو","السفن الشراعية","الشاحنات الضخمة"],"c":1,"x":"","emoji":"🚦"},{"id":"u2-mcq-15","q":"تتميز الدراجات بأنها وسيلة مواصلات:","o":["ملوثة للبيئة","صديقة للبيئة وغير مكلفة","تحتاج وقوداً غاليا","تزيد الازدحام"],"c":1,"x":"","emoji":"🏥"},{"id":"u2-mcq-16","q":"توفير فرص عمل جديدة وتحسن المعيشة يعتبر من النتائج:","o":["السلبية لتطور المدن","الإيجابية لتطور المدن","الضارة بالبيئة","التحديات الأسبوعية"],"c":1,"x":"","emoji":"🏙"},{"id":"u2-mcq-17","q":"ارتفاع معدلات التلوث وتكاليف المعيشة يعتبر من:","o":["فوائد التطور","التحديات المصاحبة للتطور","أهداف المبادرات","الخدمات الأمنية"],"c":1,"x":"","emoji":""},{"id":"u2-mcq-18","q":"نحصل على الخدمات التعليمية والكتب التاريخية عند زيارة:","o":["المستشفى","المدرسة والمكتبة المدرسية","قسم الشرطة","سوق الجلود"],"c":1,"x":"","emoji":"🏫"},{"id":"u2-mcq-19","q":"تقديم العلاج والكشف المبكر للمرضى يعد من الخدمات:","o":["الأمنية","الصحية","التجارية","السياحية"],"c":1,"x":"","emoji":"🚦"},{"id":"u2-mcq-20","q":"أطلقت الدولة مبادرة للكشف المبكر عن الأمراض تحت شعار:","o":["اتحضر للأخضر","100 مليون صحة","حياة كريمة","طور وغير"],"c":1,"x":"","emoji":"🏥"},{"id":"u2-mcq-21","q":"حفظ الأمن والنظام وتنظيم المرور من اختصاص الأماكن الخدمية:","o":["التعليمية","الصحية","الأمنية (الشرطة)","التجارية"],"c":2,"x":"","emoji":"🚦"},{"id":"u2-mcq-22","q":"إخماد الحرائق وإنقاذ المحاصرين في الحوادث والكوارث يقدمه مركز:","o":["الحماية المدنية (الإطفاء)","البريد","المدرسة","السجل التجاري"],"c":0,"x":"","emoji":""},{"id":"u2-mcq-23","q":"شراء الملابس والأغذية والمستلزمات يتم عن طريق الأماكن الخدمية:","o":["الصحية","التجارية (الأسوق)","الأمنية","التعليمية"],"c":1,"x":"","emoji":"🏫"},{"id":"u2-mcq-24","q":"أنشأت الدولة سوقاً متخصصة لبيع سلع محددة بالقاهرة مثل سوق:","o":["السيارات","الجلود","التوابل","الأسماك"],"c":1,"x":"","emoji":"🌆"},{"id":"u2-mcq-25","q":"شيد الملك إخناتون مدينة 'أخيتاتون' قديمًا على الضفة الشرقية لنهر النيل بمحافظة:","o":["المنيا","الجيزة","أسوان","الأقصر"],"c":0,"x":"","emoji":"🏞️"},{"id":"u2-mcq-26","q":"التفكير المسبق لتنظيم استخدام الأرض وتوفير المرافق للسكان يُسمى:","o":["البناء العشوائي","التخطيط لبناء المدن","التلوث العمراني","التضاريس الجبلية"],"c":1,"x":"","emoji":"🏙"},{"id":"u2-mcq-27","q":"تحويل ضوء الشمس إلى طاقة كهربائية في المنازل المستقلية يتم عبر:","o":["الألواح الشمسية","المصابيح القديمة","المولدات الفحمية","توربينات المازوت"],"c":0,"x":"","emoji":"☀️"},{"id":"u2-mcq-28","q":"عدد محافظات جمهورية مصر العربية هو:","o":["21 محافظة","27 محافظة","30 محافظة","15 محافظة"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u2-mcq-29","q":"أكبر محافظات مصر من حيث المساحة هي محافظة:","o":["دمياط","الوادي الجديد","القاهرة","الإسكندرية"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u2-mcq-30","q":"أصغر محافظات مصر من حيث المساحة هي محافظة:","o":["الوادي الجديد","دمياط","مطروح","أسوان"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u2-mcq-31","q":"أي المحافظات التالية تعد من محافظات الوجه القبلي؟","o":["الإسكندرية","قنا والفيوم","الشرقية","مطروح"],"c":1,"x":"","emoji":"🏙"},{"id":"u2-mcq-32","q":"أي المحافظات التالية تعد من محافظات الحدود الصحراوية؟","o":["القاهرة","مطروح وشمال سيناء","المنوفية","البحيرة"],"c":1,"x":"","emoji":""},{"id":"u2-mcq-33","q":"عاصمة جمهورية مصر العربية هي مدينة:","o":["الإسكندرية","القاهرة","السويس","الأقصر"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u2-mcq-34","q":"تعتبر مدينة القاهرة من أقدم العواصم واشتهرت بمدينة:","o":["الألف مئذنة","النخيل","الجبال","البحيرات"],"c":0,"x":"","emoji":"🌆"},{"id":"u2-mcq-35","q":"أنشأت الدولة العاصمة الإدارية الجديدة لتخفيف الازدحام وتعتمد على النظافة والتكنولوجيا شرق:","o":["أسوان","القاهرة","مطروح","الوادي الجديد"],"c":1,"x":"","emoji":"🏥"},{"id":"u2-mcq-36","q":"راية تتخذها المحافظة رمزا يعبر عن نشاط سكانها أو جزء من تاريخها تسمى:","o":["الشعار","العلم الوطني","الخريطة","المخطط"],"c":0,"x":"","emoji":"🏙"},{"id":"u2-mcq-37","q":"يحتوي شعار محافظة القاهرة على صورة الجامع الأزهر ومكتوب على قاعدته كلمة:","o":["مصر","القاهرة","النيل","العرب"],"c":1,"x":"","emoji":"🌆"},{"id":"u2-mcq-38","q":"تحتفل محافظة القاهرة بعيدها القومي في يوم 6 يوليو من كل عام ذكرى وضع حجر أساسها على يد القائد:","o":["جوهر الصقلي","صلاح الدين","عمرو بن العاص","قطز"],"c":0,"x":"","emoji":"🌆"},{"id":"u2-mcq-39","q":"أي المدن التالية تعتبر مدينة ساحلية تقع على البحر الأحمر؟","o":["بورسعيد","الغردقة","الإسكندرية","دمياط"],"c":1,"x":"","emoji":"🌊"},{"id":"u2-mcq-40","q":"من أمثلة الأماكن الخدمية الصحية التي تقدم العلاج والمصل للمواطنين:","o":["المدارس","المستشفيات والوحدات الصحية","مراكز الإطفاء","محاكم الشرطة"],"c":1,"x":"","emoji":"🏥"},{"id":"u2-mcq-41","q":"الترشيد في الشراء وعدم شراء إلا ما نحتاج إليه يعتبر من الواجبات عند زيارة:","o":["قسم الشرطة","الأسواق والمحلات التجارية","حديقة الحيوان","المتحف"],"c":1,"x":"","emoji":"🏙"},{"id":"u2-mcq-42","q":"لتشخيص الأمراض وعلاجها بسرعة في مستشفيات المستقبل يتوقع استخدام تقنيات:","o":["الذكاء الاصطناعي","مصابيح الكيروسين","الآلات اليدوية القديمة","الرسائل الورقية"],"c":0,"x":"","emoji":""},{"id":"u2-mcq-43","q":"تتميز الأتوبيسات الترددية والقطارات الكهربائية بأنها تنقل المواطنين و:","o":["تلوث الهواء","حافظ على البيئة وتوفر الأمان","تعطل الحركة","تستهلك فحماً بكثرة"],"c":1,"x":"","emoji":"🏫"},{"id":"u2-mcq-44","q":"المحافظة التي يحدها البحر المتوسط شمالاً وتعتبر من محافظات الحدود هي:","o":["الجيزة","شمال سيناء ومطروح","بني سويف","أسيوط"],"c":1,"x":"","emoji":"🌊"},{"id":"u2-mcq-45","q":"تم إعادة بناء مدينة السويس وتعميرها بعد حرب 1973 بفضل تكاتف:","o":["أهالي السويس مع الدولة","الشركات الأجنبية وحدها","المنظمات الدولية","المجموعات التجارية"],"c":0,"x":"","emoji":"🏥"},{"id":"u2-mcq-46","q":"تقوم الدولة بمراقبة الأسعار في الأسواق للحد من:","o":["الجودة","الغلاء وجشع التجار","النظافة","تنوع المنتجات"],"c":1,"x":"","emoji":"🏙"},{"id":"u2-mcq-47","q":"مدينة أخيتاتون القديمة التي خططها الملك إخناتون تقع حالياً في منطقة تل العمارنة بمحافظة:","o":["المنيا","قنا","سوهاج","الفيوم"],"c":0,"x":"","emoji":"👑"},{"id":"u2-mcq-48","q":"أي المحافظات التالية تعتبر أكبر محافظات مصر مساحة؟","o":["الغربية","الوادي الجديد","بورسعيد","الأقصر"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u2-mcq-49","q":"شعار محافظة القاهرة يحتوي خلف الجامع الأزهر على شكل:","o":["الهلال","النسر","شمس ساطعة","شجرة زيتون"],"c":2,"x":"","emoji":"🌆"},{"id":"u2-mcq-50","q":"التأكد من تاريخ صلاحية المنتجات الغذائية في الأسواق يضمن حماية صحة:","o":["المباني","المستهلكين والمواطنين","البضائع المستوردة","شبكة الطرق"],"c":1,"x":"","emoji":"🏥"}]},{"id":"u3","n":"مصر وطننا","e":"🇪🇬","tf":[{"id":"u3-tf-1","q":"يردد التلاميذ النشيد الوطني 'بلادي بلادي' عند تحية العلم في طابور الصباح.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u3-tf-2","q":"علم الدولة هو رمز لها يعبر عن تاريخها وشعبها وقيمها.","a":true,"x":"","emoji":""},{"id":"u3-tf-3","q":"كان شعار مملكة الشمال في مصر القديمة هو زهرة اللوتس.","a":false,"x":"","emoji":"🧭"},{"id":"u3-tf-4","q":"كان شعار مملكة الجنوب في مصر القديمة هو نبات البردي.","a":false,"x":"","emoji":"🧭"},{"id":"u3-tf-5","q":"استخدم المصريون القدماء الرايات والأعلام لتمييز إقاليمهم ومدنهم وقواتهم في المعارك.","a":true,"x":"","emoji":"🏺"},{"id":"u3-tf-6","q":"يتكون علم مصر الحالي من مستطيل يتضمن 3 ألوان أفقية متساوية.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u3-tf-7","q":"يرمز اللون الأحمر في علم مصر إلى دماء الشهداء والتضحية من أجل الوطن.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u3-tf-8","q":"يرمز اللون الأبيض في علم مصر إلى السلام والرخاء والصفاء.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u3-tf-9","q":"يرمز اللون الأسود في علم مصر إلى فترات الظلم والاستعمار التي تعرضت لها البلاد.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u3-tf-10","q":"يتوسط علم مصر نسر أصفر ذهبي مستوحى من نسر القائد صلاح الدين الأيوبي.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u3-tf-11","q":"تغير شكل العلم المصري عدة مرات في العصر الحديث مثلما حدث بعد ثورة يوليو 1952 ومع الاتحاد مع سوريا.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u3-tf-12","q":"يجب الوقوف باحترام وحزن أثناء تحية العلم.","a":false,"x":"","emoji":"🇪🇬"},{"id":"u3-tf-13","q":"يحظر الكتابة أو الرسم على علم الوطن أو إلقائه على الأرض.","a":true,"x":"","emoji":"🔺"},{"id":"u3-tf-14","q":"تشكل المياه نحو 71% من مساحة الكرة الأرضية ولذلك يسمى الكوكب المائي.","a":true,"x":"","emoji":"🏞"},{"id":"u3-tf-15","q":"تشكل مساحة اليابس نحو 29% من مساحة سطح الكرة الأرضية.","a":true,"x":"","emoji":""},{"id":"u3-tf-16","q":"يتكون العالم من 7 قارات و5 محيطات كبرى.","a":true,"x":"","emoji":""},{"id":"u3-tf-17","q":"تضم قارات العالم القديم إفريقيا وآسيا وأوروبا.","a":true,"x":"","emoji":""},{"id":"u3-tf-18","q":"تضم قارات العالم الجديد أمريكا الشمالية، أمريكا الجنوبية، أستراليا، والقارة القطبية الجنوبية.","a":true,"x":"","emoji":"🧭"},{"id":"u3-tf-19","q":"تعد قارة أستراليا أكبر قارات العالم من حيث المساحة.","a":false,"x":"","emoji":"🏞"},{"id":"u3-tf-20","q":"تعد قارة آسيا أكبر قارات العالم مساحة.","a":true,"x":"","emoji":""},{"id":"u3-tf-21","q":"يعد المحيط الهادي أكبر محيطات العالم مساحة.","a":true,"x":"","emoji":""},{"id":"u3-tf-22","q":"يعد المحيط المتجمد الشمالي أصغر محيطات العالم من حيث المساحة.","a":true,"x":"","emoji":"🧭"},{"id":"u3-tf-23","q":"تقع مصر في الركن الشمالي الشرقي من قارة إفريقيا وفي قلب قارات العالم القديم.","a":true,"x":"","emoji":"🧭"},{"id":"u3-tf-24","q":"يحد مصر من جهة الشمال البحر الأحمر.","a":false,"x":"","emoji":"🧭"},{"id":"u3-tf-25","q":"يحد مصر من جهة الشرق البحر الأحمر وخليج العقبة.","a":true,"x":"","emoji":"🌊"},{"id":"u3-tf-26","q":"الحدود الدولية هي الخطوط الفاصلة بين كل دولة وغيرها من الدول الجارة.","a":true,"x":"","emoji":""},{"id":"u3-tf-27","q":"الجيش المصري هو المسئول عن حماية حدود الوطن ومنع التسلل والتهريب.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u3-tf-28","q":"التضاريس هي أشكال سطح الأرض المختلفة من مرتفعات ومنخفضات وسهول.","a":true,"x":"","emoji":"🔺"},{"id":"u3-tf-29","q":"الجبل هو أرض شديدة الارتفاع ولها قمة تزيد عن 1000 متر وجوانبها شديدة الانحدار.","a":true,"x":"","emoji":"🏞"},{"id":"u3-tf-30","q":"تعد قمة جبل سانت كاترين بجنوب سيناء أعلى قمة جبلية في مصر.","a":true,"x":"","emoji":"⛰️"},{"id":"u3-tf-31","q":"التل هو أرض مرتفعة لها قمة يقل ارتفاعها عن 1000 متر مثل تلال المقطم.","a":true,"x":"","emoji":""},{"id":"u3-tf-32","q":"الهضبة هي مساحة واسعة من الأرض المرتفعة مستوية أو شبه مستوية السطح.","a":true,"x":"","emoji":""},{"id":"u3-tf-33","q":"تقع هضبة الجلف الكبير في الركن الشمالي الشرقي لمصر.","a":false,"x":"","emoji":"🧭"},{"id":"u3-tf-34","q":"تتكون السهول الفيضية من رواسب الأنهار وتمتد على جانبي نهر النيل وتربتها خصبة.","a":true,"x":"","emoji":"🏞️"},{"id":"u3-tf-35","q":"تتميز السهول الساحلية على البحر الأحمر بالاتساع الكبير لعدم وجود جبال.","a":false,"x":"","emoji":"🌊"},{"id":"u3-tf-36","q":"تتميز السهول الساحلية المطلة على البحر المتوسط بالاتساع.","a":true,"x":"","emoji":"🌊"},{"id":"u3-tf-37","q":"الجزيرة هي مساحة من اليابس تحيط بها المياه من ثلاث جهات فقط.","a":false,"x":"","emoji":""},{"id":"u3-tf-38","q":"تعد شبه جزيرة سيناء مساحة من اليابس تحيط بها المياه من ثلاث جهات.","a":true,"x":"","emoji":"⛰️"},{"id":"u3-tf-39","q":"تعد جزيرة شدوان مثالاً للجزر الواقعة في البحر الأحمر.","a":true,"x":"","emoji":"🌊"},{"id":"u3-tf-40","q":"تعد بحيرة ناصر من البحيرات المالحة في شمال مصر.","a":false,"x":"","emoji":"🇪🇬"},{"id":"u3-tf-41","q":"الموارد الطبيعية هي كل ما وهبه الله للإنسان دون تدخل منه كالمياه والتربة والمعادن.","a":true,"x":"","emoji":""},{"id":"u3-tf-42","q":"الموارد المتجددة هي الموارد القابلة للنفاد بكثرة الاستهلاك كالبترول والفحم.","a":false,"x":"","emoji":""},{"id":"u3-tf-43","q":"تنتج الرياح والشمس والمياه طاقة نظيفة غير ملوثة للبيئة.","a":true,"x":"","emoji":"☀️"},{"id":"u3-tf-44","q":"تعتبر المعادن والبترول والغاز الطبيعي موارد غير متجددة قابلة للنفاد.","a":true,"x":"","emoji":"🏞"},{"id":"u3-tf-45","q":"تهدف مبادرة 'اتحضر للأخضر' إلى حث المواطنين على الحفاظ على البيئة والموارد.","a":true,"x":"","emoji":""},{"id":"u3-tf-46","q":"لقب الدكتور طه حسين بلقب عميد الأدب العربي وألف كتاب 'الأيام'.","a":true,"x":"","emoji":""},{"id":"u3-tf-47","q":"الدكتورة سميرة موسى هي أول عالمة ذرية مصرية دعت لاستخدام الطاقة النووية للأغراض السلمية.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u3-tf-48","q":"ألف الدكتور جمال حمدان موسوعة 'شخصية مصر: دراسة في عبقرية المكان'.","a":true,"x":"","emoji":"🇪🇬"},{"id":"u3-tf-49","q":"حصل الدكتور أحمد زويل على جائزة نوبل في الكيمياء لاختراعه تقنية 'الفيمتو ثانية'.","a":true,"x":"","emoji":"🏞"},{"id":"u3-tf-50","q":"يعد هرم زوسر المدرج بسقارة أول بناء حجري ضخم في التاريخ.","a":true,"x":"","emoji":""}],"mcq":[{"id":"u3-mcq-1","q":"رمز الدولة الذي يعبر عن تاريخها وشعبها ويُرفع في المؤسسات والمؤتمرات هو:","o":["الخريطة","العلم الوطني","الشعار المحلي","الصورة الفضائية"],"c":1,"x":"","emoji":""},{"id":"u3-mcq-2","q":"شعار مملكة الشمال في مصر القديمة كان:","o":["زهرة اللوتس","نبات البردي","شجرة الزيتون","سنبلة القمح"],"c":1,"x":"","emoji":"🧭"},{"id":"u3-mcq-3","q":"شعار مملكة الجنوب في مصر القديمة كان:","o":["نبات البردي","زهرة اللوتس","شجرة النخيل","زهرة الفل"],"c":1,"x":"","emoji":"🧭"},{"id":"u3-mcq-4","q":"يرمز اللون الأحمر في علم مصر إلى:","o":["السلام","الاستعمار","دماء الشهداء والتضحية","الرخاء"],"c":2,"x":"","emoji":"🇪🇬"},{"id":"u3-mcq-5","q":"يرمز اللون الأبيض في علم مصر إلى:","o":["فترات الظلم","السلام والرخاء","دماء الشهداء","قوة الجيش"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u3-mcq-6","q":"يرمز اللون الأسود في علم مصر إلى:","o":["النقاء والرخاء","فترات الاستعمار والظلم","الأمل","قوة نسر صلاح الدين"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u3-mcq-7","q":"النسر الذهبي في وسط علم مصر مستوحى من نسر القائد:","o":["جوهر الصقلي","صلاح الدين الأيوبي","قطز","طارق بن زياد"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u3-mcq-8","q":"نسبة مساحة المياه على الكرة الأرضية تبلغ نحو:","o":["29%","71%","50%","90%"],"c":1,"x":"","emoji":"🔺"},{"id":"u3-mcq-9","q":"نسبة مساحة اليابس على سطح الكرة الأرضية تبلغ نحو:","o":["71%","29%","40%","10%"],"c":1,"x":"","emoji":"🏞"},{"id":"u3-mcq-10","q":"تضم الكرة الأرضية عدداً من القارات يبلغ:","o":["5 قارات","7 قارات","9 قارات","4 قارات"],"c":1,"x":"","emoji":""},{"id":"u3-mcq-11","q":"أي من القارات التالية تعد من قارات العالم القديم؟","o":["أستراليا","أمريكا الشمالية","إفريقيا وآسيا","أمريكا الجنوبية"],"c":2,"x":"","emoji":""},{"id":"u3-mcq-12","q":"أكبر قارات العالم من حيث المساحة هي قارة:","o":["أستراليا","آسيا","إفريقيا","أوروبا"],"c":1,"x":"","emoji":""},{"id":"u3-mcq-13","q":"أصغر قارات العالم من حيث المساحة هي قارة:","o":["آسيا","أستراليا","أمريكا الجنوبية","القارة القطبية"],"c":1,"x":"","emoji":"🔺"},{"id":"u3-mcq-14","q":"أكبر محيطات العالم مساحة هو المحيط:","o":["الأطلنطي","الهادي","الهندي","المتجمد الشمالي"],"c":1,"x":"","emoji":"🏞"},{"id":"u3-mcq-15","q":"أصغر محيطات العالم مساحة هو المحيط:","o":["الهادي","المتجمد الشمالي","الهندي","الأطلنطي"],"c":1,"x":"","emoji":""},{"id":"u3-mcq-16","q":"تقع مصر في الركن الشمالي الشرقي لقارة:","o":["آسيا","إفريقيا","أوروبا","أمريكا الشمالية"],"c":1,"x":"","emoji":"🧭"},{"id":"u3-mcq-17","q":"يحد مصر من جهة الشمال البحر:","o":["الأحمر","المتوسط","الأسود","الميت"],"c":1,"x":"","emoji":"🧭"},{"id":"u3-mcq-18","q":"يحد مصر من جهة الشرق البحر الأحمر ودولة:","o":["ليبيا","فلسطين وخليج العقبة","السودان","الجزائر"],"c":1,"x":"","emoji":"🌊"},{"id":"u3-mcq-19","q":"الخطوط الفاصلة بين مصر والدول المجاورة تسمى:","o":["حدوداً إدارية","حدوداً دولية","خطوط الطول","دوائر المعالم"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u3-mcq-20","q":"أرض شديدة الارتفاع ولها قمة يزيد ارتفاعها عن 1000 متر هي:","o":["التل","الجبل","الهضبة","السهل"],"c":1,"x":"","emoji":""},{"id":"u3-mcq-21","q":"أعلى قمة جبلية في مصر هي قمة جبل:","o":["العوينات","سانت كاترين","علبة","موسى"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u3-mcq-22","q":"أرض مرتفعة ولها قمة يقل ارتفاعها عن 1000 متر مثل:","o":["هضبة التيه","تلال المقطم","جبال البحر الأحمر","منخفض القطارة"],"c":1,"x":"","emoji":""},{"id":"u3-mcq-23","q":"مساحة واسعة من الأرض المرتفعة مستوية أو شبه مستوية السطح مثل هضبة الجلف الكبير تسمى:","o":["التل","الهضبة","الجبل","الجزيرة"],"c":1,"x":"","emoji":"🔺"},{"id":"u3-mcq-24","q":"سهول تتكون من رواسب الأنهار على جانبي نهر النيل وتربتها خصبة هي السهول:","o":["الساحلية","الفيضية","الصحراوية","الجبلية"],"c":1,"x":"","emoji":"🏞️"},{"id":"u3-mcq-25","q":"تتميز السهول الساحلية المطلة على البحر الأحمر بأنه:","o":["متسعة جداً","ضيقة لاقتراب الجبال","صخرية عالية","مغطاة بالجليد"],"c":1,"x":"","emoji":"🌊"},{"id":"u3-mcq-26","q":"تتميز السهول الساحلية المطلة على البحر المتوسط بأنها:","o":["ضيقة جداً","متسعة","مرتفعة","منخفضة تحت البحر"],"c":1,"x":"","emoji":"🌊"},{"id":"u3-mcq-27","q":"مساحة من اليابس تحيط بها المياه من ثلاث جهات مثل شبه جزيرة:","o":["شدوان","سيناء","ناصر","المقطم"],"c":1,"x":"","emoji":""},{"id":"u3-mcq-28","q":"مساحة من اليابس تحيط بها المياه من جميع الجهات مثل جزيرة:","o":["سيناء","شدوان","الجلف الكبير","العبابدة"],"c":1,"x":"","emoji":"🔺"},{"id":"u3-mcq-29","q":"بحيرة عذبة تقع في جنوب مصر خلف السد العالي هي بحيرة:","o":["البردويل","المنزلة","ناصر","البرلس"],"c":2,"x":"","emoji":"🇪🇬"},{"id":"u3-mcq-30","q":"كل ما وهبه الله للإنسان في الطبيعة دون تدخل منه يسمى الموارد:","o":["البشرية","الطبيعية","التكنولوجية","الصناعية"],"c":1,"x":"","emoji":""},{"id":"u3-mcq-31","q":"الموارد التي تتجدد باستمرار وغير قابلة للنفاد مثل الشمس والرياح هي موارد:","o":["غير متجددة","متجددة","معدنية","بترولية"],"c":1,"x":"","emoji":"☀️"},{"id":"u3-mcq-32","q":"الموارد القابلة للنفاد بكثرة الاستهلاك وتستغرق آلاف السنين للتكون هي الموارد:","o":["المتجددة","غير المتجددة","الدائمة","الشمسية"],"c":1,"x":"","emoji":""},{"id":"u3-mcq-33","q":"من الموارد غير المتجددة التي تستخدم لإنتاج الطاقة والتصنيع:","o":["الشمس والرياح","البترول والغاز الطبيعي والمعادن","مياه الأمطار","التربة الخصبة"],"c":1,"x":"","emoji":"🔺"},{"id":"u3-mcq-34","q":"مبادرة أطلقتها الدولة للحفاظ على البيئة والموارد الطبيعية تحت شعار:","o":["100 مليون صحة","اتحضر للأخضر","حياة كريمة","أبدع وانطلق"],"c":1,"x":"","emoji":"🏞"},{"id":"u3-mcq-35","q":"أعظم أدباء مصر والعرب ولقب بـ 'عميد الأدب العربي' وألف كتاب 'الأيام':","o":["جمال حمدان","طه حسين","أحمد زويل","مصطفى السيد"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u3-mcq-36","q":"أول عالمة ذرية مصرية دعت لاستخدام الطاقة النووية للأغراض السلمية لعلاج الأمراض هي الدكتورة:","o":["سميرة موسى","عائشة عبد الرحمن","لوتفية النادي","روز اليوسف"],"c":0,"x":"","emoji":"🇪🇬"},{"id":"u3-mcq-37","q":"عالم جغرافيا مصري شهير ألف موسوعة 'شخصية مصر: دراسة في عبقرية المكان' هو الدكتور:","o":["مصطفى السيد","جمال حمدان","طه حسين","أحمد زويل"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u3-mcq-38","q":"عالم كيمياء مصري طور علاجاً للسرطان باستخدام جزيئات الذهب الدقيقة هو الدكتور:","o":["مصطفى السيد","أحمد زويل","مجدي يعقوب","فاروق الباز"],"c":0,"x":"","emoji":"🇪🇬"},{"id":"u3-mcq-39","q":"عالم كيمياء مصري حصل على جائزة نوبل لااختراعه تقنية 'الفيمتو ثانية' هو الدكتور:","o":["مصطفى السيد","أحمد زويل","طه حسين","علي مصطفى مشرفة"],"c":1,"x":"","emoji":"🇪🇬"},{"id":"u3-mcq-40","q":"أول بناء حجري ضخم في التاريخ يتكون من مصاطب متدرجة بالجيزة هو هرم:","o":["خوفو","زوسر المدرج","خفرع","منقرع"],"c":1,"x":"","emoji":""},{"id":"u3-mcq-41","q":"تعد معابد الكرنك من أعظم المعالم التاريخية وتقع في مدينة طيبة القديمة أي محافظة:","o":["القاهرة","الأقصر","الإسكندرية","أسوان"],"c":1,"x":"","emoji":""},{"id":"u3-mcq-42","q":"دير تاريخي شهير يعتبر من أقدم الأديرة في العالم ويقع في جنوب شبه جزيرة سيناء هو دير:","o":["المحرق","سانت كاترين","الأنبا بيشوي","مارجرجس"],"c":1,"x":"","emoji":"⛰️"},{"id":"u3-mcq-43","q":"معلم تاريخي يعكس ازدهار الحياة الثقافية والفنية الرومانية القديمة بالإسكندرية هو:","o":["برج القاهرة","المسرح الروماني","معبد أبو سمبل","الكنيسة المعلقة"],"c":1,"x":"","emoji":"⚓"},{"id":"u3-mcq-44","q":"من أشهر المساجد في العالم الإسلامي ويقع بالقاهرة وسمي نسبة لفاطمة الزهراء هو:","o":["جامع عمرو بن العاص","الجامع الأزهر الشريف","جامع الرفاعي","مسجد قبا"],"c":1,"x":"","emoji":"🌆"},{"id":"u3-mcq-45","q":"معلم حديث أسطواني الشكل بني في عهد جمال عبد الناصر على شكل زهرة اللوتس هو:","o":["هرم زوسر","برج القاهرة","السد العالي","القلعة"],"c":1,"x":"","emoji":""},{"id":"u3-mcq-46","q":"الكتابة الرسم على المعالم والآثار التاريخية يؤدي إلى:","o":["حمايتها وتطويرها","تلفها وتشويه مظهرها الحضاري","زيادة أعداد السائحين","تنظيف الأحجار"],"c":1,"x":"","emoji":"🏺"},{"id":"u3-mcq-47","q":"التعامل مع السائحين الذين يزورون المعالم التاريخية يجب أن يكون بـ:","o":["تجاهل وتجاهل أسئلتهم","أدب واحترام وابتسامة","غضب","شجار"],"c":1,"x":"","emoji":""},{"id":"u3-mcq-48","q":"تقنية حديثة تتيح للمواطنين زيارة المعالم التاريخية افتراضياً ومشاهدة آثار توت عنخ آمون عبر:","o":["شبكة الإنترنت والتكنولوجيا","المجلات الورقية القديمة","الهاتف الأرضي","البوصلة المغناطيسية"],"c":0,"x":"","emoji":"🔺"},{"id":"u3-mcq-49","q":"يطلق على كوكب الأرض اسم الكوكب المائي لأن المياه تغطي منه نسبة:","o":["29%","71%","50%","85%"],"c":1,"x":"","emoji":"🏞"},{"id":"u3-mcq-50","q":"يعد السهل الفيضي لنهر النيل من الموارد الطبيعية الهامة التي قامت عليها حركة:","o":["التعدين الصحراوي","الزراعة واستقرار الحضارة المصرية","صيد البحر العميق","صناعة الطائرات"],"c":1,"x":"","emoji":"🏞️"}]}]}</script>
+<script>
+(function(){
+"use strict";
+var DATA = JSON.parse(document.getElementById('qdata').textContent);
+var UNITS = DATA.units;
+var GRADE = DATA.grade;
+var UNITSWORD = DATA.unitsWord || 'أربع';
+var UNITSPHRASE = DATA.unitsPhrase || ('الوحدات ' + UNITSWORD);
+var SECTIONS = [
+  {key:'tf',  name:'صواب وخطأ',        desc:'مع التصويب والتعليل'},
+  {key:'mcq', name:'اختيار من متعدد',  desc:'أربعة بدائل لكل سؤال'}
+];
+var SNAME = {tf:'صواب وخطأ', mcq:'اختيار من متعدد', all:'كل الأسئلة'};
+var LETTERS = ['أ','ب','جـ','د'];
+var PASS = 60;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function unitById(id){ for(var i=0;i<UNITS.length;i++){ if(UNITS[i].id===id) return UNITS[i]; } return null; }
+function unitNo(id){ for(var i=0;i<UNITS.length;i++){ if(UNITS[i].id===id) return i+1; } return 0; }
+function unitTotal(u){ return u.tf.length + u.mcq.length; }
+function grandTotal(){ var n=0; for(var i=0;i<UNITS.length;i++){ n+=unitTotal(UNITS[i]); } return n; }
+function secTotal(k){ var n=0; for(var i=0;i<UNITS.length;i++){ n+=UNITS[i][k].length; } return n; }
+
+var S = null;
+
+/* ---------- items ---------- */
+function buildItems(unitId, sec){
+  var us = (unitId==='all') ? UNITS : [unitById(unitId)];
+  var secs = (sec==='all') ? ['tf','mcq'] : [sec];
+  var items = [];
+  for(var a=0;a<us.length;a++){
+    if(!us[a]) continue;
+    for(var b=0;b<secs.length;b++){
+      var arr = us[a][secs[b]] || [];
+      for(var i=0;i<arr.length;i++){
+        var s = arr[i];
+        items.push({id:s.id, type:secs[b], q:s.q, a:s.a, x:s.x, o:s.o, c:s.c,
+                    emoji:s.emoji || us[a].e, unitId:us[a].id});
+      }
+    }
+  }
+  return items;
+}
+
+function startSession(unitId, sec, items){
+  var list = items || buildItems(unitId, sec);
+  for(var i=0;i<list.length;i++){
+    var it = list[i];
+    if(it.type==='mcq'){
+      var pairs = [];
+      for(var j=0;j<it.o.length;j++){ pairs.push({t:it.o[j], ok:(j===it.c)}); }
+      it.opts = shuffle(pairs);
+    }
+  }
+  S = {unitId:unitId, sec:sec, items:list, i:0, correct:0, graded:0, wrong:[], byType:{}};
+  showScreen('play');
+  render();
+}
+
+function showScreen(name){
+  $('home').hidden = name!=='home';
+  $('unit').hidden = name!=='unit';
+  $('play').hidden = name!=='play';
+  $('result').hidden = name!=='result';
+  window.scrollTo(0,0);
+}
+
+/* ---------- labels ---------- */
+function chipLabel(unitId, sec){
+  if(unitId==='all') return (sec==='all') ? 'المنهج كامل' : SNAME[sec];
+  var head = 'الوحدة ' + unitNo(unitId);
+  if(sec==='all') return head;
+  return head + ' · ' + SNAME[sec];
+}
+function scopeLabel(unitId, sec){
+  if(unitId==='all') return 'منهج الدراسات الاجتماعية — ' + GRADE + ' كاملاً — ' + UNITSPHRASE;
+  var u = unitById(unitId);
+  if(sec==='all') return 'الوحدة ' + unitNo(unitId) + ': ' + u.n + ' — القسمان';
+  return 'الوحدة ' + unitNo(unitId) + ': ' + u.n + ' — ' + SNAME[sec];
+}
+function scopeShort(unitId, sec){
+  if(unitId==='all') return 'المنهج كامل';
+  if(sec==='all') return 'الوحدة ' + unitNo(unitId) + ' كاملة';
+  return 'الوحدة ' + unitNo(unitId) + ' · ' + SNAME[sec];
+}
+
+/* ---------- rendering ---------- */
+function render(){
+  var it = S.items[S.i];
+  var n = S.items.length;
+  $('counter').textContent = (S.i+1) + ' من ' + n;
+  $('secchip').textContent = chipLabel(S.unitId, S.sec);
+  $('fill').style.width = (((S.i+1)/n)*100).toFixed(1) + '%';
+  $('qtext').innerHTML = '<span class="qnum">سؤال ' + (S.i+1) + ' · ' + esc(SNAME[it.type]||'') + '</span>' +
+    (it.emoji ? '<span class="qemoji">' + esc(it.emoji) + '</span>' : '') + esc(it.q);
+
+  var box = $('answer');
+  $('feedback').innerHTML = '';
+  $('nextwrap').hidden = true;
+  if($('leavebar')) $('leavebar').hidden = true;
+
+  if(it.type==='tf'){ renderTF(it, box); } else { renderMCQ(it, box); }
+}
+
+function renderTF(it, box){
+  box.innerHTML =
+    '<div class="tfrow">' +
+      '<button class="tfbtn" data-v="1">صواب<small>العبارة صحيحة</small></button>' +
+      '<button class="tfbtn" data-v="0">خطأ<small>العبارة غير صحيحة</small></button>' +
+    '</div>';
+  var btns = box.querySelectorAll('.tfbtn');
+  for(var i=0;i<btns.length;i++){
+    btns[i].onclick = function(){
+      var v = this.getAttribute('data-v')==='1';
+      var ok = (v===it.a);
+      for(var k=0;k<btns.length;k++){ btns[k].disabled = true; }
+      this.classList.add(ok?'correct':'wrong');
+      if(!ok){ btns[v?1:0].classList.add('correct'); }
+      var head = ok ? 'إجابة صحيحة' : 'إجابة غير صحيحة — الصواب: ' + (it.a?'صواب':'خطأ');
+      feedback(ok, head, it.x ? (it.a ? 'التعليل' : 'التصويب') : '', it.x);
+      mark(ok, it, (it.a?'صواب':'خطأ') + (it.x ? ' — ' + it.x : ''));
+      allowNext();
+    };
+  }
+}
+
+function renderMCQ(it, box){
+  var html = '';
+  for(var i=0;i<it.opts.length;i++){
+    html += '<button class="opt" data-i="' + i + '"><span class="b">' + LETTERS[i] + '</span><span class="tx">' + esc(it.opts[i].t) + '</span></button>';
+  }
+  box.innerHTML = html;
+  var btns = box.querySelectorAll('.opt');
+  for(var j=0;j<btns.length;j++){
+    btns[j].onclick = function(){
+      var idx = parseInt(this.getAttribute('data-i'),10);
+      var ok = !!it.opts[idx].ok;
+      for(var k=0;k<btns.length;k++){ btns[k].disabled = true; if(it.opts[k].ok) btns[k].classList.add('correct'); }
+      if(!ok) this.classList.add('wrong');
+      var rightText = '';
+      for(var m=0;m<it.opts.length;m++){ if(it.opts[m].ok) rightText = it.opts[m].t; }
+      feedback(ok, ok ? 'إجابة صحيحة' : 'إجابة غير صحيحة', 'الإجابة الصحيحة', rightText, it.x);
+      mark(ok, it, rightText);
+      allowNext();
+    };
+  }
+}
+
+/* ---------- feedback + scoring ---------- */
+function feedback(ok, head, label, body, note){
+  var cls = ok===true ? 'ok' : (ok===false ? 'no' : 'info');
+  var icon = ok===true ? '✓ ' : (ok===false ? '✕ ' : '');
+  var html = '<div class="fb ' + cls + '">';
+  if(head){ html += '<div class="v">' + icon + esc(head) + '</div>'; }
+  if(label && body && !/^التصويب/.test(String(body))){ html += '<div class="lbl">' + esc(label) + '</div>'; }
+  if(body){ html += '<div class="body">' + esc(body) + '</div>'; }
+  if(note && note !== body){ html += '<div class="lbl" style="margin-top:8px">التعليل</div><div class="body">' + esc(note) + '</div>'; }
+  html += '</div>';
+  $('feedback').innerHTML = html;
+}
+
+function mark(ok, it, rightText){
+  if(it._done) return;
+  it._done = true;
+  var bt = S.byType[it.type] || (S.byType[it.type] = {c:0,g:0});
+  S.graded++; bt.g++;
+  if(ok){ S.correct++; bt.c++; } else { S.wrong.push({it:it, right:rightText}); }
+}
+
+function allowNext(){
+  $('next').textContent = (S.i === S.items.length-1) ? 'عرض النتيجة' : 'السؤال التالي';
+  $('nextwrap').hidden = false;
+}
+function next(){
+  if(S.i < S.items.length-1){ S.i++; render(); } else { finish(); }
+}
+
+/* ---------- result ---------- */
+var BRAND_MARK = '<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6.4C16.2 3.6 11 2.6 5 2.6v21.2c6 0 11.2 1 15 3.8 3.8-2.8 9-3.8 15-3.8V2.6c-6 0-11.2 1-15 3.8Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M20 6.4v21.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>';
+function brandInner(cert){
+  return BRAND_MARK +
+    '<div class="brand-text"><div class="brand-name">دروس حجاج</div>' +
+    '<div class="brand-sub">الدراسات الاجتماعية — ' + esc(GRADE) + '</div></div>' +
+    (cert ? '<div class="brand-rule"></div>' : '');
+}
+function studentName(){ var el = $('stname'); return el ? el.value.trim() : ''; }
+function todayArabic(){
+  try{ return new Date().toLocaleDateString('ar-EG', { day:'numeric', month:'long', year:'numeric' }); }
+  catch(e){ return ''; }
+}
+function sectionStats(){
+  var order = ['tf','mcq'], out = [];
+  for(var i=0;i<order.length;i++){
+    var k = order[i], d = S.byType[k];
+    if(d && d.g) out.push({ name:SNAME[k], c:d.c, g:d.g, pct:Math.round(d.c/d.g*100) });
+  }
+  out.sort(function(a,b){ return a.pct - b.pct; });
+  return out;
+}
+function copyItem(it){
+  return {id:it.id, type:it.type, q:it.q, a:it.a, x:it.x, o:it.o, c:it.c, emoji:it.emoji, unitId:it.unitId};
+}
+function restart(){ startSession(S.unitId, S.sec); }
+
+function finish(){
+  var graded = S.graded, correct = S.correct;
+  var pct = graded ? Math.round(correct / graded * 100) : 0;
+  var name = studentName();
+  var passed = graded > 0 && pct >= PASS;
+  var html = '';
+
+  if(passed){
+    html += '<div class="cert"><div class="cert-inner">' +
+      '<div class="brand brand-cert">' + brandInner(true) + '</div>' +
+      '<div class="cert-kicker">مراجعة إلكترونية</div>' +
+      '<div class="cert-title">شهادة تقدير</div>' +
+      '<div class="cert-lead">تُمنح هذه الشهادة إلى</div>' +
+      '<div class="cert-name" id="certName">' + (name ? esc(name) : 'اسم الطالب') + '</div>' +
+      '<div class="cert-name-input no-print" hidden><input id="certNameInput" type="text" placeholder="اكتب اسمك هنا" autocomplete="off"><button type="button" id="certNameOk">تم</button></div>' +
+      '<button type="button" class="cert-edit no-print" id="certEdit">' + (name ? 'تعديل الاسم' : 'أضف اسمك') + '</button>' +
+      '<div class="cert-body">لاجتيازه مراجعة <b>' + esc(scopeLabel(S.unitId, S.sec)) + '</b> بنتيجة طيبة.</div>' +
+      '<div class="cert-score"><span>النتيجة</span><b>' + correct + '</b><span>من ' + graded + '</span><span>—</span><b>' + pct + '%</b></div>' +
+      '<div class="cert-scope">' + esc(scopeShort(S.unitId, S.sec)) + '</div>' +
+      '<div class="cert-date">' + esc(todayArabic()) + '</div>' +
+      '<div class="cert-sign">' +
+        '<div class="cert-sign-name">مع تحياتي أ. حجاج أحمد عبد النبي</div>' +
+        '<div class="cert-sign-role">معلم بالأزهر الشريف وخبير ميكروسوفت</div>' +
+      '</div>' +
+      '<div class="cert-foot">جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي · واتساب <a href="https://wa.me/201004115026">01004115026</a></div>' +
+    '</div></div>';
+    html += '<div class="no-print">' +
+      '<button class="btn primary" id="printCert">اطبع الشهادة</button>' +
+      '<div class="btnrow"><button class="btn" id="again">أعد المحاولة</button><button class="btn" id="toHome">اختر قسماً آخر</button></div>' +
+    '</div>';
+  } else {
+    var stats = sectionStats(), weak = [];
+    for(var i=0;i<stats.length && weak.length<3;i++){ if(stats[i].pct < 75) weak.push(stats[i]); }
+    if(!weak.length && stats.length) weak = [stats[0]];
+    var list = '';
+    for(var j=0;j<weak.length;j++){
+      list += '<li' + (j===0 ? ' class="top"' : '') + '><span>' + esc(weak[j].name) + '</span><b>' + weak[j].c + ' من ' + weak[j].g + ' — ' + weak[j].pct + '%</b></li>';
+    }
+    html += '<div class="fail">' +
+      '<h2>تحتاج مراجعة قبل الشهادة</h2>' +
+      '<div class="fail-score">نتيجتك ' + correct + ' من ' + graded + ' — ' + pct + '%</div>' +
+      '<div class="fail-scope">' + esc(scopeShort(S.unitId, S.sec)) + '</div>' +
+      '<p>الشهادة تحتاج ٦٠٪ أو أكثر. أضعف ما عندك الآن:</p>' +
+      '<ul class="fail-list">' + list + '</ul>' +
+      '<p>ارجع إلى مذكرة الدرس في هذه الأجزاء، ثم أعد المحاولة.</p>' +
+      '<div class="btnrow"><button class="btn primary" id="again">أعد المحاولة</button><button class="btn" id="toHome">اختر قسماً آخر</button></div>' +
+    '</div>';
+  }
+
+  if(S.wrong.length){
+    var rows = '';
+    for(var w=0;w<S.wrong.length;w++){
+      var wi = S.wrong[w].it;
+      rows += '<div class="wr"><div class="wq">' + esc(wi.q) + '</div><div class="wa">' + esc(S.wrong[w].right) + '</div>' +
+              (wi.x ? '<div class="wx">' + esc(wi.x) + '</div>' : '') + '</div>';
+    }
+    html += '<details class="review no-print" id="reviewBox"><summary><span>راجع الأسئلة التي أخطأت فيها</span><span>' + S.wrong.length + ' سؤال</span></summary>' + rows + '</details>';
+    html += '<button class="btn no-print" id="retryWrong">أعد الأسئلة التي أخطأت فيها</button>';
+  }
+
+  $('resultBody').innerHTML = html;
+
+  if($('printCert')) $('printCert').onclick = function(){ window.print(); };
+  if($('again')) $('again').onclick = restart;
+  if($('toHome')) $('toHome').onclick = function(){ openUnit(S.unitId==='all' ? null : S.unitId); };
+  if($('retryWrong')) $('retryWrong').onclick = retryWrong;
+  var ni = $('certNameInput'), ed = $('certEdit'), wrap = ni ? ni.parentNode : null, okBtn = $('certNameOk');
+  if(ni){
+    ni.oninput = function(){ $('certName').textContent = this.value.trim() || 'اسم الطالب'; };
+    ni.onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); if(okBtn) okBtn.click(); } };
+  }
+  if(okBtn && ni && wrap && ed){
+    okBtn.onclick = function(){
+      wrap.hidden = true; ed.hidden = false;
+      ed.textContent = ni.value.trim() ? 'تعديل الاسم' : 'أضف اسمك';
+    };
+  }
+  if(ed && ni && wrap){
+    ed.onclick = function(){
+      var cur = ($('certName').textContent || '').trim();
+      ni.value = (cur && cur !== 'اسم الطالب') ? cur : '';
+      wrap.hidden = false; ed.hidden = true; ni.focus();
+      try{ ni.setSelectionRange(ni.value.length, ni.value.length); }catch(err){}
+    };
+  }
+
+  showScreen('result');
+  window.scrollTo(0,0);
+}
+
+function retryWrong(){
+  var items = [];
+  for(var i=0;i<S.wrong.length;i++){ items.push(copyItem(S.wrong[i].it)); }
+  startSession(S.unitId, S.sec, items);
+}
+
+/* ---------- home + unit screens ---------- */
+function buildHome(){
+  var grid = $('unitgrid');
+  if(UNITS.length === 3) grid.classList.add('full');
+  var html = '';
+  for(var i=0;i<UNITS.length;i++){
+    var u = UNITS[i];
+    html += '<button class="card" data-unit="' + u.id + '">' +
+              '<span class="num">' + unitTotal(u) + ' <small>سؤال</small></span>' +
+              '<span class="t">الوحدة ' + (i+1) + ': ' + esc(u.n) + '</span>' +
+              '<span class="d">' + u.tf.length + ' صواب وخطأ · ' + u.mcq.length + ' اختيار من متعدد</span>' +
+            '</button>';
+  }
+  grid.innerHTML = html;
+  var cards = grid.querySelectorAll('.card');
+  for(var j=0;j<cards.length;j++){
+    cards[j].onclick = function(){ openUnit(this.getAttribute('data-unit')); };
+  }
+  $('pills').innerHTML = '<span class="pill">' + grandTotal() + ' سؤال</span>' +
+    '<span class="pill">' + UNITS.length + ' وحدات</span>' +
+    '<span class="pill">صواب وخطأ ' + secTotal('tf') + '</span>' +
+    '<span class="pill">اختيار من متعدد ' + secTotal('mcq') + '</span>' +
+    '<span class="pill">يعمل بدون إنترنت</span>';
+}
+
+function openUnit(unitId){
+  S = null;
+  if(!unitId){ showScreen('home'); return; }
+  var u = unitById(unitId);
+  if(!u){ showScreen('home'); return; }
+  $('unitTitle').textContent = 'الوحدة ' + unitNo(unitId) + ': ' + u.n;
+  $('unitSub').textContent = unitTotal(u) + ' سؤالاً في قسمين · ' + GRADE;
+  $('unitchip').textContent = 'الوحدة ' + unitNo(unitId);
+  var grid = $('sections');
+  var html = '';
+  for(var i=0;i<SECTIONS.length;i++){
+    var s = SECTIONS[i];
+    html += '<button class="card" data-sec="' + s.key + '">' +
+              '<span class="num">' + u[s.key].length + ' <small>سؤال</small></span>' +
+              '<span class="t">' + esc(s.name) + '</span>' +
+              '<span class="d">' + esc(s.desc) + '</span>' +
+            '</button>';
+  }
+  grid.innerHTML = html;
+  var cards = grid.querySelectorAll('.card');
+  for(var j=0;j<cards.length;j++){
+    cards[j].onclick = function(){ startSession(unitId, this.getAttribute('data-sec')); };
+  }
+  $('playUnit').onclick = function(){ startSession(unitId, 'all'); };
+  $('playUnit').textContent = 'كل الوحدة — ' + unitTotal(u) + ' سؤال';
+  showScreen('unit');
+}
+
+/* ---------- wiring ---------- */
+$('playAll').onclick = function(){ startSession('all','all'); };
+$('playAllTf').onclick = function(){ startSession('all','tf'); };
+$('playAllMcq').onclick = function(){ startSession('all','mcq'); };
+$('next').onclick = next;
+$('unitBack').onclick = function(){ S = null; showScreen('home'); };
+function goHome(){ S = null; if($('leavebar')) $('leavebar').hidden = true; showScreen('home'); }
+$('quit').onclick = function(){
+  var hasProgress = !!(S && (S.graded > 0 || S.i > 0));
+  if(!hasProgress){ goHome(); return; }
+  $('leavebar').hidden = false;
+};
+$('leaveYes').onclick = goHome;
+$('leaveNo').onclick = function(){ $('leavebar').hidden = true; };
+
+var cpMask = $('cpMask');
+function openCp(){ cpMask.hidden = false; }
+function closeCp(){ cpMask.hidden = true; }
+var cpBtns = document.querySelectorAll('.footcp');
+for(var ci=0; ci<cpBtns.length; ci++){ cpBtns[ci].onclick = openCp; }
+$('cpClose').onclick = closeCp;
+cpMask.onclick = function(e){ if(e.target === cpMask) closeCp(); };
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !cpMask.hidden) closeCp(); });
+
+buildHome();
+$('homeBrand').innerHTML = brandInner(false);
+$('playAll').textContent = 'كل المراجعة — ' + grandTotal() + ' سؤال';
+$('playAllTf').textContent = 'صواب وخطأ — كل المنهج (' + secTotal('tf') + ')';
+$('playAllMcq').textContent = 'اختيار من متعدد — كل المنهج (' + secTotal('mcq') + ')';
+showScreen('home');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#26744a">
+<title>الدراسات الاجتماعية — الصف الثاني الإعدادي · مراجعة إلكترونية</title>
+<style>
+:root{
+  --ink:#1d2b2a; --muted:#6d7c79; --brand:#26744a; --brand-d:#17502f; --brand-2:#4fa878;
+  --line:#e0e4dc; --paper:#fffdf8; --bg:#f2efe6;
+  --ok:#1a7f4b; --okbg:#e9f6ee; --no:#b3392f; --nobg:#fceceb;
+  --hero-ink:#f1f8f3; --hero-kicker:#e2f0e7; --hero-sub:#e2f0e7;
+  --chip-bg:#e6f2ea; --chip-ink:#1d5c3a;
+  --accent:#d9c07a; --cert-line:#a8cfb8;
+  --cert-chip-bg:#eef7f1; --cert-chip-bd:#cbe5d5; --cert-chip-ink:#1d5c3a;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Noto Naskh Arabic","Segoe UI","Geeza Pro",Tahoma,system-ui,-apple-system,sans-serif;
+  font-size:17px; line-height:1.85; -webkit-tap-highlight-color:transparent;
+}
+#app{max-width:640px;margin:0 auto;padding:0 14px calc(26px + env(safe-area-inset-bottom))}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-user-select:none;user-select:none}
+h1,h2,p{margin:0}
+[hidden]{display:none !important}
+
+/* ---------- home ---------- */
+.hero{
+  background:linear-gradient(160deg,var(--brand),var(--brand-d) 70%); color:var(--hero-ink);
+  border-radius:0 0 22px 22px; margin:0 -14px 18px; padding:26px 20px 22px;
+  box-shadow:0 6px 18px rgba(20,30,28,.18);
+}
+.kicker{font-size:13px;letter-spacing:.5px;color:var(--hero-kicker);margin-bottom:6px}
+.hero h1{font-size:23px;line-height:1.5;font-weight:700;margin-bottom:8px}
+.hero .sub{font-size:14.5px;color:var(--hero-sub);line-height:1.7}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.30);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--hero-ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{
+  background:var(--paper); border:1.5px solid var(--line); border-radius:16px;
+  padding:14px 14px 13px; text-align:right; display:flex; flex-direction:column; gap:2px;
+  box-shadow:0 1px 2px rgba(29,43,42,.04); transition:transform .08s ease, border-color .15s ease;
+  min-height:104px; border-top:3px solid var(--brand);
+}
+.card:active{transform:scale(.985);border-color:#c3ccc3}
+.card .num{font-size:26px;font-weight:700;color:var(--brand);line-height:1.2}
+.card .num small{font-size:13px;font-weight:400;color:var(--muted);margin-inline-start:3px}
+.card .t{font-size:15.5px;font-weight:700;line-height:1.55}
+.card .d{font-size:12.5px;color:var(--muted);line-height:1.65}
+.btn{
+  display:block;width:100%;background:var(--paper);border:1.5px solid var(--line);
+  border-radius:14px;padding:14px 16px;font-size:17px;font-weight:600;text-align:center;
+  min-height:52px;margin-top:10px;
+}
+.btn:active{transform:scale(.99)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 3px 10px rgba(20,40,60,.22)}
+.btn.primary:active{background:var(--brand-d)}
+.btn.big{padding:17px 16px;font-size:18px;margin-top:12px}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.btnrow .btn{margin-top:0;font-size:15.5px;padding:13px 10px}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin-top:14px}
+.foot{text-align:center;color:#8d9a96;font-size:12.5px;margin-top:22px;padding-top:12px;border-top:1px solid var(--line);line-height:1.9}
+.foot a{color:var(--brand);text-decoration:none;border-bottom:1px solid var(--accent)}
+
+/* ---------- student name ---------- */
+.namerow{margin:0 0 14px}
+.namerow label{display:block;font-size:13.5px;color:var(--muted);margin-bottom:6px;font-weight:600}
+.namerow input{
+  width:100%;font-family:inherit;font-size:17px;line-height:1.6;padding:13px 14px;
+  border:1.5px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);
+}
+.namerow input:focus{outline:2px solid var(--accent);border-color:var(--brand)}
+
+/* ---------- play ---------- */
+.ptop{display:flex;align-items:center;gap:10px;padding:10px 0 8px;position:sticky;top:0;z-index:8;background:var(--bg)}
+.ptop .backarrow{font-size:16px;margin-inline-end:4px}
+.ptop .quit{font-size:14px;color:var(--muted);padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--paper)}
+.ptop .spacer{flex:1}
+.chip{font-size:12.5px;background:var(--chip-bg);color:var(--chip-ink);border-radius:999px;padding:4px 11px;font-weight:600;white-space:nowrap}
+.counter{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.leavebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fdf4e6;border:1.5px solid #ecd6ae;border-radius:12px;padding:9px 12px;margin:0 0 10px;font-size:14px;color:#6b5323}
+.leavebar .leavetxt{flex:1 1 100%;line-height:1.6}
+.leavebar button{border-radius:10px;padding:7px 14px;font-size:14px;font-weight:700;min-height:38px;border:1.5px solid #e3cfa8;background:#fff;color:#6b5323}
+.leavebar .leaveyes{background:#b3392f;border-color:#b3392f;color:#fff}
+.pbar{height:7px;background:#e3e7df;border-radius:999px;overflow:hidden;margin:2px 0 14px}
+.pbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand-d),var(--brand-2));border-radius:999px;transition:width .25s ease}
+.qcard{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:16px 15px 15px;box-shadow:0 2px 6px rgba(29,43,42,.05)}
+.qtext{font-size:18px;line-height:1.95;font-weight:600;margin-bottom:14px;word-wrap:break-word;overflow-wrap:break-word}
+.qtext .qnum{color:var(--muted);font-weight:400;font-size:14px;display:block;margin-bottom:4px}
+.qemoji{font-size:20px;margin-inline-end:4px}
+
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tfbtn{
+  border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:16px 8px;
+  font-size:18px;font-weight:700;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+}
+.tfbtn small{font-size:12px;font-weight:400;color:var(--muted)}
+.tfbtn.correct{background:var(--okbg);border-color:#8fcf9f}
+.tfbtn.wrong{background:var(--nobg);border-color:#e2a9a3}
+.opt{
+  display:flex;align-items:flex-start;gap:10px;width:100%;text-align:right;
+  background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:12px 12px;
+  margin-bottom:9px;font-size:16.5px;line-height:1.75;min-height:52px;
+}
+.opt .b{flex:0 0 26px;height:26px;border-radius:50%;background:#eef1ea;color:#4a5a55;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.opt .tx{flex:1;word-wrap:break-word;overflow-wrap:break-word}
+.opt.correct{background:var(--okbg);border-color:#8fcf9f}
+.opt.correct .b{background:#bfe3c8;color:#135c37}
+.opt.wrong{background:var(--nobg);border-color:#e2a9a3}
+.opt.wrong .b{background:#f2c7c3;color:#8d2b22}
+.opt[disabled]{cursor:default}
+
+.fb{margin-top:14px;border-radius:14px;padding:12px 13px;font-size:15.5px;line-height:1.9;border:1.5px solid}
+.fb.ok{background:var(--okbg);border-color:#a9d8b6}
+.fb.no{background:var(--nobg);border-color:#e5b3ad}
+.fb.info{background:#f1f4ee;border-color:#d8ded4}
+.fb .v{font-weight:700;font-size:16px;margin-bottom:6px}
+.fb.ok .v{color:var(--ok)} .fb.no .v{color:var(--no)}
+.fb .lbl{color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:.3px;margin-bottom:2px}
+.fb .body{color:#25332f}
+.nextwrap{margin-top:14px}
+
+/* ---------- result ---------- */
+.result{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:20px 16px;text-align:center;box-shadow:0 2px 8px rgba(29,43,42,.06)}
+.scorebig{font-size:46px;font-weight:700;color:var(--brand);line-height:1.15;font-variant-numeric:tabular-nums}
+.scorebig .of{font-size:20px;color:var(--muted);font-weight:400}
+.pct{font-size:15px;color:var(--muted);margin-top:2px}
+details.review{margin-top:16px;text-align:right;border:1.5px solid var(--line);border-radius:14px;padding:0 13px;background:#fbfcf9}
+details.review summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+details.review summary::-webkit-details-marker{display:none}
+details.review summary::after{content:"\25BE";color:var(--muted)}
+details.review[open] summary::after{content:"\25B4"}
+.wr{padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.8}
+.wr .wq{font-weight:600}
+.wr .wa{color:var(--ok);font-size:14.5px;margin-top:3px}
+.wr .wx{color:var(--muted);font-size:14px;margin-top:3px}
+
+/* ---------- below 60 ---------- */
+.fail{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:20px 16px;text-align:center;box-shadow:0 2px 8px rgba(29,43,42,.05)}
+.fail h2{font-size:20px;margin-bottom:8px;color:#8d3b2f}
+.fail-score{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:10px}
+.fail p{font-size:15px;color:#41524d;line-height:1.9;margin-bottom:10px}
+.fail-list{list-style:none;padding:0;margin:0 0 12px;text-align:right}
+.fail-list li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fbf6f4;border:1px solid #eddcd7;border-radius:12px;padding:9px 12px;margin-bottom:8px;font-size:15px}
+.fail-list li b{color:#8d3b2f;font-size:14px;white-space:nowrap}
+
+/* ---------- brand ---------- */
+.brand{display:flex;align-items:center;justify-content:center;gap:11px;margin:6px 0 14px}
+.brand-mark{
+  width:46px;height:46px;flex:0 0 46px;border-radius:13px;
+  background:linear-gradient(150deg,var(--brand),var(--brand-d));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px rgba(20,40,60,.22);
+}
+.brand-mark svg{width:26px;height:26px;display:block;color:#fffdf8}
+.brand-text{text-align:right;line-height:1.3}
+.brand-name{font-size:19px;font-weight:700;color:var(--brand);letter-spacing:.2px}
+.brand-sub{font-size:11.5px;color:var(--muted);margin-top:1px}
+.brand-rule{height:2px;width:34px;background:var(--accent);border-radius:2px;margin:6px 0 0}
+.brand-cert{flex-direction:column;gap:7px;margin:0 0 10px}
+.brand-cert .brand-text{text-align:center}
+.brand-cert .brand-rule{margin:5px auto 0}
+
+/* ---------- unit screen ---------- */
+.hero.small{padding:20px 18px 18px}
+.hero.small h1{font-size:20px;line-height:1.6}
+.hero.small .sub{margin-top:4px}
+#unitgrid>.card:nth-child(3){grid-column:auto}
+
+/* ---------- certificate ---------- */
+.cert{background:var(--paper);border:2px solid var(--cert-line);border-radius:18px;padding:5px;box-shadow:0 3px 14px rgba(29,43,42,.08)}
+.cert-inner{
+  border:1px solid var(--cert-chip-bd); border-radius:14px; padding:20px 16px 16px; text-align:center;
+  background:radial-gradient(circle at 50% 0%, #fffdf6 0%, #fffdf8 60%);
+}
+.cert-kicker{display:inline-block;font-size:13px;font-weight:700;color:var(--cert-chip-ink);letter-spacing:1px;background:var(--cert-chip-bg);border:1px solid var(--cert-chip-bd);border-radius:999px;padding:3px 14px;margin-bottom:10px}
+.cert-title{font-size:24px;font-weight:700;color:var(--brand);margin-bottom:10px}
+.cert-lead{font-size:14px;color:var(--muted);margin-bottom:4px}
+.cert-name{font-size:26px;font-weight:700;line-height:1.6;margin:2px 0 10px;padding:2px 10px 6px;border-bottom:2px dotted var(--cert-line);display:inline-block;min-width:60%}
+.cert-body{font-size:15.5px;line-height:1.9;color:#33433f;margin:0 auto 12px;max-width:34em}
+.cert-score{display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:center;background:var(--cert-chip-bg);border:1.5px solid var(--cert-chip-bd);border-radius:14px;padding:8px 16px;font-size:16px}
+.cert-score b{font-size:22px;color:var(--brand)}
+.cert-scope{font-size:13px;color:var(--cert-chip-ink);background:var(--cert-chip-bg);border:1px solid var(--cert-chip-bd);border-radius:999px;display:inline-block;padding:2px 12px;margin-top:10px}
+.cert-date{font-size:13.5px;color:var(--muted);margin-top:10px}
+.cert-sign{margin-top:16px;padding-top:12px;border-top:1px solid var(--cert-chip-bd)}
+.cert-sign-name{font-size:16.5px;font-weight:700;color:#2a3b37}
+.cert-sign-role{font-size:13px;color:var(--muted);margin-top:2px}
+.cert-foot{margin-top:14px;padding-top:10px;border-top:1px solid var(--cert-chip-bd);font-size:12px;color:#8a9a95;line-height:1.8}
+.cert-foot a{color:inherit;text-decoration:none}
+.cert-name-input{margin-top:6px;display:flex;gap:8px;justify-content:center;align-items:stretch;max-width:400px;margin-left:auto;margin-right:auto}
+.cert-name-input input{flex:1;min-width:0;width:auto;font-family:inherit;font-size:16px;padding:10px 12px;text-align:center;border:1.5px dashed var(--cert-line);border-radius:12px;background:#fffdf3;color:var(--ink)}
+.cert-name-input input:focus{outline:2px solid var(--accent);border-color:var(--brand)}
+.cert-name-input button{flex:0 0 auto;background:var(--brand);color:#fff;border-radius:12px;padding:0 16px;font-weight:700;font-size:15px;min-height:44px}
+.cert-edit{font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;margin-top:4px;background:none;border:0;display:block;width:fit-content;margin:14px auto 0;padding:2px 6px}
+
+/* ---------- copyright sheet ---------- */
+.foot .footcp{display:inline-block;margin-top:4px;padding:4px 8px;font-size:12.5px;color:var(--brand);text-decoration:underline;text-underline-offset:3px;background:none;border:0}
+.mask{position:fixed;inset:0;background:rgba(18,24,22,.48);z-index:90;display:flex;align-items:flex-end;justify-content:center;padding:0}
+.mask[hidden]{display:none !important}
+.sheet{background:#fff;border-radius:18px 18px 0 0;padding:20px 18px calc(26px + env(safe-area-inset-bottom));width:100%;max-width:520px;animation:up .22s ease-out;text-align:right}
+@keyframes up{from{transform:translateY(24px)}to{transform:none}}
+.sheet h3{margin:0 0 4px;font-size:1.15rem;color:var(--brand-d)}
+.sheet .cpname{font-size:1.2rem;font-weight:800;margin:2px 0 8px}
+.sheet .cptitle{color:var(--brand);font-weight:700;font-size:.95rem}
+.sheet .kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.sheet .kv span:first-child{color:var(--muted)}
+.sheet .kv span:last-child{font-weight:700}
+.sheet p.hint{text-align:right;margin:10px 0 0;font-size:.85rem;line-height:1.8}
+.sheet .row{display:flex;gap:10px;margin-top:16px}
+.sheet .row .btn{flex:1;margin:0;text-align:center;display:block;text-decoration:none;line-height:1.6;padding:13px 10px;min-height:48px;font-size:16px}
+.sheet .btn.ghost{background:#fff;color:var(--brand-d);border:1.5px solid var(--line)}
+
+@media (max-width:360px){
+  .qtext{font-size:17px}
+  .hero h1{font-size:21px}
+  .hero.small h1{font-size:18px}
+  .grid{gap:8px}
+  .card{padding:12px 11px}
+  .scorebig{font-size:40px}
+  .ptop .quit{font-size:13px;padding:5px 9px}
+  .chip{font-size:11.5px;padding:3px 9px}
+  .cert-title{font-size:21px}
+  .cert-name{font-size:23px}
+  .cert-score{font-size:14px;padding:7px 12px;gap:6px}
+  .cert-score b{font-size:19px}
+  .leavebar{font-size:13px}
+  .leavebar button{padding:6px 11px;min-height:36px}
+}
+@media print{
+  @page{margin:12mm}
+  body{background:#fff}
+  #app{max-width:none;padding:0}
+  #home,#unit,#play,.ptop,.pbar,.no-print,.hint,.leavebar,.mask{display:none !important}
+  #result{padding:0}
+  .cert{border:2px solid var(--cert-line);box-shadow:none;page-break-inside:avoid}
+  .cert-inner{padding:26px 22px}
+  .cert-title{font-size:26px}
+  .cert-name{font-size:28px}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- ============ HOME ============ -->
+  <section id="home">
+    <div class="brand" id="homeBrand"></div>
+    <div class="hero">
+      <div class="kicker">مراجعة إلكترونية</div>
+      <h1>الدراسات الاجتماعية · الصف الثاني الإعدادي</h1>
+      <p class="sub">المنهج كاملاً · أربع وحدات دراسية · صواب وخطأ واختيار من متعدد</p>
+      <div class="pills" id="pills"></div>
+    </div>
+    <div class="namerow">
+      <label for="stname">اسم الطالب</label>
+      <input id="stname" type="text" placeholder="اكتب اسمك هنا ليظهر في الشهادة" autocomplete="off" autocorrect="off" spellcheck="false">
+    </div>
+    <div class="grid" id="unitgrid"></div>
+    <button class="btn primary big" id="playAll"></button>
+    <div class="btnrow">
+      <button class="btn" id="playAllTf"></button>
+      <button class="btn" id="playAllMcq"></button>
+    </div>
+    <p class="hint">اختر وحدة للتدريب عليها، أو ابدأ المراجعة الكاملة للمنهج.</p>
+    <div class="foot">
+      دروس حجاج · الدراسات الاجتماعية — الصف الثاني الإعدادي<br>
+      جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي<br>
+      واتساب <a href="https://wa.me/201004115026">01004115026</a><br>
+      <button type="button" class="footcp">حقوق الطبع والنشر ©</button>
+    </div>
+  </section>
+
+  <!-- ============ UNIT ============ -->
+  <section id="unit" hidden>
+    <div class="ptop">
+      <button class="quit" id="unitBack"><span class="backarrow">→</span> الرئيسية</button>
+      <span class="spacer"></span>
+      <span class="chip" id="unitchip"></span>
+    </div>
+    <div class="hero small">
+      <div class="kicker">اختر القسم</div>
+      <h1 id="unitTitle"></h1>
+      <p class="sub" id="unitSub"></p>
+    </div>
+    <div class="grid" id="sections"></div>
+    <button class="btn primary big" id="playUnit"></button>
+    <p class="hint">اختر قسماً واحداً للتدريب المركّز، أو ابدأ الوحدة كاملة.</p>
+    <div class="foot">
+      دروس حجاج · الدراسات الاجتماعية — الصف الثاني الإعدادي<br>
+      واتساب <a href="https://wa.me/201004115026">01004115026</a><br>
+      <button type="button" class="footcp">حقوق الطبع والنشر ©</button>
+    </div>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="play" hidden>
+    <div class="ptop">
+      <button class="quit" id="quit"><span class="backarrow">→</span> الرئيسية</button>
+      <span class="spacer"></span>
+      <span class="chip" id="secchip"></span>
+      <span class="counter" id="counter"></span>
+    </div>
+    <div class="leavebar" id="leavebar" hidden>
+      <span class="leavetxt">سيضيع تقدمك في هذه المحاولة.</span>
+      <button class="leaveyes" id="leaveYes">اخرج</button>
+      <button class="leaveno" id="leaveNo">أكمل</button>
+    </div>
+    <div class="pbar"><i id="fill"></i></div>
+    <div class="qcard">
+      <div class="qtext" id="qtext"></div>
+      <div id="answer"></div>
+      <div id="feedback"></div>
+      <div class="nextwrap" id="nextwrap" hidden><button class="btn primary" id="next">السؤال التالي</button></div>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="result" hidden>
+    <div id="resultBody"></div>
+  </section>
+
+  <div class="mask" id="cpMask" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cpTitle">
+      <h3 id="cpTitle">حقوق الطبع والنشر</h3>
+      <div class="cpname">أ. حجاج أحمد عبد النبي</div>
+      <div class="cptitle">معلم أول (أ) جغرافيا — خبير ميكروسوفت</div>
+      <div class="kv"><span>المنصة</span><span>دروس حجاج</span></div>
+      <div class="kv"><span>واتساب</span><span dir="ltr">01004115026</span></div>
+      <div class="kv"><span>المحتوى</span><span>لعبة الدراسات الاجتماعية — الصف الثاني الإعدادي</span></div>
+      <p class="hint">جميع أسئلة هذا البنك من إعداد أ. حجاج أحمد عبد النبي. يُسمح باستخدامها للمراجعة داخل الفصل، ولا يُسمح بإعادة نشرها تجارياً أو نسبتها لغير صاحبها.</p>
+      <div class="row">
+        <a class="btn primary" href="https://wa.me/201004115026" target="_blank" rel="noopener">مراسلة على واتساب</a>
+        <button type="button" class="btn ghost" id="cpClose">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script id="qdata" type="application/json">{"grade":"الصف الثاني الإعدادي","short":"الثاني الإعدادي","units":[{"id":"u1","n":"الملامح الطبيعية لآسيا وأوروبا","e":"🌏","tf":[{"id":"u1-tf-1","q":"تبلغ مساحة قارة آسيا نحو 44.2 مليون كم²، وهي بذلك أكبر قارات العالم مساحة.","a":true,"x":"العبارة صحيحة (تشكل نحو 30% من مساحة اليابس العالمي).","emoji":"🌏"},{"id":"u1-tf-2","q":"تُعد قارة أوروبا أكبر قارات العالم من حيث المساحة.","a":false,"x":"التصويب: تُعد قارة آسيا هي أكبر قارات العالم مساحة، بينما تأتي أوروبا في المرتبة السادسة بمساحة 10.5 مليون كم².","emoji":"🏔️"},{"id":"u1-tf-3","q":"يُطلق مصطلح «أوراسيا» على قارتي آسيا وأوروبا ككتلة قارية واحدة.","a":true,"x":"العبارة صحيحة (لأن قارة أوروبا تبدو كأنها امتداد طبيعي لقارة آسيا من جهة الغرب).","emoji":"🪨"},{"id":"u1-tf-4","q":"يحد قارة آسيا من جهة الشمال المحيط الهندي.","a":false,"x":"التصويب: يحد قارة آسيا من جهة الشمال المحيط القطبي الشمالي (بينما المحيط الهندي يحدها جنوباً).","emoji":"🌊"},{"id":"u1-tf-5","q":"تفصل جبال أورال بين قارة آسيا وقارة أوروبا من جهة الغرب.","a":true,"x":"العبارة صحيحة (تمثل الحدود البرية الرئيسية بين القارتين).","emoji":"⛰️"},{"id":"u1-tf-6","q":"تقترب قارة آسيا من قارة إفريقيا عند مضيق باب المندب.","a":true,"x":"العبارة صحيحة (كما تقترب من أوروبا عند مضيقي البوسفور والدردنيل).","emoji":"🏔️"},{"id":"u1-tf-7","q":"تقترب قارة آسيا من قارة أمريكا الشمالية عند مضيق البوسفور.","a":false,"x":"التصويب: تقترب قارة آسيا من قارة أمريكا الشمالية عند مضيق بيرنج.","emoji":"🪨"},{"id":"u1-tf-8","q":"تقع معظم قارة آسيا في النصف الشمالي للكرة الأرضية.","a":true,"x":"العبارة صحيحة (ما عدا بعض الجزر الإندونيسية التي تقع جنوب دائرة الاستواء).","emoji":"⚡"},{"id":"u1-tf-9","q":"تمتد قارة أوروبا بأكملها في النصف الشمالي للكرة الأرضية.","a":true,"x":"العبارة صحيحة (بين دائرتي عرض 36° و71° شمالاً).","emoji":"🌏"},{"id":"u1-tf-10","q":"يحد قارة أوروبا من جهة الغرب المحيط الأطلنطي.","a":true,"x":"العبارة صحيحة.","emoji":"🌊"},{"id":"u1-tf-11","q":"تقترب قارة أوروبا من قارة إفريقيا عند مضيق جبل طارق.","a":true,"x":"العبارة صحيحة.","emoji":"⛰️"},{"id":"u1-tf-12","q":"تُعد قمة إفرست أعلى قمة جبلية في العالم وتقع ضمن سلاسل جبال الألب.","a":false,"x":"التصويب: تقع قمة إفرست ضمن سلاسل جبال الهيمالايا في قارة آسيا (بارتفاع 8848 متراً).","emoji":"⛰️"},{"id":"u1-tf-13","q":"يبلغ ارتفاع قمة إفرست 8848 متراً فوق مستوى سطح البحر.","a":true,"x":"العبارة صحيحة.","emoji":"🌊"},{"id":"u1-tf-14","q":"تُعرف هضبة التبت باسم «سقف العالم» بسبب شدة ارتفاعها.","a":true,"x":"العبارة صحيحة (لأنها أعلى هضبة في العالم وتوجد بوسط قارة آسيا).","emoji":"🏔️"},{"id":"u1-tf-15","q":"تقع هضبة الدكن في الجزء الشمالي من شبه الجزيرة العربية.","a":false,"x":"التصويب: تشغل هضبة الدكن معظم الجزء الجنوبي من دولة الهند بقارة آسيا.","emoji":"🪨"},{"id":"u1-tf-16","q":"تقع هضبة الميزيتا في دولة إسبانيا بقارة أوروبا.","a":true,"x":"العبارة صحيحة.","emoji":"⚡"},{"id":"u1-tf-17","q":"تجري أنهار أوب وينسي ولينا في سهول سيبيريا بشمال آسيا وتتجمد مياهها شتاءً.","a":true,"x":"العبارة صحيحة.","emoji":"🌏"},{"id":"u1-tf-18","q":"يُعد نهر اليانجتسي أطول أنهار قارة أوروبا.","a":false,"x":"التصويب: يُعد نهر اليانجتسي أطول أنهار قارة آسيا والثالث عالمياً (بينما نهر الفولجا هو أطول أنهار أوروبا).","emoji":"🏞️"},{"id":"u1-tf-19","q":"تجري سهول نهري دجلة والفرات في غرب قارة آسيا وتصب في الخليج العربي.","a":true,"x":"العبارة صحيحة.","emoji":"🏞️"},{"id":"u1-tf-20","q":"يُعد السهل الأوروبي العظيم أكبر السهول الفيضية في قارة أوروبا.","a":true,"x":"العبارة صحيحة.","emoji":"⚡"},{"id":"u1-tf-21","q":"نهر الفولجا هو أطول أنهار أوروبا ويجري في السهل الأوروبي العظيم.","a":true,"x":"العبارة صحيحة.","emoji":"🏞️"},{"id":"u1-tf-22","q":"تُسمى مجموعة الجزر المتجاورة بـ «الأرخبيل» مثل أرخبيل اليابان وإندونيسيا.","a":true,"x":"العبارة صحيحة.","emoji":"🏔️"},{"id":"u1-tf-23","q":"تتميز سواحل قارة أوروبا باستقامتها وقلة تعاريجها.","a":false,"x":"التصويب: تتميز سواحل قارة أوروبا بكثرة التعاريج، مما ساعد على قيام العديد من المواني الطبيعية.","emoji":"🪨"},{"id":"u1-tf-24","q":"تُعد الصين الأولى عالمياً في إنتاج طاقة الرياح والطاقة الشمسية.","a":true,"x":"العبارة صحيحة.","emoji":"⚡"},{"id":"u1-tf-25","q":"تنتج قارة آسيا أكثر من ثلثي الإنتاج العالمي من معدن الحديد.","a":true,"x":"العبارة صحيحة (وتُعد الصين أولى دول القارة إنتاجا له).","emoji":"🔩"},{"id":"u1-tf-26","q":"تُعد ألمانيا الأولى أوروبياً في إنتاج طاقة الرياح والطاقة الشمسية.","a":true,"x":"العبارة صحيحة.","emoji":"🏔️"},{"id":"u1-tf-27","q":"يدخل معدن المنجنيز في صناعة بطاريات السيارات الكهربائية والصلب.","a":true,"x":"العبارة صحيحة.","emoji":"🪨"},{"id":"u1-tf-28","q":"تُعد دولة إندونيسيا أولى دول قارة آسيا إنتاجاً لمعدن النيكل.","a":true,"x":"العبارة صحيحة (والنيكل من المواد الخام الحرجة).","emoji":"🪨"},{"id":"u1-tf-29","q":"يدخل خام البوكسيت بصورة رئيسية في صناعة الألومنيوم.","a":true,"x":"العبارة صحيحة.","emoji":"🌏"},{"id":"u1-tf-30","q":"يتركز معظم إنتاج البوكسيت العالمي في المناطق الباردة.","a":false,"x":"التصويب: يتركز معظم إنتاج البوكسيت في المناطق المدارية (لذا يقل إنتاجه في أوروبا).","emoji":"🏔️"},{"id":"u1-tf-31","q":"يتميز معدن التيتانيوم بخفة وزنه وصلابته العالية ومقاومته للتآكل.","a":true,"x":"العبارة صحيحة (ويُستخدم في صناعة هياكل الطائرات والصواريخ والأجهزة الطبية).","emoji":"🪨"},{"id":"u1-tf-32","q":"تُعد دولة كازاخستان أولى دول قارة آسيا إنتاجاً لخام اليورانيوم.","a":true,"x":"العبارة صحيحة (حيث يزيد إنتاج آسيا عن نصف الإنتاج العالمي).","emoji":"⚡"},{"id":"u1-tf-33","q":"يرتفع إنتاج المعادن الخام في قارة أوروبا عن قارة آسيا.","a":false,"x":"التصويب: يرتفع إنتاج المعادن في آسيا عن أوروبا لاتساع مساحة آسيا وتنوع صخورها ونفاد كميات كبيرة من معادن أوروبا طول فترة التعدين.","emoji":"🪨"},{"id":"u1-tf-34","q":"تراجعت نسبة استخدام الفحم عالمياً حتى بلغت نحو ربع الطاقة المستخدمة عام 2023م.","a":true,"x":"العبارة صحيحة.","emoji":"⚫"},{"id":"u1-tf-35","q":"تتصدر دولة السعودية دول قارة آسيا والعالم في إنتاج الفحم.","a":false,"x":"التصويب: تتصدر الصين دول آسيا والعالم في إنتاج الفحم (نصف الإنتاج العالمي)، بينما تصدرت السعودية في إنتاج البترول.","emoji":"⚫"},{"id":"u1-tf-36","q":"يُعد الغاز الطبيعي منافساً قوياً للبترول لرخص ثمنه وسهولة استخراجه وقلة تلويثه للبيئة.","a":true,"x":"العبارة صحيحة.","emoji":"🛢️"},{"id":"u1-tf-37","q":"تُعد دولة إيران أولى دول قارة آسيا إنتاجاً للغاز الطبيعي.","a":true,"x":"العبارة صحيحة (تليها الصين).","emoji":"🌏"},{"id":"u1-tf-38","q":"تُعد دولة النرويج أولى دول قارة أوروبا إنتاجاً للغاز الطبيعي.","a":true,"x":"العبارة صحيحة.","emoji":"🏔️"},{"id":"u1-tf-39","q":"تنتج قارة آسيا نحو نصف الطاقة الكهرومائية في العالم وتتصدرها دولة الصين.","a":true,"x":"العبارة صحيحة.","emoji":"🏟️"},{"id":"u1-tf-40","q":"تُعرف «المناجم الخضراء» بأنها المناجم التي تستخدم أساليب تعدين حديثة وصديقة للبيئة.","a":true,"x":"العبارة صحيحة (تقليلاً للتلوث البيئي).","emoji":"⚡"},{"id":"u1-tf-41","q":"أصدر الاتحاد الأوروبي قانون «المواد الخام الحرجة» لضمان استدامة الموارد المعدنية للأجيال القادمة.","a":true,"x":"العبارة صحيحة.","emoji":"⚖️"},{"id":"u1-tf-42","q":"يمر مدار السرطان بالجزء الشمالي من قارة أوروبا.","a":false,"x":"التصويب: يمر مدار السرطان بآسيا جنوباً، بينما تمر الدائرة القطبية الشمالية بال أجزاء الشمالية لكلتا القارتين.","emoji":"🏔️"},{"id":"u1-tf-43","q":"يجري نهر آمور في سهل منشوريا بشرق قارة آسيا.","a":true,"x":"العبارة صحيحة.","emoji":"🏞️"},{"id":"u1-tf-44","q":"تقع هضبة فرنسا الوسطى في قارة آسيا.","a":false,"x":"التصويب: تقع هضبة فرنسا الوسطى في قارة أوروبا (في دولة فرنسا).","emoji":"⚡"},{"id":"u1-tf-45","q":"تشغل السلاسل الجبلية والهضاب أكثر من نصف مساحة قارة آسيا.","a":true,"x":"العبارة صحيحة.","emoji":"⛰️"},{"id":"u1-tf-46","q":"تُعد النمسا أولى الدول الأوروبية إنتاجاً لمعدن الكروم.","a":false,"x":"التصويب: تُعد فنلندا أولى الدول الأوروبية إنتاجاً لمعدن الكروم.","emoji":"🪨"},{"id":"u1-tf-47","q":"تستورد الصين كميات ضخمة من الحديد رغم أنها الأولى إنتاجاً له في قارة آسيا.","a":true,"x":"العبارة صحيحة (لتغطية استهلاكها المحلي الضخم).","emoji":"🔩"},{"id":"u1-tf-48","q":"أثرت الحرب الروسية الأوكرانية سلباً على استخراج الحديد والمنجنيز في مناجم أوكرانيا.","a":true,"x":"العبارة صحيحة (بسبب القصف وارتفاع التكاليف).","emoji":"🔩"},{"id":"u1-tf-49","q":"يُستخدم خام اليورانيوم في صناعة هياكل الطائرات والصواريخ.","a":false,"x":"التصويب: يُستخدم التيتانيوم في صناعة هياكل الطائرات والصواريخ، بينما يُستخدم اليورانيوم في الصناعات النووية.","emoji":"🌏"},{"id":"u1-tf-50","q":"تأتي قارة أوروبا في المرتبة الأولى بين قارات العالم من حيث طول سواحلها.","a":false,"x":"التصويب: تأتي قارة آسيا في المرتبة الأولى بين قارات العالم من حيث طول سواحلها لاتساع مساحتها وكثرة الخلجان والجزر.","emoji":"🏔️"}],"mcq":[{"id":"u1-mcq-1","q":"أكبر قارات العالم من حيث المساحة هي قارة:","o":["أوروبا","آسيا","إفريقيا","أستراليا"],"c":1,"x":"آسيا (تبلغ مساحتها نحو 44.2 مليون كم²)","emoji":"🪨"},{"id":"u1-mcq-2","q":"تبلغ مساحة قارة أوروبا نحو كم مليون كيلومتر مربع؟","o":["44.2","30","10.5","7"],"c":2,"x":"10.5 (وهي سادس قارات العالم مساحة)","emoji":"⚡"},{"id":"u1-mcq-3","q":"تفصل جبال أورال قارة آسيا عن قارة:","o":["إفريقيا","أوروبا","أستراليا","أمريكا الشمالية"],"c":1,"x":"أوروبا","emoji":"⛰️"},{"id":"u1-mcq-4","q":"تقترب قارة آسيا من قارة أمريكا الشمالية عند مضيق:","o":["باب المندب","هرمز","البوسفور","بيرنج"],"c":3,"x":"بيرنج","emoji":"🏔️"},{"id":"u1-mcq-5","q":"أعلى قمة جبلية في العالم هي قمة:","o":["مون بلان","إفرست","البرانس","كينيا"],"c":1,"x":"إفرست (ارتفاعها 8848 متراً)","emoji":"⛰️"},{"id":"u1-mcq-6","q":"أعلى هضاب العالم وتُعرف بلقب «سقف العالم» هي هضبة:","o":["الدكن","الميزيتا","التبت","فرنسا الوسطى"],"c":2,"x":"التبت (توجد بوسط قارة آسيا)","emoji":"⚡"},{"id":"u1-mcq-7","q":"تقع هضبة الدكن في الجزء الجنوبي من دولة:","o":["إسبانيا","الصين","الهند","روسيا"],"c":2,"x":"الهند","emoji":"🌏"},{"id":"u1-mcq-8","q":"تجري أنهار أوب وينسي ولينا في سهول:","o":["سيبيريا","الصين","منشوريا","دجلة والفرات"],"c":0,"x":"سيبيريا (في شمال قارة آسيا)","emoji":"🏔️"},{"id":"u1-mcq-9","q":"أطول أنهار قارة آسيا والثالث عالمياً هو نهر:","o":["آمور","السند","اليانجتسي","الفرات"],"c":2,"x":"اليانجتسي","emoji":"🏞️"},{"id":"u1-mcq-10","q":"أطول أنهار قارة أوروبا هو نهر:","o":["الدانوب","الفولجا","السين","الراين"],"c":1,"x":"الفولجا (يجري في السهل الأوروبي العظيم)","emoji":"🏞️"},{"id":"u1-mcq-11","q":"تقع هضبة الميزيتا في دولة:","o":["فرنسا","إسبانيا","ألمانيا","إيطاليا"],"c":1,"x":"إسبانيا","emoji":"🌏"},{"id":"u1-mcq-12","q":"من أشهر الأرخبيلات الواقعة في شرق قارة آسيا أرخبيل:","o":["سريلانكا","اليابان","البلقان","الميزيتا"],"c":1,"x":"اليابان (بالإضافة لأرخبيل إندونيسيا)","emoji":"🏔️"},{"id":"u1-mcq-13","q":"الممر الملاحي الذي تقترب عنده قارة أوروبا من قارة إفريقيا هو مضيق:","o":["جبل طارق","باب المندب","هرمز","الدردنيل"],"c":0,"x":"جبل طارق","emoji":"🪨"},{"id":"u1-mcq-14","q":"تمتد قارة أوروبا بين دائرتي عرض 36° و 71° شمالاً في المنطقة المناخية:","o":["الاستواية","المعتدلة الشمالية","المدارية الحارة","القطبية الجنوبية"],"c":1,"x":"المعتدلة الشمالية","emoji":"🌦️"},{"id":"u1-mcq-15","q":"أعلى قمة جبلية في جبال الألب بقارة أوروبا هي قمة:","o":["إفرست","مون بلان","أورال","التبت"],"c":1,"x":"مون بلان (يزيد ارتفاعها عن 4800م)","emoji":"⛰️"},{"id":"u1-mcq-16","q":"تنتج قارة آسيا أكثر من ثلثي الإنتاج العالمي من معدن:","o":["النحاس","الحديد","المنجنيز","الكروم"],"c":1,"x":"الحديد (والصين الأولى إنتاجاً له)","emoji":"🪨"},{"id":"u1-mcq-17","q":"أولى دول قارة آسيا إنتاجاً لمعادن الحديد والبوكسيت والنحاس والتيتانيوم هي دولة:","o":["الهند","كازاخستان","الصين","السعودية"],"c":2,"x":"الصين","emoji":"🔩"},{"id":"u1-mcq-18","q":"المعدن الذي يدخل في صناعة بطاريات السيارات الكهربائية والصلب هو:","o":["المنجنيز","البوكسيت","اليورانيوم","الذهب"],"c":0,"x":"المنجنيز","emoji":"🪨"},{"id":"u1-mcq-19","q":"تُعد دولة إندونيسيا أولى دول قارة آسيا إنتاجاً لمعدن:","o":["الكروم","النيكل","الحديد","التيتانيوم"],"c":1,"x":"النيكل","emoji":"🪨"},{"id":"u1-mcq-20","q":"خام البوكسيت هو الخام الرئيسي لصناعة معدن:","o":["الصلب","النحاس","الألومنيوم","الحديد"],"c":2,"x":"الألومنيوم","emoji":"🪨"},{"id":"u1-mcq-21","q":"المعدن الخفيف والصلب الذي يُستخدم في صناعة هياكل الطائرات والصواريخ هو:","o":["الكروم","التيتانيوم","المنجنيز","اليورانيوم"],"c":1,"x":"التيتانيوم","emoji":"🪨"},{"id":"u1-mcq-22","q":"تُعد دولة كازاخستان الأولى في قارة آسيا في إنتاج معدن:","o":["اليورانيوم","النيكل","الحديد","الكروم"],"c":0,"x":"اليورانيوم (الصناعات النووية)","emoji":"🪨"},{"id":"u1-mcq-23","q":"أولى دول قارة أوروبا إنتاجاً لمعدن الكروم هي دولة:","o":["أوكرانيا","روسيا","فنلندا","النرويج"],"c":2,"x":"فنلندا","emoji":"🪨"},{"id":"u1-mcq-24","q":"بلغت نسبة إنتاج قارة آسيا من الفحم عالمياً نحو:","o":["6%","25%","50%","75%"],"c":3,"x":"75% (وتنتج الصين نصف الإنتاج العالمي)","emoji":"⚫"},{"id":"u1-mcq-25","q":"الدولة المتصدرة لقارة آسيا والعالم في إنتاج الفحم هي دولة:","o":["السعودية","الصين","الهند","إيران"],"c":1,"x":"الصين","emoji":"⚫"},{"id":"u1-mcq-26","q":"تصدرت دولة السعودية دول قارة آسيا في إنتاج:","o":["الفحم","الغاز الطبيعي","البترول","الطاقة الكهرومائية"],"c":2,"x":"البترول (تنتج آسيا خمسي العالم)","emoji":"⚡"},{"id":"u1-mcq-27","q":"أولى دول قارة آسيا إنتاجاً للغاز الطبيعي هي دولة:","o":["الصين","إيران","السعودية","كازاخستان"],"c":1,"x":"إيران","emoji":"🌏"},{"id":"u1-mcq-28","q":"أولى دول قارة أوروبا إنتاجاً للغاز الطبيعي هي دولة:","o":["روسيا","النرويج","ألمانيا","أوكرانيا"],"c":1,"x":"النرويج","emoji":"🏔️"},{"id":"u1-mcq-29","q":"تنتج قارة آسيا من إنتاج الطاقة الكهرومائية عالمياً نحو:","o":["الربع","الثلث","النصف","الثلثين"],"c":2,"x":"النصف (وتتصدرها دولة الصين)","emoji":"🏟️"},{"id":"u1-mcq-30","q":"احتلت دولة ألمانيا المركز الأول أوروبياً في إنتاج طاقة:","o":["الرياح والشمسية","الكهرومائية","الفحم والغاز","البترول والحديد"],"c":0,"x":"الرياح والشمسية","emoji":"⚡"},{"id":"u1-mcq-31","q":"أسلوب التعدين الحديث والصديق للبيئة لتقليل التلوث يُعرف بـ:","o":["المناجم التنافسية","المناجم الخضراء","التعدين السطحي","المواد الحرجة"],"c":1,"x":"المناجم الخضراء","emoji":"🌏"},{"id":"u1-mcq-32","q":"أصدر الاتحاد الأوروبي قانوناً لضمان استدامة الموارد المعدنية سُمي بقانون:","o":["التدوير","المناجم الخضراء","المواد الخام الحرجة","المناخ"],"c":2,"x":"المواد الخام الحرجة","emoji":"⚖️"},{"id":"u1-mcq-33","q":"تُعرف قارة آسيا بأنها مهد العديد من الحضارات القديمة منها حضارات:","o":["بلاد الرافدين والصين والهند","اليونان والرومان","المايا والأزتك","الإنكا"],"c":0,"x":"بلاد الرافدين والصين والهند","emoji":"🪨"},{"id":"u1-mcq-34","q":"تجري سهول نهر السند في الجزء .... من قارة آسيا:","o":["الشمالي","الشرقي","الجنوبي","الغربي"],"c":2,"x":"الجنوبي (في دولة الهند وباكستان)","emoji":"🏞️"},{"id":"u1-mcq-35","q":"يحد قارة أوروبا من جهة الجنوب البحر المتوسط والبحر:","o":["الأحمر","الأسود","الأطلنطي","الميت"],"c":1,"x":"الأسود","emoji":"🌊"},{"id":"u1-mcq-36","q":"يُعد طريق الحرير وطريق التوابل من أشهر الطرق التجارية التاريخية في قارة:","o":["أوروبا","آسيا","أستراليا","أمريكا الجنوبية"],"c":1,"x":"آسيا","emoji":"🧵"},{"id":"u1-mcq-37","q":"تقترب قارة آسيا من قارة أوروبا عند مضيقي:","o":["جبل طارق وباب المندب","البوسفور والدردنيل","هرمز وملاقا","بيرنج"],"c":1,"x":"البوسفور والدردنيل","emoji":"🪨"},{"id":"u1-mcq-38","q":"يبلغ متوسط ارتفاع سطح قارة آسيا نحو كم متر فوق مستوى البحر؟","o":["4800","8848","780","2500"],"c":2,"x":"780 (الأعلى بين قارات العالم)","emoji":"🌊"},{"id":"u1-mcq-39","q":"يقع ميناء روتردام الشهير على السهول الساحلية لقارة أوروبا في دولة:","o":["فرنسا","هولندا","ألمانيا","إسبانيا"],"c":1,"x":"هولندا","emoji":"🌏"},{"id":"u1-mcq-40","q":"أولى دول قارة أوروبا إنتاجاً للحديد والبترول والفحم والطاقة الكهرومائية هي:","o":["روسيا","أوكرانيا","ألمانيا","النرويج"],"c":0,"x":"روسيا","emoji":"🏟️"},{"id":"u1-mcq-41","q":"تبلغ نسبة مساحة قارة آسيا من مساحة اليابس العالمي نحو:","o":["7%","16%","30%","50%"],"c":2,"x":"30%","emoji":"🪨"},{"id":"u1-mcq-42","q":"تبلغ نسبة مساحة قارة أوروبا من مساحة اليابس العالمي نحو:","o":["7%","12%","20%","30%"],"c":0,"x":"7%","emoji":"⚡"},{"id":"u1-mcq-43","q":"تقع جبال الألب الدينارية في منطقة:","o":["شبه جزيرة العرب","شبه جزيرة البلقان","هضبة الدكن","جبال أورال"],"c":1,"x":"شبه جزيرة البلقان","emoji":"⛰️"},{"id":"u1-mcq-44","q":"يحد قارة آسيا من جهة الشرق المحيط:","o":["الهندي","الهادي","الأطلنطي","القطبي الشمالي"],"c":1,"x":"الهادي","emoji":"🌊"},{"id":"u1-mcq-45","q":"يحد قارة أوروبا من جهة الشمال المحيط:","o":["الأطلنطي","القطبي الشمالي","الهندي","الهادي"],"c":1,"x":"القطبي الشمالي","emoji":"🌊"},{"id":"u1-mcq-46","q":"يجري نهر آمور بآسيا في سهل:","o":["منشوريا","سيبيريا","الصين","السند"],"c":0,"x":"منشوريا","emoji":"🏞️"},{"id":"u1-mcq-47","q":"يجري نهرا دجلة والفرات في دولة العراق بآسيا وتصُب مياههما في:","o":["البحر الأحمر","الخليج العربي","البحر المتوسط","المحيط الهندي"],"c":1,"x":"الخليج العربي","emoji":"🏞️"},{"id":"u1-mcq-48","q":"من أسباب نفاد بعض الخامات المعدنية في دول غرب أوروبا طول فترة الاستخراج التي بدأت مع:","o":["العصر الحجري","الثورة الصناعية","الحرب العالمية الأولى","اكتشاف النفط"],"c":1,"x":"الثورة الصناعية","emoji":"🪨"},{"id":"u1-mcq-49","q":"تُعد محطة تكرير البترول في دبي من الأمثلة البارزة على استغلال الطاقة الأحفورية في دولة:","o":["السعودية","الكويت","الإمارات","قطر"],"c":2,"x":"الإمارات","emoji":"🛢️"}]},{"id":"u2","n":"حضارات آسيا القديمة","e":"🏺","tf":[{"id":"u2-tf-1","q":"ارتبط قيام معظم الحضارات القديمة في قارة آسيا بتوافر المياه العذبة والتربة الخصبة.","a":true,"x":"حيث قامت على ضفاف الأنهار كدجلة والفرات والسند وهوانج هو.","emoji":"🌾"},{"id":"u2-tf-2","q":"سُميت حضارات بلاد العراق القديم بحضارات بلاد الرافدين نسبة لنهري النيل والفرات.","a":false,"x":"التصويب: نسبة لنهري دجلة والفرات.","emoji":"🏞️"},{"id":"u2-tf-3","q":"اتخذ السومريون من مدينة أور عاصمة لهم جنوب بلاد العراق القديم.","a":true,"x":"وتعد أور من أعرق المدن السومرية القديمة.","emoji":"📜"},{"id":"u2-tf-4","q":"تأسست أول مملكة موحدة في بلاد العراق القديم على يد الملك حمورابي.","a":false,"x":"التصويب: تأسست على يد الملك سرجون الأول الأكادي الذي وحد المدن السومرية.","emoji":"⚖️"},{"id":"u2-tf-5","q":"اتخذ الأكاديون من مدينة بابل عاصمة لدولتهم في وسط العراق.","a":false,"x":"التصويب: اتخذوا من مدينة أكاد عاصمة لهم.","emoji":"🐪"},{"id":"u2-tf-6","q":"اتخذ البابليون في الدولة البابلية الأولى من مدينة بابل عاصمة لهم.","a":true,"x":"وازدهرت بابل في عهد الملك حمورابي.","emoji":"🌾"},{"id":"u2-tf-7","q":"استقر الآشوريون في شمال بلاد العراق القديم واتخذوا من مدينة آشور عاصمة لهم.","a":true,"x":"وثم توسعوا عسكرياً.","emoji":"🏺"},{"id":"u2-tf-8","q":"أدت سياسة الشدة والعنف التي اتبعها الآشوريون إلى استقرار دولتهم وازدهارها لفترات طويلة.","a":false,"x":"التصويب: أدت لثورات متكررة من الشعوب الاحتلالية مما أضعف دولتهم وسقوطها.","emoji":"📜"},{"id":"u2-tf-9","q":"كان نظام الحكم في حضارات بلاد العراق القديم ملكياً وراثياً وعرف نظام 'دولة المدينة'.","a":true,"x":"حيث كانت كل مدينة دويلة مستقلة ثم أصبحت حكومة مركزية.","emoji":"🏛️"},{"id":"u2-tf-10","q":"آمن سكان بلاد العراق القديم بفكرة التوحيد ورفضوا فكرة تعدد المعبودات.","a":false,"x":"التصويب: قدسوا قوى الطبيعة وآمنوا بتعدد المعبودات والبعث والخلود.","emoji":"🐪"},{"id":"u2-tf-11","q":"تعتبر عشتار من أشهر المعبودات في حضارات بلاد العراق القديم.","a":true,"x":"وهي معبودة الحب والحرب وانتقلت عبادتها لمصر.","emoji":"🌾"},{"id":"u2-tf-12","q":"صدر أول قانون مدون في بلاد العراق القديم في العصر السومري.","a":true,"x":"لتنظيم المعاملات وتحقيق العدالة الاجتماعية.","emoji":"⚖️"},{"id":"u2-tf-13","q":"تكفلت تشريعات حمورابي بحماية حقوق المرأة وتنظيم المعاملات المختلفة.","a":true,"x":"وضمت قوانين مدونة كفلت حقوق المرأة والعدالة.","emoji":"⚖️"},{"id":"u2-tf-14","q":"استخدم السومريون الكتابة الهيروغليفية لتدوين الأحداث التاريخية.","a":false,"x":"التصويب: ابتكروا الكتابة المسمارية باستخدام أقلام خشبية على ألواح طين.","emoji":"✍️"},{"id":"u2-tf-15","q":"الزقورة هي هرم مدرج يُبنى عليه معبد من الطوب الطيني في بلاد العراق القديم.","a":true,"x":"لإقامة الشعائر وتتويج الملوك وتلقي العلم.","emoji":"🏯"},{"id":"u2-tf-16","q":"نقل المصريون القدماء عن بلاد العراق القديم عبادة المعبودة عشتار ونحت الحيوانات المجنحة.","a":true,"x":"كما تأثر العراق بفكرة البعث والخلود وتصميم الهرم المدرج.","emoji":"🦌"},{"id":"u2-tf-17","q":"استورد المصريون القدماء أخشاب الأرز من بلاد العراق القديم.","a":false,"x":"التصويب: استوردوها من فينيقيا (لبنان حالياً).","emoji":"🇪🇬"},{"id":"u2-tf-18","q":"كان الفينيقيون أول من استقر على الشريط الساحلي شرق البحر المتوسط.","a":true,"x":"في مناطق سوريا ولبنان وفلسطين.","emoji":"🌊"},{"id":"u2-tf-19","q":"كانت فينيقيا دولة موحدة تحت حكم ملك واحد يسيطر على جميع المدن.","a":false,"x":"التصويب: كانت مكونة من مدن مستقلة لكل منها حاكمها مثل صور وجبيل وأوغاريت.","emoji":"🏛️"},{"id":"u2-tf-20","q":"تعتبر مدينة قرطاج من أشهر المراكز التجارية التي أسسها الفينيقيون غرب البحر المتوسط.","a":true,"x":"وازدهرت تجارياً في شمال إفريقيا.","emoji":"🚢"},{"id":"u2-tf-21","q":"ابتكر الفينيقيون حروفاً أبجدية تتكون من 22 حرفاً تعد من أقدم الأبجديات في التاريخ.","a":true,"x":"وانتقلت للإغريق ثم باقي أوروبا.","emoji":"🔤"},{"id":"u2-tf-22","q":"استعان الملك المصري نخاو الثاني بالبحارة الفينيقيين للدوران حول قارة إفريقيا.","a":true,"x":"في رحلة اكتشافية واستكشافية شهيرة.","emoji":"🇪🇬"},{"id":"u2-tf-23","q":"انتهت حضارات بلاد العراق وفينيقيا بالفتح العربي الإسلامي بعد خضوعهما للفرس والروم واليونان.","a":true,"x":"حيث ظلت المنطقة تحت الحكم الخارجي حتى الفتح الإسلامي.","emoji":"🕌"},{"id":"u2-tf-24","q":"نشأت حضارة معين في منطقة الجوف بأرض اليمن واتخذت من مدينة قرناو عاصمة لها.","a":true,"x":"واشتهرت بالزراعة والتجارة.","emoji":"🏛️"},{"id":"u2-tf-25","q":"اتخذت مملكة سبأ من مدينة ريدان عاصمة لها.","a":false,"x":"التصويب: اتخذت من مدينة مأرب عاصمة لها.","emoji":"🐪"},{"id":"u2-tf-26","q":"تعد الملكة بلقيس من أشهر حكام مملكة سبأ وقد ورد ذكرها في القرآن الكريم.","a":true,"x":"وعاصرت زمن النبي سليمان عليه السلام.","emoji":"👑"},{"id":"u2-tf-27","q":"اضمحلت مملكة سبأ نتيجة انهيار سد مأرب وتحول طرق التجارة البرية إلى البحر.","a":true,"x":"مما مهد الطريق لمملكة حمير للسيطرة عليها.","emoji":"🌊"},{"id":"u2-tf-28","q":"الحميريون هم أحد فروع السبئيين واتخذوا من مدينة ريدان (ظفار) عاصمة لهم.","a":true,"x":"وتميزوا بالتوسع العسكري.","emoji":"📜"},{"id":"u2-tf-29","q":"استخدم اليمنيون القدماء الخط المسند الذي يتكون من 29 حرفاً.","a":true,"x":"ونقشوه على جدران المباني والمعابد.","emoji":"🏛️"},{"id":"u2-tf-30","q":"حرمت المرأة في اليمن القديم من حق اختيار الزوج أو وراثة العرش.","a":false,"x":"التصويب: حظيت بمكانة مرموقة وامتلكت حق اختيار الزوج ووراثة العرش والملك كبلقيس.","emoji":"🐪"},{"id":"u2-tf-31","q":"صدّر اليمنيون القدماء لمصر البخور واللبان واستوردوا منها الذهب والكتان.","a":true,"x":"واستخدم المصريون البخور في الطقوس والتحنيط.","emoji":"🪔"},{"id":"u2-tf-32","q":"هزم الفرس الملك ذو نواس في اليمن وسيطروا عليها.","a":false,"x":"التصويب: هزم ملك الحبشة (أكسيوم) ذا نواس بعد اضطهاده للمسيحيين.","emoji":"👑"},{"id":"u2-tf-33","q":"طلب الأمير سيف بن ذي يزن المساعدة من الروم لتخليص اليمن من الأحباش.","a":false,"x":"التصويب: طلب المساعدة من الفرس الذين نجحوا في طرد الأحباش.","emoji":"📜"},{"id":"u2-tf-34","q":"نشأت الحضارة الهندية القديمة على طول وادي نهر هوانج هو.","a":false,"x":"التصويب: نشأت على طول وادي نهر السند.","emoji":"🏞️"},{"id":"u2-tf-35","q":"انقسم المجتمع في الهند القديمة إلى أربع طبقات كان على رأسها الكهنة والعلماء.","a":true,"x":"وأدناها الخدم والعمال.","emoji":"🐪"},{"id":"u2-tf-36","q":"البوذية والهندوسية من أبرز العبادات الوضعية التي نشأت في الهند القديمة.","a":true,"x":"وأثرت على الحياة الفكرية والاجتماعية.","emoji":"🌾"},{"id":"u2-tf-37","q":"برع الهنود القدماء في استخدام الأختام والأوزان الحجرية المكعبة في التجارة.","a":true,"x":"لتحديد أوزان السلع ودلالة المنشأ.","emoji":"🏺"},{"id":"u2-tf-38","q":"تقع كهوف أجانتا المشهورة بفن النحت في الصين القديمة.","a":false,"x":"التصويب: تقع في الهند القديمة.","emoji":"📜"},{"id":"u2-tf-39","q":"قامت الحضارة الصينية القديمة في وادي نهر هوانج هو.","a":true,"x":"وحكمتها سلالات حاكمة متعاقبة.","emoji":"🏞️"},{"id":"u2-tf-40","q":"تمكنت أسرة تشين من توحيد الدويلات المتنازعة وتأسيس الدولة الصينية.","a":true,"x":"تحت سلطة مركزية واحدة.","emoji":"🐪"},{"id":"u2-tf-41","q":"اقتصر دور المرأة في الصين القديمة على المنزل وحرمت من الميراث والمناصب.","a":true,"x":"وكان التركيز على ولاء الأسرة وطاعة الكبار.","emoji":"🌾"},{"id":"u2-tf-42","q":"اخترع العالم الصيني تساي لون الورق في القرن الأول الميلادي.","a":true,"x":"كبديل رخيص للحرير والخيزران.","emoji":"📜"},{"id":"u2-tf-43","q":"شُيّد سور الصين العظيم لحماية حدود الصين الجنوبية من الأعداء.","a":false,"x":"التصويب: لحماية حدودها الشمالية من هجمات الأعداء.","emoji":"🧱"},{"id":"u2-tf-44","q":"اشتهرت الصين القديمة بتربية دودة القز وإنتاج الحرير الطبيعي.","a":true,"x":"وارتبطت بطريق الحرير العالمي.","emoji":"🧵"},{"id":"u2-tf-45","q":"اخترع الصينيون القدماء البوصلة والبارود وفن الطباعة والورق.","a":true,"x":"وهي ابتكرات غيرت مجرى التاريخ الإنساني.","emoji":"📜"},{"id":"u2-tf-46","q":"ظهر الإسلام في شبه الجزيرة العربية في القرن السابع الميلادي.","a":true,"x":"وأحدث تحولاً جذرياً في حياة العرب والمجتمع الإنساني.","emoji":"🕌"},{"id":"u2-tf-47","q":"تعد صحيفة المدينة أول دستور مكتوب ينظم العلاقة بين المسلمين وغيرهم.","a":true,"x":"أسسها النبي محمد صلى الله عليه وسلم بالمدينة.","emoji":"🏺"},{"id":"u2-tf-48","q":"تم تعريب الدواوين وسك العملة الإسلامية لأول مرة في عهد الخلافة العباسية.","a":false,"x":"التصويب: في عهد الخلافة الأموية على يد معاوية وخلفائه.","emoji":"🕌"},{"id":"u2-tf-49","q":"نقل العباسيون عاصمة الخلافة الإسلامية إلى دمشق وأنشؤوا بيت الحكمة.","a":false,"x":"التصويب: نقلوا العاصمة إلى بغداد في العراق.","emoji":"🕌"},{"id":"u2-tf-50","q":"ساهمت حركة ترجمة مؤلفات العلماء المسلمين في قيام النهضة الأوروبية الحديثة.","a":true,"x":"حيث اعتمدت أوروبا على علوم المسلمين في الطب والفلك والرياضيات.","emoji":"🐪"}],"mcq":[{"id":"u2-mcq-1","q":"نشأت أولى الحضارات في جنوب بلاد العراق القديم وعُرفت باسم الحضارة","o":["السومرية","الأكادية","البابلية","الآشورية"],"c":0,"x":"السومريون أول من سكنوا جنوب العراق وأسسوا دويلات المدن كأور.","emoji":"🌾"},{"id":"u2-mcq-2","q":"تمكن الملك سرجون الأول من توحيد مدن العراق واتخاذ عاصمة جديدة هي","o":["أور","أكاد","بابل","آشور"],"c":1,"x":"أسس سرجون الأول المملكة الأكادية الموحدة وعاصمتها أكاد.","emoji":"👑"},{"id":"u2-mcq-3","q":"صدرت تشريعات حمورابي المدونة خلال عصر الدولة","o":["السومرية","الأكادية","البابلية الأولى","الآشورية"],"c":2,"x":"حيث وضع حمورابي أولى التشريعات المكتوبة لتنظيم المجتمع.","emoji":"⚖️"},{"id":"u2-mcq-4","q":"اتخذ الآشوريون عاصمة لهم في شمال العراق هي مدينة","o":["نينوى","آشور","أور","قرناو"],"c":1,"x":"حيث استقروا شمال العراق واتخذوا آشور عاصمة.","emoji":"🏛️"},{"id":"u2-mcq-5","q":"عُرفت الكتابة في بلاد العراق القديم برموز تشبه رؤوس المسامير باسم الكتابة","o":["الهيروغليفية","المسمارية","المسند","الأبجدية"],"c":1,"x":"ابتكرها السومريون باستخدام قلم خشبي على الطين الطري.","emoji":"✍️"},{"id":"u2-mcq-6","q":"معبد مدرج مبني من الطوب الطيني في العراق لإقامة الشعائر وتتويج الملك يُسمى","o":["الزقورة","الهرم","البارثينون","الكولوسيوم"],"c":0,"x":"الزقورات مبانٍ دينية وثقافية على شكل هرم مدرج.","emoji":"🏛️"},{"id":"u2-mcq-7","q":"تأثر المصريون القدماء بحضارة العراق القديم ونقلوا عنها نحت","o":["الأهرامات","الحيوانات المجنحة","المسلات","السفن"],"c":1,"x":"مثل نحت الثور المجنح واستخدام الأختام الأسطوانية.","emoji":"🇪🇬"},{"id":"u2-mcq-8","q":"استقر الفينيقيون على الشريط الساحلي لشرق البحر المتوسط في بلاد","o":["العراق","اليمن","الشام","الهند"],"c":2,"x":"شملت سواحل سوريا ولبنان وفلسطين.","emoji":"🌊"},{"id":"u2-mcq-9","q":"من أشهر المدن الفينيقية القديمة التي تميزت بصناعة الأصباغ البحرية والسفن","o":["أور","صور وجبيل","مأرب","أكاد"],"c":1,"x":"حيث اشتهروا بالصبغة الأرجوانية وأخشاب الأرز.","emoji":"⛵"},{"id":"u2-mcq-10","q":"مركز تجاري فينيقي شهير تأسس على ساحل تونس بشمال إفريقيا","o":["قرطاج","ريدان","الجوف","أثينا"],"c":0,"x":"أسس الفينيقيون قرطاج لتكون درة تجارتهم البحرية.","emoji":"🐪"},{"id":"u2-mcq-11","q":"ابتكر الفينيقيون أقدم أبجدية في التاريخ تكونت من","o":["20 حرفاً","22 حرفاً","29 حرفاً","30 حرفاً"],"c":1,"x":"تكونت الأبجدية الفينيقية من 22 حرفاً وانتقلت للإغريق.","emoji":"🔤"},{"id":"u2-mcq-12","q":"استورد المصريون القدماء من فينيقيا خشب الأرز لاستخدامه في صناعة","o":["الورق","التوابيت والسفن","الزجاج","الأصباغ"],"c":1,"x":"حيث تميز خشب الأرز بالصلابة والجودة.","emoji":"🇪🇬"},{"id":"u2-mcq-13","q":"استعان الملك نخاو الثاني بالبحارة الفينيقيين للدوران حول قارة","o":["آسيا","أوروبا","إفريقيا","أستراليا"],"c":2,"x":"استغرقت الرحلة 3 سنوات لتنشيط التجارة.","emoji":"👑"},{"id":"u2-mcq-14","q":"اتخذت حضارة مَعِين من مدينة ........ عاصمة لها في منطقة الجوف","o":["مأرب","قرناو","ظفار","قنأ"],"c":1,"x":"قرناو عاصمة معين ببلاد اليمن القديم.","emoji":"🏛️"},{"id":"u2-mcq-15","q":"أنشأت مملكة سبأ سداً مائياً شهيراً ساهم في ري المساحات الزراعية هو سد","o":["الخوانق","مأرب","معاوية","تراجان"],"c":1,"x":"سد مأرب من أعظم الإنجازات الهندسية للسبئيين.","emoji":"🐪"},{"id":"u2-mcq-16","q":"اتخذ الحميريون من مدينة ........ عاصمة لدولتهم","o":["ريدان (ظفار)","قرناو","مأرب","عدن"],"c":0,"x":"نقل الحميريون العاصمة إلى ريدان وتوسعوا عسكرياً.","emoji":"🌾"},{"id":"u2-mcq-17","q":"عُرفت الكتابة اليمنية القديمة باسم الخط","o":["المسماري","المسند","الهيروغليفي","الإغريقي"],"c":1,"x":"الخط المسند استخدمه اليمنيون ونقشوه على الحجر.","emoji":"✍️"},{"id":"u2-mcq-18","q":"يتكون الخط المسند اليمني القديم من","o":["22 حرفاً","28 حرفاً","29 حرفاً","32 حرفاً"],"c":2,"x":"يتكون الخط المسند من 29 حرفاً كُتبت بها النقوش.","emoji":"📜"},{"id":"u2-mcq-19","q":"من المنتجات الشهيرة التي صدّرتها حضارات اليمن القديم لمصر البخور و","o":["أخشاب الأرز","اللبان والحرير","اللبان والعطور","الورق"],"c":2,"x":"اشتهرت اليمن بتصدير البخور واللبان والعطور عبر طريق البخور.","emoji":"🪔"},{"id":"u2-mcq-20","q":"تخلص أهل اليمن من حكم الأحباش بفضل مساعدة الأمير سيف بن ذي يزن لـ","o":["الروم","الفرس","البطالمة","اليونان"],"c":1,"x":"نجح الفرس في طرد الأحباش وحكموا اليمن حتى الإسلام.","emoji":"🐪"},{"id":"u2-mcq-21","q":"نشأت الحضارة الهندية القديمة في شمال غرب القارة على طول وادي نهر","o":["هوانج هو","السند","اليانجتسي","الجانج"],"c":1,"x":"وادي نهر السند مهد الحضارة الهندية القديمة.","emoji":"🏞️"},{"id":"u2-mcq-22","q":"احتل الخدم والعمال الأدنى في الهرم الاجتماعي بالهند بينما جاء في القمة","o":["التشاركون","الكهنة والعلماء","الفلاحون","التجار"],"c":1,"x":"تكون المجتمع الهندي من 4 طبقات أعلاها الكهنة.","emoji":"🔺"},{"id":"u2-mcq-23","q":"من العبادات الوضعية الشهيرة التي نشأت في الهند القديمة","o":["البوذية والهندوسية","اليهودية","المسيحية","الصابئة"],"c":0,"x":"نشأت الهندوسية والبوذية بالهند وأثرتا في الفكر.","emoji":"📜"},{"id":"u2-mcq-24","q":"استخدم الهنود القدماء لتحديد أوزان السلع التجارية أوزاناً","o":["معدنية دائرية","حجرية مكعبة","خشبية مسطحة","ذهبية"],"c":1,"x":"استخدموا أوزاناً حجرية مكعبة وأختاماً للمنشأ.","emoji":"🏛️"},{"id":"u2-mcq-25","q":"نشأت الحضارة الصينية القديمة على ضفاف وادي نهر","o":["السند","هوانج هو","أمور","ميكونج"],"c":1,"x":"نهر هوانج هو (النهر الأصفر) موطن الحضارة الصينية.","emoji":"🏞️"},{"id":"u2-mcq-26","q":"تمكنت أسرة تشين من توحيد الصين تحت سلطة مركزية واحدة بقيادة","o":["تساي لون","أسرة تشين","حمورابي","سرجون"],"c":1,"x":"وحدت أسرة تشين الدويلات الصينية المتنازعة.","emoji":"🌾"},{"id":"u2-mcq-27","q":"من أشهر الآثار المعمارية الصينية المسجلة على قائمة اليونسكو لحماية الحدود الشمالية","o":["سور الصين العظيم","البارثينون","الكولوسيوم","الزقورة"],"c":0,"x":"سور الصين العظيم شُيّد لحماية الحدود الشمالية.","emoji":"🏺"},{"id":"u2-mcq-28","q":"يرجع الفضل في اختراع الورق في القرن الأول الميلادي للباحث الصيني","o":["تساي لون","كونفوشيوس","أرسطو","أبقراط"],"c":0,"x":"اخترع تساي لون الورق من ألياف الشجر والنباتات.","emoji":"📜"},{"id":"u2-mcq-29","q":"الطريق التجاري البري والبخري الشهير الذي ربط الصين بوسط آسيا وأوروبا يُعرف بطريق","o":["البخور","الحرير","التوابل","العاج"],"c":1,"x":"طريق الحرير نقل السلع والأفكار والاختراعات.","emoji":"🏛️"},{"id":"u2-mcq-30","q":"ظهر الإسلام في شبه الجزيرة العربية على يد النبي محمد ﷺ في القرن","o":["الخامس الميلادي","السادس الميلادي","السابع الميلادي","الثامن الميلادي"],"c":2,"x":"ظهر الإسلام بالقرن السابع الميلادي ونشر التوحيد.","emoji":"🕌"},{"id":"u2-mcq-31","q":"أول دستور مكتوب نظّم العلاقات بين جميع الفئات بالمدينة هو","o":["لوحة حمورابي","صحيفة المدينة","مرسوم ميلان","الخط المسند"],"c":1,"x":"صحيفة المدينة وضعت مبادئ المواطنة والتسامح.","emoji":"🌾"},{"id":"u2-mcq-32","q":"أول خلفاء الراشدين الذي قضى على حركة الردة وجمع القرآن هو","o":["عمر بن الخطاب","أبو بكر الصديق","عثمان بن عفان","علي بن أبي طالب"],"c":1,"x":"تولى أبو بكر الصديق الخلافة وحفظ وحدة الدولة.","emoji":"🏺"},{"id":"u2-mcq-33","q":"اتخذ الأمويون عاصمة لخلافتهم في مدينة","o":["المدينة","الكوفة","دمشق","بغداد"],"c":2,"x":"أسس معاوية الدولة الأموية وعاصمتها دمشق.","emoji":"📜"},{"id":"u2-mcq-34","q":"تم تعريب الدواوين وسك اول عملة إسلامية في عصر الخلافة","o":["الراشدة","الأموية","العباسية","الفاطمية"],"c":1,"x":"برز تعريب الدواوين وسك النقد في العصر الأموي.","emoji":"🏛️"},{"id":"u2-mcq-35","q":"نقل العباسيون عاصمة الخلافة الإسلامية إلى مدينة","o":["دمشق","بغداد","القاهرة","مكة"],"c":1,"x":"أصبحت بغداد عاصمة العباسيين ومركز المعرفة.","emoji":"🕌"},{"id":"u2-mcq-36","q":"أنشأ الخليفة العباسي هارون الرشيد مركزاً علمياً شهيراً للترجمة في بغداد هو","o":["مدرسة الإسكندرية","بيت الحكمة","الأزهر الشريف","مكتبة ساراجوسا"],"c":1,"x":"بيت الحكمة ببغداد أنشأه هارون الرشيد للترجمة والبحث.","emoji":"🌾"},{"id":"u2-mcq-37","q":"تميزت العمارة الإسلامية باستخدام المآذن والزخارف القائمة على","o":["نحت التماثيل","الخط العربي","صور الملوك","الفخار اليوناني"],"c":1,"x":"اعتمد الفن الإسلامي على الخط العربي والقباب.","emoji":"🕌"},{"id":"u2-mcq-38","q":"تحولت قبائل العرب بعد ظهور الإسلام إلى أمة واحدة متماسكة قائمة على","o":["التمييز القبلي","العدل والشورى والتسامح","النظام العسكري الصارم","الحكم الطبقي"],"c":1,"x":"رسخ الإسلام قيم الأخوة والعدل والشورى.","emoji":"🕌"},{"id":"u2-mcq-39","q":"سقطت الخلافة العباسية في بغداد على يد","o":["الفرس","المغول","الأحباش","الرومان"],"c":1,"x":"سقطت بغداد وعرش العباسيين على يد المغول.","emoji":"🏛️"},{"id":"u2-mcq-40","q":"المعبودة العراقية القديمة التي انتقلت عبادتها إلى مصر هي","o":["إيزيس","عشتار","بلقيس","سيرابيس"],"c":1,"x":"عشتار معبودة الحب والحرب بالرافدين.","emoji":"🇪🇬"},{"id":"u2-mcq-41","q":"الحرفة الرئيسية لسكان فينيقيا بحكم موقعهم على ساحل البحر المتوسط هي","o":["التجارة والملاحة البحرية","الرعي","صيد الغزلان","تعدين اليورانيوم"],"c":0,"x":"برع الفينيقيون في التجارة والملاحة البحرية.","emoji":"🌊"},{"id":"u2-mcq-42","q":"كانت مملكة معين تشتهر بالتجارة والزراعة في منطقة","o":["الجوف","مأرب","ريدان","حضرموت"],"c":0,"x":"منطقة الجوف أخصب مناطق اليمن صلاحية للزراعة.","emoji":"🏺"},{"id":"u2-mcq-43","q":"انهيار سد مأرب أدى إلى تدهور النشاط الزراعي في مملكة","o":["معين","سبأ","حمير","آشور"],"c":1,"x":"سد مأرب كان ركيزة الزراعة والري في سبأ.","emoji":"🌊"},{"id":"u2-mcq-44","q":"الديانة الوضعية التي قدست نهر السند وروافده واعتبرته مقدساً هي","o":["الهندوسية","الإسلام","المسيحية","اليهودية"],"c":0,"x":"قدس الهنود نهر السند ضمن ديانتهم الهندوسية.","emoji":"🏞️"},{"id":"u2-mcq-45","q":"برع الصينيون في صناعة الملابس الفاخرة المستخرجة من خيوط دودة القز وهي صناعة","o":["القطن","الحرير","الصوف","الكتان"],"c":1,"x":"اشتهرت الصين عالمياً بإنتاج وتصدير الحرير.","emoji":"🐪"},{"id":"u2-mcq-46","q":"شيد العباسيون قنوات الري بين نهري دجلة والفرات لخدمة نشاط","o":["التجارة","الزراعة","التعدين","الملاحة"],"c":1,"x":"اهتم المسلمون بتطوير مشروعات الزراعة والري.","emoji":"🏞️"},{"id":"u2-mcq-47","q":"أطلق على المعابد اليمنية القديمة والقصور المزخرفة اسم دور العبادة وتطعيم الأبواب بالذهب والفضة في عهد","o":["السبئيين والحميريين","الأكاديين","السومريين","الآشوريين"],"c":0,"x":"تميز المعمار اليمني بالزخرفة وتطعيم القصور بالذهب والفضة.","emoji":"🏺"},{"id":"u2-mcq-48","q":"اشتهرت مدينة أوغاريت وجبيل وصور بالانتماء للحضارة","o":["العراقية","الفينيقية","اليمنية","الصينية"],"c":1,"x":"من أشهر المدن الفينيقية على ساحل المتوسط.","emoji":"📜"},{"id":"u2-mcq-49","q":"سقطت مملكة حمير اليمنية القديمة نتيجة الصراعات مع","o":["الأحباش والفرس","الإغريق والرومان","الهنود والصينيين","الفينيقيين"],"c":0,"x":"دخلت حمير في صراعات أدت لسقوطها أمام الأحباش ثم الفرس.","emoji":"🏛️"},{"id":"u2-mcq-50","q":"ساهم التجار المسلمون في نشر الإسلام بأخلاقهم المتمثلة في","o":["الاحتكار","الصدق والأمانة والسمحة","فرض القوة","العنف"],"c":1,"x":"انتشر الإسلام بفضل تمسك التجار بالصدق والأمانة.","emoji":"🕌"}]},{"id":"u3","n":"النظم البيئية","e":"🌿","tf":[{"id":"u3-tf-1","q":"تنتشر الغابات المدارية المطيرة في جزر إندونيسيا والفلبين بقارة آسيا بينما تختفي تماماً من قارة أوروبا.","a":true,"x":"لعدم مرور مناطق مدارية مطيرة بأوروبا.","emoji":"🌲"},{"id":"u3-tf-2","q":"تلعب الغابات المدارية المطيرة دوراً مهماً في تقليل الاحتباس الحراري بامتصاص ثاني أكسيد الكربون.","a":true,"x":"وتوليد الأكسجين وتكوين الأمطار.","emoji":"🌲"},{"id":"u3-tf-3","q":"تنتشر غابات البحر المتوسط في غرب آسيا وجنوب وجنوب غرب قارة أوروبا.","a":true,"x":"وتتميز بالأشجار دائمة الخضرة كالزيتون والفلين.","emoji":"🌲"},{"id":"u3-tf-4","q":"يتسم مناخ الغابات الموسمية في آسيا بسقوط الأمطار الغزيرة في فصل الشتاء والجفاف صيفاً.","a":false,"x":"التصويب: الجفاف شتاءً والأمطار الغزيرة صيفاً بفضل الرياح الموسمية.","emoji":"🌲"},{"id":"u3-tf-5","q":"تُستخدم أخشاب أشجار الساج والخيزران في صناعة السفن بسبب صلابتها.","a":true,"x":"وهي من أشهر أشجار الغابات الموسمية.","emoji":"⛵"},{"id":"u3-tf-6","q":"تنفض الغابات النفضية أوراقها في فصلي الربيع والصيف.","a":false,"x":"التصويب: تنفض أوراقها في فصلي الخريف والشتاء بشدة البرودة.","emoji":"🌲"},{"id":"u3-tf-7","q":"تُعد أشجار الزان من أهم أشجار الغابات النفضية وتُستخدم في صناعة الأثاث.","a":true,"x":"وتنمو في النطاق المعتد في أوراسيا.","emoji":"🌲"},{"id":"u3-tf-8","q":"تتميز الغابات الصنوبرية (المخروطية) بأشجارها دائمة الخضرة ذات الشكل المخروطي والأوراق المدببة الشمعية.","a":true,"x":"للتخلص من الثلوج المتساقطة.","emoji":"🌲"},{"id":"u3-tf-9","q":"تُستخدم أخشاب الصنوبر والشربين في صناعة الورق لليونتها.","a":true,"x":"وهي أخشاب لينة تنمو في الشمال.","emoji":"📜"},{"id":"u3-tf-10","q":"تزداد خصوبة تربة الغابات الصنوبرية بسبب ارتفاع درجات الحرارة وسرعة تحلل المواد العضوية.","a":false,"x":"التصويب: تربة رمادية قليلة الخصوبة لبطء التحلل لشدة البرودة.","emoji":"🌲"},{"id":"u3-tf-11","q":"يمتد نظام حشائش السافانا الحارة في قارتي آسيا وأوروبا.","a":false,"x":"التصويب: يمتد في آسيا (الهند وباكستان) ويختفي تماماً من أوروبا.","emoji":"🌲"},{"id":"u3-tf-12","q":"تعيش الطاووس الهندي والظباء والأبقار في نظام حشائش السافانا بآسيا.","a":true,"x":"وتتميز بتنوع الطيور والحيوانات.","emoji":"🌿"},{"id":"u3-tf-13","q":"يُعد نظام حشائش الإستبس في أوراسيا أكبر نظام إستبس مساحة في العالم.","a":true,"x":"يمتد من البحر الأسود حتى شمال شرق الصين.","emoji":"🌳"},{"id":"u3-tf-14","q":"ترتبط حشائش الإستبس بأهمية تاريخية حيث مر بها طريق الحرير التجاري.","a":true,"x":"حيث سهلت حركة القوافل التجارية.","emoji":"🧵"},{"id":"u3-tf-15","q":"ينشط الجمل البري ذو السنامين والجاموس البري في نظام التندرا البارد.","a":false,"x":"التصويب: يعيشان في نظام حشائش الإستبس المعتدلة.","emoji":"❄️"},{"id":"u3-tf-16","q":"يمتد نظام حشائش التندرا في أقصى شمال قارتي آسيا وأوروبا وفوق هضبة التبت.","a":true,"x":"في المناطق القطبية والمرتفعات الشاهقة.","emoji":"❄️"},{"id":"u3-tf-17","q":"تمتلك نباتات التندرا جذوراً عميقة جداً لتصل للمياه الجوفية تحت الجليد.","a":false,"x":"التصويب: جذور سطحية قصيرة لأن الجليد يذوب في الطبقة السطحية فقط.","emoji":"❄️"},{"id":"u3-tf-18","q":"يتواجد نظام الصحاري الحارة في شبه الجزيرة العربية بآسيا بينما يختفي من أوروبا.","a":true,"x":"نظراً لموقع أوروبا الفلكي في المنطقة المعتدلة والباردة.","emoji":"🌳"},{"id":"u3-tf-19","q":"تقع صحراء جوبي في منغوليا وشمال الصين ضمن نظام الصحاري المعتدلة.","a":true,"x":"وتتميز بقسوة شتائها وسقوط الثلوج.","emoji":"🦌"},{"id":"u3-tf-20","q":"ترجع قلة الأمطار في الصحاري المعتدلة بآسيا إلى وقوعها خلف سلاسل جبلية.","a":true,"x":"تمنع وصول الرياح الممطرة.","emoji":"⛰️"},{"id":"u3-tf-21","q":"تخلو الصحاري الباردة تقريباً من السكان والغطاء النباتي بسبب قسوة المناخ والبرودة الشديدة.","a":true,"x":"حيث تتجمد التربة معظم أيام السنة.","emoji":"🌦️"},{"id":"u3-tf-22","q":"تتميز أنهار قارة آسيا بأنها أكثر تنوعاً بيولوجياً من أنهار أوروبا لاتساع البيئات المائية الدافئة وتنوع المناخ.","a":true,"x":"وتضم كائنات كالدلافين والتماسيح والسلاحف.","emoji":"🌦️"},{"id":"u3-tf-23","q":"يُعد نهر ميكونج في آسيا ثالث أنهار العالم من حيث التنوع البيولوجي.","a":true,"x":"ويقع في جنوب شرق آسيا.","emoji":"🏞️"},{"id":"u3-tf-24","q":"يُعد نهر الفولجا أطول أنهار أوروبا بينما يعتبر نهر الدانوب مركزاً للحفاظ على التنوع البيولوجي في محميته.","a":true,"x":"وتوجد محمية دلتا الدانوب الشهيرة.","emoji":"🏞️"},{"id":"u3-tf-25","q":"تُعد بحيرة بيكال في آسيا أعمق بحيرة عذبة في العالم وتُعرف بلؤلؤة سيبيريا.","a":true,"x":"وهي مسجلة ضمن التراث العالمي باليونسكو.","emoji":"🌵"},{"id":"u3-tf-26","q":"تعتبر بحيرة لادوجا أكبر بحيرة عذبة في قارة أوروبا ومحطة رئيسية للطيور المهاجرة.","a":true,"x":"وتقع شمال قارة أوروبا.","emoji":"🌲"},{"id":"u3-tf-27","q":"تُعد قارة أوروبا الأولى عالمياً من حيث مساحة الأراضي الرطبة العذبة.","a":false,"x":"التصويب: قارة آسيا هي الأولى عالمياً في مساحة الأراضي الرطبة.","emoji":"🌿"},{"id":"u3-tf-28","q":"تتميز البحار المفتوحة بأنها أكثر ثراءً في التنوع البيولوجي من البحار شبه المغلقة.","a":true,"x":"كبحر العرب وبحر الشمال.","emoji":"🌳"},{"id":"u3-tf-29","q":"يقع خليج البنغال في قارة آسيا ويُعد أكبر خليج في العالم وغني بالثروة السمكية.","a":true,"x":"ويحتوي على ثروات حيوية وهائلة.","emoji":"🦌"},{"id":"u3-tf-30","q":"تنمو الشعاب المرجانية بكثرة في قارة أوروبا نظراً لدفء مياه سواحلها.","a":false,"x":"التصويب: تختفي الشعاب المرجانية من أوروبا وتنتشر بالمناطق المدارية بآسيا.","emoji":"🌵"},{"id":"u3-tf-31","q":"تُعرف المنطقة الغنية جداً بالشعاب المرجانية على سواحل جنوب وجنوب شرق آسيا باسم 'مثلث المرجان'.","a":true,"x":"وتضم أغنى تنوع مائي مداري.","emoji":"🌲"},{"id":"u3-tf-32","q":"يغطي نظام المانجروف نحو نصف مساحته العالمية في قارة آسيا بينما يختفي من أوروبا.","a":true,"x":"ينتشر على سواحل جنوب وجنوب شرق آسيا والخليج.","emoji":"🌿"},{"id":"u3-tf-33","q":"تُعرف الأعاصير المدارية المدمرة التي تضرب شرق وجنوب شرق آسيا باسم 'التيفون'.","a":true,"x":"وتسبب فيضانات وتدميراً بيئياً.","emoji":"🌳"},{"id":"u3-tf-34","q":"الانهيارات الجليدية هي حركة سريعة للجليد تنحدر بسرعة تزيد عن 300 كم/ساعة في جبال الألب والهيمالايا.","a":true,"x":"وتؤدي لدفن الأشجار وتدمير البنية التحتية.","emoji":"⛰️"},{"id":"u3-tf-35","q":"أطلقت الصين مبادرة 'شان شوي' وتضمنت 75 مشروعاً لإصلاح النظم البيئية.","a":true,"x":"لاستعادة التوازن والتنوع الحيوى.","emoji":"🌵"},{"id":"u3-tf-36","q":"تتواجد الغابات الموسمية بين دائرتي عرض 5 إلى 35 شمالاً في الهند وجنوب شرق آسيا.","a":true,"x":"ضمن النطاق الموسمي بآسيا.","emoji":"🌲"},{"id":"u3-tf-37","q":"تذبل أوراق الغابات الموسمية وتسقط صيفاً بسبب شدة الحرارة.","a":false,"x":"التصويب: تسقط شتاءً بسبب الجفاف.","emoji":"🌲"},{"id":"u3-tf-38","q":"يعيش الدب الأسود الآسيوي في الغابات النفضية ويتعرض لخطر الصيد الجائر.","a":true,"x":"مما تسبب في تناقص أعداده.","emoji":"🌲"},{"id":"u3-tf-39","q":"تتراكم المواد العضوية غير المتحللة في تربة إقليم التندرا بسبب شدة البرودة وانخفاض الحرارة.","a":true,"x":"مما يبطئ عملية التحلل والتخمر.","emoji":"❄️"},{"id":"u3-tf-40","q":"أطلق الاتحاد الأوروبي قانون 'المواد الخام الحرجة' عام 2024 لاستدامة الموارد التعدينية.","a":true,"x":"لحماية حقوق الأجيال القادمة.","emoji":"⚖️"},{"id":"u3-tf-41","q":"يعيش طائر الترمجان والذئاب والدببة القطبية في إقليم حشائش السافانا.","a":false,"x":"التصويب: في إقليم حشائش التندرا الباردة.","emoji":"🐻"},{"id":"u3-tf-42","q":"تتميز نباتات الصحاري المعتدلة بوجود غطاء شمعي فوق أوراقها وجذور طويلة.","a":true,"x":"للحفاظ على الرطوبة والوصول للمياه الجوفية.","emoji":"🌿"},{"id":"u3-tf-43","q":"يُشكل استخراج البترول والغاز في بحر قزوين تهديداً كبيراً للتنوع البيولوجي فيه.","a":true,"x":"بالإضافة ل انخفاض منسوب المياه والصيد الجائر.","emoji":"🛢️"},{"id":"u3-tf-44","q":"تناقصت مساحة بحر آرال بآسيا نتيجة تحويل مياه الأنهار التي تصب فيه للزراعة.","a":true,"x":"مما أدى لارتفاع الملوحة وانكشاف القاع.","emoji":"🦌"},{"id":"u3-tf-45","q":"تسبب اتجاه الدول لاستزراع الغابات في تسجيل آسيا أعلى زيادة مساحة غابات بين 2000 و2020.","a":true,"x":"تليها قارة أوروبا في المرتبة الثانية.","emoji":"🌲"},{"id":"u3-tf-46","q":"تقع المحمية الطبيعية لدلتا نهر الدانوب في قارة آسيا.","a":false,"x":"التصويب: تقع في قارة أوروبا.","emoji":"🏞️"},{"id":"u3-tf-47","q":"تتركز الأراضي الرطبة بأوروبا في الشمال بالدول الإسكندنافية ودلتا الدانوب.","a":true,"x":"في السويد والنرويج وفنلندا.","emoji":"🌿"},{"id":"u3-tf-48","q":"أطلقت المملكة العربية السعودية مبادرات لإصلاح الأراضي المتدهورة وإعادة الحياة البرية.","a":true,"x":"ضمن مبادارات التنمية البيئية.","emoji":"🌳"},{"id":"u3-tf-49","q":"أطلقت الهند مشروعاً إعادة تأهيل نهر الجانج لتقليل التلوث وحماية التنوع البيولوجي.","a":true,"x":"لحماية الحياة المائية والصحة.","emoji":"🏞️"},{"id":"u3-tf-50","q":"يُسهم ذوبان الجليد صيفاً بالغابات الصنوبرية في انتشار المستنقعات والبعوض.","a":true,"x":"نتيجة ارتفاع درجات الحرارة صيفاً وتكون البرك.","emoji":"🌲"}],"mcq":[{"id":"u3-mcq-1","q":"تنتشر الغابات المدارية المطيرة في آسيا بجزر إندونيسيا والفلبين وتتميز بـ","o":["تساقط أوراقها شتاءً","امتصاص ثاني أكسيد الكربون وتقليل الاحتباس","أشجار الصنوبر","وجودها في أوروبا"],"c":1,"x":"تلعب دوراً مهماً في توازن المناخ العالمي.","emoji":"🌲"},{"id":"u3-mcq-2","q":"يتسم مناخ الغابات الموسمية بـ","o":["الشتاء الممطر والصيف الجاف","الجفاف شتاءً والأمطار الغزيرة صيفاً","الثلوج صيفاً","اعتدال الحرارة طوال العام"],"c":1,"x":"بسبب الرياح الموسمية الصيفية القادمة من المحيط.","emoji":"🌲"},{"id":"u3-mcq-3","q":"من أهم أشجار الغابات الموسمية التي تُستخدم في صناعة السفن لصلابتها","o":["الزان","الصنوبر","الساج والخيزران","الشربين"],"c":2,"x":"تتميز الخيزران والساج بالصلابة والمتانة.","emoji":"⛵"},{"id":"u3-mcq-4","q":"تنتشر الغابات النفضية في آسيا باليابان وكوريا وإقليم منشوريا وفي أوروبا وتتميز بأشجار","o":["الصنوبر","الزان","الساج","المانجروف"],"c":1,"x":"أشجار الزان تنفض أوراقها خريفاً وشتاءً.","emoji":"🌲"},{"id":"u3-mcq-5","q":"تُستخدم أخشاب أشجار الصنوبر والشربين بالغابات الصنوبرية في صناعة","o":["السفن","الأثاث الفاخر","الورق لليونتها","الأسلحة"],"c":2,"x":"تُستخدم الأخشاب اللينة الصنوبرية في الورق.","emoji":"🌲"},{"id":"u3-mcq-6","q":"يعيش الدب القطبي وتكثر حيوانات الفرو السميك والنباتات المخروطية في نظام","o":["الغابات النفضية","الغابات الصنوبرية","الغابات الموسمية","البحر المتوسط"],"c":1,"x":"الغابات الصنوبرية موطن الحيوانات ذات الفرو.","emoji":"🌿"},{"id":"u3-mcq-7","q":"تنتشر حشائش السافانا الحارة بآسيا في دولتي الهند وباكستان وتضم طيوراً مثل","o":["نقار الخشب","أبو منجل","الطاووس الهندي","الترمجان"],"c":2,"x":"يعيش الطاووس الهندي والظباء بالسافانا.","emoji":"🌿"},{"id":"u3-mcq-8","q":"يُعتبر نظام حشائش الإستبس المعتدلة في أوراسيا الأكبر مساحة ومر به قديماً طريق","o":["البخور","الحرير","التوابل","اللبان"],"c":1,"x":"مر طريق الحرير الإستبس لسهولة الحركة.","emoji":"🌳"},{"id":"u3-mcq-9","q":"تنمو الطحالب والحشائش القصيرة ذات الجذور السطحية في فصل الصيف القصير بنظام","o":["السافانا","الإستبس","التندرا الباردة","الصحاري الحارة"],"c":2,"x":"التندرا تنمو بها طحالب قصيرة صيفاً.","emoji":"🌾"},{"id":"u3-mcq-10","q":"يمتد نظام الصحاري الحارة في آسيا بشبه الجزيرة العربية بينما يختفي تماماً من قارة","o":["أفريقيا","أوروبا","أمريكا","استراليا"],"c":1,"x":"تختفي الصحاري الحارة من أوروبا لموقعها الفلكي.","emoji":"🌵"},{"id":"u3-mcq-11","q":"تقع صحراء جوبي في منغوليا وشمال الصين ضمن نظام الصحاري","o":["الحارة","المعتدلة","الباردة","القطبية"],"c":1,"x":"صحراء جوبي من أمثلة الصحاري المعتدلة.","emoji":"🌲"},{"id":"u3-mcq-12","q":"ترجع قلة الأمطار في الصحاري المعتدلة بآسيا إلى","o":["الانخفاض الحراري","وقوعها خلف سلاسل جبلية","اقترابها من البحر","كثرة الغابات"],"c":1,"x":"الجبال تمنع وصول الرياح الممطرة.","emoji":"🌿"},{"id":"u3-mcq-13","q":"ثالث أنهار العالم من حيث التنوع البيولوجي ويقع في جنوب شرق آسيا هو نهر","o":["الدانوب","ميكونج","الفولجا","السين"],"c":1,"x":"نهر ميكونج غني جداً بالتنوع المائي.","emoji":"🏞️"},{"id":"u3-mcq-14","q":"أعمق بحيرة عذبة في العالم وتُدرج على قائمة التراث العالمي وتُعرف بلؤلؤة سيبيريا هي بحيرة","o":["لادوجا","بيكال","قزوين","آرال"],"c":1,"x":"بحيرة بيكال مسجلة بالتراث العالمي لليونسكو.","emoji":"🦌"},{"id":"u3-mcq-15","q":"أكبر بحيرة عذبة في أوروبا ومحطة رئيسية للطيور المهاجرة هي بحيرة","o":["بيكال","لادوجا","فيكتوريا","تنجانيقا"],"c":1,"x":"بحيرة لادوجا أكبر بحيرة عذبة بأوروبا.","emoji":"🌵"},{"id":"u3-mcq-16","q":"تُعتبر قارة آسيا الأولى عالمياً في مساحة الأراضي الرطبة وتنتشر بشكل واسع في إقليم","o":["منشوريا وشمال سيبيريا","جبال الألب","جنوب إسبانيا","اليونان"],"c":0,"x":"تنتشر بشرق آسيا ومنشوريا وسيبيريا.","emoji":"🌲"},{"id":"u3-mcq-17","q":"أكبر خليج في العالم ويحتوي على ثروة سمكية هائلة وتنوع بيولوجي هو خليج","o":["عمان","عدن","البنغال","بسكي"],"c":2,"x":"خليج البنغال غني بالثروة المائية والمصايد.","emoji":"🌿"},{"id":"u3-mcq-18","q":"تُعرف المنطقة الغنية جداً بالشعاب المرجانية على سواحل جنوب وجنوب شرق آسيا باسم","o":["مثلث المرجان","الحجز الكبير","دلتا الدانوب","اللؤلؤ"],"c":0,"x":"مثلث المرجان مركز تنوع الشعاب المرجانية.","emoji":"🌳"},{"id":"u3-mcq-19","q":"يختفي نظام أشجار المانجروف ونظام الشعاب المرجانية تماماً من سواحل قارة","o":["آسيا","أوروبا","أفريقيا","أستراليا"],"c":1,"x":"تختفي من أوروبا لبرودة المياه وموقعها.","emoji":"🦌"},{"id":"u3-mcq-20","q":"الأعاصير المدارية المناخية الشديدة التي تضرب شرق وجنوب شرق آسيا تُعرف باسم","o":["التيفون","التورنادو","الانهيارات","السيول"],"c":0,"x":"التيفون أعاصير مدارية مدمرة بآسيا.","emoji":"🌦️"},{"id":"u3-mcq-21","q":"تنحدر الانهيارات الجليدية بسرعة تزيد عن 300 كم/ساعة في سلاسل جبال","o":["البرانس","الألب والهيمالايا","أورال","أطلس"],"c":1,"x":"تحدث بالألب والهيمالايا مسسبة تدميراً.","emoji":"⛰️"},{"id":"u3-mcq-22","q":"أطلقت الصين مبادرة بيئية ضخمة تضمنت 75 مشروعاً لإصلاح النظم البيئية تُعرف بمبادرة","o":["الشرق الأوسط الأخضر","شان شوي","الاتفاق الأخضر","استزراع سيبيريا"],"c":1,"x":"مبادرة شان شوي الصينية لإصلاح البيئة.","emoji":"🌿"},{"id":"u3-mcq-23","q":"تعاني بحيرة بحر آرال المالحة وسط آسيا من الجفاف وارتفاع الملوحة بسبب","o":["التلوث النفطي","تحويل مياه الأنهار للزراعة","الانهيارات الجليدية","الأعاصير"],"c":1,"x":"تحويل الأنهار الصابة أدى لجفاف آرال.","emoji":"🌳"},{"id":"u3-mcq-24","q":"تعيش حيوانات ذات فرو سميك كالدب القطبي والرنة وطيور نقار الخشب في نظام الغابات","o":["المدارية","الموسمية","الصنوبرية","النفضية"],"c":2,"x":"تتكيّف حيوانات الفرو بالغابات الصنوبرية.","emoji":"🌲"},{"id":"u3-mcq-25","q":"الأشجار التي تنفض أوراقها شتاءً وخريفاً وتتميز بأخشاب الزان هي أشجار الغابات","o":["النفضية","الصنوبرية","الاستوائية","غابات البحر المتوسط"],"c":0,"x":"الغابات النفضية تنفض أوراقها بالبرد.","emoji":"🌲"},{"id":"u3-mcq-26","q":"يعيش طائر الترمجان والذئاب والدببة القطبية في نظام الحشائش","o":["السافانا","الإستبس","التندرا الباردة","المدارية"],"c":2,"x":"طائر الترمجان والدببة يعيشون بالتندرا.","emoji":"🌾"},{"id":"u3-mcq-27","q":"يُعتبر الجمل البري ذو السنامين والجاموس البري من حيوانات نظام","o":["السافانا","الإستبس","الصحاري الحارة","التندرا"],"c":1,"x":"يعيشان بحشائش الإستبس المعتدلة.","emoji":"🐪"},{"id":"u3-mcq-28","q":"يتركز انتشار أشجار السدر وحشائش الشيح والغزلان في نظام","o":["الصحاري الحارة","الصحاري المعتدلة","الصحاري الباردة","التندرا"],"c":1,"x":"السدر والشيح بالغزلان بالصحاري المعتدلة.","emoji":"🌳"},{"id":"u3-mcq-29","q":"يمثل نهر الدانوب في قارة أوروبا المركز الرئيسي للحفاظ على التنوع البيولوجي في محمية","o":["دلتا الدانوب","سيبيريا","الألب","البلقان"],"c":0,"x":"محمية دلتا الدانوب بأوروبا.","emoji":"🏞️"},{"id":"u3-mcq-30","q":"تتصف تربة الغابات الموسمية بأنها طينية صالحة للزراعة بفضل الرواسب بينما تتصف تربة التندرا بأنها","o":["رملية هشة","متجمدة معظم العام","شديدة الخصوبة","حمراء بركانية"],"c":1,"x":"تربة التندرا متجمدة معظم أيام السنة.","emoji":"🌲"},{"id":"u3-mcq-31","q":"إحدى المبادرات السعودية الرائدة لحماية البيئة وإصلاح الأراضي وإعادة الحياة البرية هي","o":["مبادرة الشرق الأوسط الأخضر وإصلاح الأراضي","مبادرة شان شوي","مشروع الدانوب","قانون المواد الحرجة"],"c":0,"x":"مبادرة السعودية لإصلاح البيئة وزراعة الأشجار.","emoji":"🌲"},{"id":"u3-mcq-32","q":"يرجع انبعاث الغازات المسببة ل الاحتباس الحراري عند تدهور البيئة المائية العذبة إلى تدهور","o":["الشعاب المرجانية","الأراضي الرطبة","جبال الألب","الصحاري الباردة"],"c":1,"x":"تطلق الأراضي الرطبة غازات احتباس عند التجفيف.","emoji":"🔥"},{"id":"u3-mcq-33","q":"تقع بحيرة بيكال العذبة الأعمق عالمياً في دولة","o":["الصين","روسيا (سيبيريا)","الهند","اليابان"],"c":1,"x":"تقع بيكال في سيبيريا بروسيا.","emoji":"🌳"},{"id":"u3-mcq-34","q":"يمتد إقليم الغابات الموسمية في قارة آسيا بين دائرتي عرض","o":["5 إلى 35 شمالاً","35 إلى 50 شمالاً","55 إلى 70 شمالاً","10 جنوباً إلى 10 شمالاً"],"c":0,"x":"من 5 إلى 35 شمالاً بجنوب آسيا.","emoji":"🌲"},{"id":"u3-mcq-35","q":"يمتد إقليم الغابات الصنوبرية المخروطية بين دائرتي عرض","o":["5 إلى 35 شمالاً","35 إلى 50 شمالاً","55 إلى 70 شمالاً","70 إلى 90 شمالاً"],"c":2,"x":"من 55 إلى 70 شمالاً من سيبيريا لأوروبا.","emoji":"🌲"},{"id":"u3-mcq-36","q":"تعيش الحيوانات آكلة العشب مثل الظباء والأبقار وطائر الطاووس الهندي في نظام","o":["السافانا بآسيا","التندرا","الإستبس","الصحاري الباردة"],"c":0,"x":"السافانا تضم الظباء والأبقار والطيور.","emoji":"🦌"},{"id":"u3-mcq-37","q":"تخرج الدوامات الهوائية السريعة من سطح المحيط نحو اليابس مسببة فيضانات وتدميراً بيئياً وتُعرف بـ","o":["الانهيارات الجليدية","الأعاصير المدارية","الزلازل الباطنية","الجفاف الصيفي"],"c":1,"x":"الأعاصير المدارية المناخية المتطرفة.","emoji":"🌊"},{"id":"u3-mcq-38","q":"يصنف نهر السين في فرنسا ونهر هوانج هو في الصين كأمثلة للأنهار التي عانت من","o":["التنوع البيولوجي الزائد","التدهور والتلوث والتأثيرات البشرية","التجمد الدائم","الجفاف التام"],"c":1,"x":"تعاني الأنهار من التلوث والصرف والبناء.","emoji":"🏞️"},{"id":"u3-mcq-39","q":"البحر شبه المغلق الذي يتسم بتنوع بيولوجي كبير لكثرة الأنهار الصابة فيه لكنه يعاني من التلوث البلاستيكي هو","o":["البحر المتوسط","بحر العرب","البحر الأسود","بحر قزوين"],"c":0,"x":"البحر المتوسط يتأثر بالصرف والنفايات.","emoji":"🌊"},{"id":"u3-mcq-40","q":"التغير المناخي وارتفاع حرارة المياه بمقدار 1.5 درجة مئوية يهدد بفقدان وتبييض","o":["الغابات النفضية","الشعاب المرجانية","جبال الألب","حشائش الإستبس"],"c":1,"x":"ارتفاع الحرارة يدمر الشعاب المرجانية.","emoji":"🌦️"},{"id":"u3-mcq-41","q":"من الدول الأوروبية الرائدة في استزراع الغابات وتحسين الغطاء الشجري","o":["فرنسا وإيطاليا ورومانيا","الصين والهند","اليابان وكوريا","مصر واليمن"],"c":0,"x":"استزرعت فرنسا وإيطاليا ورومانيا الغابات.","emoji":"🌲"},{"id":"u3-mcq-42","q":"تتميز النباتات الصحراوية المعتدلة بطول جذورها لتصل إلى","o":["الأمطار الصيفية","المياه الجوفية","الأنهار العذبة","الثلوج المتساقطة"],"c":1,"x":"تتمدد الجذور طويلاً لامتصاص المياه الجوفية.","emoji":"🏜️"},{"id":"u3-mcq-43","q":"يُعرف التجمع المتجاور من الجزر في المحيط باسم","o":["الأرخبيل","السهل","الهضبة","الزقورة"],"c":0,"x":"الأرخبيل كأرخبيل اليابان وإندونيسيا.","emoji":"🌊"},{"id":"u3-mcq-44","q":"تنخفض درجات الحرارة إلى ما دون الصفر المئوي وتسقط الثلوج شتاءً في إقليم الغابات","o":["النفضية والصنوبرية","المدارية","البحر المتوسط","الموسمية"],"c":0,"x":"تنخفض الحرارة تحت الصفر بالنفضية والصنوبرية.","emoji":"🌲"},{"id":"u3-mcq-45","q":"الحشرة التي تنتشر بكثرة صيفاً في الغابات الصنوبرية بسبب المستنقعات الناتجة عن ذوبان الجليد هي","o":["الجراد","البعوض","النمل الأبيض","دودة القز"],"c":1,"x":"ينتشر البعوض صيفاً بالمستنقعات الجليدية.","emoji":"🌲"},{"id":"u3-mcq-46","q":"تقع المحمية الطبيعية الشهيرة لدلتا نهر الدانوب في قارة","o":["أوروبا","آسيا","أفريقيا","أستراليا"],"c":0,"x":"تقع محمية الدانوب بقارة أوروبا.","emoji":"🏞️"},{"id":"u3-mcq-47","q":"تتركز الأراضي الرطبة العذبة في شمال أوروبا في الدول","o":["الإسكندنافية (السويد والنرويج وفنلندا)","الإيبيرية","البلقانية","الإيطالية"],"c":0,"x":"تنتشر الأراضي الرطبة بالدول الإسكندنافية.","emoji":"🌿"},{"id":"u3-mcq-48","q":"تُعرف المواد الخام ذات الأهمية الاقتصادية العالية والمحدودة الوجود والمستخدمة في الطاقة النظيفة باسم","o":["المواد الأحفورية","المواد الخام الحرجة","الصخور الرسوبية","المعابير البحرية"],"c":1,"x":"المواد الخام الحرجة كالنيكل واليورانيوم.","emoji":"🌳"},{"id":"u3-mcq-49","q":"أصلحت دولة الهند بيئة أحد أكبر أنهارها لتقليل التلوث وحماية الحياة المائية وهو نهر","o":["الجانج","السند","ميكونج","اليانجتسي"],"c":0,"x":"أطلقت الهند مشروع تأهيل نهر الجانج.","emoji":"🏞️"},{"id":"u3-mcq-50","q":"تُعرف المناجم التي تستخدم أساليب حديثة وصديقة للبيئة لتقليل التلوث باسم","o":["المناجم الحرجة","المناجم الخضراء","المناجم المفتوحة","المناجم الباطنية"],"c":1,"x":"المناجم الخضراء تحقق الاستدامة التعدينية.","emoji":"🌵"}]},{"id":"u4","n":"حضارات أوروبا القديمة","e":"🏛️","tf":[{"id":"u4-tf-1","q":"تقع بلاد اليونان القديمة في جنوب شرق قارة أوروبا وتعد البوابة الشرقية للقارة.","a":true,"x":"ونقلت إنجازات الشرق القديم إلى أوروبا.","emoji":"🛡️"},{"id":"u4-tf-2","q":"ازدهرت حضارة كريت في جزيرة كريت وأقامت علاقات تجارية وثقافية مع مصر في عصري الدولة الوسطى والحديثة.","a":true,"x":"واستوردت البردي والعاج والذهب.","emoji":"🇪🇬"},{"id":"u4-tf-3","q":"ساد في حضارة إسبرطة نظام تربية عسكري صارم لإعداد جيش قوي دائم الاستعداد للحرب.","a":true,"x":"يخضع فيه الأطفال لتربية قاسية منذ ولادتهم.","emoji":"🛡️"},{"id":"u4-tf-4","q":"تميزت حضارة أثينا بنشأة نظام 'الديمقراطية' وااختيار الحكام بالتصويت بدلاً من الوراثة.","a":true,"x":"بمشاركة المواطنين واستقلال القضاء.","emoji":"🏛️"},{"id":"u4-tf-5","q":"نجح الملك فيليب الثاني المقدوني في توحيد معظم المدن اليونانية المتنازعة.","a":true,"x":"ممهداً الطريق لابنه الإسكندر الأكبر.","emoji":"👑"},{"id":"u4-tf-6","q":"نجح الإسكندر الأكبر في طرد الفرس ودخول مصر عام 332 قبل الميلاد.","a":true,"x":"واستسلم له الحاكم الفارسي بدون قتال.","emoji":"⚔️"},{"id":"u4-tf-7","q":"أسس الإسكندر الأكبر مدينة الإسكندرية في موقع قرية 'راقودة' لتكون مركزاً لنشر الثقافة اليونانية.","a":true,"x":"وجسراً يربط مصر باليونان.","emoji":"⚔️"},{"id":"u4-tf-8","q":"قسّم الإسكندر الأكبر إدارة مصر إلى قسمين تحت حكم حاكمين يونانيين وسلّب المصريين أراضيهم.","a":false,"x":"التصويب: قسم البلاد تحت حكم حاكمين مصريين، وتولى اليونانيون المناطق الحدودية فقط.","emoji":"⚔️"},{"id":"u4-tf-9","q":"بعد وفاة الإسكندر الأكبر أصبحت مصر من نصيب القائد بطلميوس بن لاجوس فتأسست دولة البطالمة.","a":true,"x":"واستمر حكمهم قرابة 3 قرون.","emoji":"⚔️"},{"id":"u4-tf-10","q":"أكمل الملك بطلميوس الثاني بناء مكتبة الإسكندرية وجلب لها العلماء والكتب من العالم.","a":true,"x":"وهيأ للعلماء الإقامة والبحث العلمي.","emoji":"⚔️"},{"id":"u4-tf-11","q":"أجرى الملك بطلميوس الثالث إصلاحاً في التقويم المصري بإضافة يوم كل أربع سنوات لتتوافق مع السنة الشمسية.","a":true,"x":"واهتم بالمعابد ورجال الدين.","emoji":"🇪🇬"},{"id":"u4-tf-12","q":"كانت كليوباترا السابعة آخر ملوك دولة البطالمة وانتهى عصرها بهزيمتها في معركة أكتيوم البحرية عام 31 ق.م.","a":true,"x":"وتحولت مصر لولاية رومانية عام 30 ق.م.","emoji":"🌊"},{"id":"u4-tf-13","q":"أصبحت اللغة المصرية القديمة هي اللغة الرسمية للإدارة في مصر خلال العصر البطلمي.","a":false,"x":"التصويب: أصبحت اللغة اليونانية هي اللغة الرسمية للإدارة والحكم.","emoji":"🇪🇬"},{"id":"u4-tf-14","q":"انددمجت الديانة المصرية واليونانية وظهرت عبادة معبودات مشتركة مثل عبادة 'سيرابيس'.","a":true,"x":"التي جمعت بين الصفات المصرية واليونانية.","emoji":"🇪🇬"},{"id":"u4-tf-15","q":"ظهر معبد البارثينون بأثينا كأحد أروع معالم العمارة اليونانية بأعمدته الضخمة.","a":true,"x":"وهو مخصص للإلهة أثينا.","emoji":"🏛️"},{"id":"u4-tf-16","q":"أرسطو وسقراط وأفلاطون من أشهر فلاسفة بلاد اليونان الذين أثروا الفكر العالمي.","a":true,"x":"وكانت فلسفتهم أساس الفكر الغربي.","emoji":"🤔"},{"id":"u4-tf-17","q":"تُعد روما نقطة التقاء بين أوروبا وشمال إفريقيا والشرق الأدنى على ساحل البحر المتوسط.","a":true,"x":"مما جعلها مركزاً حضارياً وتجارياً.","emoji":"🏟️"},{"id":"u4-tf-18","q":"سيطرت روما على البحر المتوسط بعد هزيمة قرطاج ومقدونيا وسوريا وأخيراً مصر عام 30 ق.م.","a":true,"x":"حتى أصبح يُعرف بـ 'البحيرة الرومانية'.","emoji":"🚢"},{"id":"u4-tf-19","q":"تحول الحكم في روما من النظام الملكي إلى الجمهور ثم إلى الإمبراطوري على يد أوكتافيوس (أغسطس).","a":true,"x":"وأصبح أوكتافيوس أول إمبراطور روماني.","emoji":"🏟️"},{"id":"u4-tf-20","q":"حرص الإمبراطور أوكتافيوس على إبقاء مصر تحت سيطرته المباشرة وسك عملة محلية خاصة بها.","a":true,"x":"ونشر قوات رومانية لمنع التمرد.","emoji":"🇪🇬"},{"id":"u4-tf-21","q":"أعاد الإمبراطور الروماني تراجان حفر قناة سيزوستريس وأطلق عليها اسم قناة تراجان.","a":true,"x":"لربط النيل بالبحر الأحمر.","emoji":"🏟️"},{"id":"u4-tf-22","q":"أرسل الإمبراطور تراجان قمحاً من روما لمصر عند تعرضها لمجاعة نتيجة انخفاض منسوب النيل.","a":true,"x":"لدعم استقرار البلاد ونفوذه.","emoji":"🏟️"},{"id":"u4-tf-23","q":"تُعرف فترة الإمبراطور دقلديانوس بعصر الشهداء نظراً لاضطهاده الشديد للمسيحيين وحرق كتبهم وهدم كنائسهم.","a":true,"x":"وإصدار مرسوم بإعدام المتمسكين بها.","emoji":"👑"},{"id":"u4-tf-24","q":"اتخذت الكنيسة القبطية في مصر من عام 284 ميلادية (تولي دقلديانوس) بداية للتقويم القبطي.","a":true,"x":"تخليداً لشهداء الكنيسة.","emoji":"🇪🇬"},{"id":"u4-tf-25","q":"أصدر الإمبراطور قسطنطين الأول مرسوم ميلان عام 313 م الذي منح الحرية الدينية للمسيحيين.","a":true,"x":"واعترف بالمسيحية ديناً رسمياً.","emoji":"👑"},{"id":"u4-tf-26","q":"أنشأ الإمبراطور قسطنطين الأول مدينة القسطنطينية عام 330 م وجعلها عاصمة جديدة للإمبراطورية.","a":true,"x":"إلى جانب العاصمة القديمة روما.","emoji":"👑"},{"id":"u4-tf-27","q":"دخلت المسيحية مصر في منتصف القرن الأول الميلادي على يد القديس مرقس بالأسكندرية.","a":true,"x":"ونشر تعاليمها السمحة.","emoji":"🇪🇬"},{"id":"u4-tf-28","q":"أنشأ القديس مرقس مدرسة الإسكندرية اللاهوتية وأول كنيسة بالإسكندرية.","a":true,"x":"وكانت مركزاً للتعليم الديني والفلسفي.","emoji":"⚔️"},{"id":"u4-tf-29","q":"نشأت الرهبنة في مصر في القرن الثالث الميلادي على يد القديس أنطونيوس بالصحراء الشرقية.","a":true,"x":"وانتقلت من مصر إلى كل دول العالم.","emoji":"🏜️"},{"id":"u4-tf-30","q":"كُتبت اللغة القبطية بحروف يونانية بالإضافة إلى عدة رموز مستمدة من الخط الديموطيقي.","a":true,"x":"واستخدمت في الكتابات الدينية.","emoji":"📜"},{"id":"u4-tf-31","q":"ركّز الفن القبطي الشعبي على تصوير المشاهد الدينية بينما ركز الفن الديني على تصوير الفلاحين ونشاط يومهم.","a":false,"x":"التصويب: الفن الشعبي صور مشاهد الحياة اليومية والفلاحين، والديني صور القديسين.","emoji":"🛡️"},{"id":"u4-tf-32","q":"بنى البطالمة معابد في مصر واحترموا الديانة المصرية لكسب تأييد الشعب المصري.","a":true,"x":"كمعبد إدفوا وفيلة والسرابيوم.","emoji":"🇪🇬"},{"id":"u4-tf-33","q":"اعتمدت أثينا في اقتصادها على الزراعة والصناعة والتجارة لتحقيق التوازن بين الطبقات.","a":true,"x":"وتنوعت منابع الدخل بها.","emoji":"🏛️"},{"id":"u4-tf-34","q":"زار العلماء اليونانيون مثل فيثاغورس وأفلاطون مصر وتعلموا على يد الكهنة المصريين.","a":true,"x":"وتأثرت علومهم وفلسفتهم بالحضارة المصرية.","emoji":"🤔"},{"id":"u4-tf-35","q":"كان الأرستقراطيون في أثينا هم كبار ملاك الأراضي الذين احتكروا الحكم قبل قيام الديمقراطية.","a":true,"x":"مما أدى لمطالبات شعبية بالعدل.","emoji":"🏛️"},{"id":"u4-tf-36","q":"رُحّب بالإسكندر الأكبر في مصر باعتباره محرراً لهم من الحكم الفارسي الظالم.","a":true,"x":"وقدم القرابين للمعبودات المصرية.","emoji":"⚔️"},{"id":"u4-tf-37","q":"زار الإسكندر الأكبر معبد الإله آمون بواحة سيوة ليحصل على اعتراف بأنه ابن آمون.","a":true,"x":"لتعزيز سلطانه السياسي والديني بمصر.","emoji":"🏛️"},{"id":"u4-tf-38","q":"أقيمت مكتبة الإسكندرية الحديثة في نفس موقع المكتبة القديمة لإحياء دورها العلمي.","a":true,"x":"بالتعاون مع مكتبة الكونجرس والمكتبات العالمية.","emoji":"⚔️"},{"id":"u4-tf-39","q":"اعتمد الرومان على مصر كمصدر رئيسي لتزويد روما بالقمح وتأمين احتياجاتها.","a":true,"x":"واعتبرت مصر مخزن القمح للإمبراطورية.","emoji":"🏟️"},{"id":"u4-tf-40","q":"دمج الرومان بين الطرازين المصري واليوناني في معبد السرابيوم بالإسكندرية.","a":true,"x":"وزخرفوا التوابيت بالرموز الدينية.","emoji":"🏛️"},{"id":"u4-tf-41","q":"استوردت مصر في العهد اليوناني الفخار والزيوت والأخشاب وصدرت الذهب والأحجار الكريمة.","a":true,"x":"فتنشط التبادل التجاري.","emoji":"🇪🇬"},{"id":"u4-tf-42","q":"أتقن اليونانيون النحت وتأثروا بالوقفة المستقيمة للتمثال المصري القديم وتيجان الأعمدة.","a":true,"x":"واستلهموا التصميم المعماري المصري.","emoji":"🇪🇬"},{"id":"u4-tf-43","q":"سُمي البحر المتوسط بـ 'البحيرة الرومانية' بعد سيطرة روما على كل السواحل المحيطة به.","a":true,"x":"وفرضت هيمنتها التامة.","emoji":"🏟️"},{"id":"u4-tf-44","q":"تُعد الرهبنة المصرية أصل الرهبنة في العالم ومنها انتشرت إلى أوروبا وباقي الدول.","a":true,"x":"على يد القديس أنطونيوس.","emoji":"🇪🇬"},{"id":"u4-tf-45","q":"اقتصر التدريس في مدرسة الإسكندرية اللاهوتية على المسيحيين فقط وحُظر على باقي الأديان.","a":false,"x":"التصويب: كانت مفتوحة للجميع بغض النظر عن الدين أو المكانة الاجتماعية.","emoji":"⚔️"},{"id":"u4-tf-46","q":"استولى الروم على مصر بعد هزيمة كليوباترا ومارك أنطونيو في معركة أكتيوم البحرية 31 ق.م.","a":true,"x":"وأصبحت مصر ولاية رومانية عام 30 ق.م.","emoji":"🌊"},{"id":"u4-tf-47","q":"اتسمت فترة حكم البطالمة بالنظام الملكي الوراثي.","a":true,"x":"واحتكر الملوك الإدارة والسلطات.","emoji":"👑"},{"id":"u4-tf-48","q":"شاركت المرأة في أثينا في وضع القوانين والتصويت في الانتخابات الديمقراطية.","a":false,"x":"التصويب: اقتصرت الديمقراطية الأثينية على الرجال الأحرار دون النساء والعبيد.","emoji":"🏛️"},{"id":"u4-tf-49","q":"يُعتبر أبقراط من أشهر علماء اليونان في مجال الطب.","a":true,"x":"وأسس قواعد الطب اليوناني القديم.","emoji":"🏺"},{"id":"u4-tf-50","q":"أقيمت مدرجات الكولوسيوم الشهيرة في مدينة أثينا باليونان.","a":false,"x":"التصويب: أقيمت في مدينة روما بإيطاليا.","emoji":"🏛️"}],"mcq":[{"id":"u4-mcq-1","q":"تقع بلاد اليونان القديمة في جنوب شرق قارة أوروبا وتُعتبر","o":["البوابة الغربية","البوابة الشرقية لأوروبا","عاصمة الرومان","مركز الشرق الأدنى"],"c":1,"x":"انتقلت عبرها إنجازات الشرق لأوروبا.","emoji":"🛡️"},{"id":"u4-mcq-2","q":"أقامت حضارة كريت القديمة علاقات تجارية وثقافية مميزة مع مصر واستوردت منها الذهب و","o":["البردي والعاج","أخشاب الأرز","الأصباغ البحرية","الحرير"],"c":0,"x":"استوردت كريت البردي والعاج والذهب.","emoji":"🇪🇬"},{"id":"u4-mcq-3","q":"تميزت حضارة إسبرطة اليونانية بنظام","o":["الديمقراطية النيابية","التربية العسكرية الصارمة","التجارة البحرية الفائقة","الرهبنة"],"c":1,"x":"إعداد جيش قوي دائم الاستعداد للحرب.","emoji":"🛡️"},{"id":"u4-mcq-4","q":"نشأ نظام الديمقراطية واختيار القادة بالتصويت في مدينة","o":["إسبرطة","أثينا","مقدونيا","كريت"],"c":1,"x":"أثينا مهد نظام الديمقراطية واستقلال القضاء.","emoji":"🗳️"},{"id":"u4-mcq-5","q":"نجح في توحيد المدن اليونانية المتنازعة لأول مرة الملك","o":["الإسكندر الأكبر","فيليب الثاني المقدوني","بطلميوس الأول","أوكتافيوس"],"c":1,"x":"فيليب الثاني موحد المدن اليونانية.","emoji":"👑"},{"id":"u4-mcq-6","q":"دخل الإسكندر الأكبر مصر عام 332 ق.م ورحّب به المصريون لتخليصهم من بطش","o":["الهكسوس","الفرس","الرومان","الأحباش"],"c":1,"x":"رحّب به المصريون كـ محرراً من الفرس.","emoji":"⚔️"},{"id":"u4-mcq-7","q":"تأسست مدينة الإسكندرية على يد الإسكندر الأكبر في موقع قرية يُطلق عليها","o":["منف","راقودة","طيبة","بلطيم"],"c":1,"x":"راقودة قرية أمامها جزيرة فاروس لبناء الإسكندرية.","emoji":"⚔️"},{"id":"u4-mcq-8","q":"آلت حكم مصر بعد تقسيم إمبراطورية الإسكندر الأكبر للقائد","o":["سلوقس","بطلميوس بن لاجوس","أنطونيوس","أوكتافيوس"],"c":1,"x":"تأسست دولة البطالمة على يد بطلميوس الأول.","emoji":"⚔️"},{"id":"u4-mcq-9","q":"أكمل بناء مكتبة الإسكندرية وجلب لها العلماء والكتب الملك البطلمي","o":["بطلميوس الأول","بطلميوس الثاني","بطلميوس الثالث","بطلميوس الرابع"],"c":1,"x":"بطلميوس الثاني أكمل بناء المكتبة ووسعها.","emoji":"⚔️"},{"id":"u4-mcq-10","q":"أجرى إصلاحاً في التقويم المصري بإضافة يوم كل 4 سنوات لتتفق مع السنة الشمسية الملك","o":["بطلميوس الأول","بطلميوس الثاني","بطلميوس الثالث","الإسكندر"],"c":2,"x":"بطلميوس الثالث أصلح التقويم المصري.","emoji":"🇪🇬"},{"id":"u4-mcq-11","q":"آخر ملوك دولة البطالمة في مصر والتي انتهى حكمها عقب معركة أكتيوم البحرية 31 ق.م هي","o":["بلقيس","كليوباترا السابعة","حتشبسوت","كليوباترا الأولى"],"c":1,"x":"كليوباترا السابعة آخر ملوك دولة البطالمة.","emoji":"🌊"},{"id":"u4-mcq-12","q":"أصبحت اللغة الرسمية للإدارة والحكم في مصر خلال عصر البطالمة هي اللغة","o":["الهيروغليفية","القبطية","اليونانية","اللاتينية"],"c":2,"x":"أصبحت اليونانية اللغة الرسمية للدولة.","emoji":"🇪🇬"},{"id":"u4-mcq-13","q":"المعبود المشترك الذي جمع بين الصفات المصرية واليونانية في العصر البطلمي هو","o":["آمون","سيرابيس","بعل","عشتار"],"c":1,"x":"عبادة سيرابيس جمعت بين الديانة المصرية واليونانية.","emoji":"🇪🇬"},{"id":"u4-mcq-14","q":"يمثل معبد البارثينون في أثينا أروع مظاهر العمارة اليونانية المخصصة للإلهة","o":["أثينا","سيرابيس","عشتار","إيزيس"],"c":0,"x":"معبد البارثينون مخصص للإلهة أثينا.","emoji":"🏛️"},{"id":"u4-mcq-15","q":"من أشهر علماء بلاد اليونان في الطب الذي يُلقب بأب الطب","o":["سقراط","أرسطو","أبقراط","فيثاغورس"],"c":2,"x":"أبقراط أشهر علماء الطب في اليونان.","emoji":"📜"},{"id":"u4-mcq-16","q":"أصبحت روما تحكم الإمبراطورية وتسيطر على البحر المتوسط حتى عُرف باسم","o":["البحيرة الإسلامية","البحيرة الرومانية","بحر العرب","بحر التوابل"],"c":1,"x":"سيطرت روما وسُمي البحر المتوسط بالبحيرة الرومانية.","emoji":"🏟️"},{"id":"u4-mcq-17","q":"أول إمبراطور روماني أسس العصر الإمبراطوري ونشر السلام وأمر بعملة خاصة لمصر هو","o":["دقلديانوس","تراجان","أوكتافيوس (أغسطس)","قسطنطين"],"c":2,"x":"أوكتافيوس أول إمبراطور روماني.","emoji":"🏟️"},{"id":"u4-mcq-18","q":"الإمبراطور الروماني الذي أعاد حفر قناة سيزوستريس وأرسل القمح لمصر أثناء المجاعة هو","o":["أوكتافيوس","تراجان","دقلديانوس","قسطنطين"],"c":1,"x":"الإمبراطور تراجان أعاد حفر قناة سيزوستريس.","emoji":"🏟️"},{"id":"u4-mcq-19","q":"عُرف عصر الإمبراطور الروماني دقلديانوس في تاريخ مصر باسم عصر","o":["الرخاء","الشهداء","السلام","الديمقراطية"],"c":1,"x":"عصر دقلديانوس عُرف بعصر الشهداء لشدة اضطهاده.","emoji":"🏟️"},{"id":"u4-mcq-20","q":"بداية التقويم القبطي في مصر ترجع لعام 284 ميلادية تخليداً لشهداء عصر الإمبراطور","o":["تراجان","دقلديانوس","قسطنطين","أوكتافيوس"],"c":1,"x":"بداية التقويم القبطي تخليداً لشهداء دقلديانوس.","emoji":"🇪🇬"},{"id":"u4-mcq-21","q":"أصدر مرسوم ميلان عام 313 م للحرية الدينية ونقل العاصمة للقسطنطينية 330 م الإمبراطور","o":["دقلديانوس","قسطنطين الأول","تراجان","أوكتافيوس"],"c":1,"x":"قسطنطين الأول أصدر مرسوم ميلان 313 م.","emoji":"👑"},{"id":"u4-mcq-22","q":"دخلت المسيحية مصر في منتصف القرن الأول الميلادي على يد","o":["القديس أنطونيوس","القديس مرقس","بطلميوس الثاني","قسطنطين"],"c":1,"x":"القديس مرقس أدخل المسيحية بالإسكندرية.","emoji":"🇪🇬"},{"id":"u4-mcq-23","q":"تأسست أول مدرسة لاهوتية دينية وأول كنيسة في مصر بمدينة","o":["منف","الإسكندرية","طيبة","الفرما"],"c":1,"x":"أسس القديس مرقس مدرسة الإسكندرية والكتنيسة.","emoji":"🇪🇬"},{"id":"u4-mcq-24","q":"نشأت الرهبنة في مصر بالصحراء الشرقية على يد القديس","o":["مرقس","أنطونيوس","باخوم","ميخائيل"],"c":1,"x":"القديس أنطونيوس مؤسس الرهبنة بالصحراء.","emoji":"🏜️"},{"id":"u4-mcq-25","q":"كُتبت اللغة القبطية في مصر بالحروف اليونانية الممزوجة برموز من الخط","o":["الهيروغليفي","الديموطيقي","المسماري","المسند"],"c":1,"x":"القبطية كتبت بحروف يونانية ورموز ديموطيقية.","emoji":"🇪🇬"},{"id":"u4-mcq-26","q":"الفن القبطي الذي جسّد صور الفلاحين وقطف العناب والمناظر اليومية هو الفن","o":["الديني","الشعبي","الجنائزي","المعماري"],"c":1,"x":"الفن الشعبي جسد المناظر اليومية والفلاحين.","emoji":"🛡️"},{"id":"u4-mcq-27","q":"المدرج المعماري الشهير الروماني في إيطاليا والذي يقام به المصارعات والاحتفالات هو","o":["البارثينون","الكولوسيوم","الزقورة","معبد الوادي"],"c":1,"x":"الكولوسيوم أروع المدرجات الرومانية بروما.","emoji":"🏟️"},{"id":"u4-mcq-28","q":"المعبد الروماني السكندري الذي دمج بين الطراز المصري واليوناني هو معبد","o":["البارثينون","السرابيوم","الكرنك","مأرب"],"c":1,"x":"معبد السرابيوم دمج الطراز المصري واليوناني.","emoji":"🏛️"},{"id":"u4-mcq-29","q":"أطلق على كبار ملاك الأراضي الذين احتكروا السلطة في أثينا اسم","o":["الفرسان","الأرستقراطيين","الكهنة","الأكاديين"],"c":1,"x":"الأرستقراطيون احتكروا السلطة قبل الديمقراطية.","emoji":"🏛️"},{"id":"u4-mcq-30","q":"زار الإسكندر الأكبر معبد الإله آمون في واحة","o":["الفرافرة","سيوة","البحرية","الداخلة"],"c":1,"x":"زار معبد آمون بسيوة ليُسمى ابن آمون.","emoji":"🏛️"},{"id":"u4-mcq-31","q":"تم تقسيم إمبراطورية الإسكندر الأكبر بين قواده لعدم وجود","o":["جيش","وريث","أموال","خطط"],"c":1,"x":"قُسمت الإمبراطورية لعدم وجود وريث الإسكندر.","emoji":"⚔️"},{"id":"u4-mcq-32","q":"الحرفة الأساسية التي استوردت روما بسبب تدهورها في إيطاليا القمح من مصر هي","o":["التجارة","الزراعة","الصناعة","التعدين"],"c":1,"x":"تدهورت الزراعة في روما فاستوردت القمح من مصر.","emoji":"🏟️"},{"id":"u4-mcq-33","q":"كانت اللغة الرسمية للدولة الرومانية هي اللغة","o":["اليونانية","اللاتينية","القبطية","العبرية"],"c":1,"x":"اللاتينية اللغة الرسمية للدولة الرومانية.","emoji":"🏟️"},{"id":"u4-mcq-34","q":"أسس الإمبراطور قسطنطين عاصمة جديدة للإمبراطورية سميت القسطنطينية في موقع مدينة","o":["إسطنبول حالياً","أثينا","روما","قرطاج"],"c":0,"x":"القسطنطينية تقع في موقع إسطنبول حالياً.","emoji":"👑"},{"id":"u4-mcq-35","q":"كان الهدف من تأسيس الرهبنة الانعزال في الصحراء للزهد والعبادة والتقرب من الله وتجنب","o":["التجارة","متاع الدنيا","الزراعة","التعلم"],"c":1,"x":"يقوم منهج الرهبنة على ترك متاع الدنيا والزهد.","emoji":"🏜️"},{"id":"u4-mcq-36","q":"من أبرز الفلاسفة اليونانيين معلم الإسكندر الأكبر","o":["أرسطو","سقراط","افلاطون","فيثاغورس"],"c":0,"x":"أرسطو معلم الإسكندر الأكبر.","emoji":"⚔️"},{"id":"u4-mcq-37","q":"تضمن مرسوم ميلان 313 م منح الحرية الدينية وإلغاء العقوبات عن","o":["اليونانيين","المسيحيين","البطالمة","الفرس"],"c":1,"x":"منح الحرية الدينية للمسيحيين إتاحة العبادة.","emoji":"🏛️"},{"id":"u4-mcq-38","q":"أصبحت مصر ولاية رومانية عقب معركة أكتيوم البحرية عام","o":["332 ق.م","31 ق.م","30 ق.م","284 م"],"c":2,"x":"أصبحت مصر ولاية رومانية عام 30 ق.م.","emoji":"🏟️"},{"id":"u4-mcq-39","q":"زار الفيلسوف اليوناني فيثاغورس مصر ليتعلم على يد","o":["الفراعنة الملكين","الكهنة المصريين","البطالمة","الرومان"],"c":1,"x":"تعلم الفلاسفة على يد الكهنة المصريين.","emoji":"🇪🇬"},{"id":"u4-mcq-40","q":"أقيمت مكتبة الإسكندرية الرقمية العالمية بالتعاون بين مكتبة الإسكندرية ومكتبة","o":["الكونجرس الأمريكي","باريس الوطنية","القسطنطينية","برلين"],"c":0,"x":"مشروع الرقمنة بين الإسكندرية والكونجرس الأمريكي.","emoji":"⚔️"},{"id":"u4-mcq-41","q":"استورد اليونانيون من مصر الذهب و","o":["الأحجار الكريمة","أخشاب الأرز","الأصباغ البحرية","النيكل"],"c":0,"x":"استوردوا الذهب والأحجار الكريمة.","emoji":"🇪🇬"},{"id":"u4-mcq-42","q":"كان الحكم في روما في بداية نشأتها حكماً","o":["جمهوري","ملكي","إمبراطوري","ديمقراطي"],"c":1,"x":"بدأ الحكم في روما ملكياً ثم جمهورياً ثم إمبراطورياً.","emoji":"🏟️"},{"id":"u4-mcq-43","q":"المعبد الذي دمج الفن الجنائزي الروماني والمصري وزخرفة التوابيت بالرموز الدينية ينتمي للحضارة","o":["اليونانية","الرومانية","الفينيقية","العراقية"],"c":1,"x":"الفن الجنائزي الروماني تأثر بالفن المصري.","emoji":"🏛️"},{"id":"u4-mcq-44","q":"أطلق على العصر الذي شهد الثورة العلمية والصناعية الحديثة في أوروبا اسم الحضارة","o":["الأوروبية الحديثة","الرومانية","اليونانية","البيزنطية"],"c":0,"x":"الحضارة الأوروبية الحديثة شهدت الثورة الصناعية.","emoji":"🏺"},{"id":"u4-mcq-45","q":"النظام السياسي في إسبرطة كان يهدف لتكوين جيش قوي دائم الاستعداد لـ","o":["التجارة","الحرب والقتال","الزراعة","التعدين"],"c":1,"x":"إعداد جيش قوي دائم الاستعداد للحرب.","emoji":"🛡️"},{"id":"u4-mcq-46","q":"اشتهرت صناعة الزجاج الملون والأصباغ البحرية الملكية الأرجوانية في الحضارة","o":["الفينيقية","العراقية","الصينية","الرومانية"],"c":0,"x":"الفينيقيون اشتهروا بالصبغة الأرجوانية والزجاج.","emoji":"🌊"},{"id":"u4-mcq-47","q":"نشأت مدرسة الإسكندرية اللاهوتية في بداية الأمر لتعليم","o":["الأطفال المبادئ المسيحية","الطب","الهندسة","الفلسفة"],"c":0,"x":"تعليم الأطفال المبادئ المسيحية ثم اتسعت.","emoji":"⚔️"},{"id":"u4-mcq-48","q":"اتخذت الكنيسة في مصر تقويماً خاصاً يبدأ بسنة 284 م يُعرف بالتقويم","o":["القبطي","الميلادي","الهجري","السبئي"],"c":0,"x":"التقويم القبطي يبدأ لشهداء عصر دقلديانوس.","emoji":"🇪🇬"},{"id":"u4-mcq-49","q":"تميز الفن القبطي الديني برسم صور الشهداء و","o":["القديسين والجداريات","الفلاحين وعصر العنب","الملوك الرومان","الأهرامات"],"c":0,"x":"الفن الديني ركز على صور الشهداء والقديسين.","emoji":"🏺"},{"id":"u4-mcq-50","q":"تقع جزيرة كريت التي شهدت إحدى أقدم الحضارات اليونانية في البحر","o":["الأسود","المتوسط","الأحمر","الميت"],"c":1,"x":"جزيرة كريت بالبحر المتوسط جنوب اليونان.","emoji":"🌊"}]}]}</script>
+<script>
+(function(){
+"use strict";
+var DATA = JSON.parse(document.getElementById('qdata').textContent);
+var UNITS = DATA.units;
+var GRADE = DATA.grade;
+var SECTIONS = [
+  {key:'tf',  name:'صواب وخطأ',        desc:'مع التصويب والتعليل'},
+  {key:'mcq', name:'اختيار من متعدد',  desc:'أربعة بدائل لكل سؤال'}
+];
+var SNAME = {tf:'صواب وخطأ', mcq:'اختيار من متعدد', all:'كل الأسئلة'};
+var LETTERS = ['أ','ب','جـ','د'];
+var PASS = 60;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function unitById(id){ for(var i=0;i<UNITS.length;i++){ if(UNITS[i].id===id) return UNITS[i]; } return null; }
+function unitNo(id){ for(var i=0;i<UNITS.length;i++){ if(UNITS[i].id===id) return i+1; } return 0; }
+function unitTotal(u){ return u.tf.length + u.mcq.length; }
+function grandTotal(){ var n=0; for(var i=0;i<UNITS.length;i++){ n+=unitTotal(UNITS[i]); } return n; }
+function secTotal(k){ var n=0; for(var i=0;i<UNITS.length;i++){ n+=UNITS[i][k].length; } return n; }
+
+var S = null;
+
+/* ---------- items ---------- */
+function buildItems(unitId, sec){
+  var us = (unitId==='all') ? UNITS : [unitById(unitId)];
+  var secs = (sec==='all') ? ['tf','mcq'] : [sec];
+  var items = [];
+  for(var a=0;a<us.length;a++){
+    if(!us[a]) continue;
+    for(var b=0;b<secs.length;b++){
+      var arr = us[a][secs[b]] || [];
+      for(var i=0;i<arr.length;i++){
+        var s = arr[i];
+        items.push({id:s.id, type:secs[b], q:s.q, a:s.a, x:s.x, o:s.o, c:s.c,
+                    emoji:s.emoji || us[a].e, unitId:us[a].id});
+      }
+    }
+  }
+  return items;
+}
+
+function startSession(unitId, sec, items){
+  var list = items || buildItems(unitId, sec);
+  for(var i=0;i<list.length;i++){
+    var it = list[i];
+    if(it.type==='mcq'){
+      var pairs = [];
+      for(var j=0;j<it.o.length;j++){ pairs.push({t:it.o[j], ok:(j===it.c)}); }
+      it.opts = shuffle(pairs);
+    }
+  }
+  S = {unitId:unitId, sec:sec, items:list, i:0, correct:0, graded:0, wrong:[], byType:{}};
+  showScreen('play');
+  render();
+}
+
+function showScreen(name){
+  $('home').hidden = name!=='home';
+  $('unit').hidden = name!=='unit';
+  $('play').hidden = name!=='play';
+  $('result').hidden = name!=='result';
+  window.scrollTo(0,0);
+}
+
+/* ---------- labels ---------- */
+function chipLabel(unitId, sec){
+  if(unitId==='all') return (sec==='all') ? 'المنهج كامل' : SNAME[sec];
+  var head = 'الوحدة ' + unitNo(unitId);
+  if(sec==='all') return head;
+  return head + ' · ' + SNAME[sec];
+}
+function scopeLabel(unitId, sec){
+  if(unitId==='all') return 'منهج الدراسات الاجتماعية — ' + GRADE + ' كاملاً — الوحدات الأربع';
+  var u = unitById(unitId);
+  if(sec==='all') return 'الوحدة ' + unitNo(unitId) + ': ' + u.n + ' — القسمان';
+  return 'الوحدة ' + unitNo(unitId) + ': ' + u.n + ' — ' + SNAME[sec];
+}
+function scopeShort(unitId, sec){
+  if(unitId==='all') return 'المنهج كامل';
+  if(sec==='all') return 'الوحدة ' + unitNo(unitId) + ' كاملة';
+  return 'الوحدة ' + unitNo(unitId) + ' · ' + SNAME[sec];
+}
+
+/* ---------- rendering ---------- */
+function render(){
+  var it = S.items[S.i];
+  var n = S.items.length;
+  $('counter').textContent = (S.i+1) + ' من ' + n;
+  $('secchip').textContent = chipLabel(S.unitId, S.sec);
+  $('fill').style.width = (((S.i+1)/n)*100).toFixed(1) + '%';
+  $('qtext').innerHTML = '<span class="qnum">سؤال ' + (S.i+1) + ' · ' + esc(SNAME[it.type]||'') + '</span>' +
+    (it.emoji ? '<span class="qemoji">' + esc(it.emoji) + '</span>' : '') + esc(it.q);
+
+  var box = $('answer');
+  $('feedback').innerHTML = '';
+  $('nextwrap').hidden = true;
+  if($('leavebar')) $('leavebar').hidden = true;
+
+  if(it.type==='tf'){ renderTF(it, box); } else { renderMCQ(it, box); }
+}
+
+function renderTF(it, box){
+  box.innerHTML =
+    '<div class="tfrow">' +
+      '<button class="tfbtn" data-v="1">صواب<small>العبارة صحيحة</small></button>' +
+      '<button class="tfbtn" data-v="0">خطأ<small>العبارة غير صحيحة</small></button>' +
+    '</div>';
+  var btns = box.querySelectorAll('.tfbtn');
+  for(var i=0;i<btns.length;i++){
+    btns[i].onclick = function(){
+      var v = this.getAttribute('data-v')==='1';
+      var ok = (v===it.a);
+      for(var k=0;k<btns.length;k++){ btns[k].disabled = true; }
+      this.classList.add(ok?'correct':'wrong');
+      if(!ok){ btns[v?1:0].classList.add('correct'); }
+      var head = ok ? 'إجابة صحيحة' : 'إجابة غير صحيحة — الصواب: ' + (it.a?'صواب':'خطأ');
+      feedback(ok, head, it.x ? (it.a ? 'التعليل' : 'التصويب') : '', it.x);
+      mark(ok, it, (it.a?'صواب':'خطأ') + (it.x ? ' — ' + it.x : ''));
+      allowNext();
+    };
+  }
+}
+
+function renderMCQ(it, box){
+  var html = '';
+  for(var i=0;i<it.opts.length;i++){
+    html += '<button class="opt" data-i="' + i + '"><span class="b">' + LETTERS[i] + '</span><span class="tx">' + esc(it.opts[i].t) + '</span></button>';
+  }
+  box.innerHTML = html;
+  var btns = box.querySelectorAll('.opt');
+  for(var j=0;j<btns.length;j++){
+    btns[j].onclick = function(){
+      var idx = parseInt(this.getAttribute('data-i'),10);
+      var ok = !!it.opts[idx].ok;
+      for(var k=0;k<btns.length;k++){ btns[k].disabled = true; if(it.opts[k].ok) btns[k].classList.add('correct'); }
+      if(!ok) this.classList.add('wrong');
+      var rightText = '';
+      for(var m=0;m<it.opts.length;m++){ if(it.opts[m].ok) rightText = it.opts[m].t; }
+      feedback(ok, ok ? 'إجابة صحيحة' : 'إجابة غير صحيحة', 'الإجابة الصحيحة', rightText, it.x);
+      mark(ok, it, rightText);
+      allowNext();
+    };
+  }
+}
+
+/* ---------- feedback + scoring ---------- */
+function feedback(ok, head, label, body, note){
+  var cls = ok===true ? 'ok' : (ok===false ? 'no' : 'info');
+  var icon = ok===true ? '✓ ' : (ok===false ? '✕ ' : '');
+  var html = '<div class="fb ' + cls + '">';
+  if(head){ html += '<div class="v">' + icon + esc(head) + '</div>'; }
+  if(label && body && !/^التصويب/.test(String(body))){ html += '<div class="lbl">' + esc(label) + '</div>'; }
+  if(body){ html += '<div class="body">' + esc(body) + '</div>'; }
+  if(note && note !== body){ html += '<div class="lbl" style="margin-top:8px">التعليل</div><div class="body">' + esc(note) + '</div>'; }
+  html += '</div>';
+  $('feedback').innerHTML = html;
+}
+
+function mark(ok, it, rightText){
+  if(it._done) return;
+  it._done = true;
+  var bt = S.byType[it.type] || (S.byType[it.type] = {c:0,g:0});
+  S.graded++; bt.g++;
+  if(ok){ S.correct++; bt.c++; } else { S.wrong.push({it:it, right:rightText}); }
+}
+
+function allowNext(){
+  $('next').textContent = (S.i === S.items.length-1) ? 'عرض النتيجة' : 'السؤال التالي';
+  $('nextwrap').hidden = false;
+}
+function next(){
+  if(S.i < S.items.length-1){ S.i++; render(); } else { finish(); }
+}
+
+/* ---------- result ---------- */
+var BRAND_MARK = '<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6.4C16.2 3.6 11 2.6 5 2.6v21.2c6 0 11.2 1 15 3.8 3.8-2.8 9-3.8 15-3.8V2.6c-6 0-11.2 1-15 3.8Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M20 6.4v21.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>';
+function brandInner(cert){
+  return BRAND_MARK +
+    '<div class="brand-text"><div class="brand-name">دروس حجاج</div>' +
+    '<div class="brand-sub">الدراسات الاجتماعية — ' + esc(GRADE) + '</div></div>' +
+    (cert ? '<div class="brand-rule"></div>' : '');
+}
+function studentName(){ var el = $('stname'); return el ? el.value.trim() : ''; }
+function todayArabic(){
+  try{ return new Date().toLocaleDateString('ar-EG', { day:'numeric', month:'long', year:'numeric' }); }
+  catch(e){ return ''; }
+}
+function sectionStats(){
+  var order = ['tf','mcq'], out = [];
+  for(var i=0;i<order.length;i++){
+    var k = order[i], d = S.byType[k];
+    if(d && d.g) out.push({ name:SNAME[k], c:d.c, g:d.g, pct:Math.round(d.c/d.g*100) });
+  }
+  out.sort(function(a,b){ return a.pct - b.pct; });
+  return out;
+}
+function copyItem(it){
+  return {id:it.id, type:it.type, q:it.q, a:it.a, x:it.x, o:it.o, c:it.c, emoji:it.emoji, unitId:it.unitId};
+}
+function restart(){ startSession(S.unitId, S.sec); }
+
+function finish(){
+  var graded = S.graded, correct = S.correct;
+  var pct = graded ? Math.round(correct / graded * 100) : 0;
+  var name = studentName();
+  var passed = graded > 0 && pct >= PASS;
+  var html = '';
+
+  if(passed){
+    html += '<div class="cert"><div class="cert-inner">' +
+      '<div class="brand brand-cert">' + brandInner(true) + '</div>' +
+      '<div class="cert-kicker">مراجعة إلكترونية</div>' +
+      '<div class="cert-title">شهادة تقدير</div>' +
+      '<div class="cert-lead">تُمنح هذه الشهادة إلى</div>' +
+      '<div class="cert-name" id="certName">' + (name ? esc(name) : 'اسم الطالب') + '</div>' +
+      '<div class="cert-name-input no-print" hidden><input id="certNameInput" type="text" placeholder="اكتب اسمك هنا" autocomplete="off"><button type="button" id="certNameOk">تم</button></div>' +
+      '<button type="button" class="cert-edit no-print" id="certEdit">' + (name ? 'تعديل الاسم' : 'أضف اسمك') + '</button>' +
+      '<div class="cert-body">لاجتيازه مراجعة <b>' + esc(scopeLabel(S.unitId, S.sec)) + '</b> بنتيجة طيبة.</div>' +
+      '<div class="cert-score"><span>النتيجة</span><b>' + correct + '</b><span>من ' + graded + '</span><span>—</span><b>' + pct + '%</b></div>' +
+      '<div class="cert-scope">' + esc(scopeShort(S.unitId, S.sec)) + '</div>' +
+      '<div class="cert-date">' + esc(todayArabic()) + '</div>' +
+      '<div class="cert-sign">' +
+        '<div class="cert-sign-name">مع تحياتي أ. حجاج أحمد عبد النبي</div>' +
+        '<div class="cert-sign-role">معلم بالأزهر الشريف وخبير ميكروسوفت</div>' +
+      '</div>' +
+      '<div class="cert-foot">جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي · واتساب <a href="https://wa.me/201004115026">01004115026</a></div>' +
+    '</div></div>';
+    html += '<div class="no-print">' +
+      '<button class="btn primary" id="printCert">اطبع الشهادة</button>' +
+      '<div class="btnrow"><button class="btn" id="again">أعد المحاولة</button><button class="btn" id="toHome">اختر قسماً آخر</button></div>' +
+    '</div>';
+  } else {
+    var stats = sectionStats(), weak = [];
+    for(var i=0;i<stats.length && weak.length<3;i++){ if(stats[i].pct < 75) weak.push(stats[i]); }
+    if(!weak.length && stats.length) weak = [stats[0]];
+    var list = '';
+    for(var j=0;j<weak.length;j++){
+      list += '<li' + (j===0 ? ' class="top"' : '') + '><span>' + esc(weak[j].name) + '</span><b>' + weak[j].c + ' من ' + weak[j].g + ' — ' + weak[j].pct + '%</b></li>';
+    }
+    html += '<div class="fail">' +
+      '<h2>تحتاج مراجعة قبل الشهادة</h2>' +
+      '<div class="fail-score">نتيجتك ' + correct + ' من ' + graded + ' — ' + pct + '%</div>' +
+      '<div class="fail-scope">' + esc(scopeShort(S.unitId, S.sec)) + '</div>' +
+      '<p>الشهادة تحتاج ٦٠٪ أو أكثر. أضعف ما عندك الآن:</p>' +
+      '<ul class="fail-list">' + list + '</ul>' +
+      '<p>ارجع إلى مذكرة الدرس في هذه الأجزاء، ثم أعد المحاولة.</p>' +
+      '<div class="btnrow"><button class="btn primary" id="again">أعد المحاولة</button><button class="btn" id="toHome">اختر قسماً آخر</button></div>' +
+    '</div>';
+  }
+
+  if(S.wrong.length){
+    var rows = '';
+    for(var w=0;w<S.wrong.length;w++){
+      var wi = S.wrong[w].it;
+      rows += '<div class="wr"><div class="wq">' + esc(wi.q) + '</div><div class="wa">' + esc(S.wrong[w].right) + '</div>' +
+              (wi.x ? '<div class="wx">' + esc(wi.x) + '</div>' : '') + '</div>';
+    }
+    html += '<details class="review no-print" id="reviewBox"><summary><span>راجع الأسئلة التي أخطأت فيها</span><span>' + S.wrong.length + ' سؤال</span></summary>' + rows + '</details>';
+    html += '<button class="btn no-print" id="retryWrong">أعد الأسئلة التي أخطأت فيها</button>';
+  }
+
+  $('resultBody').innerHTML = html;
+
+  if($('printCert')) $('printCert').onclick = function(){ window.print(); };
+  if($('again')) $('again').onclick = restart;
+  if($('toHome')) $('toHome').onclick = function(){ openUnit(S.unitId==='all' ? null : S.unitId); };
+  if($('retryWrong')) $('retryWrong').onclick = retryWrong;
+  var ni = $('certNameInput'), ed = $('certEdit'), wrap = ni ? ni.parentNode : null, okBtn = $('certNameOk');
+  if(ni){
+    ni.oninput = function(){ $('certName').textContent = this.value.trim() || 'اسم الطالب'; };
+    ni.onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); if(okBtn) okBtn.click(); } };
+  }
+  if(okBtn && ni && wrap && ed){
+    okBtn.onclick = function(){
+      wrap.hidden = true; ed.hidden = false;
+      ed.textContent = ni.value.trim() ? 'تعديل الاسم' : 'أضف اسمك';
+    };
+  }
+  if(ed && ni && wrap){
+    ed.onclick = function(){
+      var cur = ($('certName').textContent || '').trim();
+      ni.value = (cur && cur !== 'اسم الطالب') ? cur : '';
+      wrap.hidden = false; ed.hidden = true; ni.focus();
+      try{ ni.setSelectionRange(ni.value.length, ni.value.length); }catch(err){}
+    };
+  }
+
+  showScreen('result');
+  window.scrollTo(0,0);
+}
+
+function retryWrong(){
+  var items = [];
+  for(var i=0;i<S.wrong.length;i++){ items.push(copyItem(S.wrong[i].it)); }
+  startSession(S.unitId, S.sec, items);
+}
+
+/* ---------- home + unit screens ---------- */
+function buildHome(){
+  var grid = $('unitgrid');
+  var html = '';
+  for(var i=0;i<UNITS.length;i++){
+    var u = UNITS[i];
+    html += '<button class="card" data-unit="' + u.id + '">' +
+              '<span class="num">' + unitTotal(u) + ' <small>سؤال</small></span>' +
+              '<span class="t">الوحدة ' + (i+1) + ': ' + esc(u.n) + '</span>' +
+              '<span class="d">' + u.tf.length + ' صواب وخطأ · ' + u.mcq.length + ' اختيار من متعدد</span>' +
+            '</button>';
+  }
+  grid.innerHTML = html;
+  var cards = grid.querySelectorAll('.card');
+  for(var j=0;j<cards.length;j++){
+    cards[j].onclick = function(){ openUnit(this.getAttribute('data-unit')); };
+  }
+  $('pills').innerHTML = '<span class="pill">' + grandTotal() + ' سؤال</span>' +
+    '<span class="pill">4 وحدات</span>' +
+    '<span class="pill">صواب وخطأ ' + secTotal('tf') + '</span>' +
+    '<span class="pill">اختيار من متعدد ' + secTotal('mcq') + '</span>' +
+    '<span class="pill">يعمل بدون إنترنت</span>';
+}
+
+function openUnit(unitId){
+  S = null;
+  if(!unitId){ showScreen('home'); return; }
+  var u = unitById(unitId);
+  if(!u){ showScreen('home'); return; }
+  $('unitTitle').textContent = 'الوحدة ' + unitNo(unitId) + ': ' + u.n;
+  $('unitSub').textContent = unitTotal(u) + ' سؤالاً في قسمين · ' + GRADE;
+  $('unitchip').textContent = 'الوحدة ' + unitNo(unitId);
+  var grid = $('sections');
+  var html = '';
+  for(var i=0;i<SECTIONS.length;i++){
+    var s = SECTIONS[i];
+    html += '<button class="card" data-sec="' + s.key + '">' +
+              '<span class="num">' + u[s.key].length + ' <small>سؤال</small></span>' +
+              '<span class="t">' + esc(s.name) + '</span>' +
+              '<span class="d">' + esc(s.desc) + '</span>' +
+            '</button>';
+  }
+  grid.innerHTML = html;
+  var cards = grid.querySelectorAll('.card');
+  for(var j=0;j<cards.length;j++){
+    cards[j].onclick = function(){ startSession(unitId, this.getAttribute('data-sec')); };
+  }
+  $('playUnit').onclick = function(){ startSession(unitId, 'all'); };
+  $('playUnit').textContent = 'كل الوحدة — ' + unitTotal(u) + ' سؤال';
+  showScreen('unit');
+}
+
+/* ---------- wiring ---------- */
+$('playAll').onclick = function(){ startSession('all','all'); };
+$('playAllTf').onclick = function(){ startSession('all','tf'); };
+$('playAllMcq').onclick = function(){ startSession('all','mcq'); };
+$('next').onclick = next;
+$('unitBack').onclick = function(){ S = null; showScreen('home'); };
+function goHome(){ S = null; if($('leavebar')) $('leavebar').hidden = true; showScreen('home'); }
+$('quit').onclick = function(){
+  var hasProgress = !!(S && (S.graded > 0 || S.i > 0));
+  if(!hasProgress){ goHome(); return; }
+  $('leavebar').hidden = false;
+};
+$('leaveYes').onclick = goHome;
+$('leaveNo').onclick = function(){ $('leavebar').hidden = true; };
+
+var cpMask = $('cpMask');
+function openCp(){ cpMask.hidden = false; }
+function closeCp(){ cpMask.hidden = true; }
+var cpBtns = document.querySelectorAll('.footcp');
+for(var ci=0; ci<cpBtns.length; ci++){ cpBtns[ci].onclick = openCp; }
+$('cpClose').onclick = closeCp;
+cpMask.onclick = function(e){ if(e.target === cpMask) closeCp(); };
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !cpMask.hidden) closeCp(); });
+
+buildHome();
+$('homeBrand').innerHTML = brandInner(false);
+$('playAll').textContent = 'كل المراجعة — ' + grandTotal() + ' سؤال';
+$('playAllTf').textContent = 'صواب وخطأ — كل المنهج (' + secTotal('tf') + ')';
+$('playAllMcq').textContent = 'اختيار من متعدد — كل المنهج (' + secTotal('mcq') + ')';
+showScreen('home');
+})();
+</script>
+</body>
+</html>
