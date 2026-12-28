@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لعبة المراجعة — تاريخ الصف الثاني الثانوي | دروس حجاج</title>
+<style>
+:root{
+--navy:#12324f;--navy2:#0a1f33;--gold:#c9962b;--gold2:#e9bf52;--cream:#f8f2e4;
+--ink:#16283a;--green:#0f7a45;--greenbg:#e3f6ea;--red:#b3241c;--redbg:#fde9e7;
+--line:#d9cdb2;--card:#fffdf7;--muted:#6b7c8c;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic","Droid Arabic Naskh","Segoe UI",Tahoma,"Times New Roman",serif;
+background:var(--cream);color:var(--ink);
+background-image:radial-gradient(circle at 12% 8%,#fffdf6 0%,transparent 45%),radial-gradient(circle at 88% 92%,#f2e7cd 0%,transparent 50%);
+min-height:100vh;line-height:1.85;font-size:clamp(16px,1.05vw + 12px,21px);
+}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 16px 40px}
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,var(--navy),var(--navy2));
+color:#fff;box-shadow:0 3px 14px rgba(10,31,51,.35)}
+.top .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 14px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.2px}
+.brand svg{width:34px;height:34px;flex:0 0 auto}
+.brand b{font-size:clamp(15px,1.1vw + 11px,20px);color:#fff}
+.brand span{display:block;font-size:11px;color:var(--gold2);font-weight:400;line-height:1.2}
+.spacer{flex:1}
+.hbtn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);
+border-radius:12px;padding:8px 14px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.hbtn:hover{background:rgba(255,255,255,.24)}
+/* screens */
+.screen{display:none;animation:fade .28s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+box-shadow:0 10px 26px rgba(18,50,79,.10);padding:18px 20px;margin:14px 0}
+h1,h2,h3{margin:0 0 10px;line-height:1.5}
+h1{font-size:clamp(22px,2.4vw,34px);color:var(--navy)}
+h2{font-size:clamp(19px,1.8vw,26px);color:var(--navy)}
+h3{font-size:clamp(17px,1.4vw,21px);color:var(--navy)}
+.sub{color:var(--muted);font-size:.92em;margin:0 0 14px}
+.gold{color:var(--gold);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;
+font-size:clamp(16px,1.2vw + 8px,20px);font-weight:700;border-radius:14px;padding:13px 22px;
+border:1px solid transparent;cursor:pointer;transition:.15s;min-height:52px}
+.btn-main{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#3a2a05;
+box-shadow:0 6px 0 #a97c1c,0 10px 20px rgba(169,124,28,.28)}
+.btn-main:active{transform:translateY(3px);box-shadow:0 3px 0 #a97c1c}
+.btn-navy{background:linear-gradient(180deg,#1b4570,var(--navy));color:#fff;box-shadow:0 5px 0 #08192a}
+.btn-ghost{background:#fff;color:var(--navy);border:1.6px solid var(--navy)}
+.btn-ghost:hover{background:#eef4fa}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.center{text-align:center}
+</style>
+<style>
+/* home */
+.hero{background:linear-gradient(160deg,#173d5e,#0a1f33 70%);color:#fff;border-radius:22px;
+padding:26px 22px;text-align:center;box-shadow:0 14px 34px rgba(10,31,51,.28);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 15% 20%,rgba(233,191,82,.20),transparent 40%),radial-gradient(circle at 85% 80%,rgba(233,191,82,.16),transparent 45%)}
+.hero>*{position:relative}
+.hero h1{color:#fff;margin-bottom:6px}
+.hero p{color:#dfe8f1;margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.chip{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);border-radius:999px;
+padding:6px 14px;font-size:.85em;color:#fff}
+/* unit/lesson picker */
+.unit{border:1px solid var(--line);border-radius:16px;background:var(--card);margin:12px 0;overflow:hidden}
+.unit>.uh{display:flex;align-items:center;gap:10px;padding:12px 16px;background:linear-gradient(90deg,#eef3f8,#fdfaf1);
+border-bottom:1px solid var(--line);cursor:pointer}
+.unit>.uh .t{flex:1}
+.unit>.uh b{display:block;color:var(--navy);font-size:1.05em}
+.unit>.uh small{color:var(--muted)}
+.unit .ub{padding:12px 16px;display:none}
+.unit.open .ub{display:block}
+.lesson-btn{display:flex;width:100%;text-align:right;align-items:center;gap:10px;background:#fff;
+border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:7px 0;font-family:inherit;
+font-size:clamp(15px,1vw + 9px,18px);color:var(--ink);cursor:pointer;transition:.14s;min-height:50px}
+.lesson-btn:hover{border-color:var(--gold);background:#fffdf3;transform:translateX(-3px)}
+.lesson-btn .n{background:var(--navy);color:#fff;border-radius:9px;padding:3px 9px;font-size:.78em;font-weight:700;flex:0 0 auto}
+.lesson-btn .cnt{margin-inline-start:auto;color:var(--gold);font-weight:700;font-size:.82em;white-space:nowrap}
+.lesson-btn.all{background:linear-gradient(90deg,#fff8e6,#fff);border-color:var(--gold)}
+/* quiz */
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.qhead .tag{background:var(--navy);color:#fff;border-radius:12px;padding:4px 12px;font-size:.8em;white-space:normal;flex:1 1 100%}
+.qhead .tag.g{background:var(--gold);color:#3a2a05;flex:0 0 auto;white-space:nowrap}
+.bar{height:9px;background:#e6dcc6;border-radius:999px;overflow:hidden;flex:1 1 60px;min-width:60px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .3s}
+.qtext{font-size:clamp(19px,1.9vw + 10px,30px);font-weight:700;line-height:1.75;color:var(--navy);
+background:#fff;border-right:6px solid var(--gold);border-radius:14px;padding:16px 18px;margin:12px 0 16px;
+box-shadow:0 6px 18px rgba(18,50,79,.07)}
+.opts{display:grid;gap:11px}
+@media(min-width:760px){.opts{grid-template-columns:1fr 1fr}}
+.opt{display:flex;align-items:center;gap:12px;text-align:right;width:100%;background:#fff;
+border:2px solid #dfd5bf;border-radius:14px;padding:14px 16px;font-family:inherit;
+font-size:clamp(16px,1.1vw + 10px,21px);color:var(--ink);cursor:pointer;transition:.14s;min-height:58px;line-height:1.6}
+.opt:hover:not(.done){border-color:var(--gold);background:#fffcf2}
+.opt .k{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:#eef2f6;color:var(--navy);
+display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9em}
+.opt.correct{border-color:var(--green);background:var(--greenbg);font-weight:700}
+.opt.correct .k{background:var(--green);color:#fff}
+.opt.wrong{border-color:var(--red);background:var(--redbg);color:#7d1710}
+.opt.wrong .k{background:var(--red);color:#fff}
+.opt.dim{opacity:.55}
+.opt.done{cursor:default}
+.fb{border-radius:14px;padding:12px 16px;margin-top:14px;font-weight:700;display:none;font-size:clamp(16px,1.1vw + 9px,20px);line-height:1.7}
+.fb.on{display:block;animation:fade .2s}
+.fb.ok{background:var(--greenbg);border:1.6px solid var(--green);color:#0a5c33}
+.fb.no{background:var(--redbg);border:1.6px solid var(--red);color:#8a1c15}
+.fb small{display:block;font-weight:400;font-size:.86em;margin-top:4px;opacity:.9}
+</style>
+<style>
+.crumb{font-size:.92em;color:var(--muted);margin-bottom:8px;line-height:2}
+.crumb a{color:var(--navy);font-weight:700;cursor:pointer;border-bottom:1px dotted var(--gold);margin:0 4px}
+.crumb a:hover{color:var(--gold)}
+.bigbtn{display:flex;width:100%;text-align:right;gap:14px;align-items:center;background:linear-gradient(90deg,#fffdf6,#fff);
+border:2px solid var(--line);border-radius:16px;padding:15px 18px;margin:10px 0;font-family:inherit;
+cursor:pointer;transition:.15s;color:var(--ink);font-size:1em}
+.bigbtn:hover{border-color:var(--gold);box-shadow:0 8px 20px rgba(18,50,79,.10);transform:translateX(-3px)}
+.bigbtn .ic{font-size:1.8em;flex:0 0 auto}
+.bigbtn b{display:block;color:var(--navy);font-size:1.1em}
+.bigbtn small{color:var(--muted);font-size:.86em}
+.bigbtn .ar{margin-inline-start:auto;color:var(--gold);font-size:1.3em}
+.bigbtn.small{padding:11px 14px}
+.bigbtn.small b{font-size:1em}
+</style>
+<style>
+/* results */
+.score-ring{width:170px;height:170px;border-radius:50%;margin:6px auto 10px;display:flex;
+align-items:center;justify-content:center;flex-direction:column;color:var(--navy);
+background:conic-gradient(var(--gold) calc(var(--p) * 1%),#e8dfc9 0);position:relative}
+.score-ring:after{content:"";position:absolute;inset:13px;background:var(--card);border-radius:50%}
+.score-ring .v{position:relative;z-index:2;font-size:2.3em;font-weight:700;line-height:1}
+.score-ring .l{position:relative;z-index:2;font-size:.78em;color:var(--muted)}
+.stat{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:6px 0 2px}
+.stat div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 16px;text-align:center;min-width:96px}
+.stat b{display:block;font-size:1.3em;color:var(--navy)}
+.stat small{color:var(--muted);font-size:.78em}
+.tbl{width:100%;border-collapse:collapse;margin-top:8px;font-size:.95em}
+.tbl th,.tbl td{padding:9px 10px;border-bottom:1px solid #e8dfc9;text-align:right}
+.tbl th{background:#f2ecdd;color:var(--navy);font-size:.86em}
+.tbl tr:last-child td{border-bottom:none}
+.mbar{height:8px;background:#e8dfc9;border-radius:999px;overflow:hidden;min-width:70px}
+.mbar>i{display:block;height:100%}
+.good{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
+.note{background:#fff8e6;border:1px solid var(--gold);border-radius:14px;padding:12px 16px;margin-top:12px}
+.note b{color:#8a6512}
+/* certificate */
+.cert{background:#fffdf5;border:3px double var(--gold);border-radius:14px;padding:22px 18px;text-align:center;
+box-shadow:0 12px 30px rgba(18,50,79,.14);position:relative}
+.cert .inner{border:1px solid #e4d7b6;border-radius:10px;padding:18px 14px}
+.cert h2{color:var(--navy);margin:4px 0 2px}
+.cert .st{color:var(--gold);font-weight:700;letter-spacing:1px}
+.cert .nm{font-size:clamp(24px,2.6vw,38px);font-weight:700;color:var(--navy);
+border-bottom:2px dotted var(--gold);display:inline-block;padding:0 22px 4px;margin:12px 0 6px;min-width:55%}
+.cert .lines{color:#41546a;margin:6px 0}
+.cert .sc{font-size:clamp(26px,3vw,42px);font-weight:700;color:var(--green)}
+.cert .sg{margin-top:16px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.9em;color:#41546a}
+.cert .sg div{text-align:center;flex:1;min-width:150px}
+.cert .sg b{display:block;color:var(--navy);font-size:1.05em}
+.cert .seal{width:74px;height:74px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);
+display:flex;align-items:center;justify-content:center;font-size:.62em;text-align:center;margin:0 auto;
+font-weight:700;line-height:1.2;background:#fffdf5}
+/* footer */
+.foot{text-align:center;color:var(--muted);font-size:.82em;margin-top:26px;line-height:2}
+.foot .wa{color:var(--green);font-weight:700;direction:ltr;display:inline-block}
+.foot .sig{color:var(--navy);font-weight:700}
+.nameinput{font-family:inherit;font-size:1.05em;padding:12px 14px;border:2px solid var(--line);
+border-radius:12px;width:100%;max-width:420px;background:#fff;color:var(--ink);text-align:center}
+.nameinput:focus{outline:none;border-color:var(--gold)}
+.hide{display:none!important}
+@media(max-width:520px){.wrap{padding:10px 10px 30px}.card{padding:14px}.top .in{padding:7px 10px}
+.brand span{display:none}.hbtn{padding:7px 10px;font-size:14px}}
+@media print{
+ html,body{background:#fff;font-size:12.5pt;line-height:1.6}
+ .top,.foot,.noprint{display:none!important}
+ .wrap{padding:0;max-width:none}
+ .card{border:none;box-shadow:none;padding:0;margin:0}
+ .cert{border:3px double #c9962b;box-shadow:none;padding:10px;break-inside:avoid;page-break-inside:avoid}
+ .cert .inner{padding:10px}
+ .cert .nm{font-size:24pt;padding:0 14px 2px;margin:6px 0 2px}
+ .cert .sc{font-size:22pt;margin:2px 0}
+ .cert .lines{margin:3px 0;line-height:1.55}
+ .cert .seal{width:52px;height:52px;font-size:.55em;margin:4px auto}
+ .cert .sg{margin-top:8px}
+ .cert h2{font-size:17pt;margin:2px 0}
+ @page{size:A4 landscape;margin:8mm}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <div class="brand">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#e9bf52"/><stop offset="1" stop-color="#c9962b"/></linearGradient></defs>
+      <path d="M32 4 6 15v22c0 12 11 20 26 23 15-3 26-11 26-23V15Z" fill="url(#lg)"/>
+      <path d="M32 9 11 18v19c0 9.6 9 16.4 21 19 12-2.6 21-9.4 21-19V18Z" fill="#12324f"/>
+      <path d="M32 22c-4-3-9-3.6-13-3v18c4-.6 9 0 13 3 4-3 9-3.6 13-3V19c-4-.6-9 0-13 3Z" fill="#fffdf5"/>
+      <path d="M32 22v18" stroke="#c9962b" stroke-width="2"/>
+      <path d="M32 13.5 33.6 17l3.9.3-3 2.6.9 3.8-3.4-2-3.4 2 .9-3.8-3-2.6 3.9-.3Z" fill="#e9bf52"/>
+    </svg>
+    <div><b>دروس حجاج</b><span>مراجعة إلكترونية متكاملة</span></div>
+  </div>
+  <div class="spacer"></div>
+  <button class="hbtn" onclick="go('home')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round" style="vertical-align:-3px"><path d="M4 11 12 4l8 7"/><path d="M6.5 10v9h11v-9"/></svg> الرئيسية</button>
+</div></div>
+
+<div class="wrap">
+
+<!-- ============ HOME ============ -->
+<section class="screen on" id="s-home">
+  <div class="hero">
+    <h1>لعبة المراجعة التفاعلية</h1>
+    <p>تاريخ الصف الثاني الثانوي — «مَن يكون؟» و«الغزوات والمواقع»</p>
+    <p style="font-size:.9em;color:#c9d8e6">الفصلان الدراسيان الأول والثاني — الوحدات الأربع كاملة</p>
+    <div class="chips">
+      <span class="chip">١٦٠ سؤالاً</span>
+      <span class="chip">١٦ درساً</span>
+      <span class="chip">٤ وحدات</span>
+      <span class="chip">تصحيح فوري</span>
+      <span class="chip">شهادة تقدير</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>إزاي تلعب؟</h2>
+    <p class="sub">اختار الترم، وبعده الوحدة، وبعده الدرس — أو جرّب كل الأسئلة مرة واحدة. كل سؤال ٤ اختيارات، ولما تختار بيظهر على طول الصح بالأخضر والغلط بالأحمر مع الإجابة الصح. في الآخر بتشوف تحليل أداءك درس درس، وتقدر تعيد اللي غلطت فيه بس.</p>
+    <div class="row">
+      <button class="btn btn-main" onclick="openPicker()">▶ ابدأ المراجعة</button>
+      <button class="btn btn-ghost" onclick="startAll()">كل الأسئلة (١٦٠)</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>المحتوى</h2>
+    <p class="sub">الترم الأول: الوحدتان الأولى والثانية (٨٠ سؤالاً) — الترم الثاني: الوحدتان الثالثة والرابعة (٨٠ سؤالاً).</p>
+    <div id="homeUnits"></div>
+  </div>
+</section>
+
+<!-- ============ PICKER ============ -->
+<section class="screen" id="s-picker">
+  <div class="card">
+    <div class="crumb" id="crumb"></div>
+    <h2 id="pickTitle">اختار</h2>
+    <p class="sub" id="pickSub"></p>
+    <div id="pickBody"></div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn btn-main" onclick="startAll()">كل الأسئلة (١٦٠ سؤالاً)</button>
+      <button class="btn btn-ghost" onclick="go('home')">خروج للرئيسية</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="screen" id="s-quiz">
+  <div class="card">
+    <div class="qhead">
+      <span class="tag" id="qTag">—</span>
+      <div class="bar"><i id="qBar"></i></div>
+      <span class="tag g" id="qCount">٠ / ٠</span>
+    </div>
+    <div class="qtext" id="qText">—</div>
+    <div class="opts" id="qOpts"></div>
+    <div class="fb" id="qFb"></div>
+    <div class="row" style="margin-top:16px;justify-content:space-between">
+      <button class="btn btn-ghost" onclick="askQuit()">إنهاء والخروج</button>
+      <button class="btn btn-main hide" id="qNext" onclick="nextQ()">السؤال اللي بعده ←</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULT ============ -->
+<section class="screen" id="s-result">
+  <div class="card">
+    <h2 class="center" id="resTitle">نتيجتك</h2>
+    <div class="score-ring" id="ring" style="--p:0">
+      <span class="v" id="resPct">٠٪</span>
+      <span class="l">نسبة الإجابات الصح</span>
+    </div>
+    <div class="stat" id="resStats"></div>
+    <div id="resNote"></div>
+    <h3 style="margin-top:18px">تحليل الأداء حسب الدرس</h3>
+    <div style="overflow-x:auto"><table class="tbl" id="resTable"></table></div>
+    <div class="row" style="margin-top:18px">
+      <button class="btn btn-main" id="retryWrong" onclick="retryWrong()">أعد الأسئلة اللي غلطت فيها بس</button>
+      <button class="btn btn-ghost" onclick="startSession(currentSession.items.map(function(x){return {l:x.l,i:x.i};}),'إعادة كل الأسئلة')">أعد من الأول</button>
+      <button class="btn btn-navy" id="certBtn" onclick="go('cert')">شهادة تقدير</button>
+      <button class="btn btn-ghost" onclick="openPicker()">اختار قسم تاني</button>
+      <button class="btn btn-ghost" onclick="go('home')">الرئيسية</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CERT ============ -->
+<section class="screen" id="s-cert">
+  <div class="card noprint">
+    <h2>شهادة تقدير</h2>
+    <p class="sub">اكتب اسم الطالب زي ما تحب يظهر في الشهادة، وبعدها اطبعها أو صوّرها.</p>
+    <div class="row" style="align-items:center">
+      <input class="nameinput" id="stName" placeholder="اسم الطالب" maxlength="40" autocomplete="off">
+      <button class="btn btn-main" onclick="buildCert()">اعمل الشهادة</button>
+    </div>
+    <p class="sub" id="certHint" style="margin-top:10px"></p>
+  </div>
+  <div id="certBox"></div>
+  <div class="row noprint" style="margin-top:14px">
+    <button class="btn btn-navy" onclick="window.print()">طباعة / حفظ PDF</button>
+    <button class="btn btn-ghost" onclick="go('result')">رجوع للنتيجة</button>
+    <button class="btn btn-ghost" onclick="go('home')">الرئيسية</button>
+  </div>
+</section>
+
+<div class="foot">
+  <div class="sig">مع تحياتي ا. حجاج احمد عبد النبي معلم بالأزهر الشريف وخبير مايكروسوفت</div>
+  <div>© دروس حجاج — جميع الحقوق محفوظة</div>
+  <div>واتساب: <span class="wa">01004115026</span></div>
+</div>
+</div>
+<script>
+"use strict";
+var D = {"answers":["ملوك ممالك الجنوب (سبأ وحمير ومعين)","الحارث بن جبلة","النعمان بن المنذر","قصي بن كلاب","عبد المطلب بن هاشم","السيدة خديجة بنت خويلد (رضي الله عنها)","علي بن أبي طالب (رضي الله عنه)","أبو بكر الصديق (رضي الله عنه)","النجاشي (أصحمة)","سد مأرب","دار الندوة","سوق عكاظ ومجنة وذي المجاز","مملكة الغساسنة (الشام)","مملكة المناذرة (العراق)","غار حراء","دار الأرقم بن أبي الأرقم","شِعب أبي طالب","بيعة العقبة الأولى والثانية","مصعب بن عمير (رضي الله عنه)","بلاد الحبشة","النبي محمد ﷺ","الأنصار (أوس وخزرج)","المهاجرون","يهود المدينة (قينقاع، نضير، قريظة)","سلمان الفارسي (رضي الله عنه)","المسجد النبوي الشريف","صحيفة المدينة (الدستور)","سوق المناخة بالمدينة","الخندق (غزوة الأحزاب)","المدينة المنورة (يثرب)","عبد الله بن أُبيّ بن سلول","زيد بن حارثة وجعفر بن أبي طالب وعبد الله بن رواحة","خالد بن الوليد (رضي الله عنه)","يهود بني قينقاع","إبرهة الحبشي","موقع معركة بدر الكبرى","جبل أحد (معركة أحد)","مؤتة (جنوب الأردن)","مكة المكرمة (الفتح الأعظم)","تبوك","عمر بن الخطاب (رضي الله عنه)","مسيلمة الكذاب","الأسود العنسي","طليحة الأسدي","سعد بن أبي وقاص (رضي الله عنه)","أبو عبيدة بن الجراح (رضي الله عنه)","عمرو بن العاص (رضي الله عنه)","المثنى بن حارثة (رضي الله عنه)","منطقة ذي القصة","حديقة الموت (معركة اليمامة)","شبه الجزيرة العربية","بنو حنيفة (اليمامة)","منطقة بزاخة","معركة اليرموك (13 هـ)","معركة القادسية (15 هـ)","معركة نهاوند (21 هـ)","بيت المقدس (القدس)","المقوقس (حاكم مصر الروماني)","حصن بابليون والإسكندرية","معاوية بن أبي سفيان (رضي الله عنه)","عقبة بن نافع (رضي الله عنه)","حسان بن النعمان (رضي الله عنه)","طارق بن زياد وموسى بن نصير","عبد الرحمن الغافقي","مدينة القيروان (تونس)","معركة وادي لكة (92 هـ)","معركة بلاط الشهداء (تور وبواتييه 114 هـ)","بلاد ما وراء النهر والسند","مضيق جبل طارق","الخليفة المعتصم بالله العباسي","الخليفة هارون الرشيد","أسد بن الفرات","عبد الله بن سعد بن أبي السرح","الدولة العباسية (عصر القوة)","مدينة عمورية","جزيرة صقلية","إقليم الثغور والعواصم","بلاد النوبة (جنوب مصر)","مدينة سامراء","عبد العزيز بن مروان","صالح بن علي","أحمد بن طولون","خمارويه بن أحمد بن طولون","محمد بن طغج الإخشيد","كافور الإخشيدي","الخليفة المعتضد العباسي","مدينة الفسطاط","مدينة العسكر","مدينة القطائع","خليج أمير المؤمنين (القناة)","مؤتمر الجابية (الشام)","مدينة الطاحونة (قرب يافا)","البيمارستان الطولوني","دولة الثغور والشام","مدينة دمشق","مصر والشام والحجاز","جوهر الصقلي","المعز لدين الله الفاطمي","الحاكم بأمر الله","المستنصر بالله الفاطمي","شاور ودرغام","مدينة القاهرة","الجامع الأزهر الشريف","الشدة المستنصرية (مصر)","بلاد الشام والحجاز (الفاطميون)","جامع الحاكم بأمر الله","صلاح الدين الأيوبي","أرناط (رينو دي شاتيون)","الملك الكامل الأيوبي","سيف الدين قطز","الظاهر بيبرس والمنصور قلاوون","معركة حطين (583 هـ / 1187 م)","معركة عين جالوت (658 هـ / 1260 م)","معركة المنصورة (647 هـ)","بيت المقدس (القدس الشريف)","مدينة دمياط","الخليفة (الخلافة الراشدة)","زياد بن أبيه","المحتسب (نظام الحسبة)","قاضي القضاة","عبد الملك بن مروان","صاحب بيت المال","عمر بن عبد العزيز (رضي الله عنه)","عمال الخراج والمباشرون","ديوان الجند الخراج","معركة ذات السواري (34 هـ)","دار الإمارة والشرطة","ثغور البحر المتوسط والصوائف","مراكز الأسطول (الإسكندرية والروضة)","بيت مال المسلمين","دار السكة (سك العملة)","أراضي الخراج (العراق ومصر)","طرق التجارة البحرية والبرية","التجار المسلمون (الركاز والعشور)","المناجم ومواقع الركاز","التجار الكارمية","طوائف الحرف (أرباب الصنائع)","أصحاب البيمارستانات والممرضون","أهل الذمة (المسيحيون واليهود)","المصنعون والزراع المسلمون","مقياس النيل بجزيرة الروضة","سد بلنسية (الأندلس)","مصانع الكاغد (الورق)","البيمارستان المنصوري (القاهرة)","الوكالات والأسواق التجارية","الحسن بن الهيثم","جابر بن حيان","محمد بن موسى الخوارزمي","ابن البيطار","ابن خلدون","بيت الحكمة (بغداد)","جامع القرويين (فاس بالمغرب)","مسجد قبة الصخرة (القدس)","قلعة صلاح الدين الأيوبي (القاهرة)","مدرسة السلطان حسن (القاهرة)"],"units":[{"term":"الفصل الدراسي الأول","name":"الحضارة العربية وظهور الإسلام","uname":"الوحدة الأولى","lessons":[{"name":"الأول: حضارات شبه الجزيرة العربية قبيل ظهور الإسلام","id":"L1","items":[{"q":"شيّدوا سد مأرب واستغلوا موقعهم الجغرافي للسيطرة على طرق التجارة بين الشرق والغرب.","a":0,"p":[1,2,3,4,5,6,7,8]},{"q":"أشهر ملوك مملكة الغساسنة في شمال شبه الجزيرة العربية وتحالف مع البيزنطيين في معركة مرج راهط.","a":1,"p":[0,2,3,4,5,6,7,8]},{"q":"أشهر ملوك مملكة المناذرة بالعراق، اتخذ من الحيرة عاصمة لدولته وتحالف مع الساسانيين الفرس.","a":2,"p":[0,1,3,4,5,6,7,8]},{"q":"زعيم قريش الذي قام بتنظيم الإدارة في مكة وتأسيس دار الندوة لإدارة شؤون الحكم والتجارة.","a":3,"p":[0,1,2,4,5,6,7,8]},{"q":"زعيم مكة الذي حفر بئر زمزم وواجه حفر وإبرهة الحبشي عندما أراد هدم الكعبة المشرفة.","a":4,"p":[0,1,2,3,5,6,7,8]},{"q":"أعظم السدود المائية في اليمن بسلطنة سبأ، وأدى انهياره بعد سيل العرم إلى هجرة القبائل العربية إلى الشمال.","a":9,"p":[10,11,12,13,14,15,16,17]},{"q":"أول دار ندوة وتجمع سياسي في شبه الجزيرة العربية أسسها قصي بن كلاب بمكة لمناقشة أمور الحرب والسلم والتجارة.","a":10,"p":[9,11,12,13,14,15,16,17]},{"q":"أشهر الأسواق التجارية والأدبية في شبه الجزيرة العربية قبل الإسلام، كانت ميداناً للتجارة والمناظرات الشعرية.","a":11,"p":[9,10,12,13,14,15,16,17]},{"q":"مملكة عربية قامت جنوب الشام عاصمتها الجابية، تحالفت مع الروم وشكلت خط الدفاع الأول عن حدودهم الجنوبية.","a":12,"p":[9,10,11,13,14,15,16,17]},{"q":"مملكة عربية قامت غرب نهر الفرات عاصمتها الحيرة، تحالفت مع الفرس ومثلت مركزاً حضارياً وعسكرياً على حدود العراق.","a":13,"p":[9,10,11,12,14,15,16,17]}]},{"name":"الثاني: ظهور الإسلام (سيرة النبي ﷺ والدعوة)","id":"L2","items":[{"q":"أول من آمنت بالنبي ﷺ من النساء، وواسته بمالها ورأيها في بداية البعثة وعند نزول الوحي.","a":5,"p":[6,7,8,18,0,1,2,3]},{"q":"أول من آمن بالنبي ﷺ من الصبيان، ونام في فراش النبي ﷺ ليلة الهجرة لرد الأمانات إلى أهلها.","a":6,"p":[5,7,8,18,0,1,2,3]},{"q":"أول من آمن بالنبي ﷺ من الرجال، ورافقه في رحلة الهجرة النبوية المباركة إلى يثرب.","a":7,"p":[5,6,8,18,0,1,2,3]},{"q":"ملك الحبشة العادل الذي لا يُظلم عنده أحد، آوى المسلمين المهاجرين ورفض تسليمهم لوفد قريش.","a":8,"p":[5,6,7,18,0,1,2,3]},{"q":"أول سفير في الإسلام، أرسله النبي ﷺ إلى يثرب عقب بيعة العقبة الأولى لتعليم أهلها القرآن والإسلام.","a":18,"p":[5,6,7,8,0,1,2,3]},{"q":"المكان الذي كان يتعبد فيه النبي ﷺ بجبل النور في مكة، وفيه نزل عليه الوحي بواسطة جبريل عليه السلام.","a":14,"p":[15,16,17,19,9,10,11,12]},{"q":"أول مركز لتعليم الإسلام ومقر الدعوة السرية في مكة، احتضنت تربية الصحابة الأوائل لمدة 3 سنوات.","a":15,"p":[14,16,17,19,9,10,11,12]},{"q":"المرتفع الحصين بمكة الذي حاصرت فيه قريش بني هاشم وبني المطلب وقطعت عنهم الطعام والمؤن لمدة 3 سنوات.","a":16,"p":[14,15,17,19,9,10,11,12]},{"q":"المؤتمران التاريخيان بالقرب من مكة اللذان مَهدا لانتشار الإسلام في يثرب والهجرة إليها وتأسيس الدولة.","a":17,"p":[14,15,16,19,9,10,11,12]},{"q":"الوجهة الأولى لهجرة المسلمين الفارّين بدينهم من بطش قريش لعدالة ملكها النجاشي وتميزها بالأمان.","a":19,"p":[14,15,16,17,9,10,11,12]}]},{"name":"الثالث: دعائم بناء الدولة الإسلامية في المدينة النبوية","id":"L3","items":[{"q":"مؤسس الدولة الإسلامية بالمدينة، وضع دعائمها عبر بناء المسجد، المؤاخاة، الصحيفة، وإدارة الاقتصاد والجيش.","a":20,"p":[21,22,23,24,0,1,2,3]},{"q":"أهل يثرب الذين آووا ونصروا النبي ﷺ والمهاجرين، وقاسموا المهاجرين ديارهم وأموالهم بأعلى صور الإيثار.","a":21,"p":[20,22,23,24,0,1,2,3]},{"q":"الصحابة الأوائل الذين تركوا أموالهم وديارهم بمكة وهجروا إلى المدينة نصرة لدين الله وبناء دولته.","a":22,"p":[20,21,23,24,0,1,2,3]},{"q":"سكان يثرب الذين وقّعوا صحيفة المدينة للتكافل والدفاع المشترك، ثم نقضوا عهودهم مع النبي ﷺ.","a":23,"p":[20,21,22,24,0,1,2,3]},{"q":"الصحابي الجليل الذي أشار على النبي ﷺ بحفر الخندق حول المدينة في غزوة الأحزاب لوقايتها من تحالف الأحزاب.","a":24,"p":[20,21,22,23,0,1,2,3]},{"q":"أول مركز لقيادة الدولة الإسلامية بالمدينة، جمع بين كونه مكاناً للعبادة ومقراً للحكم ومدرسة للتثقيف.","a":25,"p":[26,27,28,29,9,10,11,12]},{"q":"أول وثيقة حقوقية ودستورية مدونة في التاريخ نظمت العلاقات بين مكونات المجتمع ورسخت مبدأ المواطنة.","a":26,"p":[25,27,28,29,9,10,11,12]},{"q":"أول سوق اقتصادي إسلامي حر أنشأه النبي ﷺ بالمدينة لإنهاء الاحتكار اليهودي وتوفير التجارة العادلة.","a":27,"p":[25,26,28,29,9,10,11,12]},{"q":"الحفر الدفاعي الذي شُق شمال المدينة المنورة لمنع دخول قوات قريش وحلفائها إلى يثرب.","a":28,"p":[25,26,27,29,9,10,11,12]},{"q":"عاصمة الدولة الإسلامية الأولى ومنطلق الدعوة والفتوحات الإسلامية في العالم.","a":29,"p":[25,26,27,28,9,10,11,12]}]},{"name":"الرابع: الأخطار التي واجهت الدولة الإسلامية وتحديات بناء الدولة","id":"L4","items":[{"q":"زعيم المنافقين بالمدينة المنورة الذي تآمر ضد الدولة الإسلامية وبنى مسجد ضرار لإثارة الفتنة.","a":30,"p":[31,32,33,34,0,1,2,3]},{"q":"قادة معركة مؤتة الثلاثة الذين استشهدوا واحداً تلو الآخر في مواجهة الروم بحرفية وشجاعة.","a":31,"p":[30,32,33,34,0,1,2,3]},{"q":"سيف الله المسلول الذي تولى قيادة جيش مؤتة بعبقرية، ونجح في الانسحاب التكتيكي وحفظ جيش المسلمين.","a":32,"p":[30,31,33,34,0,1,2,3]},{"q":"أول قبيلة يهودية نقضت عهد صحيفة المدينة بالاعتداء على امرأة مسلمة وقتل مسلم بسوقهم وتم جلاؤهم.","a":33,"p":[30,31,32,34,0,1,2,3]},{"q":"قائد الجيش الحبشي الذي حاول هدم الكعبة بعام الفيل وواجهه العرب وعناية الله عز وجل.","a":34,"p":[30,31,32,33,0,1,2,3]},{"q":"أول مواجهة عسكرية كبرى بين المسلمين وقريش (2 هـ)، تحقق فيها النصر الحاسم للمسلمين ورسخ مكانتهم.","a":35,"p":[36,37,38,39,9,10,11,12]},{"q":"الموقع الذي شهد تحول نصر المسلمين إلى انكسار بسبب مخالفة الرماة لأوامر النبي ﷺ ومباغتة خالد بن الوليد.","a":36,"p":[35,37,38,39,9,10,11,12]},{"q":"أول مواجهة عسكرية مباشرة بين المسلمين والروم وحلفائهم الغساسنة (8 هـ) لإثبات قوة الدولة الإسلامية.","a":37,"p":[35,36,38,39,9,10,11,12]},{"q":"شهدت الفتح الإسلامي السلمي الخالد (8 هـ) وإزالة الأصنام بعد نقض قريش لصلح الحديبية.","a":38,"p":[35,36,37,39,9,10,11,12]},{"q":"آخر غزوات النبي ﷺ (9 هـ) لردع الروم وحلفائهم شمال شبه الجزيرة العربية ودون قتال مباشر.","a":39,"p":[35,36,37,38,9,10,11,12]}]}]},{"term":"الفصل الدراسي الأول","name":"الفتوحات الإسلامية وانتشار الإسلام","uname":"الوحدة الثانية","lessons":[{"name":"الأول: انتشار الإسلام وحروب الردة","id":"L5","items":[{"q":"أول الخلفاء الراشدين، وقف بحزم وثبات ضد المرتدين ومانعي الزكاة وجهّز 11 لواءً لإعادة الاستقرار.","a":7,"p":[40,41,42,43,44,45,46,47]},{"q":"أشار على أبي بكر بالتريث في حروب الردة في البداية، ثم سانده في القرار التاريخي بحماية عقيدة الإسلام.","a":40,"p":[7,41,42,43,44,45,46,47]},{"q":"ادّعى النبوة في اليمامة بعد وفاة النبي ﷺ وتبعته قبائل بنو حنيفة حتى قُتل في معركة اليمامة.","a":41,"p":[7,40,42,43,44,45,46,47]},{"q":"أول من ادعى النبوة في اليمن في أواخر حياة النبي ﷺ واستولى على حكم اليمن حتى قُتل.","a":42,"p":[7,40,41,43,44,45,46,47]},{"q":"أحد أدعياء النبوة في بني أسد وغطفان بشمال الجزيرة العربية وقاد حركة الردة قبل أن يعود للإسلام.","a":43,"p":[7,40,41,42,44,45,46,47]},{"q":"مقر القيادة العامة العسكرية التي اتخذها الخليفة أبو بكر الصديق لإدارة وتوجيه ألوية حروب الردة الـ 11.","a":48,"p":[49,50,51,52,53,54,55,56]},{"q":"الموقع الحاسِم لحرب المرتدين ضد مسيلمة الكذاب، استشهد فيها عدد كبير من حُفاظ القرآن الكريم.","a":49,"p":[48,50,51,52,53,54,55,56]},{"q":"الميدان الشامل الذي تم فيه القضاء على حركة الردة وإعادة توحيد كافة القبائل العربية تحت راية الإسلام.","a":50,"p":[48,49,51,52,53,54,55,56]},{"q":"أقوى القبائل المرتدة التي اتبعت مسيلمة الكذاب وشكلت التحدي الأكبر لجيوش الفتح الإسلامي.","a":51,"p":[48,49,50,52,53,54,55,56]},{"q":"الموقع الذي شهد المعركة بين جيش خالد بن الوليد وجموع المرتدين بزعامة طليحة الأسدي وانتهت بهزيمته.","a":52,"p":[48,49,50,51,53,54,55,56]}]},{"name":"الثاني: الفتوحات الإسلامية في عهد الخلفاء الراشدين (العراق والشام ومصر)","id":"L6","items":[{"q":"قائد معركة القادسية الخالدة التي قضت على نفوذ الإمبراطورية الفارسية وفتحت عاصمتهم المدائن.","a":44,"p":[45,46,47,57,7,40,41,42]},{"q":"أمين هذه الأمة، قائد الجيوش الإسلامية عامة بالشام والذي أدار الفتوحات والتسامح مع أهالي المدن.","a":45,"p":[44,46,47,57,7,40,41,42]},{"q":"قائد فتح مصر (20 هـ / 641 م)، نجح في تحرير مصر من السيطرة البيزنطية وبنى مدينة الفسطاط.","a":46,"p":[44,45,47,57,7,40,41,42]},{"q":"البطل الذي بدأ حركة الفتح الإسلامي في جبهة العراق وحافظ على مواقع المسلمين الأولى بها.","a":47,"p":[44,45,46,57,7,40,41,42]},{"q":"حاكم مصر من قبل البيزنطيين، فاوض عمرو بن العاص وعقد معه صلح حصن بابليون للتسليم.","a":57,"p":[44,45,46,47,7,40,41,42]},{"q":"أعظم معارك المسلمين ضد البيزنطيين بالشام بقيادة خالد بن الوليد، أنهت الوجود البيزنطي بالشام.","a":53,"p":[54,55,56,58,48,49,50,51]},{"q":"المعركة الفاصلة بين المسلمين والفرس بقيادة سعد بن أبي وقاص والتي مهدت لدخول العاصمة المدائن.","a":54,"p":[53,55,56,58,48,49,50,51]},{"q":"تُعرف بـ 'فتح الفتوح'، شهدت السقوط النهائي للإمبراطورية الفارسية ومقتل آخر ملوكهم يزدجرد الثالث.","a":55,"p":[53,54,56,58,48,49,50,51]},{"q":"استلم الخليفة عمر بن الخطاب مفاتيحها شخصياً وأعطى أهلها 'العهدة العمرية' الخالدة للأمان والتسامح.","a":56,"p":[53,54,55,58,48,49,50,51]},{"q":"أقوى الحصون والعواصم الرومانية بمصر التي فتحها عمرو بن العاص، وبفتح الإسكندرية انتهى الحكم الروماني.","a":58,"p":[53,54,55,56,48,49,50,51]}]},{"name":"الثالث: الفتوحات الإسلامية في عهد الدولة الأموية","id":"L7","items":[{"q":"مؤسس الدولة الأموية، أنشأ نظام الصوائف والشواتي وأسس أول أسطول بحري إسلامي لمنع غارات الروم.","a":59,"p":[60,61,62,63,7,40,41,42]},{"q":"فاتح إفريقية (تونس) ومؤسس مدينة القيروان، وصل بفتوحاته إلى شواطئ المحيط الأطلسي.","a":60,"p":[59,61,62,63,7,40,41,42]},{"q":"القائد الذي أتم فتح المغرب وطرد البيزنطيين وبنى ميناء قرطاجنة وأسس القواعد البحرية بالمغرب.","a":61,"p":[59,60,62,63,7,40,41,42]},{"q":"القائدان اللذان قادا فتح بلاد الأندلس (إسبانيا) وحققا النصر في معركة وادي لكة (92 هـ).","a":62,"p":[59,60,61,63,7,40,41,42]},{"q":"قائد المسلمين في معركة بلاط الشهداء (تور وبواتييه) بفرنسا واستشهد مع معظم جيشه.","a":63,"p":[59,60,61,62,7,40,41,42]},{"q":"أول مدينة وقاعدة عسكرية وثقافية أسسها عقبة بن نافع بالمغرب العربي للانطلاق ونشر الإسلام.","a":64,"p":[65,66,67,68,48,49,50,51]},{"q":"المعركة الفاصلة في الأندلس التي انتصر فيها طارق بن زياد على القوط وفتحت أبواب إسبانيا للمسلمين.","a":65,"p":[64,66,67,68,48,49,50,51]},{"q":"المعركة التاريخية جنوب فرنسا التي أوقفت الزحف الإسلامي نحو وسط وغرب أوروبا.","a":66,"p":[64,65,67,68,48,49,50,51]},{"q":"فتحها قتيبة بن مسلم (بخارى وسرقند) ومحمد بن القاسم الثقفي (السند)، ونشرا الإسلام بشرق آسيا.","a":67,"p":[64,65,66,68,48,49,50,51]},{"q":"الممر المائي الاستراتيجي بين المغرب والأندلس الذي عبره المسلمون لفتح شبه الجزيرة الإيبيرية.","a":68,"p":[64,65,66,67,48,49,50,51]}]},{"name":"الرابع: الفتوحات الإسلامية في عهد الدولة العباسية","id":"L8","items":[{"q":"قائد فتح عمورية الخالد رداً على اعتداء البيزنطيين، وبنى مدينة سامراء وتصدى لهجمات الروم.","a":69,"p":[70,71,72,73,7,40,41,42]},{"q":"عزز نظام الصوائف والشواتي وفرض الهيبة الإسلامية على إمبراطورية البيزنطيين وقاد الحملات بنفسه.","a":70,"p":[69,71,72,73,7,40,41,42]},{"q":"القاضي والقائد البحري الذي أرسله الأغالبة لفتح جزيرة صقلية في البحر المتوسط ونشر الإسلام بها.","a":71,"p":[69,70,72,73,7,40,41,42]},{"q":"والي مصر في عهد عثمان بن عفان، عقد اتفاق 'البقط' الشهير مع أهل النوبة لحفظ السلام والتجارة.","a":72,"p":[69,70,71,73,7,40,41,42]},{"q":"حافظت على نظام الثغور والصوائف والشواتي لحماية حدود الدولة الإسلامية الشمالية ضد الروم.","a":73,"p":[69,70,71,72,7,40,41,42]},{"q":"أقوى الحصون البيزنطية التي فتحها الخليفة المعتصم العباسي رداً على اعتداءات الإمبراطور توفيل البيزنطي.","a":74,"p":[75,76,77,78,48,49,50,51]},{"q":"أكبر جزر البحر المتوسط التي فتحها المسلمون على يد أسد بن الفرات وكانت معبراً للنور والتجارة لأوروبا.","a":75,"p":[74,76,77,78,48,49,50,51]},{"q":"الشريط الحدودي الفاصل بين الدولة الإسلامية والإمبراطورية البيزنطية في شمال الشام وآسيا الصغرى.","a":76,"p":[74,75,77,78,48,49,50,51]},{"q":"شهدت عقد اتفاق 'البقط' التجاري السلمي التاريخي بين المسلمين وأهل النوبة لتبادل المنافع.","a":77,"p":[74,75,76,78,48,49,50,51]},{"q":"العاصمة العباسية الجديدة التي بناها الخليفة المعتصم بالعراق وجعلها مقراً للجيش والحكم.","a":78,"p":[74,75,76,77,48,49,50,51]}]}]},{"term":"الفصل الدراسي الثاني","name":"مصر والدول المستقلة","uname":"الوحدة الثالثة","lessons":[{"name":"الأول: مصر من الفتح الإسلامي حتى قيام الدول المستقلة","id":"L9","items":[{"q":"فاتح مصر وأول والٍ إسلامي عليها، بنى مدينة الفسطاط وجامعه الشهير وخليج أمير المؤمنين.","a":46,"p":[40,79,80,81,82,83,84,85]},{"q":"عقد مؤتمر الجابية لتدبير فتح مصر ووافق على خطة عمرو بن العاص لتأمين فتوحات الشام والحجاز.","a":40,"p":[46,79,80,81,82,83,84,85]},{"q":"من أشهر ولاة مصر في العصر الأموي، أقام بمدينة حلوان وبنى مقياس النيل وقام بأعمال عمرانية واسعة.","a":79,"p":[46,40,80,81,82,83,84,85]},{"q":"أول والٍ عباسي على مصر، اتخذ من مدينة العسكر مقرّاً وإدارياً جديداً لحكم مصر.","a":80,"p":[46,40,79,81,82,83,84,85]},{"q":"مؤسس الدولة الطولونية بمصر، استقل بمصر عن الخلافة العباسية مع الدعاء للخليفة وأنشأ مدينة القطائع.","a":81,"p":[46,40,79,80,82,83,84,85]},{"q":"أول عاصمة إسلامية لمصر وإفريقيا أسسها عمرو بن العاص (21 هـ)، وكانت مركزاً تجارياً وإدارياً عظيماً.","a":86,"p":[87,88,89,90,91,92,93,94]},{"q":"العاصمة الثانية لمصر في العصر العباسي الأول أنشأها صالح بن علي لتكون مقراً للجند والولاية.","a":87,"p":[86,88,89,90,91,92,93,94]},{"q":"العاصمة الثالثة لمصر في العصر الطولوني أسسها أحمد بن طولون وبنى فيها جامعه الشهير المترامي الأطراف.","a":88,"p":[86,87,89,90,91,92,93,94]},{"q":"إعادة حفر القناة القديمة التي تربط الفسطاط بالبحر الأحمر لنقل المؤن والبضائع إلى الحرمين الشريفين.","a":89,"p":[86,87,88,90,91,92,93,94]},{"q":"المؤتمر العسكري والاستراتيجي الذي عُقد بحضور عمر بن الخطاب واتُّخذ فيه قرار الفتح الإسلامي لمصر.","a":90,"p":[86,87,88,89,91,92,93,94]}]},{"name":"الثاني: مصر في عصري الطولونيين والإخشيديين","id":"L10","items":[{"q":"استغل ضعف الخلافة العباسية ونجح في بناء أول دولة مستقلة بمصر والشام والحجاز وأقام البيمارستان الطولوني.","a":81,"p":[82,83,84,85,46,40,79,80]},{"q":"خلف أباه وهزم جيوش العباسي انتصاراً حاسماً، ثم عقد الصلح وزوّج ابنته 'قطر الندى' للخليفة المعتضد.","a":82,"p":[81,83,84,85,46,40,79,80]},{"q":"مؤسس الدولة الإخشيدية، تصدى لهجمات الفاطميين على مصر وحمي طريق الحج فمنحه الخليفة لقب 'الإخشيد' (ملك الملوك).","a":83,"p":[81,82,84,85,46,40,79,80]},{"q":"مربي أبناء الإخشيد والحاكم الفعلي للدولة الإخشيدية، رفض أن يُلقب بالأمير وظل يُلقب بـ 'الأستاذ' وحافظ على استقرار مصر.","a":84,"p":[81,82,83,85,46,40,79,80]},{"q":"الخليفة العباسي الذي صالحه خمارويه وتزوج من ابنة خمارويه (قطر الندى) لتأكيد سيادة الطولونيين.","a":85,"p":[81,82,83,84,46,40,79,80]},{"q":"الموقع الذي شهد المعركة الفاصلة بين خمارويه والجيش العباسي، وانتصر فيها خمارويه وثبّت حكمه بالشام ومصر.","a":91,"p":[92,93,94,95,86,87,88,89]},{"q":"أول مستشفى ومؤسسة طبية ومجانية شاملة أنشأها أحمد بن طولون لعلاج المرضى وتوفير الدواء بمصر.","a":92,"p":[91,93,94,95,86,87,88,89]},{"q":"المنطقة الاستراتيجية التي سيطر عليها الطولونيون والإخشيديون لحماية حدود مصر ومكانتهم لدى الخليفة العباسي.","a":93,"p":[91,92,94,95,86,87,88,89]},{"q":"شهدت عقد المعاهدات وعواصم النفوذ الطولوني والإخشيدي بالشام لتأمين حدود مصر الشمالية الشرقية.","a":94,"p":[91,92,93,95,86,87,88,89]},{"q":"الأقاليم الثلاثة الحيوية التي جمعها الطولونيون والإخشيديون تحت راية دولتهم المستقلة عن بغداد.","a":95,"p":[91,92,93,94,86,87,88,89]}]},{"name":"الثالث: مصر في عصر الفاطميين","id":"L11","items":[{"q":"القائد الفاطمي الفذ الذي فتح مصر (358 هـ / 969 م) دون قتال شديد، وبنى مدينة القاهرة والجامع الأزهر.","a":96,"p":[97,98,99,100,46,40,79,80]},{"q":"أول الخلفاء الفاطميين في مصر، نقل عاصمة الخلافة من القيروان إلى القاهرة وأصبحت مصر مقر الخلافة الفاطمية.","a":97,"p":[96,98,99,100,46,40,79,80]},{"q":"أحد أبرز خلفاء الفاطميين، اتسمت فترة حكمه بالشدة والقرارات الحاسمة وبنى الجامع والمؤسسات العلمية.","a":98,"p":[96,97,99,100,46,40,79,80]},{"q":"شهدت فترة حكمه أطول أزمة اقتصادية واجتماعية في تاريخ مصر وتُعرف بـ 'الشدة المستنصرية'.","a":99,"p":[96,97,98,100,46,40,79,80]},{"q":"الوزيران الفاطميان اللذان تنازعا على السلطة واستعانا بالقوى الخارجية (نور الدين محمود والصليبيين) مما أدى لسقوط الفاطميين.","a":100,"p":[96,97,98,99,46,40,79,80]},{"q":"العاصمة الفاطمية الرابعة لمصر التي بناها جوهر الصقلي لتكون مقراً ومحصناً للخلافة الفاطمية.","a":101,"p":[102,103,104,105,86,87,88,89]},{"q":"أعظم مركز ديني وعلمي وثقافي أسسه الفاطميّون بالقاهرة (361 هـ) لنشر العلوم والثقافة الإسلامية.","a":102,"p":[101,103,104,105,86,87,88,89]},{"q":"الأزمة الاقتصادية والمجاعة الطاحنة التي أصابت مصر في عهد المستنصر بسبب انخفاض مياه النيل لـ 7 سنوات.","a":103,"p":[101,102,104,105,86,87,88,89]},{"q":"المناطق التي ضمها الفاطميون لنفوذهم في العصر الذهبي لرفع مكانتهم الدينية والسياسية في العالم الإسلامي.","a":104,"p":[101,102,103,105,86,87,88,89]},{"q":"أحد أكبر وأشهر المساجد الفاطمية بالقاهرة التاريخية ويعكس الفنون المعمارية الفاطمية.","a":105,"p":[101,102,103,104,86,87,88,89]}]},{"name":"الرابع: مصر في عصر الأيوبيين والمماليك","id":"L12","items":[{"q":"مؤسس الدولة الأيوبية، قاهر الصليبيين في معركة حطين الخالدة (583 هـ) ومحرر بيت المقدس.","a":106,"p":[107,108,109,110,46,40,79,80]},{"q":"حاكم حصن الكرك الصليبي الغادر الذي اعتدى على قافلة الحجاج المسلمين وقتله صلاح الدين بيده.","a":107,"p":[106,108,109,110,46,40,79,80]},{"q":"الملك الأيوبي الذي واجه الحملة الصليبية الخامسة على دمياط، واضطر لتسليم دمياط ثم حررها.","a":108,"p":[106,107,109,110,46,40,79,80]},{"q":"سلطان المماليك الذي قاد المسلمين في معركة عين جالوت (658 هـ) وقضى على الخطر المغولي وحمى العالم الإسلامي.","a":109,"p":[106,107,108,110,46,40,79,80]},{"q":"من أعظم سلاطين المماليك، استعادا إمارات صليبية كبرى (أنطاكية وحصن الأكراد) وأحييا الخلافة بالعباسية بالقاهرة.","a":110,"p":[106,107,108,109,46,40,79,80]},{"q":"المعركة الفاصلة التي دمر فيها صلاح الدين الأيوبي الجيش الصليبي وأسر ملك بيت المقدس وأرناط.","a":111,"p":[112,113,114,115,86,87,88,89]},{"q":"المعركة التاريخية بفلسطين بين المماليك والمغول، أنقذت الحضارة الإسلامية وأوقفت الزحف المغولي.","a":112,"p":[111,113,114,115,86,87,88,89]},{"q":"المعركة التي هزم فيها الأيوبيون والمماليك الحملة الصليبية السابعة وأسروا ملك فرنسا لويس التاسع بدار ابن لقمان.","a":113,"p":[111,112,114,115,86,87,88,89]},{"q":"حررها صلاح الدين الأيوبي بعد 91 عاماً من الاحتلال الصليبي وعامل أهلها وحُماتها بالتسامح الخالد.","a":114,"p":[111,112,113,115,86,87,88,89]},{"q":"شهدت نزول الحملات الصليبية (الخامسة والسابعة) كمفتاح لفتح مصر وتم دحر الصليبيين وتدمير حصونها.","a":115,"p":[111,112,113,114,86,87,88,89]}]}]},{"term":"الفصل الدراسي الثاني","name":"الحضارة الإسلامية وإسهاماتها","uname":"الوحدة الرابعة","lessons":[{"name":"الأول: النظام السياسي والإداري في الحضارة الإسلامية","id":"L13","items":[{"q":"رئيس الدولة الإسلامية الأعلى، يتولى إقامة الدين وسياسة الدنيا والحفاظ على أمن الدولة والمواطنين.","a":116,"p":[40,117,118,119,120,121,122,123]},{"q":"مؤسس نظام الدواوين (ديوان الجند، ديوان الخراج)، ونظام الحسبة، وتقسيم الولاية للإدارات.","a":40,"p":[116,117,118,119,120,121,122,123]},{"q":"من أشهر من رتب ونظم أجهزة الشرطة والإدارة في العصر الأموي لحفظ الأمن والاستقرار.","a":117,"p":[116,40,118,119,120,121,122,123]},{"q":"الموظف المكلف بمراقبة الأسواق، والموازين، والمكاييل، والآداب العامة والمباني في المدن الإسلامية.","a":118,"p":[116,40,117,119,120,121,122,123]},{"q":"أعلى منصب قضائي في الدولة الإسلامية (يماثل وزير العدل)، يختار القضاة ويشرف على الأحكام.","a":119,"p":[116,40,117,118,120,121,122,123]},{"q":"من أوائل الدواوين التي أنشأها عمر بن الخطاب لتسجيل أسماء الجنود وأعطياتهم وضبط إيرادات الأراضي.","a":124,"p":[125,126,127,128,129,130,131,132]},{"q":"أول معركة بحرية كبرى في البحر المتوسط انتصر فيها الأسطول الإسلامي على الأسطول البيزنطي.","a":125,"p":[124,126,127,128,129,130,131,132]},{"q":"المقر الإداري لكل ولاية إسلامية لتنفيذ الأحكام وحفظ الأمن الداخلي ورعاية الرعية.","a":126,"p":[124,125,127,128,129,130,131,132]},{"q":"النظام الدفاعي والحربي الذي وضعه الأمويون والعباسيون لحماية شواطئ ومدن الإسلام من الغارات البحرية.","a":127,"p":[124,125,126,128,129,130,131,132]},{"q":"دور صناعة السفن الإسلامية (الترسانة البحرية) لتجهيز الأساطيل الحربية والتجارية.","a":128,"p":[124,125,126,127,129,130,131,132]}]},{"name":"الثاني: النظام المالي في الحضارة الإسلامية","id":"L14","items":[{"q":"الخليفة الأموي الذي قام بـ 'تعريب النقود' وسك أول دينار ذهبي إسلامي خالص بدلاً من البيزنطي.","a":120,"p":[121,122,123,133,116,40,117,118]},{"q":"الأمين المكلف بإدارة موارد الدولة المالية ومصروفاتها وإعداد التوازنات المالية بالإقليم.","a":121,"p":[120,122,123,133,116,40,117,118]},{"q":"الخليفة العادل الذي رد المظالم لبيت المال ونظم الخراج والجزية بالعدل فأفاض الخير في دولته.","a":122,"p":[120,121,123,133,116,40,117,118]},{"q":"الموظفون المسؤولون عن مساحات الأراضي وتقدير ومساحة المحاصيل وجباية أموال الخراج.","a":123,"p":[120,121,122,133,116,40,117,118]},{"q":"لعبوا دوراً في أداء الزكاة والعشور التجارية ونقل النظام المالي الإسلامي لشرق آسيا وإفريقيا.","a":133,"p":[120,121,122,123,116,40,117,118]},{"q":"المؤسسة المالية المركزية للدولة الإسلامية المسؤولة عن جمع الإيرادات (الزكاة، الخراج، الجزية) وتوزيع المصروفات.","a":129,"p":[130,131,132,134,124,125,126,127]},{"q":"المؤسسة المتخصصة في ضرب وصنع الدنانير الذهبية والدراهم الفضية والفلوس النحاسية بالإسلام.","a":130,"p":[129,131,132,134,124,125,126,127]},{"q":"الأراضي الزجاجية والزراعية الخصبة التي فتحت صلحاً أو عنوة وكانت المورد المالي الأكبر لبيت المال.","a":131,"p":[129,130,132,134,124,125,126,127]},{"q":"المسارات التي فرضت عليها 'العشور التجارية' (الجمارك) على بضائع التجار غير المسلمين.","a":132,"p":[129,130,131,134,124,125,126,127]},{"q":"المواقع الاستخراجية للذهب والفضة والمعادن التي خضعت لضريبة الركاز (الخمس) لبيت المال.","a":134,"p":[129,130,131,132,124,125,126,127]}]},{"name":"الثالث: الحياة الاقتصادية والاجتماعية في الحضارة الإسلامية","id":"L15","items":[{"q":"كبار تجار التوابل والبهارات في العصرين الأيوبي والمماليكي، نسّقوا حركة التجارة بين الشرق والغرب عبر البحر الأحمر.","a":135,"p":[136,137,138,139,116,40,117,118]},{"q":"التنظيمات الحرفية المسؤولة عن رعاية أبناء كل مهنة وتحديد الأسعار وجودة المنتجات ومساعدة الأعضاء.","a":136,"p":[135,137,138,139,116,40,117,118]},{"q":"الكادر الطبي والاجتماعي الذي قدم العلاج المجاني والإعاشة للفقراء والمرضى بكافة مدن الإسلام.","a":137,"p":[135,136,138,139,116,40,117,118]},{"q":"عاشوا في ظل الحضارة الإسلامية بكامل حريتهم الدينية والاجتماعية وشاركوا في الإدارة والعلوم.","a":138,"p":[135,136,137,139,116,40,117,118]},{"q":"طوروا شبكات الري والصناعات الجلدية والنسيجية وصناعة الورق الكاغد ونقلوها للعالم.","a":139,"p":[135,136,137,138,116,40,117,118]},{"q":"أعظم منشأة مائية وهندسية لقياس مستوى فيضان النيل وتقدير الضرائب الزراعية بدقة بالغة.","a":140,"p":[141,142,143,144,124,125,126,127]},{"q":"منشأة مائية رائعة ببلاد الأندلس كفلت تنظيم توزيع مياه الري على الأراضي الزراعية بعبقرية هندسية.","a":141,"p":[140,142,143,144,124,125,126,127]},{"q":"المصانع الإسلامية لصناعة الورق التي انتقلت من سمرقند إلى بغداد والقاهرة والأندلس ومنها لأوروبا.","a":142,"p":[140,141,143,144,124,125,126,127]},{"q":"أكبر مستشفى ومؤسسة علاجية وتعليمية خُصصت لعلاج كافة الأمراض بالمجان في العصر المملوكي.","a":143,"p":[140,141,142,144,124,125,126,127]},{"q":"المراكز التجارية الكبرى بالمدن الإسلامية (مثل خان الخليلي) لتجميع وتصدير المنتجات العالمية.","a":144,"p":[140,141,142,143,124,125,126,127]}]},{"name":"الرابع: الحياة العلمية والفنون والعمارة في الحضارة الإسلامية","id":"L16","items":[{"q":"عالم الفيزياء والبصريات الشهير ومؤسس علم الضوء، ومخترع الكاميرا (الخزانة ذات الثقب).","a":145,"p":[146,147,148,149,116,40,117,118]},{"q":"أبو الكيمياء الإسلامية، أول من اعتمد على التجربة والعمل المكتبر واستحضر الحوامض والمعادن.","a":146,"p":[145,147,148,149,116,40,117,118]},{"q":"مؤسس علم الجبر ومخترع الصفر، واضع الأرقام والحسابات التي بني عليها الرياضيات الحديثة.","a":147,"p":[145,146,148,149,116,40,117,118]},{"q":"أعظم علماء النبات والصيدلة، صاحب كتاب 'الجامع لمفردات الأدوية والأغذية'.","a":148,"p":[145,146,147,149,116,40,117,118]},{"q":"مؤسس علم الاجتماع (عمران البشري) وصاحب المقدمة التاريخية الشهيرة في تحليل التاريخ والمجتمعات.","a":149,"p":[145,146,147,148,116,40,117,118]},{"q":"أكبر مجمع علمي ومكتبة ودار ترجمة ونشر أنشأها العباسيون (الرشيد والمأمون) لنقل علوم العالم.","a":150,"p":[151,152,153,154,124,125,126,127]},{"q":"أقدم جامعة ومؤسسة تعليمية مستمرة في العالم أسستها فاطمة الفهرية بنواحي المغرب.","a":151,"p":[150,152,153,154,124,125,126,127]},{"q":"تحفة العمارة الإسلامية الخالدة التي بناها الخليفة الأموي عبد الملك بن مروان بالقدس الشريف.","a":152,"p":[150,151,153,154,124,125,126,127]},{"q":"أقوى المنشآت والحصون العسكرية في مصر، بُنيت على جبل المقطم لحماية العاصمة ومقر الحكم.","a":153,"p":[150,151,152,154,124,125,126,127]},{"q":"هرم العمارة الإسلامية والمملوكية، جمعت بين تدريس المذاهب الأربعة وروعة التصميم الهندسي.","a":154,"p":[150,151,152,153,124,125,126,127]}]}]}]};
+var ANS = D.answers, UNITS = D.units;
+var currentSession = {items:[], idx:0, answers:[], label:''};
+var lastResult = null;
+var nav = {term:null, unit:null};
+
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d];});}
+function pct(a,b){return b? Math.round(a*100/b):0;}
+function el(id){return document.getElementById(id);}
+var IC={
+term:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#c9962b" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
+unit:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#c9962b" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v18h4.5A2.5 2.5 0 0 0 20 18.5z"/></svg>',
+book:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#c9962b" stroke-width="1.7" stroke-linejoin="round"><path d="M12 6.5C10 5 7.5 4.6 5 5v13c2.5-.4 5 0 7 1.5 2-1.5 4.5-1.9 7-1.5V5c-2.5-.4-5 0-7 1.5z"/><path d="M12 6.5v13"/></svg>',
+target:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#c9962b" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/></svg>'
+};
+
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function go(name){
+  var all=document.querySelectorAll(".screen");
+  for(var i=0;i<all.length;i++) all[i].classList.remove("on");
+  el("s-"+name).classList.add("on");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+var lessonIndex={}, unitOfLesson={};
+UNITS.forEach(function(u){u.lessons.forEach(function(l){lessonIndex[l.id]=l; unitOfLesson[l.id]=u;});});
+function uTotal(u){return u.lessons.reduce(function(s,l){return s+l.items.length;},0);}
+/* terms */
+var TERMS=[];
+UNITS.forEach(function(u,ui){
+  var t=null;
+  for(var i=0;i<TERMS.length;i++) if(TERMS[i].name===u.term) t=TERMS[i];
+  if(!t){t={name:u.term,units:[]};TERMS.push(t);}
+  t.units.push(ui);
+});
+function termTotal(t){return t.units.reduce(function(s,ui){return s+uTotal(UNITS[ui]);},0);}
+function lessonShort(l){return "الدرس "+l.name.split(":")[0].trim();}
+function lessonTitle(l){
+  var n=l.name.split(":");
+  return "الدرس "+n[0].trim()+" — "+(n[1]||"").trim();
+}
+/* ---------- home content ---------- */
+function renderHome(){
+  var h="";
+  TERMS.forEach(function(t,ti){
+    h+='<div class="unit open" style="margin:10px 0">';
+    h+='<div class="uh" onclick="openPickerTerm('+ti+')">'+IC.term+'';
+    h+='<div class="t"><b>'+t.name+'</b><small>'+ar(t.units.length)+' وحدات · '+ar(termTotal(t))+' سؤالاً</small></div>';
+    h+='<span class="ar" style="color:var(--gold);font-size:1.3em">←</span></div>';
+    h+='<div class="ub">';
+    t.units.forEach(function(ui){
+      h+='<button class="lesson-btn" onclick="openPickerUnit('+ti+','+ui+')">';
+      h+='<span class="n">'+UNITS[ui].uname+'</span>';
+      h+='<span style="flex:1">'+UNITS[ui].name+'</span>';
+      h+='<span class="cnt">'+ar(uTotal(UNITS[ui]))+' سؤال</span></button>';
+    });
+    h+='</div></div>';
+  });
+  el("homeUnits").innerHTML=h;
+}
+/* ---------- picker: term -> unit -> lesson ---------- */
+function openPicker(){nav={term:null,unit:null};renderPicker();go("picker");}
+function openPickerTerm(ti){nav={term:ti,unit:null};renderPicker();go("picker");}
+function openPickerUnit(ti,ui){nav={term:ti,unit:ui};renderPicker();go("picker");}
+function renderPicker(){
+  var t=el("pickTitle"), s=el("pickSub"), b=el("pickBody"), c=el("crumb"), h="";
+  if(nav.term===null){
+    c.innerHTML='<a onclick="go(\'home\')">الرئيسية</a>';
+    t.textContent="اختار الفصل الدراسي";
+    s.textContent="الترم الأول والثاني — كل واحد وحدتان.";
+    TERMS.forEach(function(tm,ti){
+      h+='<button class="bigbtn" onclick="openPickerTerm('+ti+')">'+IC.term+'';
+      h+='<div><b>'+tm.name+'</b><small>'+ar(tm.units.length)+' وحدات · '+ar(termTotal(tm))+' سؤالاً · '+ar(tm.units.reduce(function(x,ui){return x+UNITS[ui].lessons.length;},0))+' دروس</small></div>';
+      h+='<span class="ar">←</span></button>';
+    });
+  } else if(nav.unit===null){
+    var tm=TERMS[nav.term];
+    c.innerHTML='<a onclick="go(\'home\')">الرئيسية</a> › <a onclick="openPickerTerm('+nav.term+')">'+tm.name+'</a>';
+    t.textContent="اختار الوحدة";
+    s.textContent=tm.name+" — "+ar(tm.units.length)+" وحدات.";
+    tm.units.forEach(function(ui){
+      h+='<button class="bigbtn" onclick="openPickerUnit('+nav.term+','+ui+')">'+IC.unit+'';
+      h+='<div><b>'+UNITS[ui].uname+" — "+UNITS[ui].name+'</b><small>'+ar(UNITS[ui].lessons.length)+' دروس · '+ar(uTotal(UNITS[ui]))+' سؤالاً</small></div>';
+      h+='<span class="ar">←</span></button>';
+    });
+  } else {
+    var u=UNITS[nav.unit], tm2=TERMS[nav.term];
+    c.innerHTML='<a onclick="go(\'home\')">الرئيسية</a> › <a onclick="openPickerTerm('+nav.term+')">'+tm2.name+'</a> › <a onclick="openPickerUnit('+nav.term+','+nav.unit+')">'+u.uname+'</a>';
+    t.textContent="اختار الدرس";
+    s.textContent=u.uname+" — "+u.name+" · "+ar(uTotal(u))+" سؤالاً.";
+    u.lessons.forEach(function(l){
+      h+='<button class="bigbtn small" onclick="startLesson(\''+l.id+'\')">'+IC.book+'';
+      h+='<div><b>'+lessonShort(l)+'</b><small>'+(l.name.split(":")[1]||"").trim()+'</small></div>';
+      h+='<span class="cnt" style="margin-inline-start:auto;color:var(--gold);font-weight:700;font-size:.85em;white-space:nowrap">'+ar(l.items.length)+' سؤال</span></button>';
+    });
+    h+='<button class="bigbtn" style="border-color:var(--gold);background:linear-gradient(90deg,#fff8e6,#fff)" onclick="startUnit('+nav.unit+')">'+IC.target+'';
+    h+='<div><b>الوحدة كاملة</b><small>مراجعة '+u.uname+" كلها</small></div>";
+    h+='<span class="cnt" style="margin-inline-start:auto;color:var(--gold);font-weight:700;white-space:nowrap">'+ar(uTotal(u))+' سؤال</span></button>';
+  }
+  b.innerHTML=h;
+}
+/* ---------- start sessions ---------- */
+function startLesson(lid){
+  var l=lessonIndex[lid], items=[];
+  l.items.forEach(function(q,i){items.push({l:lid,i:i});});
+  startSession(items, unitOfLesson[lid].uname+" · "+lessonTitle(l));
+}
+function startUnit(ui){
+  var items=[];
+  UNITS[ui].lessons.forEach(function(l){l.items.forEach(function(q,i){items.push({l:l.id,i:i});});});
+  startSession(items, UNITS[ui].uname+" — "+UNITS[ui].name);
+}
+function startAll(){
+  var items=[];
+  UNITS.forEach(function(u){u.lessons.forEach(function(l){l.items.forEach(function(q,i){items.push({l:l.id,i:i});});});});
+  startSession(items, "الوحدات الأربع كاملة");
+}
+</script>
+<script>
+/* ---------- session ---------- */
+function startSession(items, label, scope){
+  currentSession={items:items, idx:0, answers:[], label:label, scope:scope||label};
+  go("quiz"); renderQ();
+}
+function qOf(it){return lessonIndex[it.l].items[it.i];}
+function renderQ(){
+  var it=currentSession.items[currentSession.idx], q=qOf(it), l=lessonIndex[it.l];
+  el("qTag").textContent=lessonTitle(l);
+  el("qBar").style.width=(currentSession.idx/currentSession.items.length*100)+"%";
+  el("qCount").textContent=ar(currentSession.idx+1)+" / "+ar(currentSession.items.length);
+  el("qText").textContent=q.q;
+  var fb=el("qFb"); fb.className="fb"; fb.innerHTML="";
+  el("qNext").classList.add("hide");
+  var correct=ANS[q.a], wrongs=[];
+  q.p.forEach(function(x){if(ANS[x]!==correct&&wrongs.indexOf(ANS[x])<0)wrongs.push(ANS[x]);});
+  wrongs=shuffle(wrongs.slice()).slice(0,3);
+  var opts=shuffle([{t:correct,ok:true}].concat(wrongs.map(function(w){return {t:w,ok:false};})));
+  var keys=["أ","ب","ج","د"], h="";
+  opts.forEach(function(o,i){
+    h+='<button class="opt" data-ok="'+(o.ok?1:0)+'" onclick="pick(this,'+(o.ok?1:0)+')">';
+    h+='<span class="k">'+keys[i]+'</span><span>'+o.t+'</span></button>';
+  });
+  el("qOpts").innerHTML=h;
+}
+function pick(btn, ok){
+  var box=el("qOpts");
+  if(box.getAttribute("data-done")==="1") return;
+  box.setAttribute("data-done","1");
+  var it=currentSession.items[currentSession.idx], q=qOf(it), correct=ANS[q.a];
+  var btns=box.querySelectorAll(".opt");
+  for(var i=0;i<btns.length;i++){
+    var b=btns[i]; b.classList.add("done");
+    if(b.getAttribute("data-ok")==="1") b.classList.add("correct");
+    else if(b===btn) b.classList.add("wrong");
+    else b.classList.add("dim");
+  }
+  currentSession.answers.push({l:it.l,i:it.i,ok:!!ok});
+  var fb=el("qFb");
+  if(ok){ fb.className="fb on ok"; fb.innerHTML="إجابة صح ✓"; }
+  else{
+    fb.className="fb on no";
+    fb.innerHTML='الإجابة الصح: <span style="color:var(--green)">'+correct+'</span>';
+  }
+  var nx=el("qNext");
+  nx.classList.remove("hide");
+  nx.textContent=(currentSession.idx===currentSession.items.length-1)?"شوف النتيجة":"السؤال اللي بعده ←";
+  nx.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+function nextQ(){
+  el("qOpts").removeAttribute("data-done");
+  currentSession.idx++;
+  if(currentSession.idx>=currentSession.items.length){ showResult(); return; }
+  renderQ();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function askQuit(){
+  if(confirm("تحب تخرج من المراجعة؟ اللي جاوبته هيتلغي.")) go("home");
+}
+</script>
+<script>
+/* ---------- results ---------- */
+function showResult(){
+  var ans=currentSession.answers, total=ans.length;
+  var ok=ans.filter(function(a){return a.ok;}).length;
+  var p=pct(ok,total);
+  lastResult={ok:ok,total:total,pct:p,label:currentSession.label,scope:currentSession.scope||currentSession.label,date:new Date()};
+  el("resTitle").textContent=(p>=60?"مبروك! خلّصت المراجعة":"خلّصت المراجعة — محتاج مراجعة كمان");
+  var ring=el("ring"); ring.style.setProperty("--p",p);
+  el("resPct").textContent=ar(p)+"٪";
+  el("resStats").innerHTML=
+    '<div><b>'+ar(ok)+'</b><small>إجابة صح</small></div>'+
+    '<div><b class="bad">'+ar(total-ok)+'</b><small>إجابة غلط</small></div>'+
+    '<div><b>'+ar(total)+'</b><small>إجمالي الأسئلة</small></div>';
+  /* per lesson */
+  var by={}, order=[];
+  ans.forEach(function(a){
+    if(!by[a.l]){by[a.l]={ok:0,n:0};order.push(a.l);}
+    by[a.l].n++; if(a.ok) by[a.l].ok++;
+  });
+  var rows='<tr><th>الدرس</th><th>صح</th><th>غلط</th><th>النسبة</th><th></th></tr>';
+  order.forEach(function(lid){
+    var s=by[lid], pc=pct(s.ok,s.n), col=pc>=60?"var(--green)":"var(--red)";
+    rows+='<tr><td>'+lessonTitle(lessonIndex[lid])+'<br><small style="color:var(--muted)">'+unitOfLesson[lid].uname+'</small></td>'+
+      '<td class="good">'+ar(s.ok)+'</td><td class="'+(s.n-s.ok?"bad":"")+'">'+ar(s.n-s.ok)+'</td>'+
+      '<td>'+ar(pc)+'٪</td><td><div class="mbar"><i style="width:'+pc+'%;background:'+col+'"></i></div></td></tr>';
+  });
+  el("resTable").innerHTML=rows;
+  /* note */
+  var note="";
+  if(p<60){
+    var weak=order.map(function(lid){return {lid:lid,p:pct(by[lid].ok,by[lid].n)};})
+      .filter(function(x){return x.p<60;}).sort(function(a,b){return a.p-b.p;}).slice(0,3);
+    note='<div class="note"><b>لسه محتاج مراجعة.</b> النسبة أقل من ٦٠٪، فمفيش شهادة في المحاولة دي — ارجع للمذكرة وراجع الدروس دي الأول: ';
+    note+=weak.map(function(w){return lessonTitle(lessonIndex[w.lid])+" ("+ar(w.p)+"٪)";}).join(" · ");
+    note+='. وبعدها اضغط «أعد الأسئلة اللي غلطت فيها بس».</div>';
+  } else {
+    note='<div class="note"><b>شغل ممتاز.</b> تقدر تعمل شهادة تقدير باسمك من الزرار اللي تحت، أو تعيد الأسئلة اللي غلطت فيها بس.</div>';
+  }
+  el("resNote").innerHTML=note;
+  el("certBtn").classList.toggle("hide", p<60);
+  el("retryWrong").classList.toggle("hide", (total-ok)===0);
+  go("result");
+}
+function retryWrong(){
+  var wrong=currentSession.answers.filter(function(a){return !a.ok;});
+  if(!wrong.length){return;}
+  startSession(wrong.map(function(a){return {l:a.l,i:a.i};}), "إعادة الأسئلة الغلط", (lastResult&&lastResult.scope)||"");
+}
+/* ---------- certificate ---------- */
+function buildCert(){
+  var nm=(el("stName").value||"").trim();
+  if(!lastResult){el("certHint").textContent="لازم تخلّص مراجعة الأول.";return;}
+  if(lastResult.pct<60){el("certHint").textContent="الشهادة بتتفتح من ٦٠٪ وطالع.";return;}
+  if(!nm){el("certHint").textContent="اكتب اسم الطالب الأول.";el("stName").focus();return;}
+  try{localStorage.setItem("hj_student_name",nm);}catch(e){}
+  var d=lastResult.date, ds="";
+  try{ds=d.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"});}
+  catch(e){ds=d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear();}
+  el("certHint").textContent="";
+  el("certBox").innerHTML=
+   '<div class="cert"><div class="inner">'+
+   '<div style="font-size:1.7em;color:var(--gold)">★</div>'+
+   '<div class="st">دروس حجاج — منصة المراجعة الإلكترونية</div>'+
+   '<h2>شهادة تقدير</h2>'+
+   '<div class="lines">تُمنح هذه الشهادة إلى</div>'+
+   '<div class="nm">'+nm+'</div>'+
+   '<div class="lines">لاجتيازه مراجعة «مَن يكون؟» و«الغزوات والمواقع»<br>تاريخ الصف الثاني الثانوي</div>'+
+   '<div style="color:#6b7c8c;font-size:.88em;margin-bottom:6px">'+lastResult.scope+'</div>'+
+   '<div class="sc">'+ar(lastResult.pct)+'٪</div>'+
+   '<div class="lines">بدرجة '+ar(lastResult.ok)+' من '+ar(lastResult.total)+' — بتاريخ '+ds+'</div>'+
+   '<div class="seal">دروس<br>حجاج</div>'+
+   '<div class="sg"><div><b>أ. حجاج أحمد عبد النبي</b>معلم بالأزهر الشريف<br>خبير مايكروسوفت</div>'+
+   '<div><b>واتساب</b><span style="direction:ltr;display:inline-block">01004115026</span></div></div>'+
+   '</div></div>';
+  el("certBox").scrollIntoView({behavior:"smooth",block:"start"});
+}
+/* ---------- init ---------- */
+renderHome();
+try{var sn=localStorage.getItem("hj_student_name"); if(sn) el("stName").value=sn;}catch(e){}
+</script>
+</body>
+</html>

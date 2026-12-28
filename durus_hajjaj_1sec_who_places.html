@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e6b5e">
+<title>التاريخ — الصف الأول الثانوي · مَن يكون؟ والمواقع والمدن</title>
+<style>
+
+:root{
+  --ink:#1d2b2a; --muted:#6d7c79; --teal:#0e6b5e; --teal-d:#0a4f45;
+  --line:#e0e4dc; --paper:#fffdf8; --bg:#f2efe6;
+  --ok:#1a7f4b; --okbg:#e9f6ee; --no:#b3392f; --nobg:#fceceb;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Noto Naskh Arabic","Segoe UI","Geeza Pro",Tahoma,system-ui,-apple-system,sans-serif;
+  font-size:17px; line-height:1.85; -webkit-tap-highlight-color:transparent;
+}
+#app{max-width:640px;margin:0 auto;padding:0 14px calc(26px + env(safe-area-inset-bottom))}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-user-select:none;user-select:none}
+h1,h2,p{margin:0}
+[hidden]{display:none !important}
+
+/* ---------- home ---------- */
+.hero{
+  background:linear-gradient(160deg,#0e6b5e,#0a4f45 70%); color:#f4f7f2;
+  border-radius:0 0 22px 22px; margin:0 -14px 18px; padding:26px 20px 22px;
+  box-shadow:0 6px 18px rgba(10,79,69,.18);
+}
+.kicker{font-size:13px;letter-spacing:.5px;color:#bcd9cf;margin-bottom:6px}
+.hero h1{font-size:23px;line-height:1.5;font-weight:700;margin-bottom:8px}
+.hero .sub{font-size:14.5px;color:#cfe4db;line-height:1.7}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 12px;font-size:13px;color:#eaf4ef}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid>.card:nth-child(3){grid-column:1 / -1}
+.card{
+  background:var(--paper); border:1.5px solid var(--line); border-radius:16px;
+  padding:14px 14px 13px; text-align:right; display:flex; flex-direction:column; gap:2px;
+  box-shadow:0 1px 2px rgba(29,43,42,.04); transition:transform .08s ease, border-color .15s ease;
+  min-height:104px;
+}
+.card:active{transform:scale(.985);border-color:#c3ccc3}
+.card .num{font-size:26px;font-weight:700;color:var(--teal);line-height:1.2}
+.card .num small{font-size:13px;font-weight:400;color:var(--muted);margin-inline-start:3px}
+.card .t{font-size:16.5px;font-weight:700}
+.card .d{font-size:13px;color:var(--muted);line-height:1.6}
+.btn{
+  display:block;width:100%;background:var(--paper);border:1.5px solid var(--line);
+  border-radius:14px;padding:14px 16px;font-size:17px;font-weight:600;text-align:center;
+  min-height:52px;margin-top:10px;
+}
+.btn:active{transform:scale(.99)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 3px 10px rgba(14,107,94,.22)}
+.btn.primary:active{background:var(--teal-d)}
+.btn.big{padding:17px 16px;font-size:18px;margin-top:12px}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin-top:14px}
+.foot{text-align:center;color:#93a09c;font-size:12.5px;margin-top:22px;padding-top:12px;border-top:1px solid var(--line)}
+.foot a{color:var(--teal);text-decoration:none;border-bottom:1px solid #bcd9cf}
+
+/* ---------- play ---------- */
+.ptop{display:flex;align-items:center;gap:10px;padding:10px 0 8px;position:sticky;top:0;z-index:8;background:var(--bg)}
+.ptop .backarrow{font-size:16px;margin-inline-end:4px}
+.leavebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fdf4e6;border:1.5px solid #ecd6ae;border-radius:12px;padding:9px 12px;margin:0 0 10px;font-size:14px;color:#6b5323}
+.leavebar .leavetxt{flex:1 1 100%;line-height:1.6}
+.leavebar button{border-radius:10px;padding:7px 14px;font-size:14px;font-weight:700;min-height:38px;border:1.5px solid #e3cfa8;background:#fff;color:#6b5323}
+.leavebar .leaveyes{background:#b3392f;border-color:#b3392f;color:#fff}
+@media (max-width:360px){.leavebar{font-size:13px}.leavebar button{padding:6px 11px;min-height:36px}}
+.ptop .quit{font-size:14px;color:var(--muted);padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--paper)}
+.ptop .spacer{flex:1}
+.chip{font-size:12.5px;background:#e7efe9;color:#2c5a4f;border-radius:999px;padding:4px 11px;font-weight:600;white-space:nowrap}
+.counter{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pbar{height:7px;background:#e3e7df;border-radius:999px;overflow:hidden;margin:2px 0 14px}
+.pbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0e6b5e,#3fa48f);border-radius:999px;transition:width .25s ease}
+.qcard{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:16px 15px 15px;box-shadow:0 2px 6px rgba(29,43,42,.05)}
+.qtext{font-size:18px;line-height:1.95;font-weight:600;margin-bottom:14px;word-wrap:break-word;overflow-wrap:break-word}
+.qtext .qnum{color:var(--muted);font-weight:400;font-size:14px;display:block;margin-bottom:4px}
+
+/* answer widgets */
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tfbtn{
+  border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:16px 8px;
+  font-size:18px;font-weight:700;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+}
+.tfbtn small{font-size:12px;font-weight:400;color:var(--muted)}
+.opt{
+  display:flex;align-items:flex-start;gap:10px;width:100%;text-align:right;
+  background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:12px 12px;
+  margin-bottom:9px;font-size:16.5px;line-height:1.75;min-height:52px;
+}
+.opt .b{flex:0 0 26px;height:26px;border-radius:50%;background:#eef1ea;color:#4a5a55;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.opt .tx{flex:1;word-wrap:break-word;overflow-wrap:break-word}
+.opt.chosen{border-color:#8fa8a0}
+.opt.correct{background:var(--okbg);border-color:#8fcf9f}
+.opt.correct .b{background:#bfe3c8;color:#135c37}
+.opt.wrong{background:var(--nobg);border-color:#e2a9a3}
+.opt.wrong .b{background:#f2c7c3;color:#8d2b22}
+.opt[disabled]{cursor:default}
+.ka{display:flex;gap:8px;align-items:stretch}
+.ka input{
+  flex:1;min-width:0;font-family:inherit;font-size:16.5px;line-height:1.7;padding:12px;
+  border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);
+}
+.ka input:focus{outline:2px solid #bcd9cf;border-color:#8fb8ac}
+.ka button{flex:0 0 auto;background:var(--teal);color:#fff;border-radius:12px;padding:0 18px;font-weight:700;font-size:16px;min-height:52px}
+.linkbtn{display:inline-block;margin-top:10px;font-size:14px;color:var(--teal);text-decoration:underline;text-underline-offset:3px;background:none;padding:4px 0}
+.selfrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.selfrow button{border-radius:12px;padding:13px 8px;font-size:15.5px;font-weight:700;border:1.5px solid var(--line);background:#fff;min-height:52px}
+.selfrow .yes{border-color:#9fd0ae;background:var(--okbg);color:#14603a}
+.selfrow .no{border-color:#e2b1ab;background:var(--nobg);color:#8d2b22}
+
+/* feedback */
+.fb{margin-top:14px;border-radius:14px;padding:12px 13px;font-size:15.5px;line-height:1.9;border:1.5px solid}
+.fb.ok{background:var(--okbg);border-color:#a9d8b6}
+.fb.no{background:var(--nobg);border-color:#e5b3ad}
+.fb.info{background:#f1f4ee;border-color:#d8ded4}
+.fb .v{font-weight:700;font-size:16px;margin-bottom:6px}
+.fb.ok .v{color:var(--ok)} .fb.no .v{color:var(--no)}
+.fb .lbl{color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:.3px;margin-bottom:2px}
+.fb .body{color:#25332f}
+.nextwrap{margin-top:14px}
+
+/* ---------- result ---------- */
+.result{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:20px 16px;text-align:center;box-shadow:0 2px 8px rgba(29,43,42,.06)}
+.scorebig{font-size:46px;font-weight:700;color:var(--teal);line-height:1.15;font-variant-numeric:tabular-nums}
+.scorebig .of{font-size:20px;color:var(--muted);font-weight:400}
+.pct{font-size:15px;color:var(--muted);margin-top:2px}
+.verdict{font-size:19px;font-weight:700;margin-top:10px}
+.verdict-sub{font-size:14px;color:var(--muted);margin-top:2px;line-height:1.7}
+.bd{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.bd span{background:#f0f3ec;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13.5px;color:#41524d}
+details.review{margin-top:16px;text-align:right;border:1.5px solid var(--line);border-radius:14px;padding:0 13px;background:#fbfcf9}
+details.review summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+details.review summary::-webkit-details-marker{display:none}
+details.review summary::after{content:"\25BE";color:var(--muted)}
+details.review[open] summary::after{content:"\25B4"}
+.wr{padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.8}
+.wr .wq{font-weight:600}
+.wr .wa{color:var(--ok);font-size:14.5px;margin-top:3px}
+@media (max-width:360px){
+  .qtext{font-size:17px}
+  .hero h1{font-size:21px}
+  .grid{gap:8px}
+  .card{padding:12px 11px}
+  .scorebig{font-size:40px}
+}
+/* ---------- student name ---------- */
+.namerow{margin:0 0 14px}
+.namerow label{display:block;font-size:13.5px;color:var(--muted);margin-bottom:6px;font-weight:600}
+.namerow input{
+  width:100%;font-family:inherit;font-size:17px;line-height:1.6;padding:13px 14px;
+  border:1.5px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);
+}
+.namerow input:focus{outline:2px solid #bcd9cf;border-color:#8fb8ac}
+
+/* ---------- certificate ---------- */
+.cert{
+  background:var(--paper);
+  border:2px solid #d9c07a;
+  border-radius:18px;
+  padding:5px;
+  box-shadow:0 3px 14px rgba(29,43,42,.08);
+}
+.cert-inner{
+  border:1px solid #e6d9ae;
+  border-radius:14px;
+  padding:20px 16px 16px;
+  text-align:center;
+  background:
+    radial-gradient(circle at 50% 0%, #fffdf3 0%, #fffdf8 60%);
+}
+.cert-kicker{
+  display:inline-block;font-size:13px;font-weight:700;color:#8a6b1f;letter-spacing:1px;
+  background:#fbf3d8;border:1px solid #ecdca6;border-radius:999px;padding:3px 14px;margin-bottom:10px;
+}
+.cert-title{font-size:24px;font-weight:700;color:var(--teal);margin-bottom:10px}
+.cert-lead{font-size:14px;color:var(--muted);margin-bottom:4px}
+.cert-name{
+  font-size:26px;font-weight:700;line-height:1.6;margin:2px 0 10px;
+  padding:2px 10px 6px;border-bottom:2px dotted #d9c07a;display:inline-block;min-width:60%;
+}
+.cert-body{font-size:15.5px;line-height:1.9;color:#33433f;margin:0 auto 12px;max-width:34em}
+.cert-score{
+  display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:center;
+  background:#f2f7f3;border:1.5px solid #cfe4d6;border-radius:14px;padding:8px 16px;font-size:16px;
+}
+.cert-score b{font-size:22px;color:var(--teal)}
+.cert-scope{font-size:13px;color:#8a6b1f;background:#fbf3d8;border:1px solid #ecdca6;border-radius:999px;display:inline-block;padding:2px 12px;margin-top:10px}
+.cert-date{font-size:13.5px;color:var(--muted);margin-top:10px}
+.cert-sign{margin-top:16px;padding-top:12px;border-top:1px solid #ece3c6}
+.cert-sign-name{font-size:16.5px;font-weight:700;color:#2a3b37}
+.cert-sign-role{font-size:13px;color:var(--muted);margin-top:2px}
+.cert-foot{
+  margin-top:14px;padding-top:10px;border-top:1px solid #ece3c6;
+  font-size:12px;color:#8a9a95;line-height:1.8;
+}
+.cert-foot a{color:inherit;text-decoration:none}
+.cert-name-input{margin-top:6px;display:flex;gap:8px;justify-content:center;align-items:stretch;max-width:400px;margin-left:auto;margin-right:auto}
+.cert-name-input input{
+  flex:1;min-width:0;width:auto;font-family:inherit;font-size:16px;padding:10px 12px;text-align:center;
+  border:1.5px dashed #d9c07a;border-radius:12px;background:#fffdf3;color:var(--ink);
+}
+
+/* ---------- below 50 ---------- */
+.fail{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:20px 16px;text-align:center;box-shadow:0 2px 8px rgba(29,43,42,.05)}
+.fail h2{font-size:20px;margin-bottom:8px;color:#8d3b2f}
+.fail-score{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:10px}
+.fail p{font-size:15px;color:#41524d;line-height:1.9;margin-bottom:10px}
+.fail-list{list-style:none;padding:0;margin:0 0 12px;text-align:right}
+.fail-list li{
+  display:flex;justify-content:space-between;gap:10px;align-items:center;
+  background:#fbf6f4;border:1px solid #eddcd7;border-radius:12px;padding:9px 12px;margin-bottom:8px;font-size:15px;
+}
+.fail-list li b{color:#8d3b2f;font-size:14px;white-space:nowrap}
+.fail-list li.top{background:#fdeeea;border-color:#e8c4bb}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.btnrow .btn{margin-top:0}
+
+.cert-name-input input:focus{outline:2px solid #bcd9cf;border-color:#d9c07a}
+.cert-name-input button{flex:0 0 auto;background:var(--teal);color:#fff;border-radius:12px;padding:0 16px;font-weight:700;font-size:15px;min-height:44px}
+.cert-edit{font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;margin-top:4px;background:none;border:0}
+@media (max-width:360px){
+  .cert-score{font-size:14px;padding:7px 12px;gap:6px}
+  .cert-score b{font-size:19px}
+  .cert-title{font-size:21px}
+  .cert-name{font-size:23px}
+}
+@media print{
+  @page{margin:12mm}
+  body{background:#fff}
+  #app{max-width:none;padding:0}
+  #home,#play,.ptop,.pbar,.no-print,.hint{display:none !important}
+  #result{padding:0}
+  .cert{border:2px solid #d9c07a;box-shadow:none;page-break-inside:avoid}
+  .cert-inner{padding:26px 22px}
+  .cert-title{font-size:26px}
+  .cert-name{font-size:28px}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+.brand{display:flex;align-items:center;justify-content:center;gap:11px;margin:6px 0 14px}
+.brand-mark{
+  width:46px;height:46px;flex:0 0 46px;border-radius:13px;
+  background:linear-gradient(150deg,#0e6b5e,#0a4f45);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px rgba(10,79,69,.22);
+}
+.brand-mark svg{width:26px;height:26px;display:block;color:#fffdf8}
+.brand-text{text-align:right;line-height:1.3}
+.brand-name{font-size:19px;font-weight:700;color:var(--teal);letter-spacing:.2px}
+.brand-sub{font-size:11.5px;color:var(--muted);margin-top:1px}
+.brand-rule{height:2px;width:34px;background:#d9c07a;border-radius:2px;margin:6px 0 0}
+.brand-cert{flex-direction:column;gap:7px;margin:0 0 10px}
+.brand-cert .brand-text{text-align:center}
+.brand-cert .brand-rule{margin:5px auto 0}
+@media (max-width:360px){.brand-mark{width:42px;height:42px;flex-basis:42px;border-radius:12px}.brand-name{font-size:17.5px}}
+
+/* ---------- unit screen ---------- */
+.hero.small{padding:20px 18px 18px}
+.fail-scope{font-size:15px;color:var(--muted);margin-top:2px;margin-bottom:10px}
+.hero.small h1{font-size:20px;line-height:1.6}
+.hero.small .sub{margin-top:4px}
+@media (max-width:360px){
+  .ptop .quit{font-size:13px;padding:5px 9px}
+  .chip{font-size:11.5px;padding:3px 9px}
+  .hero.small h1{font-size:18px}
+}
+#unitgrid>.card:nth-child(3){grid-column:auto}
+.cert-edit{display:block;width:fit-content;margin:14px auto 0;padding:2px 6px}
+@media print{#unit{display:none !important}}
+
+
+
+/* ---------- overrides for this game ---------- */
+#termgrid>.card,#pickGrid>.card{grid-column:auto}
+@media print{#pick{display:none !important}}
+.cert-scope{display:block;width:fit-content;margin:10px auto 0}
+.seclegend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.seclegend span{background:#f0f3ec;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13.5px;color:#41524d}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- ============ HOME ============ -->
+  <section id="home">
+    <div class="brand" id="homeBrand"></div>
+    <div class="hero">
+      <div class="kicker">مراجعة تفاعلية</div>
+      <h1>التاريخ · الصف الأول الثانوي</h1>
+      <p class="sub">«مَن يكون؟» و«المواقع والمدن» · الترم الأول والثاني</p>
+      <div class="pills"><span class="pill">105 سؤال</span><span class="pill">15 درساً</span><span class="pill">4 وحدات</span><span class="pill">يعمل بدون إنترنت</span></div>
+    </div>
+    <div class="namerow">
+      <label for="stname">اسم الطالب</label>
+      <input id="stname" type="text" placeholder="اكتب اسمك هنا ليظهر في الشهادة" autocomplete="off" autocorrect="off" spellcheck="false">
+    </div>
+    <div class="grid" id="termgrid"></div>
+    <button class="btn primary big" id="playAll">كل الأسئلة — 105 سؤال بترتيب المنهج</button>
+    <p class="hint">اختر ترمًا، ثم وحدة، ثم درسًا. أو العب كل الأسئلة.</p>
+    <div class="foot">
+      دروس حجاج · التاريخ — الصف الأول الثانوي<br>
+      جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي<br>
+      واتساب <a href="https://wa.me/201004115026">01004115026</a>
+    </div>
+  </section>
+
+  <!-- ============ PICK ============ -->
+  <section id="pick" hidden>
+    <div class="ptop">
+      <button class="quit" id="pickHome"><span class="backarrow">⌂</span> الرئيسية</button>
+      <button class="quit" id="pickBack"><span class="backarrow">→</span> رجوع</button>
+      <span class="spacer"></span>
+      <span class="chip" id="pickchip"></span>
+    </div>
+    <div class="hero small">
+      <div class="kicker" id="pickKicker">اختر</div>
+      <h1 id="pickTitle"></h1>
+      <p class="sub" id="pickSub"></p>
+    </div>
+    <div class="grid" id="pickGrid"></div>
+    <button class="btn primary big" id="pickAll" hidden></button>
+    <p class="hint" id="pickHint"></p>
+    <div class="foot">
+      دروس حجاج · التاريخ — الصف الأول الثانوي<br>
+      واتساب <a href="https://wa.me/201004115026">01004115026</a>
+    </div>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="play" hidden>
+    <div class="ptop">
+      <button class="quit" id="quit"><span class="backarrow">→</span> الرئيسية</button>
+      <span class="spacer"></span>
+      <span class="chip" id="secchip"></span>
+      <span class="counter" id="counter"></span>
+    </div>
+    <div class="leavebar" id="leavebar" hidden>
+      <span class="leavetxt">سيضيع تقدمك في هذه المحاولة.</span>
+      <button class="leaveyes" id="leaveYes">اخرج</button>
+      <button class="leaveno" id="leaveNo">أكمل</button>
+    </div>
+    <div class="pbar"><i id="fill"></i></div>
+    <div class="qcard">
+      <div class="qtext" id="qtext"></div>
+      <div id="answer"></div>
+      <div id="feedback"></div>
+      <div class="nextwrap" id="nextwrap" hidden><button class="btn primary" id="next">السؤال التالي</button></div>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="result" hidden>
+    <div id="resultBody"></div>
+  </section>
+</div>
+<script id="qdata" type="application/json">{"terms":[{"id":"t1","title":"الترم الأول","short":"الترم الأول","units":[{"id":"t1u1","title":"الوحدة الأولى: مدخل لدراسة حضارات مصر والعالم القديم","short":"الوحدة الأولى","topic":"مدخل لدراسة حضارات مصر والعالم القديم","lessons":[{"id":"t1u1l1","title":"الدرس الأول: الحضارة والتاريخ","short":"الدرس الأول","topic":"الحضارة والتاريخ","items":[{"id":"t1u1l1-who-1","type":"who","q":"مؤرخ يوناني زار مصر في القرن الخامس ق.م وألف كتاب \"تمحيص الأخبار\" وخصص الجزء الثاني منه لمصر وجغرافيتها","a":"هيرودوت","options":["هيرودوت","الملك نعرمر (مينا)","مانيتون السمنودي","هوميروس"],"correct":0},{"id":"t1u1l1-who-2","type":"who","q":"أول مؤرخ مصري قديم حاول كتابة تاريخ مصر وقسمه إلى 30 أسرة حاكمة","a":"مانيتون السمنودي","options":["مانيتون السمنودي","أرسطو","هوميروس","هيرودوت"],"correct":0},{"id":"t1u1l1-who-3","type":"who","q":"مؤلف وفيلسوف أمريكي صاحب كتاب \"قصة الحضارة\" وعرف الحضارة بأنها نظام اجتماعي يعين الإنسان على الزيادة من إنتاجه الثقافي","a":"ويل ديورانت","options":["ويل ديورانت","هوميروس","أرسطو","الملك نعرمر (مينا)"],"correct":0},{"id":"t1u1l1-who-4","type":"who","q":"شاعر إغريقي صاحب ملحمتي \"الإلياذة والأوديسة\" اللتين تعدان مصدراً تاريخياً للمعلومات السياسية والاقتصادية للإغريق","a":"هوميروس","options":["هوميروس","هيرودوت","ويل ديورانت","مانيتون السمنودي"],"correct":0},{"id":"t1u1l1-who-5","type":"who","q":"فيلسوف يوناني أطلق عليه العرب لقب \"المعلم الأول\" لأنه بحث في علوم كثيرة إلى جانب الفلسفة","a":"أرسطو","options":["أرسطو","مانيتون السمنودي","الإنسان المصري (كفاح المصريين)","هوميروس"],"correct":0},{"id":"t1u1l1-place-1","type":"place","q":"بلاد شهدت أولى بدايات الحضارة الإنسانية في العالم قبل انتقلت للحضارة الغربية","a":"الشرق القديم (مصر والعراق وفارس)","options":["الشرق القديم (مصر والعراق وفارس)","حجر بالرمو","الجنادل","بلاد ليديا (في آسيا الصغرى)"],"correct":0},{"id":"t1u1l1-place-2","type":"place","q":"الإقليم الذي قام ملكه \"كرويسوس\" بسك أول عملة رسمية في التاريخ من الذهب والفضة الخالصة","a":"بلاد ليديا (في آسيا الصغرى)","options":["بلاد ليديا (في آسيا الصغرى)","نهر النيل","الشرق القديم (مصر والعراق وفارس)","حجر بالرمو"],"correct":0}]},{"id":"t1u1l2","title":"الدرس الثاني: مصادر دراسة الحضارات","short":"الدرس الثاني","topic":"مصادر دراسة الحضارات","items":[{"id":"t1u1l2-who-1","type":"who","q":"ملك مصري ارتبط باسمه تأسيس الأسرة الأولى وتوحيد القطرين عام 3200 ق.م وحُفرت انتصاراته على صلاية شهيرة","a":"الملك نعرمر (مينا)","options":["الملك نعرمر (مينا)","ويل ديورانت","هيرودوت","الإنسان المصري (كفاح المصريين)"],"correct":0},{"id":"t1u1l2-place-1","type":"place","q":"حجر من الجرانيت الأسود عُثر عليه في مصر ويُعد من النقوش الغائرة المدون عليها أسماء من حكموا مصر حتى ثالث ملوك الأسرة الخامسة","a":"حجر بالرمو","options":["حجر بالرمو","نهر النيل","الجنادل","الشرق القديم (مصر والعراق وفارس)"],"correct":0},{"id":"t1u1l2-place-2","type":"place","q":"موقع أثري أخرج لنا \"بردية إيبرس\" التي تعد أقدم مخطوطة علمية محفوظة في الطب","a":"مصر القديمة (بردية إيبرس الطبية)","options":["مصر القديمة (بردية إيبرس الطبية)","حجر بالرمو","الجنادل","نهر النيل"],"correct":0}]},{"id":"t1u1l3","title":"الدرس الثالث: عوامل قيام الحضارات","short":"الدرس الثالث","topic":"عوامل قيام الحضارات","items":[{"id":"t1u1l3-who-1","type":"who","q":"العامل الرئيسي والبشري الأول الذي استغل نهر النيل وموقع مصر وبنى أعظم حضارة في التاريخ","a":"الإنسان المصري (كفاح المصريين)","options":["الإنسان المصري (كفاح المصريين)","الملك نعرمر (مينا)","هوميروس","أرسطو"],"correct":0},{"id":"t1u1l3-place-1","type":"place","q":"النهر الخالد الذي كان سبباً في وحدة المصريين وتضامنهم وتبادل محاصيلهم من الجنوب إلى الشمال","a":"نهر النيل","options":["نهر النيل","حجر بالرمو","الجنادل","مصر القديمة (بردية إيبرس الطبية)"],"correct":0},{"id":"t1u1l3-place-2","type":"place","q":"صخور طبيعية اعترضت مجرى النيل في الجنوب وكانت بمثابة دروع واقية لمصر قدام المعتدين","a":"الجنادل","options":["الجنادل","الشرق القديم (مصر والعراق وفارس)","مصر القديمة (بردية إيبرس الطبية)","بلاد ليديا (في آسيا الصغرى)"],"correct":0}]}]},{"id":"t1u2","title":"الوحدة الثانية: حضارة مصر القديمة (الفرعونية)","short":"الوحدة الثانية","topic":"حضارة مصر القديمة (الفرعونية)","lessons":[{"id":"t1u2l1","title":"الدرس الأول: ملامح من تاريخ مصر القديمة","short":"الدرس الأول","topic":"ملامح من تاريخ مصر القديمة","items":[{"id":"t1u2l1-who-1","type":"who","q":"ملك من الأسرة السادسة شهد أواخر عهده أول ثورة اجتماعية في التاريخ بعد حكم استمر نحو 94 عاماً","a":"الملك بيبي الثاني","options":["الملك بيبي الثاني","القائد وني","الحكيم بتاح حتب","الملك رمسيس الثاني"],"correct":0},{"id":"t1u2l1-who-2","type":"who","q":"ملك من الأسرة الحادية عشرة أعاد توحيد البلاد واتخذ من طيبة عاصمتها","a":"الملك منتوحتب الثاني","options":["الملك منتوحتب الثاني","الملك بيبي الثاني","الإله أوزوريس","الرحالة حرخوف"],"correct":0},{"id":"t1u2l1-who-3","type":"who","q":"مؤسس الأسرة الثانية عشرة الذي نقل العاصمة من طيبة إلى \"أثيت تاوي\" بالقرب من اللشت","a":"الملك أمنمحات الأول","options":["الملك أمنمحات الأول","الحكيم آني","الملك أمنمحات الثالث","أمنحوتب الرابع (إخناتون)"],"correct":0},{"id":"t1u2l1-who-4","type":"who","q":"ملك وقائد مصري قاد حركة الكفاح ضد الهكسوس ونقض طردهم خارج مصر لينتهي عصر الضعف","a":"الملك أحمس الأول","options":["الملك أحمس الأول","الملك حور محب","الملك أمنمحات الأول","القائد وني"],"correct":0},{"id":"t1u2l1-who-5","type":"who","q":"قائد معركة \"مجدو\" عام 1479 ق.م وأول من أسس إمبراطورية مصرية واسعة في آسيا وإفريقيا","a":"الملك تحتمس الثالث","options":["الملك تحتمس الثالث","الملك رمسيس الثاني","الوزير رخميرع","الإلهة ماعت"],"correct":0},{"id":"t1u2l1-who-6","type":"who","q":"ملك خاض معركة \"قادش\" ضد الحيثيين وانتهت بعقد أول معاهدة سلام في التاريخ","a":"الملك رمسيس الثاني","options":["الملك رمسيس الثاني","الملك أمنمحات الأول","الرحالة حرخوف","الحكيم آني"],"correct":0},{"id":"t1u2l1-place-1","type":"place","q":"المدينة التي بناها الملك نعرمر لتكون عاصمة لمصر وتأمين الوحدة وتُعرف بالقلعة البيضاء (ميت رهينة حالياً)","a":"مدينة من نفر (منف)","options":["مدينة من نفر (منف)","سد اللاهون","مدينة أخيتاتون","معبد حتشبسوت (الدير البحري)"],"correct":0},{"id":"t1u2l1-place-2","type":"place","q":"العاصمة التي اتخذها الهكسوس مقراً لحكمهم في مصر وتُعرف حالياً بتل الضبعة بفاقوس بالشرقية","a":"مدينة أواريس","options":["مدينة أواريس","وادي الملوك","معبد حتشبسوت (الدير البحري)","أحياء الطبقة الفقيرة (العمال)"],"correct":0},{"id":"t1u2l1-place-3","type":"place","q":"المدينة التي نقل إليها أمنمحات الأول العاصمة لتكون قريبة من الدلتا ومشاريع التوسع الزراعي","a":"مدينة أثيت تاوي (اللشت بالعياط)","options":["مدينة أثيت تاوي (اللشت بالعياط)","بلاد النوبة (تاستيو)","وادي الملوك","مدينة من نفر (منف)"],"correct":0},{"id":"t1u2l1-place-4","type":"place","q":"الموقع الذي شهد المعركة التكتيكية الشهيرة لـ تحتمس الثالث ضد حلفاء سوريا","a":"مجدو","options":["مجدو","معبد الكرنك","مدينة أثيت تاوي (اللشت بالعياط)","أحياء الطبقة الفقيرة (العمال)"],"correct":0}]},{"id":"t1u2l2","title":"الدرس الثاني: الحياة الاقتصادية","short":"الدرس الثاني","topic":"الحياة الاقتصادية","items":[{"id":"t1u2l2-who-1","type":"who","q":"ملك بنيت في عهده مشروعات ري كبرى كـ \"سد اللاهون\" لحماية أرض الفيوم من الغرق","a":"الملك أمنمحات الثالث","options":["الملك أمنمحات الثالث","الملكة حتشبسوت","أمنحوتب الرابع (إخناتون)","الملكة إياح حتب"],"correct":0},{"id":"t1u2l2-who-2","type":"who","q":"ملكة مصرية سيرت رحلة تجارية كبرى مكونة من سفن ضخمة إلى بلاد بونت لجلب البخور والعاج","a":"الملكة حتشبسوت","options":["الملكة حتشبسوت","الملك أمنمحات الثالث","الملك منتوحتب الثاني","الحكيم آني"],"correct":0},{"id":"t1u2l2-who-3","type":"who","q":"أعظم رحالة مصري في عصر الدولة القديمة ترأس البعثات التجارية إلى بلاد النوبة","a":"الرحالة حرخوف","options":["الرحالة حرخوف","الملك أمنمحات الثالث","الحكيم بتاح حتب","الحكيم آني"],"correct":0},{"id":"t1u2l2-place-1","type":"place","q":"السد الشهير الذي بُني عند مدخل الفيوم في عصر الدولة الوسطى لاستصلاح 27 ألف فدان","a":"سد اللاهون","options":["سد اللاهون","مدينة أون (عين شمس)","مدينة أخيتاتون","بلاد النوبة (تاستيو)"],"correct":0},{"id":"t1u2l2-place-2","type":"place","q":"المنطقة الإفريقية (الصومال حالياً) التي توطدت معها العلاقات التجارية المصرية في عهد حتشبسوت","a":"بلاد بونت","options":["بلاد بونت","مدينة أواريس","سد اللاهون","معبد الرمسيوم"],"correct":0}]},{"id":"t1u2l3","title":"الدرس الثالث: الحياة السياسية والإدارية","short":"الدرس الثالث","topic":"الحياة السياسية والإدارية","items":[{"id":"t1u2l3-who-1","type":"who","q":"وزير مصري في عصر الدولة القديمة اشتهر بالذكاء والحكمة والطب والعمائر وجُعل إلهاً للطب لاحقاً","a":"الوزير إيمحوتب","options":["الوزير إيمحوتب","الرحالة حرخوف","الملكة حتشبسوت","الحكيم آني"],"correct":0},{"id":"t1u2l3-who-2","type":"who","q":"وزير في عصر الدولة الحديثة اشتهر بحكمته وعدله والخطابات الموجهة له من الفرعون لتطبيق الحق","a":"الوزير رخميرع","options":["الوزير رخميرع","الإلهة ماعت","القائد وني","الملك أمنمحات الثالث"],"correct":0},{"id":"t1u2l3-who-3","type":"who","q":"قائد الجيش المصري في عهد الملك بيبي الأول وسجل على مقبرته بأبيدوس معاملة الجيش الحضارية للمدنيين","a":"القائد وني","options":["القائد وني","أمنحوتب الرابع (إخناتون)","الملكة إياح حتب","الملك حور محب"],"correct":0},{"id":"t1u2l3-place-1","type":"place","q":"العاصمة التي ظلت مقراً للحكم والمركز الإداري والديني والتجاري معظم فترات الدولة الحديثة","a":"مدينة طيبة (الأقصر)","options":["مدينة طيبة (الأقصر)","معبد الرمسيوم","سد اللاهون","مدينة أون (عين شمس)"],"correct":0},{"id":"t1u2l3-place-2","type":"place","q":"المنطقة الجنوبية التي قسمها سنوسرت الثالث إلى أقاليم إدارية تشبه أقاليم مصر لتسهيل إدارتها","a":"بلاد النوبة (تاستيو)","options":["بلاد النوبة (تاستيو)","مدينة من نفر (منف)","معبد حتشبسوت (الدير البحري)","بلاد بونت"],"correct":0}]},{"id":"t1u2l4","title":"الدرس الرابع: الحياة الاجتماعية","short":"الدرس الرابع","topic":"الحياة الاجتماعية","items":[{"id":"t1u2l4-who-1","type":"who","q":"أم الملك أحمس التي شجعته على مواصلة الحرب ضد الهكسوس بعد استشهاد زوجها وابنها الأكبر","a":"الملكة إياح حتب","options":["الملكة إياح حتب","القائد وني","الحكيم بتاح حتب","الرحالة حرخوف"],"correct":0},{"id":"t1u2l4-who-2","type":"who","q":"حكيم مصري قديم من الدولة القديمة ترك نصائح مشهورة منها: \"لا يدخلنك الغرور بسبب علمك\"","a":"الحكيم بتاح حتب","options":["الحكيم بتاح حتب","الملك أحمس الأول","الملكة حتشبسوت","الملك رمسيس الثاني"],"correct":0},{"id":"t1u2l4-who-3","type":"who","q":"حكيم من عصر الدولة الحديثة وجه نصائح بر الوالدين واحترام الشرطة","a":"الحكيم آني","options":["الحكيم آني","الملك حور محب","الإلهة ماعت","الملك أمنمحات الأول"],"correct":0},{"id":"t1u2l4-place-1","type":"place","q":"الأحياء التي كانت تضم مساكن متلاصقة وشوارع ضيقة داخل المدن الفرعونية","a":"أحياء الطبقة الفقيرة (العمال)","options":["أحياء الطبقة الفقيرة (العمال)","بلاد بونت","معبد الرمسيوم","سد اللاهون"],"correct":0}]},{"id":"t1u2l5","title":"الدرس الخامس: الحياة الدينية","short":"الدرس الخامس","topic":"الحياة الدينية","items":[{"id":"t1u2l5-who-1","type":"who","q":"ملك قام بأول ثورة دينية ودعا لعبادة إله واحد رمز له بقرص الشمس غير اسمه إلى إخناتون","a":"أمنحوتب الرابع (إخناتون)","options":["أمنحوتب الرابع (إخناتون)","القائد وني","الملك رمسيس الثاني","الملك أمنمحات الأول"],"correct":0},{"id":"t1u2l5-who-2","type":"who","q":"الإله الذي رأس محكمة الموتى في الديانة المصرية القديمة وكان يُعتبر إله البعث والخلود","a":"الإله أوزوريس","options":["الإله أوزوريس","الملك أمنمحات الثالث","الملك منتوحتب الثاني","الملكة إياح حتب"],"correct":0},{"id":"t1u2l5-who-3","type":"who","q":"إلهة الحق والعدل والمواطنة عند المصري القديم وكانت ريشتها توضع في ميزان الحساب","a":"الإلهة ماعت","options":["الإلهة ماعت","الملك أمنمحات الأول","الملك أحمس الأول","القائد وني"],"correct":0},{"id":"t1u2l5-who-4","type":"who","q":"ملك أصدر قوانين صارمة لإعادة الاستقرار والقضاء على الفوضى التي أعقبت ثورة إخناتون الدينية","a":"الملك حور محب","options":["الملك حور محب","الوزير رخميرع","الإله أوزوريس","الملكة إياح حتب"],"correct":0},{"id":"t1u2l5-place-1","type":"place","q":"العاصمة الجديدة التي بناها إخناتون لتكون مركزاً لدعوته الدينية الجديدة (تل العمارنة بالمنيا)","a":"مدينة أخيتاتون","options":["مدينة أخيتاتون","بلاد بونت","سد اللاهون","أحياء الطبقة الفقيرة (العمال)"],"correct":0},{"id":"t1u2l5-place-2","type":"place","q":"المدينة العلمية والدينية الفرعونية التي كانت المركز الرئيسي لعبادة الإله رع","a":"مدينة أون (عين شمس)","options":["مدينة أون (عين شمس)","سد اللاهون","معبد الرمسيوم","أحياء الطبقة الفقيرة (العمال)"],"correct":0}]},{"id":"t1u2l6","title":"الدرس السادس: الحياة الثقافية والفكرية","short":"الدرس السادس","topic":"الحياة الثقافية والفكرية","items":[{"id":"t1u2l6-who-1","type":"who","q":"ابن الملك إخناتون، واشتغلت بمهنة \"كاتبة\" مما يدل على مكانة المرأة الثقافية","a":"مريت آتون","options":["مريت آتون","الملكة إياح حتب","الملك رمسيس الثاني","الوزير رخميرع"],"correct":0},{"id":"t1u2l6-place-1","type":"place","q":"الوادي الشهير غرب الأقصر الذي نُحتت فيه مقابر ملوك الدولة الحديثة مثل مقبرة توت عنخ آمون","a":"وادي الملوك","options":["وادي الملوك","مدينة أواريس","سد اللاهون","معبد الكرنك"],"correct":0},{"id":"t1u2l6-place-2","type":"place","q":"المعبد الجنائزي الخاص بالملكة حتشبسوت بالدير البحري غرب الأقصر","a":"معبد حتشبسوت (الدير البحري)","options":["معبد حتشبسوت (الدير البحري)","مدينة أواريس","معبد الكرنك","مدينة أثيت تاوي (اللشت بالعياط)"],"correct":0},{"id":"t1u2l6-place-3","type":"place","q":"المعبد الجنائزي الضخم الذي شيده الملك رمسيس الثاني غرب الأقصر","a":"معبد الرمسيوم","options":["معبد الرمسيوم","مدينة من نفر (منف)","بلاد بونت","مجدو"],"correct":0},{"id":"t1u2l6-place-4","type":"place","q":"أكبر معابد الآلهة في مصر القديمة وأشهرها والمخصص للإله آمون بمدينة طيبة","a":"معبد الكرنك","options":["معبد الكرنك","مدينة أواريس","وادي الملوك","مدينة أخيتاتون"],"correct":0}]}]}]},{"id":"t2","title":"الترم الثاني","short":"الترم الثاني","units":[{"id":"t2u3","title":"الوحدة الثالثة: حضارة بلاد العراق القديم وحضارة فينيقيا","short":"الوحدة الثالثة","topic":"حضارة بلاد العراق القديم وحضارة فينيقيا","lessons":[{"id":"t2u3l1","title":"الدرس الأول: حضارة بلاد العراق القديم","short":"الدرس الأول","topic":"حضارة بلاد العراق القديم","items":[{"id":"t2u3l1-who-1","type":"who","q":"ملك أكادي نجح في توحيد بلاد العراق لأول مرة في مملكة واحدة عام 2350 ق.م","a":"الملك سرجون الأول","options":["الملك سرجون الأول","الملك سنحاريب","الملك كورش الفارسي","الملك سنفرو"],"correct":0},{"id":"t2u3l1-who-2","type":"who","q":"ملك بابل القديمة الذي أصدر 282 مادة قانونية وبنى معبداً للإله مردوخ","a":"الملك حمورابي","options":["الملك حمورابي","الإله إيل","الملك سرجون الأول","فينكس (الفينيقيون)"],"correct":0},{"id":"t2u3l1-who-3","type":"who","q":"ملك آشوري قاد جيشاً قوياً وسيطر على بابل وتوسع غرباً","a":"الملك سرجون الثاني","options":["الملك سرجون الثاني","الملك سنحاريب","الملك كورش الفارسي","الملك سرجون الأول"],"correct":0},{"id":"t2u3l1-who-4","type":"who","q":"ملك آشوري خرب مدينة بابل وقام بإعادة بناء وتعمير مدينة نينوى لتكون أجمل من بابل","a":"الملك سنحاريب","options":["الملك سنحاريب","الملك نبوخذ نصر الثاني","الإله بعل","الملك كورش الفارسي"],"correct":0},{"id":"t2u3l1-who-5","type":"who","q":"أشهر ملوك الدولة البابلية الحديثة (الكلدانية) وصاحب حدائق بابل المعلقة وحاول فتح فينيقيا","a":"الملك نبوخذ نصر الثاني","options":["الملك نبوخذ نصر الثاني","الملك نخاو الثاني","الملك كورش الفارسي","الإله إيل"],"correct":0},{"id":"t2u3l1-who-6","type":"who","q":"ملك الفرس الذي نجح في إسقاط بابل واحتلال العراق عام 538 ق.م","a":"الملك كورش الفارسي","options":["الملك كورش الفارسي","الملك سرجون الثاني","الملك نبوخذ نصر الثاني","الإله بعل"],"correct":0},{"id":"t2u3l1-place-1","type":"place","q":"أقدم المدن السومرية الاستقلالية التي نشأت في جنوب العراق","a":"مدن سومر، أور، لجش","options":["مدن سومر، أور، لجش","مدينة قرطاجة","مدينة جبيل","مدينة أكاد"],"correct":0},{"id":"t2u3l1-place-2","type":"place","q":"عاصمة الدولة الأكادية الأولى التي أسسها سرجون الأول","a":"مدينة أكاد","options":["مدينة أكاد","مدينة صور","مدينة أوغاريت","مدينة جبيل"],"correct":0},{"id":"t2u3l1-place-3","type":"place","q":"العاصمة الآشورية الشديدة التحصين والتي جمّلها سنحاريب على حساب بابل","a":"مدينة نينوى","options":["مدينة نينوى","مدينة صيدا","مدينة جبيل","مدينة قرطاجة"],"correct":0},{"id":"t2u3l1-place-4","type":"place","q":"إحدى عجائب الدنيا السبع القديمة التي بناها نبوخذ نصر الثاني في بابل","a":"حدائق بابل المعلقة","options":["حدائق بابل المعلقة","مدينة صيدا","مدينة جبيل","مدينة قرطاجة"],"correct":0}]},{"id":"t2u3l2","title":"الدرس الثاني: حضارة فينيقيا","short":"الدرس الثاني","topic":"حضارة فينيقيا","items":[{"id":"t2u3l2-who-1","type":"who","q":"اللفظ الذي أطلقه اليونانيون على الفينيقيين ويعني الشعب الأرجواني نسبة لصبغة القواقع","a":"فينكس (الفينيقيون)","options":["فينكس (الفينيقيون)","الملك نخاو الثاني","الملك سنفرو","الملك كورش الفارسي"],"correct":0},{"id":"t2u3l2-who-2","type":"who","q":"ملك فرعوني من الدولة القديمة أرسل أسطولاً من 40 سفينة لجلب خشب الأرز من فينيقيا","a":"الملك سنفرو","options":["الملك سنفرو","الملك حمورابي","الملك نخاو الثاني","الإله إيل"],"correct":0},{"id":"t2u3l2-who-3","type":"who","q":"ملك مصري من العصر المتأخر استعان بالبحارة الفينيقيين للدوران حول أفريقيا","a":"الملك نخاو الثاني","options":["الملك نخاو الثاني","الملك نبوخذ نصر الثاني","الملك سرجون الأول","الملك كورش الفارسي"],"correct":0},{"id":"t2u3l2-who-4","type":"who","q":"كبير الآلهة عند الفينيقيين ورئيس مجمع آلهتهم وصاحب الكلمة الأولى","a":"الإله إيل","options":["الإله إيل","الإله بعل","فينكس (الفينيقيون)","الملك حمورابي"],"correct":0},{"id":"t2u3l2-who-5","type":"who","q":"إله الخصب والنماء الذي أصلح الأرض في الديانة الفينيقية","a":"الإله بعل","options":["الإله بعل","الملك نخاو الثاني","الملك سنحاريب","الملك سنفرو"],"correct":0},{"id":"t2u3l2-place-1","type":"place","q":"المدينة الفينيقية التي احتلت مركز الزعامة وكانت مقامة على لسان ممتد في الماء","a":"مدينة صيدا","options":["مدينة صيدا","حدائق بابل المعلقة","مدينة أكاد","مدينة جبيل"],"correct":0},{"id":"t2u3l2-place-2","type":"place","q":"المدينة الفينيقية الحصينة المحاطة بسور عظيم منع نبوخذ نصر من احتلالها","a":"مدينة صور","options":["مدينة صور","مدينة قرطاجة","حدائق بابل المعلقة","مدينة أوغاريت"],"correct":0},{"id":"t2u3l2-place-3","type":"place","q":"أقدم المدن الفينيقية وأوثقها صلة بمصر القديمة وعُثر فيها على أقدم أبجدية","a":"مدينة جبيل","options":["مدينة جبيل","مدينة أكاد","حدائق بابل المعلقة","مدينة نينوى"],"correct":0},{"id":"t2u3l2-place-4","type":"place","q":"المدينة الفينيقية البحرية المشهورة بقصورها وفنها ونال ميناؤها شهرة عالمية","a":"مدينة أوغاريت","options":["مدينة أوغاريت","مدينة نينوى","مدن سومر، أور، لجش","حدائق بابل المعلقة"],"correct":0},{"id":"t2u3l2-place-5","type":"place","q":"أشهر المستوطنات الفينيقية في غرب البحر المتوسط بالقرب من تونس الحالية وتنافست مع روما","a":"مدينة قرطاجة","options":["مدينة قرطاجة","مدينة نينوى","مدينة صور","حدائق بابل المعلقة"],"correct":0}]}]},{"id":"t2u4","title":"الوحدة الرابعة: حضارة اليونان والرومان ومصر تحت حكمهما","short":"الوحدة الرابعة","topic":"حضارة اليونان والرومان ومصر تحت حكمهما","lessons":[{"id":"t2u4l1","title":"الدرس الأول: الحضارة اليونانية (الإغريقية)","short":"الدرس الأول","topic":"الحضارة اليونانية (الإغريقية)","items":[{"id":"t2u4l1-who-1","type":"who","q":"الحاكم والأب الروحي لحضارة جزيرة كريت والذي يُنسب إليه اسم الحضارة المينوية","a":"الملك مينوس","options":["الملك مينوس","بطلميوس الأول (سوتر)","بطلميوس الثالث","بركليس"],"correct":0},{"id":"t2u4l1-who-2","type":"who","q":"حكيم أثيني أصدر تشريعات لتشجيع العمل وإسقاط الديون وتنازل عن الحكم وسافر لمصر","a":"سولون","options":["سولون","الفيلسوف أفلوطين","الإمبراطور ثيودوسيوس الأول","بطلميوس الثالث"],"correct":0},{"id":"t2u4l1-who-3","type":"who","q":"زعيم أثينا الذي بلغت الديمقراطية والعمارة في عهده الذروة وأقام معبد البارثنون","a":"بركليس","options":["بركليس","القديس مرقس","الإمبراطور قسطنطين الأول","الإسكندر الأكبر"],"correct":0},{"id":"t2u4l1-who-4","type":"who","q":"فيلسوف إغريقي قامت فلسفته على إعمال العقل وحُكم عليه بالإعدام","a":"سقراط","options":["سقراط","إقليدس","أرشميدس","الإمبراطور دقلديانوس"],"correct":0},{"id":"t2u4l1-who-5","type":"who","q":"عميد النحاتين في اليونان وصاحب تمثال الإله زيوس في أوليمبيا","a":"فيدياس","options":["فيدياس","أينوس","أرشميدس","الإمبراطور ثيودوسيوس الأول"],"correct":0},{"id":"t2u4l1-who-6","type":"who","q":"ملك مقدوني استطاع توحيد المدن اليونانية تحت رايته لمواجهة خطر الفرس","a":"الملك فيليب المقدوني","options":["الملك فيليب المقدوني","الإسكندر الأكبر","الملكة كليوباترا السابعة","بركليس"],"correct":0},{"id":"t2u4l1-place-1","type":"place","q":"المدينة اليونانية التي عرفت بنظامها العسكري الصارم الذي طبق على كافة مناحي الحياة","a":"مدينة إسبرطة","options":["مدينة إسبرطة","مدينة أنطينوبوليس","مدينة الإسكندرية","مدينة نقراطيس"],"correct":0},{"id":"t2u4l1-place-2","type":"place","q":"المدينة الإغريقية التي كانت مهداً للديمقراطية والفكر والفلسفة والفن","a":"مدينة أثينا","options":["مدينة أثينا","منارة الإسكندرية","مدينة أوليمبيا","جامعة الإسكندرية (دار العلم)"],"correct":0},{"id":"t2u4l1-place-3","type":"place","q":"المدينة اليونانية الشهيرة التي شهدت انطلاق أول ألعاب أوليمبية في التاريخ","a":"مدينة أوليمبيا","options":["مدينة أوليمبيا","مدينة إسبرطة","مدينة أنطينوبوليس","الكوليسيوم"],"correct":0},{"id":"t2u4l1-place-4","type":"place","q":"معبد الإلهة أثينا المقام على قمة الأكروبول بأثينا ويُعد قمة العمارة اليونانية","a":"معبد البارثنون","options":["معبد البارثنون","مدينة روما","معبد البانثيون الروماني","الكوليسيوم"],"correct":0}]},{"id":"t2u4l2","title":"الدرس الثاني: مصر تحت حكم البطالمة","short":"الدرس الثاني","topic":"مصر تحت حكم البطالمة","items":[{"id":"t2u4l2-who-1","type":"who","q":"القائد المقدوني الذي فتح مصر عام 332 ق.م وزار معبد آمون بواحة سيوة وبنى الإسكندرية","a":"الإسكندر الأكبر","options":["الإسكندر الأكبر","سولون","سقراط","بطلميوس الثالث"],"correct":0},{"id":"t2u4l2-who-2","type":"who","q":"مؤسس الدولة البطلمية في مصر والذي أعلن نفسه ملكاً عام 305 ق.م وُلقب بـ \"المنقذ\"","a":"بطلميوس الأول (سوتر)","options":["بطلميوس الأول (سوتر)","فيدياس","أجاثوكليس","الإمبراطور هادريان"],"correct":0},{"id":"t2u4l2-who-3","type":"who","q":"ملك بطلمي عُرف بـ \"الخير\" أو \"الصالح\" لأنه فتح صوامع الغلال وأسقط الضرائب أثناء انخفاض الفيضان","a":"بطلميوس الثالث","options":["بطلميوس الثالث","بطلميوس الأول (سوتر)","الإمبراطور دقلديانوس","بركليس"],"correct":0},{"id":"t2u4l2-who-4","type":"who","q":"وصي على بطلميوس الخامس (الطفل) أدار البلاد لمصالحه الشخصية فأدى لانهيار الدولة البطلمية","a":"أجاثوكليس","options":["أجاثوكليس","بطلميوس الأول (سوتر)","الملك فيليب المقدوني","كاتو الرقيب"],"correct":0},{"id":"t2u4l2-who-5","type":"who","q":"آخر ملكات البطالمة في مصر وانتحرت بعد هزيمتها في معركة أكتيوم البحرية عام 30 ق.م","a":"الملكة كليوباترا السابعة","options":["الملكة كليوباترا السابعة","سقراط","أكتافيوس (أغسطس)","القديس مرقس"],"correct":0},{"id":"t2u4l2-who-6","type":"who","q":"عالم رياضي بجامعة الإسكندرية وضع كتاب \"الأصول\" في الهندسة الرياضية","a":"إقليدس","options":["إقليدس","الإمبراطور قسطنطين الأول","بركليس","الملك فيليب المقدوني"],"correct":0},{"id":"t2u4l2-who-7","type":"who","q":"عالم سكندري صاحب قانون الطفو الفيزيائي المشهور","a":"أرشميدس","options":["أرشميدس","بركليس","أكتافيوس (أغسطس)","الملكة كليوباترا السابعة"],"correct":0},{"id":"t2u4l2-who-8","type":"who","q":"عالم طب في جامعة الإسكندرية اكتشف الدورة الدموية واستخدم أداة لقياس النبض","a":"هيروفيلوس","options":["هيروفيلوس","الإمبراطور ثيودوسيوس الأول","أينوس","كاتو الرقيب"],"correct":0},{"id":"t2u4l2-place-1","type":"place","q":"العاصمة التي أسسها الإسكندر الأكبر على قرية راقودة وجزيرة فاروس لتكون مركزاً للحضارة الهلينستية","a":"مدينة الإسكندرية","options":["مدينة الإسكندرية","معبد البانثيون الروماني","مدينة أوليمبيا","مدينة أثينا"],"correct":0},{"id":"t2u4l2-place-2","type":"place","q":"أول وأكبر مركز علمي وثقافي في العالم القديم أنشأها البطالمة واستقطبت علماء العالم","a":"جامعة الإسكندرية (دار العلم)","options":["جامعة الإسكندرية (دار العلم)","الكوليسيوم","معبد البارثنون","مدينة أثينا"],"correct":0},{"id":"t2u4l2-place-3","type":"place","q":"إحدى عجائب الدنيا السبع القديمة في الإسكندرية وكانت تُستخدم لإرشاد السفن في البحر","a":"منارة الإسكندرية","options":["منارة الإسكندرية","مدينة نقراطيس","معبد البارثنون","مدينة أثينا"],"correct":0},{"id":"t2u4l2-place-4","type":"place","q":"المدينة الإغريقية التي خصص البطالمة لها أرضاً خاصة وتتمتع بوضع المدينة اليونانية بالبحيرة","a":"مدينة نقراطيس","options":["مدينة نقراطيس","جامعة الإسكندرية (دار العلم)","مدينة الإسكندرية","معبد البارثنون"],"correct":0}]},{"id":"t2u4l3","title":"الدرس الثالث: الحضارة الرومانية","short":"الدرس الثالث","topic":"الحضارة الرومانية","items":[{"id":"t2u4l3-who-1","type":"who","q":"أول إمبراطور روماني وُلقب بـ \"أغسطس\" وقضى على جمهورية روما وحولها لإمبراطورية","a":"أكتافيوس (أغسطس)","options":["أكتافيوس (أغسطس)","الإمبراطور هادريان","بركليس","الفيلسوف أفلوطين"],"correct":0},{"id":"t2u4l3-who-2","type":"who","q":"شاعر رومانيا الأعظم في عصر أغسطس والذي خلد قصة تأسيس مدينة روما","a":"الشاعر فرجيل","options":["الشاعر فرجيل","إقليدس","بطلميوس الثالث","الإمبراطور هادريان"],"correct":0},{"id":"t2u4l3-who-3","type":"who","q":"أول مؤرخ روماني كتب بالنثر اللاتيني ومن أشهر مؤلفاته كتاب \"الأصول\"","a":"كاتو الرقيب","options":["كاتو الرقيب","هيروفيلوس","فيدياس","الإمبراطور هادريان"],"correct":0},{"id":"t2u4l3-who-4","type":"who","q":"مؤرخ يُلقب بـ \"أبو التاريخ الروماني\" وكتب حوليات لملوك روما وحكامها","a":"أينوس","options":["أينوس","الإمبراطور ثيودوسيوس الأول","إقليدس","الإمبراطور هادريان"],"correct":0},{"id":"t2u4l3-place-1","type":"place","q":"عاصمة الإمبراطورية الرومانية التي تميزت بضخامة عمائرها وقصورها وحماماتها","a":"مدينة روما","options":["مدينة روما","الكوليسيوم","منارة الإسكندرية","معبد البارثنون"],"correct":0},{"id":"t2u4l3-place-2","type":"place","q":"المبنى الروماني الدائري الشهير في روما والذي يبرز التأثر الشديد بالعمارة الإغريقية والمصرية","a":"معبد البانثيون الروماني","options":["معبد البانثيون الروماني","منارة الإسكندرية","مدينة الإسكندرية","الكوليسيوم"],"correct":0},{"id":"t2u4l3-place-3","type":"place","q":"المدرج الروماني الضخم في روما الذي شهد المصارعات والمهرجانات الرومانية","a":"الكوليسيوم","options":["الكوليسيوم","مدينة أثينا","معبد البانثيون الروماني","مدينة روما"],"correct":0}]},{"id":"t2u4l4","title":"الدرس الرابع: مصر تحت حكم الرومان","short":"الدرس الرابع","topic":"مصر تحت حكم الرومان","items":[{"id":"t2u4l4-who-1","type":"who","q":"الإمبراطور الروماني الذي بلغ اضطهاد المسيحيين في عهده أقصاه فسمي عهده بـ \"عصر الشهداء\"","a":"الإمبراطور دقلديانوس","options":["الإمبراطور دقلديانوس","إقليدس","الإمبراطور هادريان","سقراط"],"correct":0},{"id":"t2u4l4-who-2","type":"who","q":"الإمبراطور الروماني الذي أصدر مرسوم \"ميلان\" عام 313م وأعطى الحرية الدينية للمسيحيين","a":"الإمبراطور قسطنطين الأول","options":["الإمبراطور قسطنطين الأول","كاتو الرقيب","سقراط","الملك فيليب المقدوني"],"correct":0},{"id":"t2u4l4-who-3","type":"who","q":"الإمبراطور الذي أصدر مرسوماً بإلغاء الوثنية والاعتراف بالمسيحية ديانة رسمية للإمبراطورية","a":"الإمبراطور ثيودوسيوس الأول","options":["الإمبراطور ثيودوسيوس الأول","أرشميدس","هيروفيلوس","إقليدس"],"correct":0},{"id":"t2u4l4-who-4","type":"who","q":"القديس الذي أدخل الديانة المسيحية إلى مصر في منتصف القرن الأول الميلادي","a":"القديس مرقس","options":["القديس مرقس","الملك مينوس","بركليس","سقراط"],"correct":0},{"id":"t2u4l4-who-5","type":"who","q":"إمبراطور روماني زار مصر وغرق صديقه أنطينوس في النيل فأنشأ مدينة تخليداً لذكراه","a":"الإمبراطور هادريان","options":["الإمبراطور هادريان","الإمبراطور دقلديانوس","الفيلسوف أفلوطين","بطلميوس الثالث"],"correct":0},{"id":"t2u4l4-who-6","type":"who","q":"فيلسوف مصري سكندري من أبناء أسيوط كان من أشهر فلاسفة العصر الروماني","a":"الفيلسوف أفلوطين","options":["الفيلسوف أفلوطين","القديس مرقس","سولون","فيدياس"],"correct":0},{"id":"t2u4l4-place-1","type":"place","q":"المدينة التي بناها الإمبراطور هادريان في مصر تخليداً لصديقه (تُعرف بالشيخ عبادة بالمنيا حالياً)","a":"مدينة أنطينوبوليس","options":["مدينة أنطينوبوليس","مدينة أثينا","معبد البانثيون الروماني","الكوليسيوم"],"correct":0},{"id":"t2u4l4-place-2","type":"place","q":"المركز العلمي والثقافي الثاني في الإمبراطورية الرومانية بعد روما والتي بقيت مركزاً للطب والهندسة","a":"مدينة الإسكندرية","options":["مدينة الإسكندرية","مدينة أثينا","جامعة الإسكندرية (دار العلم)","الكوليسيوم"],"correct":0}]}]}]}]}</script>
+<script>
+var BRAND_MARK = '<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6.4C16.2 3.6 11 2.6 5 2.6v21.2c6 0 11.2 1 15 3.8 3.8-2.8 9-3.8 15-3.8V2.6c-6 0-11.2 1-15 3.8Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M20 6.4v21.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>';
+(function(){
+"use strict";
+var DATA = JSON.parse(document.getElementById('qdata').textContent);
+var TERMS = DATA.terms;
+var SNAME = {who:'مَن يكون؟', place:'المواقع والمدن'};
+var ORDER = ['who','place'];
+var LETTERS = ['أ','ب','جـ','د'];
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function termById(id){ for(var i=0;i<TERMS.length;i++){ if(TERMS[i].id===id) return TERMS[i]; } return null; }
+function unitById(t,id){ if(!t) return null; for(var i=0;i<t.units.length;i++){ if(t.units[i].id===id) return t.units[i]; } return null; }
+function lessonById(u,id){ if(!u) return null; for(var i=0;i<u.lessons.length;i++){ if(u.lessons[i].id===id) return u.lessons[i]; } return null; }
+function unitCount(u){ var n=0; for(var i=0;i<u.lessons.length;i++){ n+=u.lessons[i].items.length; } return n; }
+function termCount(t){ var n=0; for(var i=0;i<t.units.length;i++){ n+=unitCount(t.units[i]); } return n; }
+function grandCount(){ var n=0; for(var i=0;i<TERMS.length;i++){ n+=termCount(TERMS[i]); } return n; }
+function unitNo(t,id){ for(var i=0;i<t.units.length;i++){ if(t.units[i].id===id) return i+1; } return 0; }
+function lessonNo(u,id){ for(var i=0;i<u.lessons.length;i++){ if(u.lessons[i].id===id) return i+1; } return 0; }
+
+var S = null;
+var NAV = {term:null, unit:null};
+
+/* ---------- scope ---------- */
+function lvl(sc){
+  sc = sc || (S && S.scope) || {};
+  if(sc.term==='all') return 'all';
+  if(sc.lesson) return 'lesson';
+  if(sc.unit) return 'unit';
+  return 'term';
+}
+function scTerm(sc){ sc = sc || S.scope; return sc.term==='all' ? null : termById(sc.term); }
+function scUnit(sc){ sc = sc || S.scope; var t=scTerm(sc); return (t && sc.unit) ? unitById(t, sc.unit) : null; }
+function scLesson(sc){ sc = sc || S.scope; var u=scUnit(sc); return (u && sc.lesson) ? lessonById(u, sc.lesson) : null; }
+function lessonCount(t){ var n=0; for(var i=0;i<t.units.length;i++){ n+=t.units[i].lessons.length; } return n; }
+function termDesc(t){
+  var names = [];
+  for(var i=0;i<t.units.length;i++){ names.push(t.units[i].short.replace('الوحدة ','')); }
+  var n = lessonCount(t);
+  var lessons = (n===1) ? 'درس واحد' : ((n===2) ? 'درسان' : (n + ' دروس'));
+  return 'الوحدتان ' + names.join(' و') + ' · ' + lessons;
+}
+
+function scopeLabel(sc){
+  var l=lvl(sc), t=scTerm(sc), u=scUnit(sc), le=scLesson(sc);
+  if(l==='all') return 'منهج التاريخ للصف الأول الثانوي — الترم الأول والثاني';
+  if(l==='term') return t.title + ' — كل الوحدات';
+  if(l==='unit') return u.title + ' — كل الدروس';
+  return u.title + ' — ' + le.title;
+}
+function scopeShort(sc){
+  var l=lvl(sc), t=scTerm(sc), u=scUnit(sc), le=scLesson(sc);
+  if(l==='all') return 'كل الأسئلة';
+  if(l==='term') return t.title + ' كله';
+  if(l==='unit') return 'الوحدة ' + unitNo(t,u.id) + ' كاملة';
+  return 'الوحدة ' + unitNo(t,u.id) + ' · الدرس ' + lessonNo(u,le.id);
+}
+
+/* ---------- items ---------- */
+function collectItems(scope){
+  var out = [];
+  var tlist = (scope.term==='all') ? TERMS : [termById(scope.term)];
+  for(var a=0;a<tlist.length;a++){
+    var t = tlist[a]; if(!t) continue;
+    var ulist = (scope.unit) ? [unitById(t, scope.unit)] : t.units;
+    for(var b=0;b<ulist.length;b++){
+      var u = ulist[b]; if(!u) continue;
+      var llist = (scope.lesson) ? [lessonById(u, scope.lesson)] : u.lessons;
+      for(var c=0;c<llist.length;c++){
+        var le = llist[c]; if(!le) continue;
+        for(var d=0;d<le.items.length;d++){
+          var it = le.items[d];
+          out.push({id:it.id, type:it.type, q:it.q, a:it.a, options:it.options, correct:it.correct,
+                    lessonId:le.id, lessonTitle:le.title, lessonShort:le.short,
+                    unitId:u.id, unitShort:u.short, termId:t.id, termShort:t.short});
+        }
+      }
+    }
+  }
+  var grouped = [];
+  for(var s=0;s<ORDER.length;s++){
+    for(var i=0;i<out.length;i++){ if(out[i].type===ORDER[s]) grouped.push(out[i]); }
+  }
+  return grouped;
+}
+
+function startSession(scope){
+  var items = collectItems(scope);
+  for(var i=0;i<items.length;i++){
+    var it = items[i], pairs = [];
+    for(var j=0;j<it.options.length;j++){ pairs.push({t:it.options[j], ok:(j===it.correct)}); }
+    it.opts = shuffle(pairs);
+    it._done = false;
+  }
+  S = {scope:scope, items:items, i:0, correct:0, graded:0, wrong:[], byType:{}, byLesson:{}};
+  showScreen('play');
+  render();
+}
+
+function showScreen(name){
+  $('home').hidden = name!=='home';
+  $('pick').hidden = name!=='pick';
+  $('play').hidden = name!=='play';
+  $('result').hidden = name!=='result';
+  window.scrollTo(0,0);
+}
+
+/* ---------- play ---------- */
+function chipLabel(){
+  var l = lvl();
+  if(l==='all') return 'كل الأسئلة';
+  if(l==='term') return scTerm().short;
+  if(l==='unit') return 'الوحدة ' + unitNo(scTerm(), S.scope.unit);
+  return 'الوحدة ' + unitNo(scTerm(), S.scope.unit) + ' · ' + scLesson().short;
+}
+
+function render(){
+  var it = S.items[S.i], n = S.items.length;
+  $('counter').textContent = (S.i+1) + ' من ' + n;
+  $('secchip').textContent = chipLabel();
+  $('fill').style.width = (((S.i+1)/n)*100).toFixed(1) + '%';
+  var meta = 'سؤال ' + (S.i+1) + ' · ' + SNAME[it.type];
+  if(lvl()!=='lesson') meta += ' · ' + it.lessonShort;
+  $('qtext').innerHTML = '<span class="qnum">' + esc(meta) + '</span>' + esc(it.q);
+  $('feedback').innerHTML = '';
+  $('nextwrap').hidden = true;
+  $('leavebar').hidden = true;
+  renderOpts(it);
+}
+
+function renderOpts(it){
+  var html = '';
+  for(var i=0;i<it.opts.length;i++){
+    html += '<button class="opt" data-i="' + i + '"><span class="b">' + LETTERS[i] + '</span><span class="tx">' + esc(it.opts[i].t) + '</span></button>';
+  }
+  var box = $('answer');
+  box.innerHTML = html;
+  var btns = box.querySelectorAll('.opt');
+  for(var j=0;j<btns.length;j++){
+    btns[j].onclick = function(){
+      var idx = parseInt(this.getAttribute('data-i'),10);
+      var ok = !!it.opts[idx].ok;
+      var right = '';
+      for(var k=0;k<btns.length;k++){
+        btns[k].disabled = true;
+        if(it.opts[k].ok){ btns[k].classList.add('correct'); right = it.opts[k].t; }
+      }
+      if(!ok) this.classList.add('wrong');
+      if(ok) feedback(true, 'إجابة صحيحة', '', '');
+      else feedback(false, 'إجابة غير صحيحة', 'الصواب', right);
+      mark(ok, it, right);
+      allowNext();
+    };
+  }
+}
+
+function feedback(ok, head, label, body){
+  var cls = ok===true ? 'ok' : 'no';
+  var icon = ok===true ? '✓ ' : '✕ ';
+  var html = '<div class="fb ' + cls + '">';
+  if(head) html += '<div class="v">' + icon + esc(head) + '</div>';
+  if(label) html += '<div class="lbl">' + esc(label) + '</div>';
+  if(body) html += '<div class="body">' + esc(body) + '</div>';
+  html += '</div>';
+  $('feedback').innerHTML = html;
+}
+
+function mark(ok, it, right){
+  if(it._done) return;
+  it._done = true;
+  var bt = S.byType[it.type] || (S.byType[it.type] = {c:0,g:0});
+  var bl = S.byLesson[it.lessonId] || (S.byLesson[it.lessonId] = {c:0,g:0,name:it.lessonTitle});
+  S.graded++; bt.g++; bl.g++;
+  if(ok){ S.correct++; bt.c++; bl.c++; }
+  else { S.wrong.push({it:it, right:right}); }
+}
+
+function allowNext(){
+  $('next').textContent = (S.i === S.items.length-1) ? 'عرض النتيجة' : 'السؤال التالي';
+  $('nextwrap').hidden = false;
+}
+
+function next(){
+  if(S.i < S.items.length-1){ S.i++; render(); }
+  else finish();
+}
+
+/* ---------- result ---------- */
+function brandInner(cert){
+  return BRAND_MARK +
+    '<div class="brand-text"><div class="brand-name">دروس حجاج</div>' +
+    '<div class="brand-sub">التاريخ — الصف الأول الثانوي</div></div>' +
+    (cert ? '<div class="brand-rule"></div>' : '');
+}
+function studentName(){
+  var el = document.getElementById('stname');
+  return el ? el.value.trim() : '';
+}
+function todayArabic(){
+  try{ return new Date().toLocaleDateString('ar-EG', {day:'numeric', month:'long', year:'numeric'}); }
+  catch(e){ return ''; }
+}
+function typeStats(){
+  var out = [];
+  for(var i=0;i<ORDER.length;i++){
+    var k = ORDER[i], d = S.byType[k];
+    if(d && d.g) out.push({name:SNAME[k], c:d.c, g:d.g, pct:Math.round(d.c/d.g*100)});
+  }
+  out.sort(function(a,b){ return a.pct-b.pct; });
+  return out;
+}
+function lessonStats(){
+  var out = [];
+  for(var k in S.byLesson){
+    if(!S.byLesson.hasOwnProperty(k)) continue;
+    var d = S.byLesson[k];
+    if(d.g) out.push({name:d.name, c:d.c, g:d.g, pct:Math.round(d.c/d.g*100)});
+  }
+  out.sort(function(a,b){ return a.pct-b.pct; });
+  return out;
+}
+function copyItem(it){
+  return {id:it.id, type:it.type, q:it.q, a:it.a, options:it.options, correct:it.correct,
+          lessonId:it.lessonId, lessonTitle:it.lessonTitle, lessonShort:it.lessonShort,
+          unitId:it.unitId, unitShort:it.unitShort, termId:it.termId, termShort:it.termShort};
+}
+
+function finish(){
+  var graded = S.graded, correct = S.correct;
+  var pct = graded ? Math.round(correct/graded*100) : 0;
+  var name = studentName();
+  var passed = graded>0 && pct>=60;
+  var html = '';
+
+  if(passed){
+    html += '<div class="cert"><div class="cert-inner">' +
+      '<div class="brand brand-cert">' + brandInner(true) + '</div>' +
+      '<div class="cert-title">شهادة تقدير</div>' +
+      '<div class="cert-lead">تُمنح هذه الشهادة إلى</div>' +
+      '<div class="cert-name" id="certName">' + (name ? esc(name) : 'اسم الطالب') + '</div>' +
+      '<div class="cert-name-input no-print" hidden><input id="certNameInput" type="text" placeholder="اكتب اسمك ليظهر في الشهادة" autocomplete="off"><button type="button" id="certNameOk">تم</button></div>' +
+      '<button type="button" class="cert-edit no-print" id="certEdit">' + (name ? 'تعديل الاسم' : 'أضف اسمك') + '</button>' +
+      '<div class="cert-body">لاجتيازه مراجعة <b>' + esc(scopeLabel(S.scope)) + '</b> بنتيجة طيبة.</div>' +
+      '<div class="cert-score"><span>النتيجة</span><b>' + correct + '</b><span>من ' + graded + '</span><span>—</span><b>' + pct + '%</b></div>' +
+      '<div class="cert-scope">' + esc(scopeShort(S.scope)) + '</div>' +
+      '<div class="cert-date">' + esc(todayArabic()) + '</div>' +
+      '<div class="cert-sign">' +
+        '<div class="cert-sign-name">مع تحياتي أ. حجاج أحمد عبد النبي</div>' +
+        '<div class="cert-sign-role">معلم بالأزهر الشريف وخبير ميكروسوفت</div>' +
+      '</div>' +
+      '<div class="cert-foot">جميع الحقوق محفوظة © ٢٠٢٦ أ. حجاج أحمد عبد النبي · واتساب <a href="https://wa.me/201004115026">01004115026</a></div>' +
+    '</div></div>';
+    html += '<div class="no-print">' +
+      '<button class="btn primary" id="printCert">اطبع الشهادة</button>' +
+      '<div class="btnrow"><button class="btn" id="again">أعد المحاولة</button><button class="btn" id="toParent">اختر درساً آخر</button></div>' +
+    '</div>';
+  } else {
+    var ts = typeStats();
+    var list = '';
+    for(var i=0;i<ts.length;i++){
+      list += '<li' + (i===0 ? ' class="top"' : '') + '><span>' + esc(ts[i].name) + '</span><b>' + ts[i].c + ' من ' + ts[i].g + ' — ' + ts[i].pct + '%</b></li>';
+    }
+    var ls = lessonStats(), lhtml = '';
+    if(ls.length > 1){
+      var weak = [];
+      for(var w=0;w<ls.length && weak.length<3;w++){ if(ls[w].pct < 75) weak.push(ls[w]); }
+      if(!weak.length) weak = [ls[0]];
+      lhtml = '<p>أضعف الدروس عندك في هذه المحاولة:</p><ul class="fail-list">';
+      for(var z=0;z<weak.length;z++){
+        lhtml += '<li' + (z===0 ? ' class="top"' : '') + '><span>' + esc(weak[z].name) + '</span><b>' + weak[z].c + ' من ' + weak[z].g + ' — ' + weak[z].pct + '%</b></li>';
+      }
+      lhtml += '</ul>';
+    }
+    html += '<div class="fail">' +
+      '<h2>تحتاج مراجعة قبل الشهادة</h2>' +
+      '<div class="fail-score">نتيجتك ' + correct + ' من ' + graded + ' — ' + pct + '%</div>' +
+      '<div class="fail-scope">' + esc(scopeShort(S.scope)) + '</div>' +
+      '<p>الشهادة تحتاج 60% أو أكثر. أضعف ما عندك الآن:</p>' +
+      '<ul class="fail-list">' + list + '</ul>' +
+      lhtml +
+      '<p>ارجع إلى مذكرة الدرس في هذه الأجزاء، ثم أعد المحاولة.</p>' +
+      '<div class="btnrow"><button class="btn primary" id="again">أعد المحاولة</button><button class="btn" id="toParent">اختر درساً آخر</button></div>' +
+    '</div>';
+  }
+
+  if(S.wrong.length){
+    var rows = '';
+    for(var r=0;r<S.wrong.length;r++){
+      rows += '<div class="wr"><div class="wq">' + esc(S.wrong[r].it.q) + '</div><div class="wa">' + esc(S.wrong[r].right) + '</div></div>';
+    }
+    html += '<details class="review no-print" id="reviewBox"><summary><span>راجع الأسئلة التي أخطأت فيها</span><span>' + S.wrong.length + ' سؤال</span></summary>' + rows + '</details>';
+    html += '<button class="btn no-print" id="retryWrong">أعد الأسئلة التي أخطأت فيها</button>';
+  }
+
+  $('resultBody').innerHTML = html;
+
+  if($('printCert')) $('printCert').onclick = function(){ window.print(); };
+  if($('again')) $('again').onclick = function(){ startSession(S.scope); };
+  if($('toParent')) $('toParent').onclick = openParent;
+  if($('retryWrong')) $('retryWrong').onclick = retryWrong;
+
+  var ni = $('certNameInput'), ed = $('certEdit'), wrap = ni ? ni.parentNode : null, okBtn = $('certNameOk');
+  if(ni){
+    ni.oninput = function(){ $('certName').textContent = this.value.trim() || 'اسم الطالب'; };
+    ni.onkeydown = function(e){ if(e.key==='Enter'){ e.preventDefault(); if(okBtn) okBtn.click(); } };
+  }
+  if(okBtn && ni && wrap && ed){
+    okBtn.onclick = function(){
+      wrap.hidden = true; ed.hidden = false;
+      ed.textContent = ni.value.trim() ? 'تعديل الاسم' : 'أضف اسمك';
+    };
+  }
+  if(ed && ni && wrap){
+    ed.onclick = function(){
+      var cur = ($('certName').textContent || '').trim();
+      ni.value = (cur && cur !== 'اسم الطالب') ? cur : '';
+      wrap.hidden = false; ed.hidden = true;
+      ni.focus();
+      try{ ni.setSelectionRange(ni.value.length, ni.value.length); }catch(err){}
+    };
+  }
+
+  showScreen('result');
+  window.scrollTo(0,0);
+}
+
+function retryWrong(){
+  var items = [];
+  for(var i=0;i<S.wrong.length;i++){ items.push(S.wrong[i].it); }
+  var scope = S.scope;
+  // session with only the wrong items
+  var copy = [];
+  for(var j=0;j<items.length;j++){ copy.push(copyItem(items[j])); }
+  startSessionFromList(scope, copy);
+}
+
+function startSessionFromList(scope, list){
+  for(var i=0;i<list.length;i++){
+    var it = list[i], pairs = [];
+    for(var j=0;j<it.options.length;j++){ pairs.push({t:it.options[j], ok:(j===it.correct)}); }
+    it.opts = shuffle(pairs);
+    it._done = false;
+  }
+  S = {scope:scope, items:list, i:0, correct:0, graded:0, wrong:[], byType:{}, byLesson:{}};
+  showScreen('play');
+  render();
+}
+
+/* ---------- navigation ---------- */
+function buildHome(){
+  var grid = $('termgrid'), html = '';
+  for(var i=0;i<TERMS.length;i++){
+    var t = TERMS[i];
+    html += '<button class="card" data-term="' + t.id + '">' +
+              '<span class="num">' + termCount(t) + ' <small>سؤال</small></span>' +
+              '<span class="t">' + esc(t.title) + '</span>' +
+              '<span class="d">' + esc(termDesc(t)) + '</span>' +
+            '</button>';
+  }
+  grid.innerHTML = html;
+  var cards = grid.querySelectorAll('.card');
+  for(var j=0;j<cards.length;j++){
+    cards[j].onclick = function(){ openUnits(this.getAttribute('data-term')); };
+  }
+  $('playAll').textContent = 'كل الأسئلة — ' + grandCount() + ' سؤال بترتيب المنهج';
+  $('playAll').onclick = function(){ startSession({term:'all'}); };
+}
+
+function openUnits(termId){
+  var t = termById(termId); if(!t){ showScreen('home'); return; }
+  NAV = {term:termId, unit:null};
+  $('pickKicker').textContent = t.title;
+  $('pickTitle').textContent = 'اختر الوحدة';
+  $('pickSub').textContent = t.units.length + ' وحدات · ' + termCount(t) + ' سؤالاً';
+  $('pickchip').textContent = t.short;
+  var grid = $('pickGrid'), html = '';
+  for(var i=0;i<t.units.length;i++){
+    var u = t.units[i];
+    html += '<button class="card" data-unit="' + u.id + '">' +
+              '<span class="num">' + unitCount(u) + ' <small>سؤال</small></span>' +
+              '<span class="t">' + esc(u.short) + '</span>' +
+              '<span class="d">' + esc(u.topic) + '</span>' +
+            '</button>';
+  }
+  grid.innerHTML = html;
+  var cards = grid.querySelectorAll('.card');
+  for(var j=0;j<cards.length;j++){
+    cards[j].onclick = function(){ openLessons(termId, this.getAttribute('data-unit')); };
+  }
+  $('pickAll').hidden = false;
+  $('pickAll').textContent = 'كل ' + t.short + ' — ' + termCount(t) + ' سؤال';
+  $('pickAll').onclick = function(){ startSession({term:termId}); };
+  $('pickHint').textContent = 'اختر وحدة للتدريب عليها، أو العب الترم كله.';
+  showScreen('pick');
+}
+
+function openLessons(termId, unitId){
+  var t = termById(termId), u = unitById(t, unitId);
+  if(!u){ showScreen('home'); return; }
+  NAV = {term:termId, unit:unitId};
+  $('pickKicker').textContent = u.short;
+  $('pickTitle').textContent = 'اختر الدرس';
+  $('pickSub').textContent = u.title + ' · ' + unitCount(u) + ' سؤالاً';
+  $('pickchip').textContent = u.short;
+  var grid = $('pickGrid'), html = '';
+  for(var i=0;i<u.lessons.length;i++){
+    var l = u.lessons[i];
+    html += '<button class="card" data-lesson="' + l.id + '">' +
+              '<span class="num">' + l.items.length + ' <small>سؤال</small></span>' +
+              '<span class="t">' + esc(l.short) + '</span>' +
+              '<span class="d">' + esc(l.topic) + '</span>' +
+            '</button>';
+  }
+  grid.innerHTML = html;
+  var cards = grid.querySelectorAll('.card');
+  for(var j=0;j<cards.length;j++){
+    cards[j].onclick = function(){ startSession({term:termId, unit:unitId, lesson:this.getAttribute('data-lesson')}); };
+  }
+  $('pickAll').hidden = false;
+  $('pickAll').textContent = 'كل الوحدة — ' + unitCount(u) + ' سؤال';
+  $('pickAll').onclick = function(){ startSession({term:termId, unit:unitId}); };
+  $('pickHint').textContent = 'اختر درساً للتدريب المركّز، أو العب الوحدة كاملة.';
+  showScreen('pick');
+}
+
+function openParent(){
+  var l = lvl();
+  if(l==='lesson') openLessons(S.scope.term, S.scope.unit);
+  else if(l==='unit') openUnits(S.scope.term);
+  else showScreen('home');
+}
+
+/* ---------- wiring ---------- */
+function goHome(){ S = null; $('leavebar').hidden = true; showScreen('home'); }
+$('next').onclick = next;
+$('quit').onclick = function(){
+  var hasProgress = !!(S && (S.graded > 0 || S.i > 0));
+  if(!hasProgress){ goHome(); return; }
+  $('leavebar').hidden = false;
+};
+$('leaveYes').onclick = goHome;
+$('leaveNo').onclick = function(){ $('leavebar').hidden = true; };
+$('pickBack').onclick = function(){
+  if(NAV.unit) openUnits(NAV.term);
+  else showScreen('home');
+};
+$('pickHome').onclick = function(){ showScreen('home'); };
+
+buildHome();
+$('homeBrand').innerHTML = brandInner(false);
+showScreen('home');
+})();
+</script>
+</body>
+</html>
